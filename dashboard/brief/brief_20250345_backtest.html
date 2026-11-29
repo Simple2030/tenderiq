@@ -1,0 +1,383 @@
+<title>דוח מכרז 345/2025 הרצליה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+/* Shell: navy brand band holding the header, ivory workspace, tokens for both themes.
+   The page below is written against these token names, so it runs the same here and in the Dashboard version. */
+:root{
+  --font-anthropic-serif:"Frank Ruhl Libre","David Libre",Georgia,serif;
+  --font-anthropic-sans:"Heebo","Segoe UI",Arial,sans-serif;
+  --frame:#0A1A3F; --frame2:#12306E; --on-frame:#FFFFFF; --on-frame2:#C9D6FF;
+  --color-bg:#FBFAF6; --color-panel:#FFFFFF; --color-fg:#17213A; --color-fg-muted:#5E677B; --color-border-line:#E7E3D9;
+  --color-ok:#17714F; --color-warn:#9A6700; --color-bad:#B23A48;
+  --cds-chart-grid:#EFECE4; --cds-chart-axis:#B9B4A8; --cds-chart-reference:#8C8677; --cds-chart-muted:#C9C5BB; --cds-chart-status-critical:#C23B4B;
+  --cds-surface-popover:#FFFFFF; --cds-border:#E1DDD2; --cds-shadow-popover:0 6px 24px rgba(10,26,63,.12); --cds-text-secondary:#5E677B;
+  --s1:#1F4FB4; --s2:#0F8B8D; --s3:#C47A10; --s4:#8B4BA8; --s5:#2F8F4E; --s6:#C4513F; --s7:#4F6687; --s8:#9C7A3C;
+  --cds-font-size-caption:12px; --cds-font-size-body:14px; --cds-font-size-heading:17px; --cds-font-size-title:30px; --cds-font-weight-medium:600;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:14px; --cds-gap-lg:22px; --cds-gap-xl:34px;
+  --cds-pad-xs:6px; --cds-pad-sm:10px; --cds-pad-md:14px; --cds-pad-lg:20px; --cds-radius:6px; --cds-dur-slow:.3s;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --color-bg:#0D1324; --color-panel:#141C31; --color-fg:#E8ECF6; --color-fg-muted:#9BA6BF; --color-border-line:#26304B;
+  --color-ok:#52C08E; --color-warn:#E3B04F; --color-bad:#EA7A86;
+  --cds-chart-grid:#1E2740; --cds-chart-axis:#46506B; --cds-chart-reference:#7F89A3; --cds-chart-muted:#3A4462; --cds-chart-status-critical:#EF6B79;
+  --cds-surface-popover:#18213A; --cds-border:#2C3756; --cds-shadow-popover:0 8px 28px rgba(0,0,0,.45); --cds-text-secondary:#9BA6BF;
+  --s1:#7EA2FF; --s2:#4CC9C4; --s3:#EFAE4E; --s4:#C58BE0; --s5:#6CCB86; --s6:#F08A78; --s7:#A2B3D1; --s8:#D6B36F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --color-bg:#0D1324; --color-panel:#141C31; --color-fg:#E8ECF6; --color-fg-muted:#9BA6BF; --color-border-line:#26304B;
+  --color-ok:#52C08E; --color-warn:#E3B04F; --color-bad:#EA7A86;
+  --cds-chart-grid:#1E2740; --cds-chart-axis:#46506B; --cds-chart-reference:#7F89A3; --cds-chart-muted:#3A4462; --cds-chart-status-critical:#EF6B79;
+  --cds-surface-popover:#18213A; --cds-border:#2C3756; --cds-shadow-popover:0 8px 28px rgba(0,0,0,.45); --cds-text-secondary:#9BA6BF;
+  --s1:#7EA2FF; --s2:#4CC9C4; --s3:#EFAE4E; --s4:#C58BE0; --s5:#6CCB86; --s6:#F08A78; --s7:#A2B3D1; --s8:#D6B36F; color-scheme:dark}
+html,body{background:var(--color-bg)}
+body{margin:0;color:var(--color-fg);font-family:var(--font-anthropic-sans);-webkit-font-smoothing:antialiased}
+#dash-root{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+/* brand band: the header sits on navy, full bleed */
+.dv > header{background:linear-gradient(100deg,var(--frame),var(--frame2));color:var(--on-frame);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:28px max(16px,env(safe-area-inset-left,0px)) 22px;border-bottom:1px solid #2C3A78}
+.dv > header > *{max-width:1280px;margin-inline:auto}
+.dv > header h1{color:#fff;font-size:34px;letter-spacing:-.01em}
+.dv > header .sub{color:var(--on-frame2)}
+.dv > header .take{color:#E7ECFA;font-size:15px}
+.dv > header .take b{color:#fff}
+.dv > header .chip{background:transparent;color:#E7ECFA;border-color:#ffffff38}
+.dv > header .chip[aria-pressed="true"]{background:#fff;color:var(--frame);border-color:#fff;box-shadow:none}
+.dv > header .nav button{color:var(--on-frame2)}
+.dv > header .nav button:hover{color:#fff;border-bottom-color:#fff}
+.dv .kpi .v{font-size:32px;line-height:1.15}
+.dv h2{font-family:var(--font-anthropic-serif);font-weight:500;font-size:22px}
+.dv .card,.dv .kpi,.dv .tcard{box-shadow:0 1px 0 rgba(10,26,63,.03)}
+.brandfoot{max-width:1280px;margin:28px auto 0;font-size:12px;color:var(--color-fg-muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+
+<style>
+/* Layout: navy band (tender, takeaway) → six figures → price range per lot → win curve with a bid calculator → bids per lot → likely players → area history → comparable lots → what is not known → method */
+.br{direction:rtl;font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl);max-width:1200px;margin-inline:auto}
+.br > header{background:linear-gradient(100deg,var(--frame),var(--frame2));color:var(--on-frame);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:28px max(16px,env(safe-area-inset-left,0px)) 24px}
+.br > header > *{max-width:1200px;margin-inline:auto}
+.br h1{font-family:var(--font-anthropic-serif);font-weight:500;font-size:34px;margin:0;color:#fff;text-wrap:balance}
+.br h2{font-family:var(--font-anthropic-serif);font-weight:500;font-size:22px;margin:0}
+.br h3{font-size:15px;font-weight:600;margin:0}
+.br .sub{font-size:12px;color:var(--color-fg-muted);margin:2px 0 0}
+.br > header .sub{color:var(--on-frame2)}
+.br .take{font-size:15px;line-height:1.75;margin:12px 0 0;color:#E7ECFA;max-width:100ch}
+.br .take b{color:#fff;font-weight:600}
+.br .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.br .pill{font-size:12px;border:1px solid #ffffff38;color:#E7ECFA;padding:3px 10px;border-radius:999px}
+.br .pill.bt{background:#fff;color:var(--frame);border-color:#fff;font-weight:600}
+.br .lede{font-size:14px;color:var(--color-fg-muted);margin:4px 0 0;max-width:95ch;line-height:1.6}
+.br .note{font-size:12px;color:var(--color-fg-muted);margin:2px 0 10px;line-height:1.5;max-width:90ch}
+.br .sec{display:grid;gap:var(--cds-gap-md)}
+.br .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0;position:relative}
+.br .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:var(--cds-gap-md)}
+.br .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:var(--cds-gap-md)}
+.br .kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:14px 18px;display:grid;gap:2px;align-content:start}
+.br .kpi label{font-size:12px;color:var(--color-fg-muted)}
+.br .kpi .v{font-family:var(--font-anthropic-serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.br .kpi .v small{font-family:var(--font-anthropic-sans);font-size:12px;color:var(--color-fg-muted)}
+.br .kpi .d{font-size:12px;color:var(--color-fg-muted)}
+.br .chart{width:100%;min-height:160px}
+.br .chart svg{display:block;direction:ltr}
+.br .chart text{font-family:var(--font-anthropic-sans);font-size:11px;fill:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.br .chart text.lab{fill:var(--color-fg);font-size:12px}
+.br .tw{overflow-x:auto;max-height:520px;overflow-y:auto}
+.br table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.br th{position:sticky;top:0;background:var(--color-panel);text-align:right;font-weight:600;color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.br td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.br td.n,.br th.n{text-align:left}
+.br td.w{white-space:normal;min-width:180px}
+.br .calc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--color-border-line);font-size:14px}
+.br .calc input[type=range]{width:min(100%,320px);accent-color:var(--s1)}
+.br .calc output{font-family:var(--font-anthropic-serif);font-size:22px}
+.br .flag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.br .flag.ok{color:var(--color-ok);border-color:color-mix(in srgb,var(--color-ok) 45%,transparent);background:color-mix(in srgb,var(--color-ok) 8%,transparent)}
+.br .flag.bad{color:var(--color-bad);border-color:color-mix(in srgb,var(--color-bad) 45%,transparent);background:color-mix(in srgb,var(--color-bad) 8%,transparent)}
+.br .unknown{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.br .unknown li{padding:10px 14px;border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);font-size:13px;line-height:1.6;background:var(--color-panel)}
+.br .method{font-size:12px;color:var(--color-fg-muted);display:grid;gap:6px}
+.br .method p{margin:0;max-width:110ch;line-height:1.6}
+.br .method b{color:var(--color-fg)}
+.br a{color:inherit}
+.br .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:6px 10px;font-size:12px;line-height:1.5;z-index:5;max-width:260px}
+.br .legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--color-fg-muted);margin-bottom:6px}
+.br .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+</style>
+
+<div id="dash-root"><div class="br">
+  <header id="head">
+    <h1 id="title"></h1>
+    <p class="sub" id="subline"></p>
+    <p class="take" id="take"></p>
+    <div class="pills" id="pills"></div>
+  </header>
+
+  <section class="sec" id="tiles-sec"><div class="kpis" id="tiles"></div></section>
+
+  <section class="card sec" id="range-sec">
+    <div><h2>צפי מחיר הזכייה למגרש</h2>
+    <p class="note" id="range-note"></p></div>
+    <div class="legend" id="range-leg"></div>
+    <div class="chart" id="c-range"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card sec" id="scen-sec">
+      <div><h2>המחיר לפי עוצמת התחרות</h2>
+      <p class="note">מספר המתחרים הוא הגורם החזק ביותר במחיר, ולא ידוע מראש. לכל תרחיש: הזכייה מול השומה במגרשים הדומים שבהם הוגש מספר הצעות כזה, ובשקלים למגרש הראשון.</p></div>
+      <div class="tw"><table id="t-scen"></table></div>
+    </div>
+    <div class="card sec" id="acc-sec">
+      <div><h2>עד כמה הצפי מדויק</h2>
+      <p class="note">בדיקה לאחור: לכל מכרז מגורים בשנה האחרונה חושב צפי רק ממגרשים שהוכרעו לפני הוועדה שלו, והושווה לתוצאה בפועל.</p></div>
+      <div id="acc"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card sec" id="curve-sec">
+      <div><h2>באיזה גובה הצעה זוכים</h2>
+      <p class="note">כל ההצעות התקינות במגרשים הדומים, לפי גובה ההצעה מול שומת המגרש. העמודה: אחוז ההצעות בטווח שזכו. זה שיעור היסטורי, לא הסתברות מובטחת.</p></div>
+      <div class="chart" id="c-curve"></div>
+      <div class="calc" id="calc"></div>
+    </div>
+    <div class="card sec" id="bids-sec">
+      <div><h2>כמה הצעות צפויות</h2>
+      <p class="note">מספר ההצעות התקינות במגרשים הדומים.</p></div>
+      <div class="chart" id="c-bids"></div>
+      <p class="note" id="bids-note"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="players-sec">
+    <h2>מי צפוי להתחרות</h2>
+    <p class="lede">המקור מפרסם את כל סכומי ההצעות אבל רק את שם הזוכה. לכן אלה חברות שזכו בעבר ביישוב ובמרחב, השחקנים הסבירים, ולא רשימת המשתתפים במכרזים קודמים.</p>
+    <div class="grid">
+      <div class="card"><h3 id="pl-h"></h3><p class="note">זכיות במגרשי מגורים ביישוב. במשותף: מגרשים שזכו בהם עם חברה אחרת.</p><div class="tw"><table id="t-pl"></table></div></div>
+      <div class="card"><h3 id="pr-h"></h3><p class="note">זכיות באותה קטגוריה במרחב.</p><div class="tw"><table id="t-pr"></table></div></div>
+    </div>
+  </section>
+
+  <section class="card sec" id="hist-sec">
+    <div><h2 id="hist-h"></h2><p class="note">כל המכרזים עם תוצאות ביישוב, כולל הגרלות ומכרזים בלי זוכה. העיגול: חציון הזכייה מול השומה במכרז, גודלו לפי הסכום.</p></div>
+    <div class="chart" id="c-hist"></div>
+    <div class="tw"><table id="t-hist"></table></div>
+  </section>
+
+  <section class="card sec" id="comp-sec">
+    <div><h2>המגרשים הדומים</h2><p class="note" id="comp-note"></p></div>
+    <div class="tw"><table id="t-comp"></table></div>
+  </section>
+
+  <section class="sec" id="unknown-sec">
+    <h2>מה לא ידוע</h2>
+    <ul class="unknown" id="unknown"></ul>
+  </section>
+
+  <section class="card method" id="method">
+    <h2>שיטה ומקורות</h2>
+    <p><b>מקור:</b> רשות מקרקעי ישראל, API אתר המכרזים. כל המכרזים עם תוצאות בטווח <span id="m-range"></span>. שמות מרחבים, סוגי מכרז וייעודים לפי טבלאות הקודים של רמ״י. סכומים נומינליים, ללא הצמדה.</p>
+    <p><b>מגרשים דומים:</b> הקבוצה הצרה ביותר שיש בה לפחות 12 מגרשים עם שומה: אותו יישוב, קטגוריה וייעוד; אחר כך אותו יישוב; אחר כך אותו מרחב. הייעוד מפריד בין בנייה רוויה לצמודת קרקע, שמתומחרות אחרת.</p>
+    <p><b>צפי המחיר:</b> הצפי המרכזי הוא שומת המגרש כפול חציון יחס הזכייה לשומה במגרשים הדומים. הטווחים נקבעים לפי הטעויות שנמדדו בבדיקה לאחור על כל מכרזי המגורים בשנה האחרונה: טווח 50% הכיל מחצית מהתוצאות בפועל, טווח 80% שמונה מכל עשר. הקבוצה הדומה מצטמצמת, כשיש מספיק מגרשים, לשנתיים האחרונות ולמחיר סף דומה מול השומה.</p>
+    <p><b>עקומת הזכייה:</b> לכל טווח של הצעה מול שומה, אחוז ההצעות התקינות שזכו. טווחים עם פחות מ־20 הצעות אוחדו. הצעות שרמ״י סימנה כפסולות לא נכללות.</p>
+    <p><b>בדיקה לאחור:</b> בדוח "בדיקה לאחור" נעשה שימוש רק במגרשים שהוכרעו לפני תאריך הוועדה של המכרז, והתוצאה בפועל מוצגת לצד הצפי, כדי לראות אם השיטה הייתה מדויקת.</p>
+    <p><b>שקלול שלי:</b> בחירת הקבוצה הדומה, הסף של 12 מגרשים ואיחוד הטווחים הם החלטות שלי ולא מדד מקובל.</p>
+  </section>
+  <footer class="sub" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>רביד לירז · אסטרטגיה וכלכלת נדל״ן</span><span>נתונים: רשות מקרקעי ישראל</span></footer>
+</div></div>
+
+<script>window.R = {"generated": "2026-11-29", "backtest": true, "source_range": ["2024-04-01", "2026-10-19"], "tender": {"id": 20250345, "name": "345/2025", "place": "הרצליה", "hood": "נווה ישראל", "region": "תל אביב", "cat": "מגורים · שוק חופשי", "type": "מכרז ייזום", "use": "בנייה נמוכה/צמודת קרקע", "units": 66, "vaada": "2026-09-07", "max_to_win": null, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250345"}, "comparables": {"tier": "מרחב תל אביב, מגורים · שוק חופשי, בנייה נמוכה/צמודת קרקע", "narrowing": ["שנתיים אחרונות", "מחיר סף דומה מול השומה"], "reserve_band": 1, "scenarios": [{"bids": "1–3", "lo": 1, "hi": 3, "src": "region", "n": 7, "q10": -48.78775828875999, "q25": -32.927673132886476, "q50": -3.2143715455475896, "q75": 15.83355257804876, "q90": 96.27844248447211, "min": -49.483187326364465, "max": 206.27329192546583}, {"bids": "4–10", "lo": 4, "hi": 10, "src": "region", "n": 19, "q10": -47.417921812324586, "q25": -37.893594458303966, "q50": -21.679493514515137, "q75": 19.024851352746673, "q90": 113.54956833457797, "min": -52.26544221531506, "max": 338.5714285714286}, {"bids": "11–30", "lo": 11, "hi": 30, "src": "comparable", "n": 25, "q10": -38.059009226906745, "q25": -32.40181250561719, "q50": -19.43175410836293, "q75": -4.459268265878558, "q90": 5.185551656680417, "min": -54.68534746380818, "max": 24.478784289204803}, {"bids": "31+", "lo": 31, "hi": 1000000, "src": "region", "n": 3, "q10": -19.408855102012588, "q25": -17.71898565937647, "q50": -14.902536588316284, "q75": -7.344517975724985, "q90": -2.809706808170205, "min": -20.535434730436663, "max": 0.21350063686631504}], "lots": 32, "with_appraisal": 32, "tenders": 10, "from": "2024-09-09", "to": "2025-12-31", "vs": {"n": 32, "q10": -40.493220850106454, "q25": -34.12061994077063, "q50": -21.1074641224759, "q75": -5.198794427870313, "q90": 2.723513341785662, "min": -54.68534746380818, "max": 24.478784289204803}, "gap": {"n": 32, "q10": 1.3837451993995376, "q25": 3.486012335568894, "q50": 5.687471216254414, "q75": 10.739129280106113, "q90": 14.034638282996141, "min": 0.9841401420342066, "max": 17.079296310297853}, "bids": {"n": 32, "q10": 8.5, "q25": 19.75, "q50": 26.0, "q75": 27.25, "q90": 29.0, "min": 5, "max": 36}, "single": 0, "curve": [{"lo": 0, "hi": 50, "n": 302, "won": 2, "share": 0.6622516556291391}, {"lo": 50, "hi": 70, "n": 307, "won": 12, "share": 3.908794788273615}, {"lo": 70, "hi": 80, "n": 53, "won": 3, "share": 5.660377358490567}, {"lo": 80, "hi": 90, "n": 38, "won": 5, "share": 13.157894736842104}, {"lo": 90, "hi": 100, "n": 20, "won": 4, "share": 20.0}, {"lo": 100, "hi": 1000000000, "n": 21, "won": 6, "share": 28.57142857142857}], "lots_list": [{"date": "2025-12-31", "tender": "27/2025", "place": "תל אביב - יפו", "lot": "א", "winner": "אקרו ש.מ 41 שותפות מוגבלת", "kind": "חברה", "win_m": 255.255255, "vs": -40.638312790697675, "bids": 7, "gap": 12.813706581837337, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250027"}, {"date": "2025-12-31", "tender": "28/2025", "place": "תל אביב - יפו", "lot": "102A", "winner": "אקרו התחדשות עירונית בתל אביב 09, תדהר התחדשות עירונית בע\"מ, קיו 7 תל אביב צפון בע\"מ", "kind": "חברה", "win_m": 30.18018, "vs": 24.478784289204803, "bids": 13, "gap": 17.079296310297853, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250028"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "א", "winner": "קבוצת אביב ושות'' נדל\"ן 1963 בע\"מ", "kind": "חברה", "win_m": 145.666777, "vs": -1.9195470264768422, "bids": 26, "gap": 10.539713384298487, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ב", "winner": "רמי שבירו הנדסה בניה והשקעות בע\"מ", "kind": "חברה", "win_m": 172.999555, "vs": 6.814873776045038, "bids": 27, "gap": 3.9785599023767437, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ג", "winner": "קבוצת אביב ושות'' נדל\"ן 1963 בע\"מ", "kind": "חברה", "win_m": 138.888777, "vs": -4.459268265878558, "bids": 26, "gap": 11.556554381985906, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ד", "winner": "אביסרור משה ובניו עבודות בנין ופתוח בע\"מ", "kind": "חברה", "win_m": 147.777777, "vs": -12.48965765922313, "bids": 27, "gap": 4.82849451305587, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ה", "winner": "אפריקה מגורים שותפות מוגבלת", "kind": "חברה", "win_m": 91.68, "vs": -7.718443293481647, "bids": 24, "gap": 6.480813976136446, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ו", "winner": "רייסדור יזמות בע\"מ", "kind": "חברה", "win_m": 111.666, "vs": -19.43175410836293, "bids": 26, "gap": 1.438910758340195, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ז", "winner": "צ.מ.ח המרמן בע\"מ", "kind": "חברה", "win_m": 148.261026, "vs": 6.741206253246235, "bids": 26, "gap": 3.2774854640522655, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "209/2025", "place": "הרצליה", "lot": "ח", "winner": "גיא & דורון לוי הנדסה בנייה והשקעות בע\"מ", "kind": "חברה", "win_m": 144.584511, "vs": 2.852069761831677, "bids": 24, "gap": 4.1009317837106485, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-11-17", "tender": "36/2025", "place": "תל אביב - יפו", "lot": "D", "winner": "ריאליטי קרן השקעות בנדל\"ן 5, שותפות מוגבלת", "kind": "חברה", "win_m": 337.8652, "vs": -52.26544221531506, "bids": 6, "gap": 1.1875411799940006, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250036"}, {"date": "2025-06-30", "tender": "15/2025", "place": "תל אביב - יפו", "lot": "7088", "winner": "די וי ריאליסטייט בע\"מ, מלבורן ישראל יזמות בע\"מ", "kind": "חברה", "win_m": 32.127215, "vs": -35.51143523722969, "bids": 29, "gap": 7.089527972906162, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250015"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "א", "winner": "י.ח דמרי בניה ופיתוח בע\"מ", "kind": "חברה", "win_m": 450.0, "vs": -37.62945370711276, "bids": 19, "gap": 3.555521292741104, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ב", "winner": "כלנית נכסים ופיתוח מ.ש שותפות מוגבלת", "kind": "חברה", "win_m": 247.907555, "vs": -39.18739338478547, "bids": 22, "gap": 1.2817292270507652, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ג", "winner": "שיכון ובינוי נדל\"ן בע\"מ", "kind": "חברה", "win_m": 315.730263, "vs": -38.34537957343607, "bids": 23, "gap": 2.655045876749873, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ד", "winner": "רשימת מציעים", "kind": "חברה", "win_m": 208.818818, "vs": -14.902536588316284, "bids": 33, "gap": 6.782350416995309, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ה", "winner": "אביב מגורים בשדה דב בע\"מ", "kind": "חברה", "win_m": 550.555666, "vs": -33.65701484195095, "bids": 18, "gap": 5.1079927453226315, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ו", "winner": "יורו -ישראל (י.ש )בעמ", "kind": "חברה", "win_m": 435.680016, "vs": -31.33564739190685, "bids": 19, "gap": 5.657305097861709, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ז", "winner": "לוזון רונסון נכסים בע\"מ, שמעון אמיר בע\"מ", "kind": "חברה", "win_m": 181.818181, "vs": -20.535434730436663, "bids": 34, "gap": 2.1446633239001534, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ח", "winner": "יוסי אברהמי עבודות הנדסה בע\"מ", "kind": "חברה", "win_m": 277.024555, "vs": -31.100402199701005, "bids": 22, "gap": 10.070150588048321, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "ט", "winner": "נחשון קויתי בע\"מ,  רשימת מציעים", "kind": "חברה", "win_m": 181.182183, "vs": 0.21350063686631504, "bids": 36, "gap": 11.801823135139466, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-03-26", "tender": "267/2024", "place": "תל אביב - יפו", "lot": "י", "winner": "תשלוז השקעות והחזקות בע\"מ", "kind": "חברה", "win_m": 505.963827, "vs": 1.5665055613715007, "bids": 27, "gap": 16.695055383338975, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240267"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "א", "winner": "האחים ישראל בע\"מ", "kind": "חברה", "win_m": 791.884333, "vs": -14.705578944552522, "bids": 26, "gap": 5.717637334647119, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "ב", "winner": "גינדי ישראל 2010 בע\"מ", "kind": "חברה", "win_m": 545.555555, "vs": -31.139740264799563, "bids": 29, "gap": 1.3776156928505756, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "ג", "winner": "אלקטרה מגורים בע\"מ, נהור בע\"מ", "kind": "חברה", "win_m": 748.403181, "vs": -27.79518006665175, "bids": 26, "gap": 3.86474378092887, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "ד", "winner": "א.א.י. אבו מגורים תל אביב בע\"מ, תומר קוקו השקעות בע\"מ", "kind": "חברה", "win_m": 554.579555, "vs": -32.40181250561719, "bids": 29, "gap": 3.9208811383964592, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "ה", "winner": "לוזון רונסון מור ש.ד., שותפות מוגבלת", "kind": "חברה", "win_m": 688.888888, "vs": -11.243641761830359, "bids": 28, "gap": 8.009153240581025, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "ו", "winner": "גינדי ישראל 2010 בע\"מ", "kind": "חברה", "win_m": 591.555555, "vs": -31.91259011769794, "bids": 27, "gap": 0.9841401420342066, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2025-02-19", "tender": "277/2024", "place": "תל אביב - יפו", "lot": "ז", "winner": "קבוצת חג''ג'' מרכז תל-אביב בע\"מ", "kind": "חברה", "win_m": 756.616026, "vs": -5.445303148534231, "bids": 29, "gap": 15.498144739291607, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240277"}, {"date": "2024-11-12", "tender": "200/2024", "place": "תל אביב - יפו", "lot": "א", "winner": "אבידר 3700 בע\"מ", "kind": "חברה", "win_m": 50.72036, "vs": -21.679493514515137, "bids": 8, "gap": 11.33737696752899, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240200"}, {"date": "2024-09-24", "tender": "188/2024", "place": "תל אביב - יפו", "lot": "1", "winner": "יורו -ישראל (י.ש )בעמ", "kind": "חברה", "win_m": 45.67, "vs": -48.075720538911945, "bids": 5, "gap": 9.90107098798223, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240188"}, {"date": "2024-09-09", "tender": "189/2024", "place": "תל אביב - יפו", "lot": "א'", "winner": "ש. יגל תעשיות בע\"מ, הדר שוקר", "kind": "חברה", "win_m": 6.28, "vs": -54.68534746380818, "bids": 20, "gap": 14.170297360902673, "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20240189"}]}, "accuracy": {"n": 292, "since": "2025-11-29", "summary": {"since": "2025-11-29", "lots": 292, "tenders": 112, "inside_pct": 28.424657534246577, "below_pct": 29.45205479452055, "above_pct": 42.12328767123288, "local_lots": 150, "local_inside_pct": 24.0, "few_bidders_lots": 102, "few_bidders_below_pct": 51.9607843137255, "wide_inside_pct": 50.34246575342466, "scenario_lots": 288, "scenario_inside_pct": 35.41666666666667, "scenario_abs_err_median_pts": 26.636646293777346, "abs_err_median_pts": 28.821213332500747}, "r10": -47.20825467298312, "r25": -25.7503368548099, "r50": 5.623621729575689, "r75": 31.895333150624403, "r90": 139.90553938099916}, "players_local": [{"name": "קבוצת אביב ושות'' נדל\"ן 1963 בע\"מ", "lots": 3, "joint": 0, "total_m": 489.707613, "last": "2025-12-31", "med_vs": -4.459268265878558, "places": ["הרצליה"]}, {"name": "רמי שבירו הנדסה בניה והשקעות בע\"מ", "lots": 2, "joint": 1, "total_m": 187.388302, "last": "2025-12-31", "med_vs": -19.752214907687975, "places": ["הרצליה"]}, {"name": "אביסרור משה ובניו עבודות בנין ופתוח בע\"מ", "lots": 1, "joint": 0, "total_m": 162.344362, "last": "2025-12-31", "med_vs": -12.48965765922313, "places": ["הרצליה"]}, {"name": "צ.מ.ח המרמן בע\"מ", "lots": 1, "joint": 0, "total_m": 160.276027, "last": "2025-12-31", "med_vs": 6.741206253246235, "places": ["הרצליה"]}, {"name": "גיא & דורון לוי הנדסה בנייה והשקעות בע\"מ", "lots": 1, "joint": 0, "total_m": 157.209521, "last": "2025-12-31", "med_vs": 2.852069761831677, "places": ["הרצליה"]}, {"name": "רייסדור יזמות בע\"מ", "lots": 1, "joint": 0, "total_m": 123.681957, "last": "2025-12-31", "med_vs": -19.43175410836293, "places": ["הרצליה"]}, {"name": "אפריקה מגורים שותפות מוגבלת", "lots": 1, "joint": 0, "total_m": 101.016557, "last": "2025-12-31", "med_vs": -7.718443293481647, "places": ["הרצליה"]}, {"name": "אפריקה ישראל מגורים בע\"מ", "lots": 1, "joint": 1, "total_m": 0.0, "last": "2024-05-20", "med_vs": -17.531207335415942, "places": ["הרצליה"]}, {"name": "תדהר השקעות גב בע\"מ", "lots": 1, "joint": 1, "total_m": 0.0, "last": "2024-05-20", "med_vs": -17.531207335415942, "places": ["הרצליה"]}, {"name": "לוזון רונסון נכסים בע\"מ", "lots": 1, "joint": 1, "total_m": 0.0, "last": "2024-05-20", "med_vs": -17.531207335415942, "places": ["הרצליה"]}, {"name": "נופר יואב חברה לבניין בע\"מ", "lots": 1, "joint": 1, "total_m": 0.0, "last": "2025-12-31", "med_vs": -46.31930359142099, "places": ["הרצליה"]}], "players_region": [{"name": "רמי שבירו הנדסה בניה והשקעות בע\"מ", "lots": 5, "joint": 3, "total_m": 282.96364, "last": "2025-12-31", "med_vs": -24.76683756848429, "places": ["הרצליה", "רמת גן", "תל אביב - יפו"]}, {"name": "רייסדור יזמות בע\"מ", "lots": 3, "joint": 2, "total_m": 123.681957, "last": "2025-12-31", "med_vs": -33.877946519359966, "places": ["הרצליה", "רמת גן", "תל אביב - יפו"]}, {"name": "גינדי ישראל 2010 בע\"מ", "lots": 2, "joint": 0, "total_m": 1238.765795, "last": "2025-02-19", "med_vs": -31.52616519124875, "places": ["תל אביב - יפו"]}, {"name": "יורו -ישראל (י.ש )בעמ", "lots": 2, "joint": 0, "total_m": 523.597779, "last": "2025-03-26", "med_vs": -39.7056839654094, "places": ["תל אביב - יפו"]}, {"name": "אקרו נדל\"ן ייזום בע\"מ", "lots": 2, "joint": 1, "total_m": 410.140744, "last": "2024-05-06", "med_vs": -37.78620576230857, "places": ["תל אביב - יפו"]}, {"name": "קבוצת אביב ושות'' נדל\"ן 1963 בע\"מ", "lots": 2, "joint": 0, "total_m": 310.407613, "last": "2025-12-31", "med_vs": -3.1894076461777, "places": ["הרצליה"]}, {"name": "מתחם ברקת בע\"מ", "lots": 2, "joint": 0, "total_m": 89.207471, "last": "2025-12-24", "med_vs": 272.4223602484472, "places": ["אור יהודה"]}, {"name": "לוזון רונסון נכסים בע\"מ", "lots": 2, "joint": 2, "total_m": 0.0, "last": "2025-03-26", "med_vs": -19.033321032926303, "places": ["הרצליה", "תל אביב - יפו"]}, {"name": "האחים ישראל בע\"מ", "lots": 1, "joint": 0, "total_m": 848.034832, "last": "2025-02-19", "med_vs": -14.705578944552522, "places": ["תל אביב - יפו"]}, {"name": "צרפתי צבי ושות חברה לבניין וקבלנות בע\"מ", "lots": 1, "joint": 0, "total_m": 820.88994, "last": "2025-12-31", "med_vs": null, "places": ["רמת גן"]}, {"name": "קבוצת חג''ג'' מרכז תל-אביב בע\"מ", "lots": 1, "joint": 0, "total_m": 803.557097, "last": "2025-02-19", "med_vs": -5.445303148534231, "places": ["תל אביב - יפו"]}, {"name": "לוזון רונסון מור ש.ד., שותפות מוגבלת", "lots": 1, "joint": 0, "total_m": 734.009174, "last": "2025-02-19", "med_vs": -11.243641761830359, "places": ["תל אביב - יפו"]}], "history": [{"date": "2025-12-31", "tender": "209/2025", "id": 20250209, "hood": "קרית מסלול", "cat": "מגורים · שוק חופשי", "units": 991, "offered": 8, "priced": 8, "total_m": 1202.324339, "med_bids": 26.0, "med_vs": -3.1894076461777, "winners": ["אביסרור משה ובניו עבודות בנין ופתוח בע\"מ", "אפריקה מגורים שותפות מוגבלת", "גיא & דורון לוי הנדסה בנייה והשקעות בע\"מ", "צ.מ.ח המרמן בע\"מ"], "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250209"}, {"date": "2025-12-31", "tender": "210/2025", "id": 20250210, "hood": "קרית מסלול", "cat": "מגורים · שוק חופשי", "units": 350, "offered": 1, "priced": 1, "total_m": 138.890843, "med_bids": 4, "med_vs": -46.31930359142099, "winners": ["נופר יואב חברה לבניין בע\"מ, רמי שבירו הנדסה בניה והשקעות בע\"מ"], "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250210"}, {"date": "2025-12-31", "tender": "206/2025", "id": 20250206, "hood": "קריית המסלול", "cat": "דיור להשכרה", "units": 326, "offered": 1, "priced": 1, "total_m": 179.3, "med_bids": 10, "med_vs": -52.096568246374474, "winners": ["קבוצת אביב ושות'' נדל\"ן 1963 בע\"מ"], "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20250206"}, {"date": "2024-05-20", "tender": "184/2023", "id": 20230184, "hood": "אולפני הרצליה", "cat": "מגורים · שוק חופשי", "units": 94, "offered": 1, "priced": 1, "total_m": 144.855984, "med_bids": 1, "med_vs": -17.531207335415942, "winners": ["אפריקה ישראל מגורים בע\"מ, תדהר השקעות גב בע\"מ, לוזון רונסון נכסים בע\"מ"], "url": "https://apps.land.gov.il/MichrazimSite/#/michraz/20230184"}], "target": [{"lot": "1", "area": 2447, "appraisal": 87317748, "reserve": 11918873.0, "dev": 1982512, "units": null, "range": {"q10": 51959979.4610206, "q25": 57524391.06408016, "q50": 68887185.66834608, "q75": 82778277.78243417, "q90": 89695858.51652679}, "calibrated": {"p10": 27666000.817792453, "p25": 46402571.42431205, "p50": 73797605.51865022, "p75": 96737472.29256876, "p90": 191049551.98308772}, "actual": {"winner": "ריאליטי קרן השקעות בנדל\"ן 5, שותפות מוגבלת", "win": 42221712.0, "bids": 8, "vs": -51.64589906739234}}]};</script>
+<script>
+(() => {
+const R = window.R, T = R.tender, C = R.comparables;
+const $ = (id) => document.getElementById(id);
+const nn = (v) => v === null || v === undefined || (typeof v === 'number' && isNaN(v));
+const f1 = (v) => (nn(v) ? 'אין נתון' : (Math.round(v * 10) / 10).toLocaleString('he-IL'));
+const f0 = (v) => (nn(v) ? 'אין נתון' : Math.round(v).toLocaleString('he-IL'));
+const L = (s) => '‪' + s + '‬';
+const sg = (v) => (nn(v) ? 'אין נתון' : L((v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + '%'));
+const mil = (v) => (nn(v) ? 'אין נתון' : f1(v / 1e6) + ' מ׳ ₪');
+const dmy = (s) => (s ? s.split('-').reverse().join('.') : 'אין נתון');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const html = (s) => esc(s).replace(/‪/g, '<bdi dir="ltr">').replace(/‬/g, '</bdi>');
+const SEP = ' ‏·‏ ';
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const textW = (svg, t) => { const n = svg.append('text').attr('class', 'lab').text(t); const w = n.node().getComputedTextLength(); n.remove(); return w; };
+const tip = (el) => { const card = el.closest('.card'); let t = card.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; card.append(t); } return t; };
+const showTip = (el, ev, h) => { const card = el.closest('.card'), t = tip(el); t.innerHTML = h; t.hidden = false; const cr = card.getBoundingClientRect(); let x = ev.clientX - cr.left + 14; if (x + t.offsetWidth > cr.width - 6) x = ev.clientX - cr.left - t.offsetWidth - 14; t.style.left = Math.max(4, x) + 'px'; t.style.top = (ev.clientY - cr.top + 14) + 'px'; };
+const hideTip = (el) => { const t = el.closest('.card').querySelector(':scope > .tip'); if (t) t.hidden = true; };
+const lot0 = R.target.find((t) => t.range) || R.target[0];
+const band = (t) => (t && t.calibrated ? { lo80: t.calibrated.p10, lo: t.calibrated.p25, mid: t.calibrated.p50, hi: t.calibrated.p75, hi80: t.calibrated.p90 } : t && t.range ? { lo80: t.range.q10, lo: t.range.q25, mid: t.range.q50, hi: t.range.q75, hi80: t.range.q90 } : null);
+const A = R.accuracy;
+
+function header() {
+  $('title').textContent = `מכרז ${T.name} · ${T.place}${T.hood && T.hood !== T.place ? ' · ' + T.hood : ''}`;
+  $('subline').textContent = [T.type, T.use, T.units ? `${f0(T.units)} יח״ד` : null, `ועדה ${dmy(T.vaada)}`, `מרחב ${T.region}`].filter(Boolean).join(' · ');
+  const pills = [R.backtest ? ['bt', 'בדיקה לאחור: רק נתונים מלפני הוועדה'] : null, ['', `${f0(C.lots)} מגרשים דומים`], ['', C.tier], ['', `${dmy(C.from)}–${dmy(C.to)}`]].filter(Boolean);
+  $('pills').replaceChildren(...pills.map(([c, t]) => { const s = document.createElement('span'); s.className = 'pill ' + c; s.textContent = t; return s; }));
+  const top = R.players_local[0] || R.players_region[0];
+  let t = `במגרשים הדומים הזוכים שילמו בחציון <b>${html(sg(C.vs.q50))}</b> מול השומה, ומחציתם נעו בין ${html(sg(C.vs.q25))} ל־${html(sg(C.vs.q75))}. בחציון הוגשו <b>${f0(C.bids.q50)}</b> הצעות למגרש, והזוכה הציע <b>${html(sg(C.gap.q50))}</b> מעל ההצעה השנייה.`;
+  const b0 = band(lot0);
+  if (b0) t += ` למגרש ${esc(lot0.lot || '')} (שומה ${mil(lot0.appraisal)}) הצפי המרכזי <b>${mil(b0.mid)}</b>, וב־50% מהמקרים בעבר הזכייה נפלה בין <b>${mil(b0.lo)}</b> ל־<b>${mil(b0.hi)}</b>.`;
+  if (top) t += ` השחקן הבולט באזור: <b>${esc(top.name)}</b>, ${f0(top.lots)} זכיות.`;
+  if (R.backtest && lot0 && lot0.actual) {
+    const a = lot0.actual, bb = band(lot0), w = a.win;
+    const where = !bb || nn(w) ? '' : w >= bb.lo && w <= bb.hi ? 'בתוך טווח ה־50%' : w >= bb.lo80 && w <= bb.hi80 ? 'מחוץ לטווח ה־50% ובתוך טווח ה־80%' : 'מחוץ לטווח ה־80%';
+    t += ` <b>בפועל:</b> ${esc(a.winner)} זכה ב־${mil(w)} (${html(sg(a.vs))} מול השומה) עם ${f0(a.bids)} הצעות, ${where}.`;
+  }
+  $('take').innerHTML = t;
+}
+
+function tiles() {
+  const items = [
+    ['מגרשים דומים', f0(C.lots), `${f0(C.tenders)} מכרזים · ${f0(C.with_appraisal)} עם שומה`],
+    ['חציון מול השומה', html(sg(C.vs.q50)), `רבעונים ${html(sg(C.vs.q25))} עד ${html(sg(C.vs.q75))}`],
+    ['חציון הצעות למגרש', f0(C.bids.q50), `טווח ביניים ${f0(C.bids.q25)}–${f0(C.bids.q75)}`],
+    ['פער מההצעה השנייה', html(sg(C.gap.q50)), `חציון · n=${f0(C.gap.n)}`],
+    ['זכיות בהצעה יחידה', f0(C.single), `${f1(C.lots ? C.single / C.lots * 100 : null)}% מהמגרשים`],
+    band(lot0) ? ['צפי זכייה מרכזי', `${f1(band(lot0).mid / 1e6)} <small>מ׳ ₪</small>`, `טווח 50%: ${f1(band(lot0).lo / 1e6)}–${f1(band(lot0).hi / 1e6)} מ׳`] : ['צפי זכייה', 'אין נתון', 'למגרש לא פורסמה שומה'],
+  ];
+  $('tiles').innerHTML = items.map(([l, v, d]) => `<div class="kpi"><label>${l}</label><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+}
+
+function rangeChart() {
+  const el = $('c-range'); el.innerHTML = '';
+  const lots = R.target.filter((t) => t.appraisal);
+  $('range-note').textContent = lots.length ? `לכל מגרש: הקו הוא חציון המגרשים הדומים כפול השומה. רוחב הפסים נקבע לפי הטעויות שנמדדו בבדיקה לאחור: הפס הכהה הכיל 50% מהתוצאות בעבר, הבהיר 80%.${R.backtest ? ' הנקודה: הזכייה בפועל.' : ''}` : 'במכרז הזה לא פורסמה שומה למגרשים, ולכן אין צפי בשקלים. היחסים מול השומה בכרטיסים למעלה עדיין תקפים.';
+  $('range-leg').innerHTML = lots.length ? `<span><i style="background:${css('--s1')}"></i>טווח 50%</span><span><i style="background:${css('--s1')};opacity:.35"></i>טווח 80%</span><span><i style="background:${css('--cds-chart-reference')}"></i>שומה</span><span><i style="background:${css('--color-fg-muted')}"></i>מחיר סף</span>${R.backtest ? `<span><i style="background:${css('--s6')};border-radius:50%"></i>זכייה בפועל</span>` : ''}` : '';
+  if (!lots.length) return;
+  const W = Math.max(300, el.clientWidth), rowH = 46, H = lots.length * rowH + 34;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const vals = lots.flatMap((t) => { const b = band(t); return [b && b.lo80, b && Math.min(b.hi80, (b.hi || 0) * 1.8), t.appraisal, t.reserve, t.actual && t.actual.win]; }).filter((v) => !nn(v));
+  const nameW = Math.max(...lots.map((t) => textW(svg, `מגרש ${t.lot}`))) + 14;
+  const x = d3.scaleLinear([0, d3.max(vals) * 1.05], [16, W - nameW]).nice();
+  svg.append('g').selectAll('line').data(x.ticks(5)).join('line').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', 0).attr('y2', H - 24).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(x.ticks(5)).join('text').attr('x', (v) => x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text((v) => f0(v / 1e6) + ' מ׳');
+  const g = svg.append('g').selectAll('g').data(lots).join('g').attr('transform', (t, i) => `translate(0,${i * rowH + 8})`);
+  g.append('text').attr('class', 'lab').attr('x', W - 2).attr('y', 16).attr('text-anchor', 'end').text((t) => `מגרש ${t.lot}`);
+  const cap = (v) => Math.min(v, x.domain()[1]);
+  g.filter((t) => band(t)).append('rect').attr('x', (t) => x(band(t).lo80)).attr('width', (t) => Math.max(2, x(cap(band(t).hi80)) - x(band(t).lo80))).attr('y', 9).attr('height', 14).attr('rx', 4).style('fill', 'var(--s1)').style('fill-opacity', 0.14);
+  g.filter((t) => band(t)).append('rect').attr('x', (t) => x(band(t).lo)).attr('width', (t) => Math.max(2, x(cap(band(t).hi)) - x(band(t).lo))).attr('y', 6).attr('height', 20).attr('rx', 4).style('fill', 'var(--s1)').style('fill-opacity', 0.35).style('stroke', 'var(--s1)');
+  g.filter((t) => band(t)).append('line').attr('x1', (t) => x(band(t).mid)).attr('x2', (t) => x(band(t).mid)).attr('y1', 3).attr('y2', 29).style('stroke', 'var(--s1)').attr('stroke-width', 2.5);
+  g.append('line').attr('x1', (t) => x(t.appraisal)).attr('x2', (t) => x(t.appraisal)).attr('y1', 0).attr('y2', 32).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+  g.filter((t) => t.reserve).append('line').attr('x1', (t) => x(t.reserve)).attr('x2', (t) => x(t.reserve)).attr('y1', 0).attr('y2', 32).style('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1);
+  if (R.backtest) g.filter((t) => t.actual && t.actual.win).append('circle').attr('cx', (t) => x(t.actual.win)).attr('cy', 16).attr('r', 6).style('fill', 'var(--s6)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', 0).attr('height', 32).style('fill', 'transparent')
+    .on('mousemove', (ev, t) => showTip(el, ev, html(`מגרש ${t.lot}${t.area ? SEP + f0(t.area) + ' מ״ר' : ''}`) + `<br>שומה ${mil(t.appraisal)} · סף ${mil(t.reserve)}` + (band(t) ? `<br>צפי מרכזי ${mil(band(t).mid)}<br>טווח 50%: ${mil(band(t).lo)}–${mil(band(t).hi)}<br>טווח 80%: ${mil(band(t).lo80)}–${mil(band(t).hi80)}` : '') + (t.actual && t.actual.win ? `<br>בפועל ${mil(t.actual.win)} (${html(sg(t.actual.vs))}), ${f0(t.actual.bids)} הצעות` : '')))
+    .on('mouseleave', () => hideTip(el));
+}
+
+function scen() {
+  const appr = lot0 && lot0.appraisal;
+  table('t-scen', [['הצעות', (s) => html(L(s.bids)), 0], ['מגרשים', (s) => f0(s.n) + (s.src === 'region' ? ' <span class="flag">מרחב</span>' : ''), 1], ['חציון מול שומה', (s) => html(sg(s.q50)), 1],
+    ['טווח 50%', (s) => (nn(s.q25) ? 'אין נתון' : html(sg(s.q25)) + ' עד ' + html(sg(s.q75))), 1], ['חציון בשקלים', (s) => (appr && !nn(s.q50) ? mil(appr * (1 + s.q50 / 100)) : '—'), 1]], C.scenarios);
+}
+
+function acc() {
+  if (!A) { $('acc').innerHTML = '<p class="note">לא הורצה בדיקה לאחור.</p>'; return; }
+  const s = A.summary;
+  $('acc').innerHTML = `<div class="kpis"><div class="kpi"><label>מגרשים שנבדקו</label><div class="v">${f0(s.lots)}</div><div class="d">${f0(s.tenders)} מכרזים מאז ${dmy(s.since)}</div></div>
+    <div class="kpi"><label>טעות חציונית</label><div class="v">${f0(s.abs_err_median_pts)} <small>נק׳</small></div><div class="d">מהשומה, בין הצפי המרכזי לתוצאה</div></div>
+    <div class="kpi"><label>הטווח שמכיל 50%</label><div class="v" style="font-size:22px">${html(L((A.r25 > 0 ? '+' : '−') + f0(Math.abs(A.r25))))} עד ${html(L('+' + f0(A.r75)))}</div><div class="d">נקודות סביב הצפי המרכזי</div></div></div>
+    <p class="note" style="margin-top:10px">המשמעות: צפי מחיר למגרש בודד במכרזי רמ״י הוא בעל דיוק מוגבל, כי המחיר תלוי בעיקר במספר המתחרים ובשומה עצמה. לכן הדוח מציג טווחים מכוילים ותרחישי תחרות, ולא מספר אחד. הנתונים החזקים בדוח הם ההיסטוריה, הזוכים ומספרי ההצעות, שהם עובדות מהמקור.</p>`;
+}
+
+function curveChart() {
+  const el = $('c-curve'); el.innerHTML = '';
+  const cv = C.curve; if (!cv.length) { el.textContent = 'אין מספיק הצעות עם שומה.'; return; }
+  const W = Math.max(280, el.clientWidth), H = 220, m = { t: 22, b: 30, l: 8, r: 8 };
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const lab = (b) => (b.hi >= 1e8 ? `≥${b.lo}%` : b.lo <= 0 ? `<${b.hi}%` : `${b.lo}–${b.hi}%`);
+  const x = d3.scaleBand(cv.map(lab), [m.l, W - m.r]).padding(0.18);
+  const y = d3.scaleLinear([0, Math.max(10, d3.max(cv, (b) => b.share))], [H - m.b, m.t]);
+  const g = svg.append('g').selectAll('g').data(cv).join('g');
+  g.append('rect').attr('x', (b) => x(lab(b))).attr('width', x.bandwidth()).attr('y', (b) => y(b.share)).attr('height', (b) => y(0) - y(b.share)).attr('rx', 4).style('fill', 'var(--s5)')
+    .on('mousemove', (ev, b) => showTip(el, ev, `הצעות של ${html(L(lab(b)))} מהשומה<br>${f0(b.won)} מתוך ${f0(b.n)} זכו (${f1(b.share)}%)`)).on('mouseleave', () => hideTip(el));
+  g.append('text').attr('class', 'lab').attr('x', (b) => x(lab(b)) + x.bandwidth() / 2).attr('y', (b) => y(b.share) - 5).attr('text-anchor', 'middle').text((b) => f0(b.share) + '%');
+  g.append('text').attr('x', (b) => x(lab(b)) + x.bandwidth() / 2).attr('y', H - 10).attr('text-anchor', 'middle').text(lab);
+  // bid calculator: a bid as a share of the appraisal, read against the curve
+  const calc = $('calc');
+  const appr = lot0 && lot0.appraisal;
+  calc.innerHTML = `<label for="bid">הצעה מול השומה</label><input id="bid" type="range" min="40" max="160" step="1" value="${Math.round(100 + (C.vs.q50 || 0))}"><output id="bid-out"></output><span id="bid-read" class="note" style="margin:0"></span>`;
+  const upd = () => {
+    const v = +$('bid').value, b = cv.find((c) => v >= c.lo && v < c.hi) || cv[cv.length - 1];
+    const above = C.lots_list.filter((l) => !nn(l.vs)), beat = above.filter((l) => 100 + l.vs <= v).length;
+    $('bid-out').innerHTML = `${v}%` + (appr ? ` <small style="font-size:13px;font-family:var(--font-anthropic-sans)">${mil(appr * v / 100)}</small>` : '');
+    $('bid-read').innerHTML = `בטווח הזה זכו ${f1(b.share)}% מההצעות. הצעה כזו הייתה גבוהה מהזכייה ב־${f0(beat)} מתוך ${f0(above.length)} המגרשים הדומים (${f1(above.length ? beat / above.length * 100 : null)}%).`;
+  };
+  $('bid').addEventListener('input', upd); upd();
+}
+
+function bidsChart() {
+  const el = $('c-bids'); el.innerHTML = '';
+  const bins = [[1, 1, '1'], [2, 3, '2–3'], [4, 6, '4–6'], [7, 10, '7–10'], [11, 20, '11–20'], [21, 50, '21–50'], [51, 1e9, '51+']];
+  const counts = bins.map(([lo, hi, l]) => ({ l, n: C.lots_list.filter((r) => r.bids >= lo && r.bids <= hi).length }));
+  const W = Math.max(280, el.clientWidth), H = 200, m = { t: 22, b: 28 };
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const x = d3.scaleBand(counts.map((c) => c.l), [8, W - 8]).padding(0.2), y = d3.scaleLinear([0, d3.max(counts, (c) => c.n) || 1], [H - m.b, m.t]);
+  const g = svg.append('g').selectAll('g').data(counts).join('g');
+  g.append('rect').attr('x', (c) => x(c.l)).attr('width', x.bandwidth()).attr('y', (c) => y(c.n)).attr('height', (c) => y(0) - y(c.n)).attr('rx', 4).style('fill', 'var(--s1)');
+  g.append('text').attr('class', 'lab').attr('x', (c) => x(c.l) + x.bandwidth() / 2).attr('y', (c) => y(c.n) - 5).attr('text-anchor', 'middle').text((c) => (c.n ? f0(c.n) : ''));
+  g.append('text').attr('x', (c) => x(c.l) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((c) => c.l);
+  $('bids-note').innerHTML = `חציון ${f0(C.bids.q50)} הצעות; מחצית מהמגרשים בין ${f0(C.bids.q25)} ל־${f0(C.bids.q75)}. ב־${f0(C.single)} מגרשים הייתה הצעה אחת בלבד.${R.backtest && lot0 && lot0.actual ? ` בפועל במכרז הזה: <b>${f0(lot0.actual.bids)}</b> הצעות.` : ''}`;
+}
+
+function table(id, cols, rows) {
+  $(id).innerHTML = `<thead><tr>${cols.map(([l, , n]) => `<th${n ? ' class="n"' : ''}>${l}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map((r) => `<tr>${cols.map(([, f, n, w]) => `<td class="${n ? 'n' : ''}${w ? ' w' : ''}">${f(r)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${cols.length}">אין נתונים.</td></tr>`}</tbody>`;
+}
+
+function players() {
+  $('pl-h').textContent = `זוכים ב${T.place}`;
+  $('pr-h').textContent = `זוכים במרחב ${T.region}`;
+  const cols = [['חברה', (p) => esc(p.name), 0, 1], ['זכיות', (p) => f0(p.lots) + (p.joint ? ` <span class="flag">${f0(p.joint)} במשותף</span>` : ''), 1], ['סכום לבד', (p) => (p.total_m ? f1(p.total_m) + ' מ׳' : '—'), 1], ['חציון מול שומה', (p) => html(sg(p.med_vs)), 1], ['אחרונה', (p) => dmy(p.last), 1]];
+  table('t-pl', cols, R.players_local);
+  table('t-pr', cols, R.players_region);
+}
+
+function historyChart() {
+  $('hist-h').textContent = `היסטוריית המכרזים ב${T.place}`;
+  const el = $('c-hist'); el.innerHTML = '';
+  const rows = R.history.filter((h) => h.date && !nn(h.med_vs));
+  if (rows.length) {
+    const W = Math.max(300, el.clientWidth), H = 220, m = { t: 16, b: 28, l: 52, r: 16 };
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleUtc(d3.extent(rows, (h) => new Date(h.date)), [m.l, W - m.r]).nice();
+    const y = d3.scaleLinear(d3.extent([0, ...rows.map((h) => h.med_vs)]), [H - m.b, m.t]).nice();
+    const r = d3.scaleSqrt([0, d3.max(rows, (h) => h.total_m) || 1], [3, 16]);
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', m.l - 6).attr('y', (v) => y(v)).attr('dy', '.35em').attr('text-anchor', 'end').text((v) => sg(v));
+    svg.append('g').selectAll('text').data(x.ticks(W < 500 ? 3 : 6)).join('text').attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text(d3.utcFormat('%m/%Y'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-status-critical)').attr('stroke-dasharray', '4 3');
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (h) => x(new Date(h.date))).attr('cy', (h) => y(h.med_vs)).attr('r', (h) => r(h.total_m))
+      .style('fill', (h) => (h.cat === T.cat ? 'var(--s1)' : 'var(--cds-chart-muted)')).style('fill-opacity', 0.6).style('stroke', (h) => (h.cat === T.cat ? 'var(--s1)' : 'var(--cds-chart-axis)'))
+      .on('mousemove', (ev, h) => showTip(el, ev, `<div>${esc(h.tender)} · ${dmy(h.date)}</div>${esc(h.cat)}<br>${f0(h.priced)} מתוך ${f0(h.offered)} מגרשים נמכרו · ${f1(h.total_m)} מ׳ ₪<br>חציון ${html(sg(h.med_vs))} מול השומה · ${f0(h.med_bids)} הצעות`)).on('mouseleave', () => hideTip(el));
+  }
+  table('t-hist', [['ועדה', (h) => dmy(h.date), 0], ['מכרז', (h) => `<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.tender)}</a>`, 0], ['קטגוריה', (h) => esc(h.cat), 0], ['שכונה', (h) => esc(h.hood || ''), 0],
+    ['מגרשים', (h) => `${f0(h.priced)}/${f0(h.offered)}`, 1], ['סכום', (h) => (h.total_m ? f1(h.total_m) + ' מ׳' : '—'), 1], ['הצעות', (h) => (nn(h.med_bids) ? '—' : f0(h.med_bids)), 1], ['מול שומה', (h) => (nn(h.med_vs) ? '—' : html(sg(h.med_vs))), 1], ['זוכים', (h) => esc(h.winners.join(', ')), 0, 1]], R.history);
+}
+
+function comps() {
+  $('comp-note').textContent = `${C.tier} · ${f0(C.lots)} מגרשים · ${dmy(C.from)}–${dmy(C.to)}.`;
+  table('t-comp', [['ועדה', (l) => dmy(l.date), 0], ['מכרז', (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.tender)}</a>`, 0], ['יישוב', (l) => esc(l.place), 0], ['זוכה', (l) => esc(l.winner) + (l.kind === 'פרטי' ? ' <span class="flag">פרטי</span>' : ''), 0, 1],
+    ['זכייה', (l) => f1(l.win_m) + ' מ׳', 1], ['מול שומה', (l) => html(sg(l.vs)), 1], ['הצעות', (l) => f0(l.bids), 1], ['מעל השנייה', (l) => html(sg(l.gap)), 1]], C.lots_list);
+}
+
+function unknowns() {
+  const u = [
+    'מי ניגש והפסיד במכרזים הקודמים: המקור מפרסם את סכומי ההצעות אבל רק את שם הזוכה. רשימת "מי צפוי להתחרות" בנויה מזוכים, לא ממשתתפים.',
+    'מספר המתחרים במכרז הזה: הוא משפיע מאוד על המחיר. כשמגיעים מעט מתחרים, הזכייה נוטה לרדת מתחת לטווח הצפי.',
+    'מצב השוק ביום הוועדה: הסכומים נומינליים, והצפי לא מתוקן לשינוי מחירים, ריבית או ביקוש מאז המגרשים הדומים.',
+    'תנאי המכרז הספציפיים: לוח זמנים לבנייה, היטלים, מגבלות שיווק ותמהיל דירות לא נכנסים לחישוב, אלא אם הם משתקפים בשומה.',
+  ];
+  if (!R.target.some((t) => t.appraisal)) u.unshift('שומת המגרש: לא פורסמה בנתוני המכרז, ולכן אין צפי בשקלים.');
+  $('unknown').innerHTML = u.map((x) => `<li>${esc(x)}</li>`).join('');
+  $('m-range').textContent = `${dmy(R.source_range[0])}–${dmy(R.source_range[1])}`;
+}
+
+function draw() { header(); tiles(); rangeChart(); scen(); acc(); curveChart(); bidsChart(); players(); historyChart(); comps(); unknowns(); }
+draw();
+let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { rangeChart(); curveChart(); bidsChart(); historyChart(); }, 150); });
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (e) { /* older browsers */ }
+})();
+</script>
