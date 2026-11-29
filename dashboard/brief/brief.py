@@ -211,11 +211,12 @@ def make_report(raw, data, cities, codes, t, backtest):
     target = []
     for k in det.get("Tik") or []:
         appr, res = bd.pos(k.get("mechirShuma")), bd.pos(k.get("MechirSaf"))
+        floor = res or 0.0  # a winning bid cannot be below the reserve price
         row = {"lot": (k.get("MitchamName") or "").strip(), "area": bd.pos(k.get("Shetach")), "appraisal": appr, "reserve": res,
                "dev": bd.pos(k.get("HotzaotPituach")), "units": None,
                "range": {p: appr * (1 + vs[p] / 100) for p in ("q10", "q25", "q50", "q75", "q90")} if appr and vs["n"] else None,
                # bands set by the measured errors of past forecasts, so a 50% band held half of past outcomes
-               "calibrated": {k: max(0.0, appr * (1 + (vs["q50"] + err[r]) / 100)) for k, r in
+               "calibrated": {k: max(floor, appr * (1 + (vs["q50"] + err[r]) / 100)) for k, r in
                               (("p10", "r10"), ("p25", "r25"), ("p50", "r50"), ("p75", "r75"), ("p90", "r90"))} if appr and vs["n"] and err else None}
         if a.backtest:
             w = bd.pos(k.get("SchumZchiya"))
