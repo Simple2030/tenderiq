@@ -14,6 +14,10 @@ on:
         description: "Committee date to (YYYY-MM-DD, empty = today)"
         required: false
         default: ""
+      out_file:
+        description: "Output file under output/ (default rmi_raw.json.gz)"
+        required: false
+        default: "rmi_raw.json.gz"
       retry_failed:
         description: "Retry only the tenders listed as failed in output/rmi_raw.json.gz"
         type: boolean
@@ -26,7 +30,7 @@ on:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     permissions:
       contents: write
     steps:
@@ -41,6 +45,7 @@ jobs:
         env:
           DATE_FROM: ${{ inputs.date_from }}
           DATE_TO: ${{ inputs.date_to }}
+          OUT_FILE: ${{ inputs.out_file }}
         run: |
           python3 << 'PYEOF'
           import gzip, json, os, time
@@ -124,9 +129,10 @@ jobs:
               print(f"{name}: {len(tenders)} of {len(basics)} fetched", flush=True)
 
           os.makedirs("output", exist_ok=True)
-          with gzip.open("output/rmi_raw.json.gz", "wt", encoding="utf-8") as f:
+          path = "output/" + (os.environ.get("OUT_FILE") or "rmi_raw.json.gz")
+          with gzip.open(path, "wt", encoding="utf-8") as f:
               json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-          print(f"wrote output/rmi_raw.json.gz ({os.path.getsize('output/rmi_raw.json.gz'):,} bytes), "
+          print(f"wrote {path} ({os.path.getsize(path):,} bytes), "
                 f"{len(out['failed'])} failed", flush=True)
           PYEOF
 
