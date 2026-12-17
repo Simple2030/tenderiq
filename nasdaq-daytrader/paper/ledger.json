@@ -1,0 +1,115 @@
+{
+ "start": "2026-12-16",
+ "last_date": "2026-12-16",
+ "portfolio": {
+  "equity": 100000.0,
+  "history": [
+   {
+    "date": "2026-12-16",
+    "ret": 0.0,
+    "equity": 100000.0,
+    "sleeves": {
+     "OVERNIGHT": 0,
+     "TRENDHOLD": 0
+    },
+    "weights": {
+     "OVERNIGHT": 0.2,
+     "TRENDHOLD": 0.8
+    }
+   }
+  ]
+ },
+ "shadow": {
+  "GAPFADE": {
+   "equity": 100000.0,
+   "history": [
+    [
+     "2026-12-16",
+     0
+    ]
+   ],
+   "trades": 0
+  },
+  "GAPGO": {
+   "equity": 100000.0,
+   "history": [
+    [
+     "2026-12-16",
+     0
+    ]
+   ],
+   "trades": 0
+  },
+  "REVERSAL": {
+   "equity": 100000.0,
+   "history": [
+    [
+     "2026-12-16",
+     0
+    ]
+   ],
+   "trades": 0
+  },
+  "DRIFT": {
+   "equity": 100339.62587374856,
+   "history": [
+    [
+     "2026-12-16",
+     0.003396
+    ]
+   ],
+   "trades": 10
+  },
+  "OVERNIGHT": {
+   "equity": 100000.0,
+   "history": [
+    [
+     "2026-12-16",
+     0
+    ]
+   ],
+   "trades": 0
+  },
+  "TRENDHOLD": {
+   "equity": 100000.0,
+   "history": [
+    [
+     "2026-12-16",
+     0
+    ]
+   ],
+   "trades": 0
+  },
+  "ORB": {
+   "equity": 100000.0,
+   "history": [
+    [
+     "2026-12-16",
+     0.0
+    ]
+   ],
+   "trades": 0
+  },
+  "IMOM": {
+   "equity": 99910.17892956898,
+   "history": [
+    [
+     "2026-12-16",
+     -0.000898
+    ]
+   ],
+   "trades": 1
+  },
+  "VWAPREV": {
+   "equity": 99575.16757088041,
+   "history": [
+    [
+     "2026-12-16",
+     -0.004248
+    ]
+   ],
+   "trades": 2
+  }
+ },
+ "trades": []
+}

@@ -65,19 +65,33 @@ def main() -> None:
     rs.add_argument("--train", type=int, default=20); rs.add_argument("--test", type=int, default=5)
     rs.add_argument("--warm", type=int, default=15); rs.add_argument("--refresh", action="store_true")
     rs.add_argument("--strategies", default="ORB,IMOM,VWAPREV")
+    dl = sub.add_parser("daily", help="the daily machine: research, archive, paper-trade, dashboard")
+    dl.add_argument("--force-lab", action="store_true")
+    lb = sub.add_parser("lab", help="run the 16-year research lab only")
     l = sub.add_parser("live"); l.add_argument("--feed", default="iex", choices=["sip", "iex"])
     l.add_argument("--mirror", action="store_true", help="also send orders to your Alpaca paper account")
     for p in (s, r, l, rs):
         p.add_argument("--out", default=None); p.add_argument("--quiet", action="store_true")
         p.add_argument("--symbols", default=None, help="comma separated, default = built-in NASDAQ list")
     a = ap.parse_args()
-    logging.basicConfig(level=logging.WARNING if a.quiet else logging.INFO, format="%(message)s")
+    logging.basicConfig(level=logging.WARNING if getattr(a, "quiet", True) else logging.INFO, format="%(message)s")
 
     cfg = Config()
-    if a.symbols:
+    if getattr(a, "symbols", None):
         cfg.universe = [x.strip().upper() for x in a.symbols.split(",") if x.strip()]
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    out = Path(a.out or f"runs/{a.mode}-{stamp}")
+    out = Path(getattr(a, "out", None) or f"runs/{a.mode}-{stamp}")
+
+    if a.mode in ("daily", "lab"):
+        logging.basicConfig(level=logging.WARNING, force=True)
+        if a.mode == "lab":
+            from .forward import refresh_registry
+            refresh_registry(force=True)
+        else:
+            from .forward import run_daily
+            run_daily(force_lab=a.force_lab)
+            print("dashboard: paper/index.html")
+        return
 
     if a.mode == "research":
         import json

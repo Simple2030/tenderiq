@@ -20,6 +20,7 @@ class CostConfig:
     # Execution friction
     slippage_bps: float = 2.0                 # market/stop orders, per side
     half_spread_bps: float = 1.0              # paid crossing the spread, per side
+    auction_slippage_bps: float = 1.0         # market-on-open / market-on-close: no spread, small impact
 
 
 @dataclass

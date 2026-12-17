@@ -106,3 +106,32 @@ def test_strategies_do_not_profit_on_random_walk():
     eng.run(SyntheticFeed(cfg.universe, trading_days(date(2026, 1, 5), 40), seed=11))
     avg_r = sum(t.r_multiple for t in eng.broker.trades) / len(eng.broker.trades)
     assert avg_r < 0.15
+
+
+def test_lab_day_trade_costs_and_worst_case():
+    from daytrader.lab import F, LabTrade, simulate
+    f = F(date(2026, 1, 5), o=100, h=103, l=97, c=101, prev_c=100, gap=0.0, atr_pct=0.02, ret1=0.0,
+          ibs=0.5, qqq_trend=True, vix=15)
+    rule = lambda f, p: (1, 0.02, 102.0)          # long, 2% stop, target 102: both touched
+    t = simulate({"X": [f]}, rule, {}, CostConfig())[0]
+    assert t.ret < -0.02                            # worst case: the stop, plus costs
+    rule2 = lambda f, p: (1, None, None)            # no stop/target: open -> close minus costs
+    t2 = simulate({"X": [f]}, rule2, {}, CostConfig())[0]
+    assert 0.009 < t2.ret < 0.01
+
+
+def test_lab_overnight_uses_close_to_next_open():
+    from daytrader.lab import F, sim_overnight
+    a = F(date(2026, 1, 5), 100, 101, 99, 100, 100, 0, 0.02, 0, 0.5, True, 15)
+    b = F(date(2026, 1, 6), 102, 103, 101, 101, 100, 0.02, 0.02, 0, 0.5, True, 15)
+    t = sim_overnight({"QQQ": [a, b]}, {"universe": "QQQ", "regime": "all"}, CostConfig())[0]
+    assert t.d == date(2026, 1, 6) and 0.019 < t.ret < 0.02
+
+
+def test_verdict_rules():
+    from daytrader.lab import verdict
+    good = {"t": 3.0}
+    assert verdict(good, {"sharpe": 0.5}, 0.2, "X") == "LIVE"
+    assert verdict(good, {"sharpe": -0.1}, 0.2, "X") == "RETIRED"
+    assert verdict({"t": 1.8}, {"sharpe": 0.1}, 0.0, "X") == "PROBATION"
+    assert verdict({"t": 5.0}, {"sharpe": 1.0}, 1.0, "DRIFT") == "BENCHMARK"
