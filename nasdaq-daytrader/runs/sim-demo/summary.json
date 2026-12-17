@@ -1,0 +1,21 @@
+{
+  "start_equity": 100000.0,
+  "end_equity": 92496.24,
+  "total_return_pct": -7.5,
+  "days": 60,
+  "trades": 542,
+  "trades_per_day": 9.0,
+  "win_rate_pct": 30.3,
+  "avg_win": 471.32,
+  "avg_loss": -224.34,
+  "profit_factor": 0.91,
+  "avg_r": -0.03,
+  "total_costs": 1464.84,
+  "spread_and_slippage": 7229.94,
+  "gross_pnl_before_costs": -6038.92,
+  "max_drawdown_pct": 14.71,
+  "avg_daily_return_pct": -0.123,
+  "sharpe_annualized": -1.68,
+  "days_hit_3pct": 1,
+  "green_days": 27
+}
