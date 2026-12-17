@@ -78,5 +78,6 @@ def load_bars(source: str, symbols: list[str], start: date | None = None, days: 
     by_day: dict[date, dict[datetime, list[Bar]]] = defaultdict(lambda: defaultdict(list))
     for b in all_bars:
         by_day[b.ts.date()][b.ts].append(b)
-    ds = sorted(by_day)[-days:]
+    # drop incomplete sessions (e.g. today while the market is still open)
+    ds = [d for d in sorted(by_day) if max(by_day[d]).time() >= (datetime(2000, 1, 1, 15, 50).time())][-days:]
     return [[by_day[d][t] for t in sorted(by_day[d])] for d in ds]
