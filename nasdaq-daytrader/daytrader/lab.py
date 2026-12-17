@@ -58,7 +58,8 @@ def load_daily(symbol: str, refresh: bool = False) -> list[D]:
             continue
         out.append(D(datetime.fromtimestamp(t, tz).date(), *map(float, vals), float(q["volume"][i] or 0)))
     # drop today's bar if the session is not finished (Yahoo shows a live partial bar)
-    if out and out[-1].d == datetime.now(tz).date() and datetime.now(tz).hour < 17:
+    now = datetime.now(tz)
+    if out and out[-1].d == now.date() and (now.hour, now.minute) < (16, 15):
         out.pop()
     CACHE.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt", newline="") as f:
@@ -240,6 +241,32 @@ def sim_trend_hold(feats: dict[str, list[F]], p: dict, costs: CostConfig, cost_m
     return out
 
 
+def sim_vol_target(feats: dict[str, list[F]], p: dict, costs: CostConfig, cost_mult: float = 1.0,
+                   equity: float = 100_000) -> list[LabTrade]:
+    """NOT a day trade: hold QQQ with exposure = target vol / recent realized vol (max 1x, no leverage),
+    optionally only above the moving average.  Rebalanced at the close; costs on every change."""
+    auc = costs.auction_slippage_bps / 10_000 * cost_mult
+    fs = feats["QQQ"]
+    out, w_prev, rets, closes = [], 0.0, [], []
+    for a, b in zip(fs, fs[1:]):
+        closes.append(a.c)
+        if len(closes) >= 2:
+            rets.append(closes[-1] / closes[-2] - 1)
+        n = p["lookback"]
+        if len(rets) < max(n, 200):
+            continue
+        rv = statistics.pstdev(rets[-n:]) * math.sqrt(252)
+        w = min(1.0, p["target"] / rv) if rv > 0 else 1.0
+        if p["trend"] and a.c < sum(closes[-200:]) / 200:
+            w = 0.0
+        if abs(w - w_prev) < 0.1:                       # skip tiny rebalances
+            w = w_prev
+        r = w * (b.c / a.c - 1) - abs(w - w_prev) * auc
+        out.append(LabTrade(b.d, "QQQ", 1 if w else 0, 1.0, r))
+        w_prev = w
+    return out
+
+
 def _wrap(rule):
     return lambda feats, p, costs, cost_mult=1.0: simulate(feats, rule, p, costs, cost_mult=cost_mult)
 
@@ -254,6 +281,7 @@ FAMILIES = {
     # --- not day trades, tested because the data says that is where these stocks earn ---
     "OVERNIGHT": (sim_overnight, {"universe": ["QQQ", "all"], "regime": ["all", "uptrend", "calm"]}),
     "TRENDHOLD": (sim_trend_hold, {"ma": [100, 200], "buffer": [0.0, 0.02]}),
+    "VOLTARGET": (sim_vol_target, {"target": [0.12, 0.16, 0.20], "lookback": [20, 60], "trend": [False, True]}),
 }
 DAY_TRADE = {"GAPFADE", "GAPGO", "REVERSAL", "DRIFT"}
 
@@ -384,4 +412,9 @@ def run_lab(symbols: list[str] | None = None, log=print) -> dict:
         log(f"  OOS: Sharpe {o['sharpe']}, t {o['t']}, CAGR {o['cagr_pct']}%, maxDD {o['maxdd_pct']}%, "
             f"trades {o['trades']} | 2x costs SR {results[fam]['oos_2x_costs']['sharpe']} | "
             f"median-param SR {results[fam]['median_param_oos_sharpe']} -> {results[fam]['verdict']}")
+    try:
+        from .lab_intraday import run_lab_h
+        results.update(run_lab_h(symbols, log=log))
+    except Exception as e:                      # hourly data unavailable: daily lab still stands
+        log(f"intraday lab skipped: {e}")
     return results

@@ -117,8 +117,16 @@ def run_daily(force_lab: bool = False, log=print) -> dict:
     feats = {s: features(daily[s], trend, vix) for s in UNIVERSE}
     costs = CostConfig()
     sims = {}
+    hourly = None
     for fam, info in fams.items():
-        if info.get("current_params"):
+        if not info.get("current_params"):
+            continue
+        if info.get("data") == "hourly":
+            from .lab_intraday import load_hourly, sim_hourly
+            if hourly is None:
+                hourly = {s: load_hourly(s, refresh=True) for s in UNIVERSE}
+            sims[fam] = sim_hourly(hourly, fam, info["current_params"], costs)
+        elif fam in FAMILIES:
             sims[fam] = FAMILIES[fam][0](feats, info["current_params"], costs)
     minute = archive_5m(UNIVERSE, log)
 

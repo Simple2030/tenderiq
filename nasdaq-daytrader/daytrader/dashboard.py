@@ -8,6 +8,10 @@ from pathlib import Path
 
 NAMES = {
     "TRENDHOLD": ("החזקת QQQ במגמת עלייה", "מחזיקים את מדד NASDAQ-100 רק כשהוא מעל הממוצע הנע שלו, ויוצאים למזומן כשהוא יורד מתחתיו. המטרה: להשתתף בעליות ולחסוך את רוב המפולות.", False),
+    "VOLTARGET": ("QQQ עם ויסות תנודתיות", "מחזיקים יותר QQQ כשהשוק רגוע ופחות כשהוא סוער, כך שהסיכון נשאר קבוע. גישה עם תמיכה מחקרית רחבה.", False),
+    "FIRSTHOUR": ("כיוון השעה הראשונה", "מניה שזזה חזק בשעה הראשונה ובנפח גבוה ממשיכה באותו כיוון עד הסגירה. נבדק על נרות שעתיים.", True),
+    "ORBH": ("פריצת טווח השעה הראשונה", "פריצה של הגבוה או הנמוך של השעה הראשונה, עם סטופ בצד השני. נבדק על נרות שעתיים.", True),
+    "LASTHALF": ("חצי השעה האחרונה", "התנועה מהסגירה של אתמול עד 10:30 נמשכת בחצי השעה האחרונה של היום. נבדק על נרות שעתיים.", True),
     "OVERNIGHT": ("החזקת לילה", "קונים בסגירה ומוכרים בפתיחה של מחר. במניות האלה רוב התשואה ההיסטורית נוצרה בלילה, לא בשעות המסחר.", False),
     "GAPFADE": ("סגירת פער פתיחה", "כשהמניה נפתחת בפער מהסגירה של אתמול, מהמרים שהפער ייסגר במהלך היום.", True),
     "GAPGO": ("המשך פער גדול", "כשהמניה נפתחת בפער גדול, למשל אחרי דוחות, מהמרים שהתנועה תימשך עד הסגירה.", True),
@@ -100,7 +104,7 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
                          f'<td class="{"g" if t["ret_pct"] > 0 else "r"}">{_pct(t["ret_pct"], 2)}</td></tr>' for t in trades)
 
     # --- research table
-    order = ["TRENDHOLD", "OVERNIGHT", "GAPGO", "REVERSAL", "GAPFADE", "DRIFT"]
+    order = ["VOLTARGET", "TRENDHOLD", "OVERNIGHT", "FIRSTHOUR", "ORBH", "LASTHALF", "GAPGO", "REVERSAL", "GAPFADE", "DRIFT"]
     rrows = []
     for k in order:
         if k not in fams:
@@ -110,10 +114,10 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
         lbl, col = BADGE.get(x["verdict"], (x["verdict"], "#666"))
         nm, desc, day = NAMES[k]
         rrows.append(
-            f'<tr><td><b>{nm}</b><div class="muted small">{desc}</div></td><td>{"מסחר יומי" if day else "החזקה"}</td>'
+            f'<tr><td><b>{nm}</b><div class="muted small">{desc}</div></td><td>{"מסחר יומי" if day else "החזקה"}{"<div class='muted small'>3 שנים, נרות שעתיים</div>" if x.get("data") == "hourly" else ""}</td>'
             f'<td><span class="badge" style="background:{col}">{lbl}</span></td>'
             f'<td class="{"g" if o["cagr_pct"] > 0 else "r"}">{_pct(o["cagr_pct"])}</td><td>{o["sharpe"]}</td>'
-            f'<td>{o["maxdd_pct"]}%</td><td>{x["positive_years"]}/{x["years"]}</td><td>{o["t"]}</td>'
+            f'<td>{o["maxdd_pct"]}%</td><td>{x["positive_years"]}/{x["years"]}{" רבעונים" if x.get("period") == "quarter" else ""}</td><td>{o["t"]}</td>'
             f'<td>{x["oos_2x_costs"]["sharpe"]}</td></tr>')
     # --- buy & hold QQQ over the same out-of-sample years, as the bar to beat
     first_oos = min((fams[k]["oos_curve"][0][0] for k in fams if fams[k].get("oos_curve")), default=None)
@@ -133,7 +137,7 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
                          f'<td>—</td><td>{m / sd * math.sqrt(len(rets)):.2f}</td><td>—</td></tr>')
 
     # --- 12-year walk-forward chart
-    colors = {"TRENDHOLD": "#1a7f37", "OVERNIGHT": "#b7791f", "GAPGO": "#7b61ff", "REVERSAL": "#d0548f"}
+    colors = {"VOLTARGET": "#0f766e", "TRENDHOLD": "#1a7f37", "OVERNIGHT": "#b7791f", "GAPGO": "#7b61ff", "REVERSAL": "#d0548f"}
     series = [(NAMES[k][0], c, [(d, v) for d, v in fams[k]["oos_curve"]]) for k, c in colors.items() if k in fams]
     first = min((fams[k]["oos_curve"][0][0] for k in colors if k in fams and fams[k]["oos_curve"]), default=None)
     if first:
@@ -183,7 +187,7 @@ ol,ul{{line-height:1.7;font-size:14px}}
 {"<table><tr><th>אסטרטגיה</th><th>נייר</th><th>כיוון</th><th>תשואה</th></tr>" + trade_rows + "</table>" if trade_rows else ""}</div>
 
 <h2>מעבדת המחקר: מה הוכח ומה נפסל</h2>
-<div class="note">כל אסטרטגיה נבדקת על כ-12 שנים בשיטת "הליכה קדימה": הפרמטרים נבחרים על 4 שנים, ונבדקים <b>בלי שינוי</b> על השנה הבאה, שהמערכת לא ראתה. העלויות מלאות: עמלה, אגרות והחלקה. כדי לעבור, אסטרטגיה צריכה <b>מובהקות סטטיסטית</b> (t ≥ 2.5), להישאר רווחית גם <b>כשהעלויות מוכפלות</b>, ולעבוד גם עם פרמטרים לא מושלמים. רק מה שעובר נכנס לתיק.</div>
+<div class="note">אסטרטגיות על נתונים יומיים נבדקות על כ-12 שנים. אסטרטגיות תוך-יומיות נבדקות על כ-3 שנים של נרות שעתיים, ברבעונים: 4 רבעונים לבחירה ורבעון אחד לבדיקה. כל אסטרטגיה נבדקת בשיטת "הליכה קדימה": הפרמטרים נבחרים על 4 שנים (או 4 רבעונים), ונבדקים <b>בלי שינוי</b> על התקופה הבאה, שהמערכת לא ראתה. העלויות מלאות: עמלה, אגרות והחלקה. כדי לעבור, אסטרטגיה צריכה <b>מובהקות סטטיסטית</b> (t ≥ 2.5), להישאר רווחית גם <b>כשהעלויות מוכפלות</b>, ולעבוד גם עם פרמטרים לא מושלמים. רק מה שעובר נכנס לתיק.</div>
 <div class="card" style="margin-top:10px"><table><tr><th>אסטרטגיה</th><th>סוג</th><th>סטטוס</th><th>תשואה שנתית</th><th>שארפ</th><th>ירידה מקסימלית</th><th>שנים חיוביות</th><th>מובהקות t</th><th>שארפ בעלות כפולה</th></tr>{"".join(rrows)}</table></div>
 
 <h2>12 שנים, רק על נתונים שהמערכת לא ראתה (לוגריתמי)</h2><div class="card">{_svg_lines(series)}</div>
