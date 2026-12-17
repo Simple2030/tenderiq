@@ -301,5 +301,6 @@ def render(r: dict) -> str:
     return (
         f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(meta["title"])} · דוח היתכנות</title>'
+        f'<meta name="claude:search" content="דוח היתכנות למכרז קרקע של רמ״י: מחיר מרבי לקרקע, טבלת רגישות, סיכוי זכייה מהיסטוריית מכרזים, הטיעון נגד, ניתוח לאחר כישלון ודף הכרעה. מעוצב כמדריך הנהלה בעברית, רקע שמנת, נייבי וכחול. נקרא גם דוח אפס או ניתוח כלכלי לעסקה.">'
         f"<style>{CSS}</style></head><body>{''.join(pages)}</body></html>"
     )
