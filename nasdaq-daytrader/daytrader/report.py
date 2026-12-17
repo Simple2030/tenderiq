@@ -42,7 +42,22 @@ def summary(engine) -> dict:
         "sharpe_annualized": round(mean / sd * math.sqrt(252), 2) if sd else None,
         "days_hit_3pct": sum(1 for d in days if d["hit_3pct_target"]),
         "green_days": sum(1 for d in days if d["pnl"] > 0),
+        "by_strategy": by_strategy(trades),
+        "learning": engine.allocator.snapshot(),
     }
+
+
+def by_strategy(trades) -> dict:
+    out = {}
+    for name in sorted({t.strategy for t in trades}):
+        ts = [t for t in trades if t.strategy == name]
+        w = [t.net_pnl for t in ts if t.net_pnl > 0]
+        l = [-t.net_pnl for t in ts if t.net_pnl <= 0]
+        out[name] = {"trades": len(ts), "net_pnl": round(sum(t.net_pnl for t in ts), 2),
+                     "win_rate_pct": round(len(w) / len(ts) * 100, 1),
+                     "avg_r": round(sum(t.r_multiple for t in ts) / len(ts), 3),
+                     "profit_factor": round(sum(w) / sum(l), 2) if sum(l) else None}
+    return out
 
 
 def write_all(engine, out_dir: Path, title: str, data_note: str) -> Path:
@@ -50,10 +65,10 @@ def write_all(engine, out_dir: Path, title: str, data_note: str) -> Path:
     s = summary(engine)
     with open(out_dir / "trades.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["symbol", "side", "qty", "entry_time", "entry_price", "exit_time", "exit_price",
+        w.writerow(["strategy", "symbol", "side", "qty", "entry_time", "entry_price", "exit_time", "exit_price",
                     "gross_pnl", "costs", "net_pnl", "r_multiple", "exit_reason", "entry_reason"])
         for t in engine.broker.trades:
-            w.writerow([t.symbol, t.side.value, t.qty, t.entry_ts.isoformat(), f"{t.entry_price:.4f}",
+            w.writerow([t.strategy, t.symbol, t.side.value, t.qty, t.entry_ts.isoformat(), f"{t.entry_price:.4f}",
                         t.exit_ts.isoformat(), f"{t.exit_price:.4f}", f"{t.gross_pnl:.2f}", f"{t.costs:.2f}",
                         f"{t.net_pnl:.2f}", f"{t.r_multiple:.3f}", t.exit_reason, t.reason])
     with open(out_dir / "daily.csv", "w", newline="") as f:
@@ -106,12 +121,17 @@ def _html(engine, s, title, data_note) -> str:
         f'<td>{d["win_rate"]}%</td><td>{money(d["costs"])}</td><td>{"✔" if d["hit_3pct_target"] else ""}</td>'
         f'<td>{html.escape(d["halt"])}</td></tr>' for d in engine.daily)
     trade_rows = "".join(
-        f'<tr><td>{t.entry_ts:%m-%d %H:%M}</td><td>{t.symbol}</td><td>{"קנייה" if t.side.value == "long" else "שורט"}</td>'
+        f'<tr><td>{t.entry_ts:%m-%d %H:%M}</td><td>{t.strategy} · {t.symbol}</td><td>{"קנייה" if t.side.value == "long" else "שורט"}</td>'
         f'<td>{t.qty}</td><td>{t.entry_price:.2f}</td><td>{t.exit_ts:%H:%M}</td><td>{t.exit_price:.2f}</td>'
         f'<td>{t.exit_reason}</td><td>{money(t.costs)}</td>'
         f'<td class="{"g" if t.net_pnl > 0 else "r"}">{money(t.net_pnl)}</td><td>{t.r_multiple:+.2f}</td></tr>'
         for t in engine.broker.trades[-300:])
     c, r = cfg.costs, cfg.risk
+    lw = s.get("learning", {})
+    strat_rows = "".join(
+        f'<tr><td>{k}</td><td>{v["trades"]}</td><td class="{"g" if v["net_pnl"] > 0 else "r"}">{money(v["net_pnl"])}</td>'
+        f'<td>{v["win_rate_pct"]}%</td><td>{v["avg_r"]:+.3f}</td><td>{v["profit_factor"] if v["profit_factor"] is not None else "—"}</td>'
+        f'<td>{lw.get(k, {}).get("weight", 1.0)}</td></tr>' for k, v in s.get("by_strategy", {}).items())
     return f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <style>
@@ -126,12 +146,13 @@ table{{border-collapse:collapse;width:100%;font-size:13px}} th,td{{padding:6px 8
 th{{color:#555;font-weight:600;background:#fafafa;position:sticky;top:0}} .g{{color:#1a7f37}} .r{{color:#c62828}}
 ul{{font-size:14px;line-height:1.7}}
 </style></head><body><main>
-<h1>{html.escape(title)}</h1><div style="color:#666;font-size:14px;margin-bottom:12px">אסטרטגיה: {engine.strategy.name} · הון התחלתי {money(r.starting_equity)} · יעד יומי {r.daily_profit_target_pct:.0%}</div>
+<h1>{html.escape(title)}</h1><div style="color:#666;font-size:14px;margin-bottom:12px">אסטרטגיות: {" + ".join(x.name for x in engine.strategies)} · הון התחלתי {money(r.starting_equity)} · יעד יומי {r.daily_profit_target_pct:.0%}</div>
 <div class="note">{data_note}</div>
 <h2>תמונת מצב</h2><div class="kpis">{kpi_html}</div>
 <h2>עקומת הון</h2><div class="card">{_svg_equity(engine.equity_curve, r.starting_equity)}</div>
+<h2>ביצועים לפי אסטרטגיה</h2><div class="card"><table><tr><th>אסטרטגיה</th><th>עסקאות</th><th>נטו</th><th>הצלחה</th><th>R ממוצע</th><th>Profit Factor</th><th>משקל נוכחי (למידה)</th></tr>{strat_rows}</table></div>
 <h2>ביצועים לפי יום</h2><div class="card"><table><tr><th>תאריך</th><th>רווח/הפסד</th><th>%</th><th>עסקאות</th><th>הצלחה</th><th>עלויות</th><th>3%?</th><th>עצירה</th></tr>{day_rows}</table></div>
-<h2>יומן עסקאות</h2><div class="card" style="max-height:520px"><table><tr><th>כניסה</th><th>מניה</th><th>כיוון</th><th>כמות</th><th>מחיר כניסה</th><th>יציאה</th><th>מחיר יציאה</th><th>סיבה</th><th>עלויות</th><th>נטו</th><th>R</th></tr>{trade_rows}</table></div>
+<h2>יומן עסקאות</h2><div class="card" style="max-height:520px"><table><tr><th>כניסה</th><th>אסטרטגיה · מניה</th><th>כיוון</th><th>כמות</th><th>מחיר כניסה</th><th>יציאה</th><th>מחיר יציאה</th><th>סיבה</th><th>עלויות</th><th>נטו</th><th>R</th></tr>{trade_rows}</table></div>
 <h2>כללי המערכת</h2><div class="card"><ul>
 <li>סיכון לעסקה: {r.risk_per_trade_pct:.1%} מההון · פוזיציה מקסימלית {r.max_position_pct:.0%} · עד {r.max_open_positions} פוזיציות פתוחות · עד {r.max_trades_per_day} עסקאות ביום</li>
 <li>עצירה יומית: הפסד {r.daily_loss_limit_pct:.0%} או רווח {r.daily_profit_target_pct:.0%} ← סגירת הכול וסיום היום</li>

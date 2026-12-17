@@ -1,21 +1,61 @@
 {
   "start_equity": 100000.0,
-  "end_equity": 92496.24,
-  "total_return_pct": -7.5,
+  "end_equity": 92777.71,
+  "total_return_pct": -7.22,
   "days": 60,
-  "trades": 542,
-  "trades_per_day": 9.0,
-  "win_rate_pct": 30.3,
-  "avg_win": 471.32,
-  "avg_loss": -224.34,
-  "profit_factor": 0.91,
-  "avg_r": -0.03,
-  "total_costs": 1464.84,
-  "spread_and_slippage": 7229.94,
-  "gross_pnl_before_costs": -6038.92,
-  "max_drawdown_pct": 14.71,
-  "avg_daily_return_pct": -0.123,
-  "sharpe_annualized": -1.68,
-  "days_hit_3pct": 1,
-  "green_days": 27
+  "trades": 214,
+  "trades_per_day": 3.6,
+  "win_rate_pct": 31.8,
+  "avg_win": 210.68,
+  "avg_loss": -147.59,
+  "profit_factor": 0.66,
+  "avg_r": -0.19,
+  "total_costs": 534.98,
+  "spread_and_slippage": 2126.82,
+  "gross_pnl_before_costs": -6687.31,
+  "max_drawdown_pct": 7.33,
+  "avg_daily_return_pct": -0.124,
+  "sharpe_annualized": -4.07,
+  "days_hit_3pct": 0,
+  "green_days": 16,
+  "by_strategy": {
+    "IMOM": {
+      "trades": 47,
+      "net_pnl": -594.95,
+      "win_rate_pct": 38.3,
+      "avg_r": -0.123,
+      "profit_factor": 0.74
+    },
+    "ORB": {
+      "trades": 28,
+      "net_pnl": -1647.39,
+      "win_rate_pct": 10.7,
+      "avg_r": -0.509,
+      "profit_factor": 0.43
+    },
+    "VWAPREV": {
+      "trades": 139,
+      "net_pnl": -4979.94,
+      "win_rate_pct": 33.8,
+      "avg_r": -0.151,
+      "profit_factor": 0.7
+    }
+  },
+  "learning": {
+    "IMOM": {
+      "trades": 40,
+      "score_R": -0.09,
+      "weight": 0.82
+    },
+    "ORB": {
+      "trades": 28,
+      "score_R": -0.375,
+      "weight": 0.1
+    },
+    "VWAPREV": {
+      "trades": 40,
+      "score_R": -0.09,
+      "weight": 0.82
+    }
+  }
 }

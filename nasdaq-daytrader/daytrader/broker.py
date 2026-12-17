@@ -74,10 +74,18 @@ class PaperBroker:
         self.cash -= sign * price * pe.qty + fees
         self.total_costs += fees
         self.total_slippage += slip
-        target = price + sign * s.reward_risk * risk  # keep planned R:R relative to the real fill
+        if s.reward_risk:            # keep planned R:R relative to the real fill
+            target = price + sign * s.reward_risk * risk
+        else:
+            target = s.target            # fixed level (e.g. VWAP) or None
+            if target is not None and sign * (target - price) <= 0:
+                self.cash += sign * price * pe.qty + fees   # target already passed: cancel
+                self.total_costs -= fees
+                self.total_slippage -= slip
+                return
         self.positions[s.symbol] = Position(
             symbol=s.symbol, side=s.side, qty=pe.qty, entry_price=price, entry_ts=bar.ts,
-            stop=s.stop, target=target, initial_risk=risk, reason=s.reason,
+            stop=s.stop, target=target, initial_risk=risk, reason=s.reason, strategy=s.strategy,
             entry_costs=fees, last_price=bar.close,
         )
         if self.mirror:
@@ -86,7 +94,7 @@ class PaperBroker:
     def _check_exits(self, pos: Position, bar: Bar) -> Trade | None:
         long = pos.side is Side.LONG
         stop_hit = bar.low <= pos.stop if long else bar.high >= pos.stop
-        target_hit = bar.high >= pos.target if long else bar.low <= pos.target
+        target_hit = pos.target is not None and (bar.high >= pos.target if long else bar.low <= pos.target)
         if stop_hit:
             ref = min(pos.stop, bar.open) if long else max(pos.stop, bar.open)
             return self._close(pos, ref, bar.ts, "stop" if pos.stop != pos.entry_price else "breakeven", aggressive=True)
@@ -122,7 +130,7 @@ class PaperBroker:
             entry_price=pos.entry_price, exit_ts=ts, exit_price=price, gross_pnl=gross,
             costs=costs, net_pnl=gross - costs,
             r_multiple=(gross - costs) / (pos.initial_risk * pos.qty) if pos.initial_risk else 0.0,
-            reason=pos.reason, exit_reason=reason,
+            reason=pos.reason, exit_reason=reason, strategy=pos.strategy,
         )
         del self.positions[pos.symbol]
         self.trades.append(trade)

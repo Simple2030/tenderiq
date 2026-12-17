@@ -38,14 +38,9 @@ class RiskConfig:
 
 @dataclass
 class StrategyConfig:
-    opening_range_minutes: int = 15
-    min_rel_volume: float = 1.2               # breakout bar volume vs. opening-range average
-    reward_risk: float = 2.0                  # take profit at 2R
-    breakeven_at_r: float = 1.0               # move stop to entry after +1R
-    min_stop_pct: float = 0.003
-    max_stop_pct: float = 0.015
-    max_entries_per_symbol: int = 2
-    allow_shorts: bool = True
+    breakeven_at_r: float = 1.0               # target-based trades: stop to entry after +1R
+    learning: bool = True                     # adaptive risk per strategy (allocator.py)
+    enabled: tuple = ("ORB", "IMOM", "VWAPREV")
 
 
 @dataclass

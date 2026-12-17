@@ -39,11 +39,11 @@ class RiskManager:
         return None
 
     def size(self, signal: Signal, price: float, equity: float, gross: float,
-             open_positions: int, ts: datetime) -> tuple[int, str]:
+             open_positions: int, ts: datetime, weight: float = 1.0) -> tuple[int, str]:
         c = self.cfg
         if self.halted:
             return 0, f"halted ({self.halted})"
-        if ts.time() >= c.no_new_entries_after:
+        if ts.time() >= c.no_new_entries_after and not signal.late_entry_ok:
             return 0, "too late in session"
         if self.trades_today >= c.max_trades_per_day:
             return 0, "max trades per day"
@@ -52,7 +52,7 @@ class RiskManager:
         risk_per_share = abs(price - signal.stop)
         if risk_per_share <= 0:
             return 0, "invalid stop"
-        qty = math.floor(equity * c.risk_per_trade_pct / risk_per_share)
+        qty = math.floor(equity * c.risk_per_trade_pct * weight / risk_per_share)
         qty = min(qty, math.floor(equity * c.max_position_pct / price))
         room = equity * c.max_gross_exposure - gross
         qty = min(qty, math.floor(max(room, 0) / price))

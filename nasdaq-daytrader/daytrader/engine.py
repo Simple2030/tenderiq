@@ -10,17 +10,22 @@ from .config import Config
 from .costs import CostModel
 from .models import Bar, Side, Trade
 from .risk import RiskManager
-from .strategy import ORBVwapStrategy
+from .allocator import Allocator
+from .state import MarketState
+from .strategies import Strategy, default_strategies
 
 log = logging.getLogger("daytrader")
 
 
 class Engine:
-    def __init__(self, cfg: Config, mirror=None):
+    def __init__(self, cfg: Config, mirror=None, strategies: list[Strategy] | None = None,
+                 allocator: Allocator | None = None):
         self.cfg = cfg
         self.broker = PaperBroker(cfg.risk.starting_equity, CostModel(cfg.costs), mirror=mirror)
         self.risk = RiskManager(cfg.risk)
-        self.strategy = ORBVwapStrategy(cfg.strategy)
+        self.market = MarketState()
+        self.strategies = [x for x in (strategies or default_strategies()) if x.name in cfg.strategy.enabled]
+        self.allocator = allocator or Allocator()
         self.equity_curve: list[tuple[datetime, float]] = []
         self.events: list[dict] = []
         self.daily: list[dict] = []
@@ -34,7 +39,9 @@ class Engine:
 
     def _record_trades(self, trades: Iterable[Trade]) -> None:
         for t in trades:
-            self._event(t.exit_ts, "EXIT", f"{t.symbol} {t.side.value} x{t.qty} @ {t.exit_price:.2f} "
+            if self.cfg.strategy.learning:
+                self.allocator.update(t.strategy, t.r_multiple)
+            self._event(t.exit_ts, "EXIT", f"[{t.strategy}] {t.symbol} {t.side.value} x{t.qty} @ {t.exit_price:.2f} "
                         f"[{t.exit_reason}] net ${t.net_pnl:,.2f} ({t.r_multiple:+.2f}R, costs ${t.costs:.2f})")
 
     def _start_day(self, ts: datetime) -> None:
@@ -68,34 +75,39 @@ class Engine:
     def on_bar(self, bar: Bar) -> None:
         if self._day != bar.ts.date():
             self._start_day(bar.ts)
+        self.market.update(bar)
         if self._flattened:
             return
         self._record_trades(self.broker.on_bar(bar))
 
         pos = self.broker.positions.get(bar.symbol)
-        if pos is not None:
-            gain = pos.sign * (bar.close - pos.entry_price)
-            if pos.stop != pos.entry_price and gain >= self.cfg.strategy.breakeven_at_r * pos.initial_risk:
+        if pos is not None and pos.target is not None and pos.stop != pos.entry_price:
+            if pos.sign * (bar.close - pos.entry_price) >= self.cfg.strategy.breakeven_at_r * pos.initial_risk:
                 self.broker.move_stop(bar.symbol, pos.entry_price)
                 self._event(bar.ts, "STOP->BE", f"{bar.symbol} stop moved to breakeven {pos.entry_price:.2f}")
 
-        has_pos = bar.symbol in self.broker.positions or bar.symbol in self.broker.pending
-        sig = self.strategy.on_bar(bar, has_pos)
-        if sig is None:
-            return
-        qty, why = self.risk.size(sig, bar.close, self.broker.equity(), self.broker.gross_exposure(),
-                                  len(self.broker.positions) + len(self.broker.pending), bar.ts)
-        if qty <= 0:
-            self._event(bar.ts, "SKIP", f"{sig.symbol} {sig.side.value}: {why}")
-            return
-        self.broker.submit_entry(sig, qty, bar.ts)
-        self._event(bar.ts, "ENTRY", f"{sig.symbol} {sig.side.value} x{qty} stop {sig.stop:.2f} | {sig.reason}")
+        for strat in self.strategies:
+            has_pos = bar.symbol in self.broker.positions or bar.symbol in self.broker.pending
+            sig = strat.on_bar(bar, self.market, has_pos)
+            if sig is None:
+                continue
+            w = self.allocator.weight(sig.strategy) if self.cfg.strategy.learning else 1.0
+            qty, why = self.risk.size(sig, bar.close, self.broker.equity(), self.broker.gross_exposure(),
+                                      len(self.broker.positions) + len(self.broker.pending), bar.ts, w)
+            if qty <= 0:
+                self._event(bar.ts, "SKIP", f"[{sig.strategy}] {sig.symbol} {sig.side.value}: {why}")
+                continue
+            self.broker.submit_entry(sig, qty, bar.ts)
+            self._event(bar.ts, "ENTRY", f"[{sig.strategy} w={w:.2f}] {sig.symbol} {sig.side.value} x{qty} "
+                        f"stop {sig.stop:.2f} | {sig.reason}")
 
     def warmup(self, bar: Bar) -> None:
         """Feed a past bar to the strategy only (opening range / VWAP), no trading."""
         if self._day != bar.ts.date():
             self._start_day(bar.ts)
-        self.strategy.on_bar(bar, has_position=True)
+        self.market.update(bar)
+        for strat in self.strategies:
+            strat.on_bar(bar, self.market, True)
 
     def on_minute_end(self, ts: datetime) -> None:
         if self._flattened or self._day is None:

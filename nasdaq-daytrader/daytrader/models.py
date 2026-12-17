@@ -26,9 +26,11 @@ class Signal:
     symbol: str
     side: Side
     stop: float
-    target: float
+    target: float | None          # None = no profit target (exit by stop, time or end of day)
     reason: str
-    reward_risk: float = 2.0
+    reward_risk: float | None = 2.0
+    strategy: str = "ORB"
+    late_entry_ok: bool = False   # may enter after the normal no-new-entries cut-off
 
 
 @dataclass
@@ -39,9 +41,10 @@ class Position:
     entry_price: float
     entry_ts: datetime
     stop: float
-    target: float
+    target: float | None
     initial_risk: float           # per share
     reason: str
+    strategy: str = "ORB"
     entry_costs: float = 0.0
     last_price: float = 0.0
 
@@ -68,4 +71,5 @@ class Trade:
     r_multiple: float
     reason: str
     exit_reason: str
+    strategy: str = "ORB"
     extra: dict = field(default_factory=dict)

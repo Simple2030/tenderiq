@@ -32,6 +32,24 @@ def _load_env() -> None:
                 os.environ.setdefault(k.strip(), v.strip())
 
 
+def _seed_daily_history(eng, symbols) -> None:
+    """Live mode: load ~30 days of daily bars + opening volumes so ATR / relative volume work on day 1."""
+    from datetime import timedelta
+    from .feeds import fetch_alpaca_bars, SESSION_OPEN
+    end = datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0)
+    bars = fetch_alpaca_bars(symbols, end - timedelta(days=45), end, feed="iex")
+    by = {}
+    for b in bars:
+        d = by.setdefault((b.symbol, b.ts.date()), {"day": b.ts.date(), "open": b.open, "high": b.high,
+                                                    "low": b.low, "close": b.close, "open_vol": 0.0})
+        d["high"], d["low"], d["close"] = max(d["high"], b.high), min(d["low"], b.low), b.close
+        if (b.ts.hour * 60 + b.ts.minute) - (9 * 60 + 30) < eng.market.open_window:
+            d["open_vol"] += b.volume
+    for s in symbols:
+        rows = sorted((v for (sym, _), v in by.items() if sym == s), key=lambda r: r["day"])
+        eng.market.seed_daily(s, rows)
+
+
 def main() -> None:
     _load_env()
     ap = argparse.ArgumentParser(prog="daytrader")
@@ -40,9 +58,16 @@ def main() -> None:
     s.add_argument("--start", default="2026-11-02")
     r = sub.add_parser("replay"); r.add_argument("--start", required=True); r.add_argument("--days", type=int, default=20)
     r.add_argument("--feed", default="sip", choices=["sip", "iex"])
+    rs = sub.add_parser("research", help="walk-forward test of every strategy")
+    rs.add_argument("--source", default="synthetic", choices=["synthetic", "yahoo", "alpaca"])
+    rs.add_argument("--interval", default="5m", choices=["1m", "5m"])
+    rs.add_argument("--start", default=None); rs.add_argument("--days", type=int, default=60)
+    rs.add_argument("--train", type=int, default=20); rs.add_argument("--test", type=int, default=5)
+    rs.add_argument("--warm", type=int, default=15); rs.add_argument("--refresh", action="store_true")
+    rs.add_argument("--strategies", default="ORB,IMOM,VWAPREV")
     l = sub.add_parser("live"); l.add_argument("--feed", default="iex", choices=["sip", "iex"])
     l.add_argument("--mirror", action="store_true", help="also send orders to your Alpaca paper account")
-    for p in (s, r, l):
+    for p in (s, r, l, rs):
         p.add_argument("--out", default=None); p.add_argument("--quiet", action="store_true")
         p.add_argument("--symbols", default=None, help="comma separated, default = built-in NASDAQ list")
     a = ap.parse_args()
@@ -54,8 +79,28 @@ def main() -> None:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     out = Path(a.out or f"runs/{a.mode}-{stamp}")
 
+    if a.mode == "research":
+        import json
+        from .data import load_bars
+        from .research import walk_forward
+        days = load_bars(a.source, cfg.universe, date.fromisoformat(a.start) if a.start else None,
+                         a.days, a.interval, a.refresh)
+        print(f"loaded {len(days)} trading days from {a.source}")
+        results = [walk_forward(days, st.strip(), a.train, a.test, a.warm, cfg) for st in a.strategies.split(",")]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "research.json").write_text(json.dumps(results, indent=2, ensure_ascii=False, default=str))
+        print("\n=== OUT-OF-SAMPLE RESULTS ===")
+        for x in results:
+            print(f"{x['strategy']:>8}: {x['oos_trades']} trades, net ${x['oos_net_pnl']:,.0f}, "
+                  f"avg {x['oos_avg_r']:+.3f}R, PF {x['oos_profit_factor']}, t={x['oos_t_stat']} -> {x['verdict']}")
+        print(f"\nsaved: {out / 'research.json'}")
+        return
+
     if a.mode == "live":
-        eng = Engine(cfg, mirror=AlpacaMirror() if a.mirror else None)
+        from .allocator import Allocator
+        alloc = Allocator(path="state/learning.json")
+        eng = Engine(cfg, mirror=AlpacaMirror() if a.mirror else None, allocator=alloc)
+        _seed_daily_history(eng, cfg.universe)
         title = f"מסחר יומי מדומה בזמן אמת · {datetime.now(ET):%Y-%m-%d}"
         refresh = lambda: write_all(eng, out, title, LIVE_NOTE)
         try:
@@ -66,6 +111,7 @@ def main() -> None:
             eng._record_trades(eng.broker.close_all(datetime.now(ET), "manual-stop"))
         if eng._day:
             eng._close_day()
+        alloc.save()
         path = write_all(eng, out, title, LIVE_NOTE)
     else:
         days = trading_days(date.fromisoformat(a.start), a.days)

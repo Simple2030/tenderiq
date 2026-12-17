@@ -73,3 +73,36 @@ def test_daily_loss_limit_halts():
     assert halted, "expected at least one halted day with a 0.1% loss limit"
     for d in halted:
         assert d["pnl_pct"] > -1.0   # flattened quickly, not left running
+
+
+def test_target_none_holds_until_stop_or_eod():
+    b = PaperBroker(100_000, CostModel(CostConfig()))
+    b.submit_entry(Signal("X", Side.LONG, stop=99, target=None, reason="t", reward_risk=None), 10, T0)
+    b.on_bar(bar("X", 1, 100, 100.5, 99.8, 100.2))
+    assert not b.on_bar(bar("X", 2, 100.2, 150, 99.5, 140))   # no target -> still open
+    assert b.positions["X"].last_price == 140
+
+
+def test_allocator_shrinks_and_probation(tmp_path):
+    from daytrader.allocator import Allocator
+    a = Allocator(path=tmp_path / "l.json")
+    assert a.weight("S") == 1.0
+    for _ in range(3):
+        a.update("S", 2.0)
+    assert 1.0 < a.weight("S") < 1.5               # a few wins: modest increase only
+    for _ in range(25):
+        a.update("L", -1.0)
+    assert a.weight("L") == a.prob_w               # persistent loser -> probation size
+    a.save()
+    assert Allocator(path=tmp_path / "l.json").weight("L") == a.prob_w   # memory survives restarts
+
+
+def test_strategies_do_not_profit_on_random_walk():
+    """Sanity check against hidden look-ahead: on pure random-walk data no strategy
+    should show a large positive edge after costs."""
+    cfg = Config()
+    cfg.strategy.learning = False
+    eng = Engine(cfg)
+    eng.run(SyntheticFeed(cfg.universe, trading_days(date(2026, 1, 5), 40), seed=11))
+    avg_r = sum(t.r_multiple for t in eng.broker.trades) / len(eng.broker.trades)
+    assert avg_r < 0.15
