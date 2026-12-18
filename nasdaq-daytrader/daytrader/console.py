@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import fmean, stdev
 from urllib.parse import urlparse
 
-from . import astra, intel, pulse_run, radar
+from . import astra, entry_live, intel, pulse_run, radar
 from .committee import POLICY
 from .config import CostConfig
 from .costs import CostModel
@@ -218,6 +218,7 @@ def feed():
     snap["observations"] = pulse_run.observe(state, slots, now)
     if snap["ready"]:
         pulse_run.save(Path("state/panel.json"), snap)
+    entry_live.observe(slots, now)
     return old, snap, intel.tape(slots, now, snap["end"])
 
 
@@ -289,6 +290,7 @@ def main():
                         "panel": panel,
                         "lab": pulse_run.report(pulse_run.state_now()),
                         "tracked": pulse_run.track(),
+                        "gate": entry_live.panel(),
                     }
                 elif self.path == "/desk":
                     ledger = Path("state/astra-ledger.json")

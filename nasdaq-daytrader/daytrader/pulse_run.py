@@ -70,6 +70,9 @@ def daily():
         return
     replay(state, streams, datetime.now(ET))
     save(BOOK, state)
+    from .entry_live import train_closed
+
+    train_closed(streams, datetime.now(ET))
     info = report(state)
     print(f"Pulse: {info['days']} sessions, {len(info['models'])} trials. Paper only.")
 

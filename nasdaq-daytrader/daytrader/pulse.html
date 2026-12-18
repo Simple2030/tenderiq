@@ -491,12 +491,13 @@
       <div>
         <a href="/" class="brand" dir="ltr" aria-label="PRISM"
           ><svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true">
-            <path d="M18 1 1 31l16-7Z" fill="var(--mint)"/>
-            <path d="M18 1 35 31l-16-7Z" fill="var(--ice)"/>
-            <path d="M4 32 18 26 32 32Z" fill="currentColor"/>
-          </svg>PRISM</a
+            <path d="M18 1 1 31l16-7Z" fill="var(--mint)" />
+            <path d="M18 1 35 31l-16-7Z" fill="var(--ice)" />
+            <path d="M4 32 18 26 32 32Z" fill="currentColor" /></svg
+          >PRISM</a
         >
-        <nav><a href="/">סקירת מניה</a>
+        <nav>
+          <a href="/">סקירת מניה</a>
           <button data-page="market" class="active">רדאר שוק</button
           ><button data-page="research">מעבדת שיטות</button
           ><button data-page="record">מבחן קדימה</button
@@ -624,6 +625,26 @@
         <div class="experts mt" id="methods"></div>
       </section>
       <section id="record" hidden>
+        <div class="box">
+          <div class="flex">
+            <h2>החלטת PRISM · תיק הסינון</h2>
+            <small id="gateDate"></small>
+          </div>
+          <div class="banner" id="decision"></div>
+          <div id="evidence" class="experts"></div>
+          <p id="gateNote"></p>
+          <details>
+            <summary>כל ההחלטות שנרשמו היום</summary>
+            <div class="tablewrap"><table id="gateLog"></table></div>
+          </details>
+          <small
+            >כל עשרים דקות מ־10:00 עד 15:00 בניו יורק, בימי מסחר רגילים. כניסה
+            מדומה חמש דקות אחרי החלון והחזקה לעשר דקות. שני אותות לפחות, די מידע
+            עדכני, מרווח ביטחון מעל העלות ואישור סיכון נדרשים יחד. נקודת בסיס
+            היא 0.01% ממחיר המניה.</small
+          >
+        </div>
+        <h2 class="mt">קבוצת השוואה · ניסויים עצמאיים ללא סינון החדשות</h2>
         <div class="banner">
           רישום מקומי לפני הכניסה המדומה. חלונות הבדיקה נפתחים כל רבע שעה
           מ־10:00 עד 12:15 בניו יורק. כניסה אחרי חמש דקות, יציאה כעבור עשר דקות
@@ -1167,7 +1188,141 @@
           node(b, "p", txt);
         }
       }
+      const why = {
+        late: "חלון ההחלטה נסגר",
+        history: "חסר אימון עדכני",
+        coverage: "כיסוי המחירים חלקי",
+        agreement: "אין שני אותות מסכימים",
+        cost: "אין יתרון מוערך שמכסה את העלות",
+        news: "אירוע מהותי או תנועה חריגה אחרי פרסום",
+        stale: "מקור חדשות חסר או ישן",
+        limit: "תקרת הפסד יומית",
+        cooldown: "תקופת המתנה",
+        drawdown: "ירידה מהשיא",
+        unpriced: "חסר מחיר לסגירת ניסוי קודם",
+      };
+      const stateName = {
+        skip: "הימנעות",
+        pending: "נרשמה כניסה מדומה עתידית",
+        done: "ניסוי הושלם",
+        missing: "מחיר חסר",
+      };
+      function gateView() {
+        const g = cache.gate,
+          log = g?.log || [],
+          last = log.at(-1);
+        const panel = reset("evidence");
+        put("gateDate", (g?.date || "") + " · מודל עד " + (g?.last || "—"));
+        put(
+          "decision",
+          last
+            ? time(last.at) +
+                " ET · " +
+                stateName[last.status] +
+                " — " +
+                (last.reasons.map((r) => why[r]).join(" · ") ||
+                  last.candidate?.s ||
+                  "")
+            : "טרם נרשמה היום החלטה בחלון תקין. מחוץ לחלון אין כניסה.",
+        );
+        const c = last?.candidate;
+        if (c) {
+          let e = c.estimate;
+          const tile = (title, body, pass) => {
+            let a = node(panel, "article");
+            node(a, "small", pass ? "עבר" : "לא עבר", pass ? "up" : "amber");
+            node(a, "h3", title);
+            node(a, "p", body);
+          };
+          tile(
+            "מניה מקדימה",
+            (c.lead?.name || "—") +
+              " · מתאם בפיגור " +
+              num(c.lead?.lead) +
+              " · פער חיובי בנקודות בסיס " +
+              num(c.gap),
+            c.strength.lag > 0,
+          );
+          tile(
+            "פער בין מניות",
+            (c.peer?.name || "—") +
+              " · מתאם " +
+              num(c.peer?.corr) +
+              " · פער בסטיות תקן " +
+              num(c.z),
+            c.strength.spread > 0,
+          );
+          tile(
+            "לחץ ומחזור",
+            "מחזור יחסי " +
+              num(c.volume) +
+              " · לחץ משוער " +
+              num(c.pressure) +
+              " לפי מיקום סגירות בנרות",
+            c.strength.flow > 0,
+          );
+          tile(
+            "חדשות",
+            last.news.missing.length
+              ? "אין עדכון מאומת עבור " + last.news.missing.join(", ")
+              : last.news.alerts.length
+                ? last.news.alerts
+                    .map(
+                      (a) =>
+                        a.title +
+                        (a.relative_bp != null
+                          ? " · שינוי יחסי " + num(a.relative_bp) + " נ״ב"
+                          : ""),
+                    )
+                    .join(" / ")
+                : "לא אותרה כותרת מהותית במקורות שנבדקו בשעה האחרונה",
+            !last.news.veto,
+          );
+          tile(
+            "יתרון מול עלות",
+            "אומדן שמרני " +
+              num(e.lower) +
+              " נ״ב מול סף " +
+              num(1.25 * e.cost) +
+              " נ״ב, לפי " +
+              e.n +
+              " ימים קודמים",
+            e.pass,
+          );
+          tile(
+            "בקרת סיכון",
+            "חשיפה בכניסה עד 18.75% בתיק נפרד · אין מינוף",
+            !last.reasons.some((k) =>
+              ["limit", "cooldown", "drawdown", "unpriced"].includes(k),
+            ),
+          );
+        }
+        put(
+          "gateNote",
+          c
+            ? "נבדקה המניה " +
+                c.s +
+                " · כיסוי " +
+                last.coverage +
+                " מתוך 30. האומדן מבוסס על כלל ההסכמה בסל. אין כאן תחזית ספציפית למניה."
+            : "",
+        );
+        table(
+          "gateLog",
+          ["שעה", "מועמדת", "החלטה", "סיבה"],
+          log
+            .slice()
+            .reverse()
+            .map((r) => [
+              time(r.at),
+              r.candidate?.s || "—",
+              stateName[r.status],
+              r.reasons.map((k) => why[k]).join(" · ") || "—",
+            ]),
+        );
+      }
       function record() {
+        gateView();
         let a = cache.panel;
         put("recdate", a?.date || "אין עדיין נתונים");
         table(
