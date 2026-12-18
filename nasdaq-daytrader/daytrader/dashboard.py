@@ -1,7 +1,7 @@
 """Hebrew (RTL) dashboard for the daily machine: paper/index.html (self-contained)."""
 from __future__ import annotations
 
-from . import desk
+from . import desk, learning
 from .centres import AGENTS
 import html
 import math
@@ -174,6 +174,14 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
             if row.get("warmup"):
                 continue
             notes.append(f'<p>נתוני Yahoo ליום {fact["date"]} בשעה 10:00 בניו יורק · {fact.get("count","—")} מתוך 9 מעל חציון נפח הפתיחה. פירוש הניסוי — {action}. ביצועים חסרים במצטבר — {book["missing_fills"]}.</p>')
+    experiment=ledger.get("learning",{})
+    history=experiment.get("sessions",[])
+    last_vote=history[-1]["decision"] if history else {"reason":"waiting","weight":0.}
+    account=experiment.get("account",{})
+    committee_note=(f'<h2>ועדת ההשקעות · חשבון ניסוי נפרד</h2><div class="card">'
+                    f'<b>{learning.LABELS[last_vote["reason"]]}</b> · {len(history)} ימי מדידה · '
+                    f'{account.get("trades",0)} עסקאות · הון מדומה {account.get("equity",100000):,.2f} דולר · '
+                    f'תקציב ביום האחרון {last_vote["weight"]:.1%}</div>')
     page = f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>מכונת המסחר: לוח בקרה</title>
 <style>
@@ -211,6 +219,7 @@ ol,ul{{line-height:1.7;font-size:14px}}
 
 <h2>תוצאות לפי תקופות הבדיקה (סולם לוגריתמי)</h2><div class="card">{_svg_lines(series)}</div>
 
+{committee_note}
 {desk.panel(ledger)}
 <h2>ספרי צל: כל המועמדות, כולל המסחר התוך-יומי</h2>
 <div class="card"><p class="muted" style="margin-top:0">כל אסטרטגיה סוחרת כאן בספר נפרד עם $100,000 מדומים, גם אם היא לא בתיק. ככה מצטברות ראיות כל יום. אסטרטגיה תוך-יומית תוכל להיכנס לתיק רק אחרי שתצבור מספיק ימים ותעבור את אותו מבחן.</p>
