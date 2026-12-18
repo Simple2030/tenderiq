@@ -137,6 +137,10 @@ def test_daily_uses_old_registry_and_isolates_shadow(monkeypatch, tmp_path):
     assert result["portfolio"]["history"][0]["weights"] == {"DRIFT": 1.0}
     assert result["shadow"]["VOLUME9"]["history"] == [[str(day), 0.0]]
     assert forward.run_daily(collect=lambda *a,**kw:None) == result
+    assert len(result["learning"]["sessions"]) == 1
+    assert result["learning"]["account"]["trades"] == 0
+    assert len(result["learning"]["models"]) == 24
+    assert "ועדת ההשקעות" in (tmp_path/"committee.md").read_text()
     assert "נפח פתיחה" in (tmp_path / "index.html").read_text()
 
 

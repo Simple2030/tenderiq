@@ -18,7 +18,7 @@ from collections import defaultdict
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
-from . import breadth, noise, centres, desk
+from . import breadth, noise, centres, desk, learning
 from .config import UNIVERSE, Config, CostConfig
 from .data import fetch_yahoo
 from .engine import Engine
@@ -117,6 +117,7 @@ def run_daily(force_lab: bool = False, log=print, *, collect=centres.collect) ->
     reg = json.loads(REG.read_text()) if REG.exists() else {"families": {}, "updated": str(date.today())}
     ledger = _load_ledger()
     collect(ledger,log=log)
+    learning.initialize(ledger)
     for key in ledger.get("centres", {}):
         book = _book(ledger,key)
         book.update(trials=1,version=1,verdict="SHADOW")
@@ -187,7 +188,10 @@ def run_daily(force_lab: bool = False, log=print, *, collect=centres.collect) ->
             hourly = {"QQQ":hours("QQQ")}
     prior_dates = dict(zip(all_days[1:],all_days))
     qqq = {b.d:b for b in daily["QQQ"]}
+    indices = {bar.d:i for i,bar in enumerate(daily["QQQ"])}
     for D in new_days:
+        i = indices[D]
+        learning.advance(ledger,daily["QQQ"][max(0,i-61):i],qqq[D])
         for key,agent in ledger.get("centres",{}).items():
             if D in prior_dates:
                 desk.settle(ledger["shadow"][key],key,agent,prior_dates[D],qqq[D])
@@ -239,7 +243,8 @@ def run_daily(force_lab: bool = False, log=print, *, collect=centres.collect) ->
     temporary=LEDGER.with_suffix(".tmp")
     temporary.write_text(json.dumps(ledger,indent=1,ensure_ascii=False,allow_nan=False))
     temporary.replace(LEDGER)
-    (PAPER / "desk.md").write_text(desk.report(ledger))
+    (PAPER / "desk.md").write_text("[ועדת ההשקעות וניסוי הלמידה](committee.md)\n\n"+desk.report(ledger))
+    (PAPER / "committee.md").write_text(learning.report(ledger["learning"]))
     reg = refresh_registry(force_lab, log)
     from .dashboard import write_dashboard
     write_dashboard(reg, ledger, daily["QQQ"], PAPER / "index.html")

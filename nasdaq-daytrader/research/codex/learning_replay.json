@@ -1,0 +1,1598 @@
+{
+  "version": "qqq-intraday-v1",
+  "days": 3260,
+  "trials": 275,
+  "models": {
+    "RATES/linear": {
+      "n": 3236,
+      "trades": 66,
+      "brier": 0.2527906347911031,
+      "baseline": 0.2522210987856938,
+      "resets": 0,
+      "last_gain": -0.0012172608107276829,
+      "review": {
+        "approved": false,
+        "veto": [
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 66,
+        "alpha_t": -1.4795,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": -0.38
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 66,
+          "sharpe": -0.39,
+          "t": -1.42,
+          "cagr_pct": -0.24,
+          "maxdd_pct": 4.9,
+          "avg_daily_pct": -0.001,
+          "total": -3.1182
+        },
+        {
+          "days": 3260,
+          "trades": 66,
+          "sharpe": -0.46,
+          "t": -1.65,
+          "cagr_pct": -0.29,
+          "maxdd_pct": 5.3,
+          "avg_daily_pct": -0.0011,
+          "total": -3.6321
+        },
+        {
+          "days": 3260,
+          "trades": 66,
+          "sharpe": -0.52,
+          "t": -1.87,
+          "cagr_pct": -0.33,
+          "maxdd_pct": 5.6,
+          "avg_daily_pct": -0.0013,
+          "total": -4.1434
+        }
+      ]
+    },
+    "RATES/context": {
+      "n": 3236,
+      "trades": 179,
+      "brier": 0.25316536592466565,
+      "baseline": 0.2522210987856938,
+      "resets": 1,
+      "last_gain": -0.0066160871968033485,
+      "review": {
+        "approved": false,
+        "veto": [
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 176,
+        "alpha_t": -1.5456,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": -0.38
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 179,
+          "sharpe": -0.34,
+          "t": -1.24,
+          "cagr_pct": -0.53,
+          "maxdd_pct": 7.8,
+          "avg_daily_pct": -0.0021,
+          "total": -6.6847
+        },
+        {
+          "days": 3260,
+          "trades": 179,
+          "sharpe": -0.41,
+          "t": -1.49,
+          "cagr_pct": -0.64,
+          "maxdd_pct": 9.0,
+          "avg_daily_pct": -0.0025,
+          "total": -7.9872
+        },
+        {
+          "days": 3260,
+          "trades": 179,
+          "sharpe": -0.49,
+          "t": -1.74,
+          "cagr_pct": -0.75,
+          "maxdd_pct": 10.1,
+          "avg_daily_pct": -0.0029,
+          "total": -9.2717
+        }
+      ]
+    },
+    "RATES/bins": {
+      "n": 3236,
+      "trades": 1021,
+      "brier": 0.25224431894823124,
+      "baseline": 0.2522210987856938,
+      "resets": 8,
+      "last_gain": 0.004860345785598398,
+      "review": {
+        "approved": false,
+        "veto": [
+          "cost",
+          "alpha",
+          "forecast"
+        ],
+        "n": 3213,
+        "trades": 984,
+        "alpha_t": -1.0463,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": -0.38
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 1021,
+          "sharpe": 0.23,
+          "t": 0.83,
+          "cagr_pct": 0.58,
+          "maxdd_pct": 11.9,
+          "avg_daily_pct": 0.0024,
+          "total": 7.7018
+        },
+        {
+          "days": 3260,
+          "trades": 1021,
+          "sharpe": -0.0,
+          "t": -0.01,
+          "cagr_pct": -0.04,
+          "maxdd_pct": 14.0,
+          "avg_daily_pct": -0.0,
+          "total": -0.4974
+        },
+        {
+          "days": 3260,
+          "trades": 1021,
+          "sharpe": -0.23,
+          "t": -0.84,
+          "cagr_pct": -0.65,
+          "maxdd_pct": 16.3,
+          "avg_daily_pct": -0.0024,
+          "total": -8.073
+        }
+      ]
+    },
+    "VXN/linear": {
+      "n": 3260,
+      "trades": 32,
+      "brier": 0.25336795096751635,
+      "baseline": 0.2522494728950471,
+      "resets": 0,
+      "last_gain": -0.0024914799403850676,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 32,
+        "alpha_t": -2.5981,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": -0.72
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 32,
+          "sharpe": -0.67,
+          "t": -2.42,
+          "cagr_pct": -0.29,
+          "maxdd_pct": 4.0,
+          "avg_daily_pct": -0.0011,
+          "total": -3.6338
+        },
+        {
+          "days": 3260,
+          "trades": 32,
+          "sharpe": -0.71,
+          "t": -2.56,
+          "cagr_pct": -0.31,
+          "maxdd_pct": 4.2,
+          "avg_daily_pct": -0.0012,
+          "total": -3.8837
+        },
+        {
+          "days": 3260,
+          "trades": 32,
+          "sharpe": -0.75,
+          "t": -2.69,
+          "cagr_pct": -0.33,
+          "maxdd_pct": 4.4,
+          "avg_daily_pct": -0.0013,
+          "total": -4.1329
+        }
+      ]
+    },
+    "VXN/context": {
+      "n": 3260,
+      "trades": 256,
+      "brier": 0.2542237849011452,
+      "baseline": 0.2522494728950471,
+      "resets": 4,
+      "last_gain": -0.006519231929748621,
+      "review": {
+        "approved": false,
+        "veto": [
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 248,
+        "alpha_t": -2.7827,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": -0.72
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 256,
+          "sharpe": -0.77,
+          "t": -2.78,
+          "cagr_pct": -1.32,
+          "maxdd_pct": 16.4,
+          "avg_daily_pct": -0.0052,
+          "total": -15.8255
+        },
+        {
+          "days": 3260,
+          "trades": 256,
+          "sharpe": -0.86,
+          "t": -3.09,
+          "cagr_pct": -1.47,
+          "maxdd_pct": 17.9,
+          "avg_daily_pct": -0.0058,
+          "total": -17.4861
+        },
+        {
+          "days": 3260,
+          "trades": 256,
+          "sharpe": -0.95,
+          "t": -3.4,
+          "cagr_pct": -1.63,
+          "maxdd_pct": 19.5,
+          "avg_daily_pct": -0.0064,
+          "total": -19.1141
+        }
+      ]
+    },
+    "VXN/bins": {
+      "n": 3260,
+      "trades": 825,
+      "brier": 0.2522465607455987,
+      "baseline": 0.2522494728950471,
+      "resets": 12,
+      "last_gain": -0.001997520903435024,
+      "review": {
+        "approved": false,
+        "veto": [
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 803,
+        "alpha_t": -1.3254,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": -0.72
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 825,
+          "sharpe": 0.11,
+          "t": 0.39,
+          "cagr_pct": 0.23,
+          "maxdd_pct": 7.1,
+          "avg_daily_pct": 0.001,
+          "total": 3.0677
+        },
+        {
+          "days": 3260,
+          "trades": 825,
+          "sharpe": -0.1,
+          "t": -0.35,
+          "cagr_pct": -0.26,
+          "maxdd_pct": 9.8,
+          "avg_daily_pct": -0.0009,
+          "total": -3.3516
+        },
+        {
+          "days": 3260,
+          "trades": 825,
+          "sharpe": -0.3,
+          "t": -1.1,
+          "cagr_pct": -0.76,
+          "maxdd_pct": 14.4,
+          "avg_daily_pct": -0.0029,
+          "total": -9.3716
+        }
+      ]
+    },
+    "EARNINGS/linear": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "EARNINGS/context": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "EARNINGS/bins": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "CAPEX/linear": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "CAPEX/context": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "CAPEX/bins": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "POLICY/linear": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "POLICY/context": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "POLICY/bins": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "FOMC/linear": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "FOMC/context": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "FOMC/bins": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "INDEX/linear": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "INDEX/context": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "INDEX/bins": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "VOLUME9/linear": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "VOLUME9/context": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    },
+    "VOLUME9/bins": {
+      "n": 0,
+      "trades": 0,
+      "brier": null,
+      "baseline": null,
+      "resets": 0,
+      "last_gain": null,
+      "review": {
+        "approved": false,
+        "veto": [
+          "sample",
+          "cost",
+          "alpha",
+          "forecast",
+          "drift"
+        ],
+        "n": 3213,
+        "trades": 0,
+        "alpha_t": 0.0,
+        "adjusted_p": 1.0,
+        "screen": "RETIRED",
+        "family_median_sharpe": 0.0
+      },
+      "metrics": [
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        },
+        {
+          "days": 3260,
+          "trades": 0,
+          "sharpe": 0.0,
+          "t": 0.0,
+          "cagr_pct": 0.0,
+          "maxdd_pct": 0.0,
+          "avg_daily_pct": 0.0,
+          "total": 0.0
+        }
+      ]
+    }
+  },
+  "committee": [
+    {
+      "days": 3260,
+      "trades": 0,
+      "sharpe": 0.0,
+      "t": 0.0,
+      "cagr_pct": 0.0,
+      "maxdd_pct": 0.0,
+      "avg_daily_pct": 0.0,
+      "total": 0.0
+    },
+    {
+      "days": 3260,
+      "trades": 0,
+      "sharpe": 0.0,
+      "t": 0.0,
+      "cagr_pct": 0.0,
+      "maxdd_pct": 0.0,
+      "avg_daily_pct": 0.0,
+      "total": 0.0
+    },
+    {
+      "days": 3260,
+      "trades": 0,
+      "sharpe": 0.0,
+      "t": 0.0,
+      "cagr_pct": 0.0,
+      "maxdd_pct": 0.0,
+      "avg_daily_pct": 0.0,
+      "total": 0.0
+    }
+  ],
+  "account": {
+    "equity": 100000.0,
+    "peak": 100000.0,
+    "cooldown": 0,
+    "trades": 0
+  },
+  "first": "2014-01-02",
+  "last": "2026-12-17",
+  "diagnostic_only": true,
+  "description": "Reconstructed vintages. Only VXN and rates have input. Production state untouched.",
+  "sha256": {
+    "QQQ.csv.gz": "5725964e3ba12c6be2e81db383f41dd49526ac1e99fecf18c5cd998f88c0a116",
+    "rates.sample": "73eebe35aba30b09059e7a2abd17f0a20418a4356ebee7e09a2f0bb2d61fa310",
+    "vxn.sample": "f674ba341ebc5503bdca7dc8f73a255fe30df043f393a98cdf1abb793b242fb5"
+  },
+  "reviews": [
+    {
+      "day": "2014-04-02",
+      "approved": []
+    },
+    {
+      "day": "2014-07-02",
+      "approved": []
+    },
+    {
+      "day": "2014-10-01",
+      "approved": []
+    },
+    {
+      "day": "2014-12-31",
+      "approved": []
+    },
+    {
+      "day": "2015-04-02",
+      "approved": []
+    },
+    {
+      "day": "2015-07-02",
+      "approved": []
+    },
+    {
+      "day": "2015-10-01",
+      "approved": []
+    },
+    {
+      "day": "2015-12-31",
+      "approved": []
+    },
+    {
+      "day": "2016-04-04",
+      "approved": []
+    },
+    {
+      "day": "2016-07-01",
+      "approved": []
+    },
+    {
+      "day": "2016-09-30",
+      "approved": []
+    },
+    {
+      "day": "2016-12-30",
+      "approved": []
+    },
+    {
+      "day": "2017-04-03",
+      "approved": []
+    },
+    {
+      "day": "2017-07-03",
+      "approved": []
+    },
+    {
+      "day": "2017-10-02",
+      "approved": []
+    },
+    {
+      "day": "2018-01-02",
+      "approved": []
+    },
+    {
+      "day": "2018-04-04",
+      "approved": []
+    },
+    {
+      "day": "2018-07-03",
+      "approved": []
+    },
+    {
+      "day": "2018-10-02",
+      "approved": []
+    },
+    {
+      "day": "2019-01-03",
+      "approved": []
+    },
+    {
+      "day": "2019-04-04",
+      "approved": []
+    },
+    {
+      "day": "2019-07-05",
+      "approved": []
+    },
+    {
+      "day": "2019-10-03",
+      "approved": []
+    },
+    {
+      "day": "2020-01-03",
+      "approved": []
+    },
+    {
+      "day": "2020-04-03",
+      "approved": []
+    },
+    {
+      "day": "2020-07-06",
+      "approved": []
+    },
+    {
+      "day": "2020-10-02",
+      "approved": []
+    },
+    {
+      "day": "2021-01-04",
+      "approved": []
+    },
+    {
+      "day": "2021-04-06",
+      "approved": []
+    },
+    {
+      "day": "2021-07-06",
+      "approved": []
+    },
+    {
+      "day": "2021-10-04",
+      "approved": []
+    },
+    {
+      "day": "2022-01-03",
+      "approved": []
+    },
+    {
+      "day": "2022-04-04",
+      "approved": []
+    },
+    {
+      "day": "2022-07-06",
+      "approved": []
+    },
+    {
+      "day": "2022-10-04",
+      "approved": []
+    },
+    {
+      "day": "2023-01-04",
+      "approved": []
+    },
+    {
+      "day": "2023-04-05",
+      "approved": []
+    },
+    {
+      "day": "2023-07-07",
+      "approved": []
+    },
+    {
+      "day": "2023-10-05",
+      "approved": []
+    },
+    {
+      "day": "2024-01-05",
+      "approved": []
+    },
+    {
+      "day": "2024-04-08",
+      "approved": []
+    },
+    {
+      "day": "2024-07-09",
+      "approved": []
+    },
+    {
+      "day": "2024-10-07",
+      "approved": []
+    },
+    {
+      "day": "2025-01-07",
+      "approved": []
+    },
+    {
+      "day": "2025-04-09",
+      "approved": []
+    },
+    {
+      "day": "2025-07-11",
+      "approved": []
+    },
+    {
+      "day": "2025-10-09",
+      "approved": []
+    },
+    {
+      "day": "2026-01-09",
+      "approved": []
+    },
+    {
+      "day": "2026-04-13",
+      "approved": []
+    },
+    {
+      "day": "2026-07-14",
+      "approved": []
+    },
+    {
+      "day": "2026-10-12",
+      "approved": []
+    }
+  ]
+}

@@ -4,6 +4,12 @@
 
 **בדיקה עצמאית מ־18.12.2026** · [מסקנות בעברית](research/codex/AUDIT_HE.md) · [שחזור ועלויות](research/codex/AUDIT.md) · [מרכזי הידע](research/codex/DESK_DESIGN_HE.md)
 
+## למידה, בקרת סיכון וועדת השקעות
+
+[הדוח היומי של הוועדה](https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/paper/committee.md) · [המודלים, מגבלות הסיכון ותוצאות הניסוי](research/codex/LEARNING_HE.md)
+
+שמונה תחומים מפעילים 24 מודלים מדומים. כל מודל חוזה את כיוון QQQ בין הפתיחה לסגירה, נמדד מול קו בסיס ומתעדכן אחרי קבלת התוצאה. ועדה ממוחשבת רשאית להקצות כסף מדומה בלבד בחשבון ניסוי נפרד. התיק הוותיק נשמר להשוואה. התזמון הקיים מריץ את שני המסלולים יחד.
+
 ## המכונה היומית (העיקר)
 
 **שמונה מרכזי ידע** · [הדוח היומי](https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/paper/desk.md) · [היסטוריית הרצות](https://github.com/Simple2030/tenderiq/actions/workflows/daytrader-daily.yml)
