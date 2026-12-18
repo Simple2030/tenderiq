@@ -76,7 +76,11 @@ def evolve(db, day, turn):
         score = skills.quality(records(db, item["id"], day + "Z"))
         if score is not None:
             ranking.append((score, item["id"], item))
+        elif item["parent"] and len(records(db, item["id"], day + "Z")) >= 20:
+            ranking.append((-1e6, item["id"], item))
     for score, uid, parent in sorted(ranking, reverse=True):
+        if score == -1e6:
+            continue
         spec = skills.mutate(json.loads(parent["spec"]), used, turn, parent["agent"])
         if spec is None:
             continue
