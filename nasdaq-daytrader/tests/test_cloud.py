@@ -202,3 +202,15 @@ def test_preregistered_evidence():
         "UPDATE trials SET record=? WHERE day=?", (db.encode(rec | {"log": []}), d)
     )
     assert not daily.evidence(con, sorted(dates))
+
+
+def test_diverse_search(monkeypatch):
+    con = db.connect(":memory:")
+    monkeypatch.setattr(skills, "quality", lambda rows: -0.01)
+    for turn in range(1, 7):
+        db.evolve(con, f"2026-12-{turn:02}", turn)
+    counts = dict(con.execute("SELECT agent,count(*) FROM skills GROUP BY agent"))
+    assert len(counts) == 6 and set(counts.values()) == {2}
+    monkeypatch.setattr(skills, "quality", lambda rows: 0.01)
+    db.evolve(con, "2026-12-07", 7)
+    assert db.snapshot(con)["revisions"] == 6
