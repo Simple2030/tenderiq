@@ -1,0 +1,19 @@
+# Discovery lab v1
+
+[Scientific references](SOURCES.md) · [Hebrew decision record](DISCOVERY_HE.md)
+
+## Boundaries
+
+The unchanged weekday paper workflow invokes forward.run_daily. The new director keeps an independent ledger.discovery. On a new session it extracts information strictly before the 09:30 ET decision boundary, freezes calls, scores QQQ open-to-close, updates online weights, reviews, then proposes offspring. Observations for the existing 24 learners and the legacy paper books remain separate. The new search cannot allocate capital to the committee, route orders or alter policy. No external language model, dynamic Python evaluation or new dependencies. Research proposals are passive JSON. Use a reviewed PR and run the tests before merging.
+
+The grammar is a field string or [operator, left, right] of depth at most three. Operators are mean, diff (half difference), product, gate (left if right is positive), contrast (absolute magnitude difference). Inputs and intermediate results saturate at ±2. The common trend is 20 times the trailing 20-session log return. See [feature contracts](../../daytrader/research_features.py) for the complete allowlist. Quarterly companions match currency and date. Release windows use the previous session only. Archived bars use the existing availability assumptions. Source timestamps and the prior market date are separately recorded. Modelled bar availability does not certify actual feed latency.
+
+For an eligible trial the log odds equal logit(base) + w x. Update the diagonal curvature with precision = .99 precision + .01 + x² p(1−p), then w = clip(.995 w + (y−p)x/precision). Recent Brier improvement divided by sample size plus 20 determines parent preference. Shared operator scores guide every second generation, alternating with reproducible exploration. No model is trained on any outcome that predates its birth. Children are expressions, not changes to program code. There is no claim of mathematical novelty beyond the current registry. Candidates skipped for missing inputs do not count as forecasts. Cash dates remain in performance series.
+
+For research trial i and look k, the two-sided normal tail on OLS alpha with Bartlett HAC(5) is multiplied by i(i+1)k(k+1) and compared with .025. Both reciprocal sequences sum to one, allowing additional proposals without forgetting failed tests. This is an approximate, separate discovery family, not a joint error guarantee with the existing committee. Label, eligibility, time and exposure are reconstructed after close. Persistent parent records are not independent evidence. Missing borrow costs, aggregate volume approximations, sector selection and revised historical inputs preclude execution claims.
+
+## Reproduce
+
+Use Python 3.12 from nasdaq-daytrader. Run `python -m pytest -q` and `python -m research.codex.discovery_replay`. The replay reads ignored data/diagnostic/QQQ.csv.gz, vxn.sample, fed.sample and policy.sample plus data/curves/YYYY.csv from 2013 through 2026. The latter files are the Treasury real yield curve CSV by year. Source addresses are in [centres.py](../../daytrader/centres.py). It also reads [dated issuer/index facts](events.json) and the project 5m archives as of af1dd3c. The public feeds roll forward. Check hashes in [the complete report](discovery_replay.json) before comparing results. Only this retrospective JSON is regenerated, never the daily ledger. Gross, net and double-cost statistics are stored in that order. No test result is used to warm-start production.
+
+Current trial record fields include domain, expression, parent ID, birth cutoff, last scoring date if retired, prediction count, executed trades, full metrics and periodic checks. The production ledger additionally retains individual forecasts, inputs, learning state and rejection history. Trial status replicate requires independent future review and is never a trading instruction.

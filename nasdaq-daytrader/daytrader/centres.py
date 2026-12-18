@@ -91,6 +91,11 @@ def url_for(key, now):
     if key not in FIELDS:
         return SOURCES[key]
     ticker, field = FIELDS[key]
+    field += (
+        ",quarterlyOperatingIncome"
+        if key == "EARNINGS"
+        else ",quarterlyOperatingRevenue"
+    )
     stop = int(now.timestamp())
     return (
         f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{ticker}"
@@ -100,6 +105,7 @@ def url_for(key, now):
 
 def series(key, text, now):
     values = {}
+    curves = {}
     for row in csv.DictReader(text.splitlines()):
         if key == "RATES" and "10 YR" in row:
             stamp, raw = (
@@ -113,6 +119,13 @@ def series(key, text, now):
                 str(datetime.strptime(row["DATE"], "%m/%d/%Y").date()),
                 row["CLOSE"],
             )
+        if key == "RATES" and row.get("5 YR") and row.get("30 YR"):
+            try:
+                curve = [float(row[f"{t} YR"]) for t in (5, 10, 30)]
+                if all(map(math.isfinite, curve)):
+                    curves[stamp] = curve
+            except ValueError:
+                pass
         if raw and raw != "." and date.fromisoformat(stamp) <= now.date():
             values[stamp] = float(raw)
     prior, stamp = sorted(values)[-2:]
@@ -128,6 +141,8 @@ def series(key, text, now):
         "change": change,
         "unit": unit,
     }
+    if stamp in curves and prior in curves:
+        payload.update(curve=curves[stamp], previous_curve=curves[prior])
     return (
         stamp,
         stamp,
@@ -139,7 +154,8 @@ def series(key, text, now):
 
 def company(key, text, now):
     ticker, field = FIELDS[key]
-    block = json.loads(text)["timeseries"]["result"][0]
+    blocks = json.loads(text)["timeseries"]["result"]
+    block = next((b for b in blocks if field in b), {})
     if block["meta"]["symbol"] != [ticker]:
         raise ValueError("wrong company")
     values = {
@@ -157,10 +173,31 @@ def company(key, text, now):
     ):
         raise ValueError("inconsistent units")
     growth = (b / a - 1) * 100
+    companion = (
+        "quarterlyOperatingIncome" if key == "EARNINGS" else "quarterlyOperatingRevenue"
+    )
+    extra = {}
+    for part in blocks:
+        if part.get("meta", {}).get("symbol") != [ticker]:
+            continue
+        for item in part.get(companion, []):
+            if item.get("periodType") != "3M" or item.get("currencyCode") != "USD":
+                continue
+            raw = item.get("reportedValue", {}).get("raw")
+            if isinstance(raw, (int, float)) and math.isfinite(raw):
+                extra[item["asOfDate"]] = raw
+    pair = {}
+    if stamp in extra and prior in extra and min(extra[stamp], extra[prior]) > 0:
+        pair = {
+            "secondary_field": companion,
+            "secondary": extra[stamp],
+            "prior_secondary": extra[prior],
+        }
     return (
         stamp,
         stamp,
         {
+            **pair,
             "ticker": ticker,
             "field": field,
             "usd": b,
@@ -225,6 +262,36 @@ def annual_notice(now, fetch, previous):
     return None
 
 
+def policy_terms(abstract):
+    # Count phrases instead of storing the entire external text.
+    words = abstract.lower()
+    return {
+        k: sum(words.count(term) for term in terms)
+        for k, terms in {
+            "tighten": (
+                "license requirement",
+                "restrict",
+                "prohibit",
+                "additional control",
+                "imposing",
+            ),
+            "relax": (
+                "license exception",
+                "suspension",
+                "remov",
+                "exempt",
+                "rescission",
+            ),
+            "chips": (
+                "semiconductor",
+                "advanced computing",
+                "integrated circuit",
+                "chip manufacturing",
+            ),
+        }.items()
+    }
+
+
 def parse(key, text, now, notice=None):
     if key in FIELDS:
         return company(key, text, now)
@@ -270,6 +337,7 @@ def parse(key, text, now, notice=None):
                 "title": r["title"],
                 "link": r["html_url"],
                 "latest_checked": latest["publication_date"],
+                "terms": policy_terms(r.get("abstract") or ""),
             },
             r["title"],
             bool(matches),
