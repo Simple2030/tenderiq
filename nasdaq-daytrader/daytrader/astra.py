@@ -61,6 +61,23 @@ def sync():
         ):
             pulse_run.save(pulse_run.LOCAL, incoming)
 
+    gate = subprocess.run(
+        ["git", "show", "FETCH_HEAD:nasdaq-daytrader/paper/entry.json"],
+        capture_output=True,
+        check=False,
+        timeout=20,
+    )
+    if gate.returncode == 0:
+        from . import entry_live
+
+        model = json.loads(gate.stdout)
+        if (
+            model.get("version") == 1
+            and model.get("last")
+            and model["last"] >= (entry_live.latest().get("last") or "")
+        ):
+            pulse_run.save(entry_live.CACHE, model)
+
 
 def context():
     ledger = json.loads(

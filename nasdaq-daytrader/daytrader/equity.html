@@ -1063,10 +1063,10 @@
       <div class="mast">
         <a id="logo" dir="ltr" href="/"
           ><svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true">
-            <path d="M18 1 1 31l16-7Z" fill="var(--mint)"/>
-            <path d="M18 1 35 31l-16-7Z" fill="var(--ice)"/>
-            <path d="M4 32 18 26 32 32Z" fill="currentColor"/>
-          </svg>PRISM</a
+            <path d="M18 1 1 31l16-7Z" fill="var(--mint)" />
+            <path d="M18 1 35 31l-16-7Z" fill="var(--ice)" />
+            <path d="M4 32 18 26 32 32Z" fill="currentColor" /></svg
+          >PRISM</a
         >
         <nav>
           <a href="/" class="here">סקירת מניה</a><a href="/radar">רדאר שוק</a
@@ -1154,6 +1154,19 @@
             </div>
             <div id="ribbon"></div>
           </section>
+          <a
+            href="/radar#record"
+            id="gateSummary"
+            class="flex note"
+            style="
+              border: 1px solid var(--line);
+              background: var(--card);
+              padding: 14px 18px;
+            "
+            ><strong>החלטת PRISM · כל הסל</strong
+            ><span id="gateStatus">טוען יומן</span
+            ><span class="up">לנימוקים ←</span></a
+          >
           <section class="block">
             <div class="tabs" id="tabs">
               <button class="active" data-tab="feed">מה השתנה</button
@@ -2060,6 +2073,20 @@
             stock = retry;
           }
           watch = panel;
+          const last = panel.gate?.log.at(-1);
+          put(
+            "gateStatus",
+            last
+              ? et(last.at) +
+                  " ET · " +
+                  {
+                    skip: "הימנעות",
+                    pending: "כניסה מדומה נרשמה",
+                    done: "ניסוי הושלם",
+                    missing: "חסר מחיר",
+                  }[last.status]
+              : "ממתינים לחלון מדידה",
+          );
           let first = !data;
           data = stock;
           stale = false;
