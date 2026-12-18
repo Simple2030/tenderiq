@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import fmean, stdev
 from urllib.parse import urlparse
 
-from . import astra, pulse_run, radar
+from . import astra, intel, pulse_run, radar
 from .committee import POLICY
 from .config import CostConfig
 from .costs import CostModel
@@ -218,7 +218,7 @@ def feed():
     snap["observations"] = pulse_run.observe(state, slots, now)
     if snap["ready"]:
         pulse_run.save(Path("state/panel.json"), snap)
-    return old, snap
+    return old, snap, intel.tape(slots, now, snap["end"])
 
 
 ASSETS = {
@@ -238,13 +238,23 @@ def main():
     live = {"offline": True}
     panel = pulse_run.read(Path("state/panel.json"), None)
 
+    session = None
+
+    def articles():
+        while True:
+            try:
+                intel.collect()
+            except (OSError, ValueError, LookupError, TypeError) as exc:
+                print("Intelligence source failed", type(exc).__name__, flush=True)
+            threading.Event().wait(300)
+
     def refresh():
-        nonlocal live, panel
+        nonlocal live, panel, session
         while True:
             now = datetime.now(ET)
             if now.weekday() < 5 and time(9, 30) <= now.time() <= time(16, 3):
                 try:
-                    live, panel = feed()
+                    live, panel, session = feed()
                 except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
                     print("Monitor waiting:", type(exc).__name__, flush=True)
                     live, panel = {"offline": True}, None
@@ -258,15 +268,22 @@ def main():
             if self.path in ASSETS:
                 name, mime = ASSETS[self.path]
                 body = (Path(__file__).parent / name).read_bytes()
-            elif self.path in ("/", "/classic"):
+            elif self.path == "/":
+                body = Path(__file__).with_name("equity.html").read_bytes()
+                mime = "text/html"
+            elif self.path in ("/radar", "/classic"):
                 body = (
                     Path(__file__)
-                    .with_name("pulse.html" if self.path == "/" else "console.html")
+                    .with_name(
+                        "pulse.html" if self.path == "/radar" else "console.html"
+                    )
                     .read_bytes()
                 )
                 mime = "text/html"
             else:
-                if self.path == "/pulse":
+                if self.path.startswith("/context/") and self.path[9:] in radar.STOCKS:
+                    obj = intel.context(self.path[9:], session)
+                elif self.path == "/pulse":
                     obj = {
                         "sectors": radar.GROUPS,
                         "panel": panel,
@@ -302,6 +319,7 @@ def main():
 
     server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
     threading.Thread(target=refresh, daemon=True).start()
+    threading.Thread(target=articles, daemon=True).start()
     server.serve_forever()
 
 

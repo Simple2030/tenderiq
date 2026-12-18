@@ -1,0 +1,2131 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse 30 · מודיעין שוק</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <style>
+      :root {
+        --bg: #0c1217;
+        --card: #121b22;
+        --line: #25303a;
+        --soft: #9baebb;
+        --ink: #eff5f6;
+        --mint: #54dcb6;
+        --tint: #1d2b35;
+        --paper: #11252a;
+        --rose: #fc918f;
+      }
+      :root[data-theme="day"] {
+        --bg: #f2f4f5;
+        --card: #fff;
+        --line: #e4e9eb;
+        --soft: #566972;
+        --ink: #102933;
+        --mint: #00765f;
+        --tint: #eaf0f1;
+        --paper: #e3f5ef;
+        --rose: #c34745;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      a,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #39ae97;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.46;
+        cursor: default;
+      }
+      button:hover,
+      a:hover {
+        color: var(--mint);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      bdi,
+      time,
+      .digit {
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+        display: inline-block;
+      }
+      bdi {
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      p,
+      small,
+      .sub {
+        color: var(--soft);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      svg {
+        display: block;
+      }
+      .flex,
+      .mast,
+      .quotes,
+      .controls,
+      .tabs,
+      .quoteBtn,
+      .times,
+      .tools,
+      .legend,
+      .ticker,
+      .chips {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .up {
+        color: var(--mint);
+      }
+      .down {
+        color: var(--rose);
+      }
+      .mast,
+      main,
+      .tape {
+        width: 94%;
+        max-width: 1560px;
+        margin: auto;
+      }
+      .mast {
+        min-height: 68px;
+        padding-block: 0;
+      }
+      .mast nav {
+        gap: 20px;
+        min-width: 0;
+        display: flex;
+      }
+      .mast nav a {
+        border-radius: 0;
+        font-size: 14px;
+        font-weight: 550;
+        color: var(--soft);
+        padding: 22px 0 20px;
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+      }
+      .mast nav a:hover,
+      .mast nav a.here {
+        color: var(--ink);
+        border-bottom-color: var(--mint);
+      }
+      #logo {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      #logo svg {
+        margin-right: 4px;
+      }
+      .tools {
+        gap: 14px;
+      }
+      .tools time {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .mast #theme {
+        color: var(--ink);
+      }
+      .barTop {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      .tape {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow: auto;
+        direction: ltr;
+        scrollbar-width: none;
+        padding: 14px 0;
+      }
+      .ticker {
+        flex: 1;
+        justify-content: center;
+        gap: 10px;
+        border-left: 1px solid var(--line);
+        padding: 1px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .ticker:first-child {
+        border: 0;
+      }
+      .ticker bdi {
+        font-size: 13px;
+      }
+      .ticker small {
+        font-size: 12px;
+      }
+      .ticker:last-child {
+        padding-right: 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(284px, 26vw, 360px);
+        gap: 18px;
+        align-items: start;
+      }
+      .hero {
+        background: #0e2029;
+        color: #f6fcff;
+        border-radius: 21px;
+        overflow: hidden;
+        border: 1px solid #243946;
+        box-shadow: 0 8px 22px #0a273309;
+        position: relative;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 90% -20%,
+          #15444580,
+          transparent 56%
+        );
+      }
+      .hero > div {
+        position: relative;
+      }
+      .head {
+        padding: 23px 26px 0;
+        display: flex;
+        gap: 14px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .company {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .stampLogo {
+        background: #d6f8d4;
+        color: #163c33;
+        display: grid;
+        place-items: center;
+        height: 47px;
+        width: 47px;
+        border-radius: 15px;
+        font-weight: 800;
+        letter-spacing: -1.7px;
+        font-size: 21px;
+        direction: ltr;
+      }
+      h1 {
+        font-size: clamp(27px, 2.4vw, 35px);
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+      .hero small {
+        color: #aac2c9;
+      }
+      .status {
+        text-align: left;
+        display: flex;
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .state {
+        font: 500 12px var(--display);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: #f7c886;
+      }
+      .state:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 4px #ffffff0c;
+      }
+      .state.live {
+        color: #67ebbc;
+      }
+      .status time {
+        color: #b0c4cb;
+        font-size: 12px;
+      }
+      .priceRow {
+        display: flex;
+        align-items: baseline;
+        gap: 13px;
+        padding: 9px 26px 0;
+        flex-wrap: wrap;
+      }
+      #price {
+        font-size: clamp(36px, 3.8vw, 57px);
+        letter-spacing: -0.055em;
+        color: white;
+        font-weight: 650;
+        line-height: 1.3;
+      }
+      .hero .up {
+        color: #67ebbc;
+      }
+      .hero .down {
+        color: #ffa9a2;
+      }
+      #change {
+        font-size: 17px;
+        font-weight: 650;
+      }
+      #delta {
+        font-size: 13px;
+        color: #bbcad2;
+      }
+      .controls {
+        padding: 8px 26px 4px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .ranges {
+        display: flex;
+        direction: ltr;
+        gap: 2px;
+        background: #07192194;
+        border: 1px solid #ffffff09;
+        border-radius: 9px;
+        padding: 3px;
+      }
+      .ranges button {
+        font: 600 12px var(--display);
+        border-radius: 6px;
+        color: #a6b9c3;
+        padding: 6px 12px;
+      }
+      .ranges button.active {
+        background: #294450;
+        color: #fff;
+      }
+      .legend {
+        font-size: 12px;
+        color: #d8e5e9;
+        direction: ltr;
+        gap: 15px;
+      }
+      .legend span,
+      .legend button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend i {
+        width: 15px;
+        height: 2px;
+        background: #5ef1c0;
+      }
+      .legend button i {
+        background: none;
+        border-top: 2px dashed #b39ffb;
+      }
+      .legend button.off {
+        opacity: 0.45;
+        text-decoration: line-through;
+      }
+      #plot {
+        height: clamp(232px, 29vh, 390px);
+        margin: 0 18px 0 12px;
+        direction: ltr;
+        touch-action: pan-y;
+      }
+      #curve {
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+        overflow: visible;
+      }
+      #hint {
+        position: absolute;
+        pointer-events: none;
+        top: 14px;
+        min-width: 125px;
+        padding: 10px 13px;
+        border-radius: 11px;
+        background: #f5fbfc;
+        color: #173744;
+        box-shadow: 0 8px 24px #0003;
+        font-size: 12px;
+        font-weight: 650;
+        max-width: 200px;
+        line-height: 1.65;
+      }
+      #hint b {
+        display: block;
+        font-size: 17px;
+      }
+      #hint small {
+        color: #395861;
+      }
+      #hint[hidden] {
+        display: none;
+      }
+      #nothing {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #9cb4c1;
+        padding: 22px;
+        pointer-events: none;
+      }
+      #nothing:empty {
+        display: none;
+      }
+      #ribbon {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid #ffffff14;
+        padding: 15px 5px 17px;
+        background: #ffffff02;
+      }
+      #ribbon > div {
+        padding: 0 17px;
+        border-left: 1px solid #ffffff16;
+      }
+      #ribbon > div:last-child {
+        border: 0;
+      }
+      #ribbon bdi {
+        display: block;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        text-align: right;
+      }
+      #ribbon small {
+        font-size: 12px;
+      }
+      .block,
+      aside {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      aside {
+        position: sticky;
+        top: 10px;
+      }
+      aside .flex {
+        padding: 19px 17px 12px;
+      }
+      .count {
+        color: var(--mint);
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--paper);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+      .finder {
+        margin: 0 15px 13px;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .finder input {
+        width: 100%;
+        min-width: 0;
+        cursor: text;
+        color: var(--ink);
+      }
+      input::placeholder {
+        color: var(--soft);
+      }
+      .finder select {
+        font-size: 12px;
+        font-weight: 600;
+        max-width: 115px;
+      }
+      .listHead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 18px 10px;
+        color: var(--soft);
+        font-size: 12px;
+      }
+      .listHead button {
+        font-weight: 550;
+        color: var(--mint);
+      }
+      #watch {
+        max-height: calc(100vh - 205px);
+        min-height: 350px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+        overscroll-behavior: contain;
+      }
+      .quoteBtn {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1.04fr 0.94fr 0.95fr;
+        gap: 9px;
+        align-items: center;
+        padding: 13px 17px;
+        border-top: 1px solid var(--line);
+        text-align: right;
+        position: relative;
+      }
+      .quoteBtn:hover,
+      .quoteBtn.current {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .quoteBtn.current:before {
+        content: "";
+        height: 65%;
+        width: 3px;
+        position: absolute;
+        right: 0;
+        border-radius: 3px 0 0 3px;
+        background: var(--mint);
+      }
+      .quoteBtn svg {
+        width: 100%;
+        height: 29px;
+      }
+      .quoteBtn small {
+        font-size: 11px;
+        display: block;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        direction: ltr;
+      }
+      .quoteBtn strong {
+        font-size: 14px;
+        font-weight: 750;
+      }
+      .quoteBtn > div {
+        min-width: 0;
+      }
+      .quoteBtn > div:last-child {
+        text-align: left;
+      }
+      .quoteBtn bdi {
+        font-size: 13px;
+        display: block;
+      }
+      aside .foot,
+      .foot {
+        padding: 13px 18px;
+        font-size: 12px;
+        color: var(--soft);
+        border-top: 1px solid var(--line);
+      }
+      .block {
+        margin-top: 17px;
+      }
+      .tabs {
+        justify-content: flex-start;
+        border-bottom: 1px solid var(--line);
+        gap: 24px;
+        overflow: auto;
+        padding: 0 22px;
+        scrollbar-width: none;
+      }
+      .tabs button {
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--soft);
+        padding: 16px 0 14px;
+      }
+      .tabs button.active,
+      .tabs button:hover {
+        border-bottom-color: var(--mint);
+        color: var(--ink);
+        font-weight: 650;
+      }
+      #report {
+        padding: 20px 23px;
+        min-height: 250px;
+      }
+      .chips {
+        margin-top: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 7px;
+        margin: 0 0 13px;
+      }
+      .chips button,
+      .go {
+        font-size: 13px;
+        background: var(--tint);
+        padding: 6px 12px;
+        border-radius: 8px;
+        color: var(--soft);
+      }
+      .chips button.active {
+        background: var(--paper);
+        color: var(--mint);
+        font-weight: 650;
+      }
+      .event {
+        display: grid;
+        grid-template-columns: 69px 1fr;
+        gap: 16px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .event time {
+        font-size: 13px;
+        line-height: 1.6;
+        font-weight: 700;
+        text-align: right;
+      }
+      .event time small {
+        font-size: 11px;
+        display: block;
+      }
+      .event > div {
+        padding: 0 16px 0 0;
+        border-right: 1px solid var(--line);
+        position: relative;
+        min-width: 0;
+      }
+      .event > div:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        position: absolute;
+        right: -4px;
+        top: 6px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 0 4px var(--card);
+      }
+      .event a {
+        display: block;
+        text-align: right;
+        line-height: 1.5;
+        font-size: 15px;
+        font-weight: 650;
+        margin: 5px 0;
+        overflow-wrap: anywhere;
+      }
+      .event .sub {
+        font-size: 12px;
+      }
+      .event .m {
+        display: inline-block;
+        color: var(--mint);
+        font-weight: 550;
+      }
+      .note {
+        margin: 13px 0 2px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--soft);
+        background: var(--bg);
+        padding: 12px 15px;
+        border-radius: 11px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 9px;
+      }
+      th {
+        font-size: 13px;
+        color: var(--soft);
+        font-weight: 500;
+      }
+      td bdi {
+        font-size: 14px;
+      }
+      td button {
+        color: var(--mint);
+        font-weight: 700;
+      }
+      .scroll {
+        overflow: auto;
+        margin-top: 10px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        margin: 15px 0;
+      }
+      .metrics > div {
+        background: var(--card);
+        padding: 15px;
+      }
+      .metrics bdi {
+        display: block;
+        font-size: 21px;
+        text-align: right;
+        letter-spacing: -0.02em;
+      }
+      .item {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .item a,
+      .item strong {
+        font-weight: 650;
+      }
+      .item a {
+        color: var(--mint);
+      }
+      footer {
+        padding: 20px 0 35px;
+        line-height: 1.7;
+        font-size: 12px;
+        color: var(--soft);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #pick {
+        display: none;
+      }
+      @media (max-width: 1180px) {
+        .mast nav {
+          gap: 14px;
+        }
+        .tools time {
+          display: none;
+        }
+        .header .tools {
+          gap: 6px;
+        }
+        .ticker {
+          padding: 0 10px;
+        }
+        .work {
+          gap: 14px;
+        }
+        .mast,
+        main,
+        .tape {
+          width: 95%;
+        }
+        .tabs {
+          gap: 18px;
+        }
+        .quoteBtn {
+          padding: 12px;
+        }
+        .head {
+          padding: 20px 20px 0;
+        }
+        .priceRow,
+        .controls {
+          padding-right: 20px;
+          padding-left: 20px;
+        }
+        .ranges button {
+          padding: 5px 9px;
+        }
+        #ribbon > div {
+          padding: 0 11px;
+        }
+      }
+      @media (max-width: 960px) {
+        .mast {
+          flex-wrap: wrap;
+          padding-top: 12px;
+          gap: 5px;
+        }
+        .mast nav {
+          width: 100%;
+          order: 3;
+          overflow: auto;
+          scrollbar-width: none;
+          gap: 19px;
+        }
+        .mast nav a {
+          padding: 10px 0;
+          font-size: 13px;
+        }
+        .tools time {
+          display: block;
+        }
+        .work {
+          grid-template-columns: minmax(0, 1fr) 245px;
+        }
+        .quoteBtn {
+          grid-template-columns: 1fr 0.72fr 0.94fr;
+        }
+        .tabs {
+          gap: 14px;
+        }
+        .tabs button {
+          font-size: 14px;
+        }
+        #ribbon {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 13px;
+        }
+        #ribbon > div:nth-child(2) {
+          border: 0;
+        }
+        #report {
+          padding: 18px;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 760px) {
+        .mast,
+        main,
+        .tape {
+          width: 94%;
+        }
+        .tape {
+          padding: 12px 0;
+        }
+        .work {
+          display: block;
+        }
+        .tools time {
+          display: none;
+        }
+        aside {
+          margin-top: 14px;
+          position: static;
+        }
+        #watch {
+          min-height: 0;
+          max-height: 400px;
+        }
+        .tabs {
+          gap: 17px;
+          padding: 0 15px;
+        }
+        .tabs button {
+          font-size: 13px;
+        }
+        .hero {
+          border-radius: 16px;
+        }
+        .head {
+          padding: 16px 15px 0;
+          gap: 6px;
+        }
+        .stampLogo {
+          width: 37px;
+          height: 37px;
+          font-size: 16px;
+          border-radius: 11px;
+        }
+        .priceRow,
+        .controls {
+          padding-left: 15px;
+          padding-right: 15px;
+          gap: 8px;
+        }
+        .priceRow {
+          padding-top: 13px;
+        }
+        #price {
+          font-size: 35px;
+        }
+        #delta {
+          font-size: 12px;
+        }
+        #change {
+          font-size: 15px;
+        }
+        .company small {
+          font-size: 11px;
+        }
+        .status time {
+          font-size: 11px;
+        }
+        .status .state {
+          font-size: 11px;
+        }
+        .ranges {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .ranges button {
+          padding: 7px 11px;
+        }
+        .legend {
+          padding-top: 4px;
+        }
+        #plot {
+          height: 216px;
+          margin: 0 11px 0 6px;
+        }
+        #ribbon bdi {
+          font-size: 16px;
+        }
+        .event {
+          grid-template-columns: 47px 1fr;
+          gap: 10px;
+        }
+        .event > div {
+          padding-right: 11px;
+        }
+        .event a {
+          font-size: 14px;
+        }
+        #report {
+          padding: 15px;
+        }
+        .metrics > div {
+          padding: 11px;
+        }
+        .metrics bdi {
+          font-size: 18px;
+        }
+        .mast nav {
+          gap: 16px;
+        }
+        #pick {
+          display: block;
+          max-width: 95px;
+          color: var(--mint);
+          font-weight: 650;
+          font-size: 13px;
+        }
+        .paper {
+          font-size: 11px;
+        }
+        .tools {
+          gap: 7px;
+        }
+        .flex {
+          flex-wrap: wrap;
+        }
+        .tape .ticker {
+          padding-inline: 15px;
+        }
+        .tape .ticker:first-child {
+          padding-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .quoteBtn,
+        .tabs button {
+          transition:
+            background-color 0.16s,
+            color 0.16s;
+        }
+        .event {
+          animation: arrive 0.23s ease-out;
+        }
+        @keyframes arrive {
+          from {
+            opacity: 0.25;
+            transform: translateY(3px);
+          }
+        }
+      }
+      #key {
+        color: #d4efe9;
+        font-size: 12px;
+      }
+      .mast nav a.here {
+        background: transparent;
+      }
+      .mast {
+        padding-block: 0;
+      }
+      .hero .legend button:hover {
+        color: #fff;
+      }
+      .event .sub {
+        overflow-wrap: anywhere;
+      }
+      .ticker {
+        font-size: 12px;
+        gap: 8px;
+      }
+      @media (max-width: 1160px) {
+        .ticker:nth-child(n + 7) {
+          display: none;
+        }
+      }
+      @media (max-width: 960px) {
+        .mast {
+          padding-top: 12px;
+        }
+        .ticker:nth-child(n + 6) {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .mast nav {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0;
+          text-align: center;
+        }
+        .mast nav a {
+          padding: 6px 2px;
+          font-size: 13px;
+        }
+        .tabs {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 0;
+          text-align: center;
+        }
+        .tabs button {
+          grid-column: span 2;
+          padding: 10px 5px;
+        }
+        .tabs button:nth-child(n + 4) {
+          grid-column: span 3;
+        }
+        .ticker {
+          font-size: 11px;
+          gap: 4px;
+        }
+        .ticker:nth-child(n + 4) {
+          display: none;
+        }
+        .ticker small {
+          display: none;
+        }
+        .tape .ticker {
+          padding-inline: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="barTop">
+      <div class="mast">
+        <a id="logo" dir="ltr" href="/"
+          ><svg width="35" height="35" viewBox="0 0 36 34">
+            <rect
+              x="1"
+              y="1"
+              width="33"
+              height="33"
+              rx="10"
+              fill="var(--mint)"
+            />
+            <path
+              d="M6 18H11L15 10L20 25L24 15L26 18H30"
+              stroke="var(--bg)"
+              fill="none"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >PULSE <span class="up">30</span></a
+        >
+        <nav>
+          <a href="/" class="here">סקירת מניה</a><a href="/radar">רדאר שוק</a
+          ><a href="/radar#research">מעבדת שיטות</a
+          ><a href="/radar#record">מבחן קדימה</a
+          ><a href="/radar#agents">מרכזי ידע</a><a href="/classic">שחזור QQQ</a>
+        </nav>
+        <div class="tools">
+          <select id="pick" aria-label="בחירת מניה"></select
+          ><time id="clock"></time
+          ><span class="paper"
+            ><svg
+              viewBox="0 0 20 22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M10 2L18 5V11Q17 17 10 20Q3 17 2 11V5Z" />
+              <path d="M6 11L9 14L14 8" /></svg
+            >סימולציה בלבד</span
+          ><button id="theme" aria-label="החלפת גוון">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              class="sun"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"
+              /></svg
+            ><svg
+              class="moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="tape" id="tape"></div>
+    <main>
+      <div class="work">
+        <div style="min-width: 0">
+          <section class="hero">
+            <div class="head">
+              <div class="company">
+                <div class="stampLogo" id="avatar"></div>
+                <div>
+                  <h1 id="ticker">NVDA</h1>
+                  <small id="fullname"></small>
+                </div>
+              </div>
+              <div class="status">
+                <span class="state" id="mode">בודק נתונים</span
+                ><time id="stamp"></time>
+              </div>
+            </div>
+            <div class="priceRow">
+              <bdi id="price">—</bdi><bdi id="change"></bdi
+              ><span id="delta"></span>
+            </div>
+            <div class="controls">
+              <div class="ranges" id="ranges">
+                <button data-r="30">30m</button
+                ><button data-r="0" class="active">1D</button
+                ><button data-r="21">1M</button><button data-r="63">3M</button
+                ><button data-r="252">1Y</button>
+              </div>
+              <div class="legend">
+                <span><i></i><b id="key"></b></span
+                ><button id="compare" aria-pressed="true"><i></i>QQQ</button>
+              </div>
+            </div>
+            <div id="plot">
+              <svg id="curve" role="img" aria-label="מגמת מחיר לעומת QQQ"></svg>
+              <div id="nothing"></div>
+              <div id="hint" hidden></div>
+            </div>
+            <div id="ribbon"></div>
+          </section>
+          <section class="block">
+            <div class="tabs" id="tabs">
+              <button class="active" data-tab="feed">מה השתנה</button
+              ><button data-tab="financial">דוחות והון</button
+              ><button data-tab="analyst">אנליסטים</button
+              ><button data-tab="pairs">תלויות ופערים</button
+              ><button data-tab="sources">מקורות</button>
+            </div>
+            <div id="report"></div>
+          </section>
+        </div>
+        <aside>
+          <div class="flex">
+            <h2>רשימת מעקב</h2>
+            <span id="count" class="count">30</span>
+          </div>
+          <div class="finder">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15L21 21" /></svg
+            ><input
+              id="search"
+              placeholder="חיפוש מניה"
+              aria-label="חיפוש מניה"
+            /><select id="group" aria-label="סינון לפי ענף">
+              <option value="">כל הענפים</option>
+            </select>
+          </div>
+          <div class="listHead">
+            <span>חברה</span><span>30 דקות</span
+            ><button id="order">שינוי ↓</button>
+          </div>
+          <div id="watch"></div>
+          <div class="foot" id="foot"></div>
+        </aside>
+      </div>
+      <footer>
+        נתוני השוק עשויים להתעכב ולהשתנות. שעות לפי ניו יורק. המידע במסך נועד
+        למחקר בלבד ואינו מפעיל עסקאות.
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        put = (id, v) => ($(id).textContent = v),
+        clear = (id) => {
+          let p = $(id);
+          p.replaceChildren();
+          return p;
+        },
+        add = (p, t, s = "", c = "") => {
+          let x = document.createElement(t);
+          x.textContent = s;
+          x.className = c;
+          p.append(x);
+          return x;
+        },
+        link = (p, url, title) => {
+          let a = add(p, "a", title);
+          if (url.startsWith("https://")) {
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noreferrer noopener";
+          }
+          return a;
+        };
+      const companies = {
+        NVDA: "NVIDIA",
+        AMD: "AMD",
+        AVGO: "Broadcom",
+        MU: "Micron",
+        QCOM: "Qualcomm",
+        INTC: "Intel",
+        AAPL: "Apple",
+        MSFT: "Microsoft",
+        META: "Meta Platforms",
+        GOOGL: "Alphabet",
+        AMZN: "Amazon",
+        NFLX: "Netflix",
+        PLTR: "Palantir",
+        ADBE: "Adobe",
+        PANW: "Palo Alto Networks",
+        CRWD: "CrowdStrike",
+        FTNT: "Fortinet",
+        APP: "AppLovin",
+        TSLA: "Tesla",
+        COST: "Costco",
+        SBUX: "Starbucks",
+        BKNG: "Booking",
+        ABNB: "Airbnb",
+        DASH: "DoorDash",
+        AMAT: "Applied Materials",
+        LRCX: "Lam Research",
+        KLAC: "KLA",
+        MRVL: "Marvell",
+        ARM: "Arm Holdings",
+        ASML: "ASML",
+      };
+      const root = document.documentElement,
+        pref = "pulse-appearance";
+      root.dataset.theme =
+        localStorage.getItem(pref) === "night" ? "night" : "day";
+      $("theme").onclick = () => {
+        root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
+        localStorage.setItem(pref, root.dataset.theme);
+      };
+      const fmt = (v, n = 2) =>
+          Number.isFinite(v)
+            ? v.toLocaleString("en-US", {
+                maximumFractionDigits: n,
+                minimumFractionDigits: n,
+              })
+            : "—",
+        pct = (v) =>
+          Number.isFinite(v) ? (v > 0 ? "+" : "") + fmt(v) + "%" : "—",
+        tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : ""),
+        et = (d) =>
+          new Date(d).toLocaleTimeString("en-GB", {
+            timeZone: "America/New_York",
+          }),
+        dateText = (d) =>
+          d ? d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4) : "—",
+        stamp = (d) => (d ? dateText(d) + " · " + d.slice(11, 16) : "—"),
+        clock = (m) =>
+          String(Math.floor(m / 60)).padStart(2, "0") +
+          ":" +
+          String(m % 60).padStart(2, "0");
+      let symbol = "NVDA",
+        data = null,
+        watch = null,
+        compare = true,
+        windowN = 0,
+        tab = "feed",
+        filter = "all",
+        order = 0,
+        serial = 0,
+        stale = false,
+        layout = null;
+      const get = async (path) => {
+        let r = await fetch(path, { signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw Error("offline");
+        return r.json();
+      };
+      function svg(p, tag, attrs = {}, txt = "") {
+        let el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (let k in attrs) el.setAttribute(k, attrs[k]);
+        el.textContent = txt;
+        p.append(el);
+        return el;
+      }
+      function mini(p, r) {
+        let el = svg(p, "svg", {
+          viewBox: "0 0 80 32",
+          preserveAspectRatio: "none",
+          "aria-hidden": "true",
+        });
+        if (!r) return;
+        let lo = Math.min(...r.path),
+          hi = Math.max(...r.path),
+          paint = r.move >= 0 ? "var(--mint)" : "var(--rose)",
+          line = r.path
+            .map(
+              (v, i) =>
+                (i ? "L" : "M") +
+                (i * 79) / (r.path.length - 1) +
+                "," +
+                (29 - ((v - lo) / (hi - lo || 1)) * 26),
+            )
+            .join(" ");
+        svg(el, "path", { d: line + " L79 32H0Z", fill: paint, opacity: 0.07 });
+        svg(el, "path", {
+          d: line,
+          fill: "none",
+          stroke: paint,
+          "stroke-width": 1.5,
+          "vector-effect": "non-scaling-stroke",
+        });
+      }
+      function list() {
+        let p = clear("watch"),
+          a = watch?.panel,
+          rows = a?.rows || {},
+          query = $("search").value.trim().toUpperCase(),
+          arr = (
+            $("group").value
+              ? watch.sectors[$("group").value]
+              : Object.keys(companies)
+          ).filter((s) =>
+            (s + " " + companies[s]).toUpperCase().includes(query),
+          );
+        if (order)
+          arr.sort(
+            (x, y) =>
+              (rows[y]?.move * order || 0) - (rows[x]?.move * order || 0),
+          );
+        put("count", arr.length + " / 30");
+        if (!arr.length) add(p, "p", "אין מניה תואמת", "foot");
+        for (let s of arr) {
+          let r = rows[s],
+            b = add(
+              p,
+              "button",
+              "",
+              "quoteBtn" + (s === symbol ? " current" : ""),
+            ),
+            a = add(b, "div");
+          add(a, "strong", s);
+          add(a, "small", companies[s]);
+          mini(b, r);
+          let values = add(b, "div");
+          add(values, "bdi", fmt(r?.price));
+          add(values, "bdi", pct(r?.move), tone(r?.move));
+          b.onclick = () => choose(s);
+        }
+        let tape = clear("tape");
+        for (let s of ["QQQ", "NVDA", "AAPL", "MSFT", "AMZN", "META", "TSLA"]) {
+          let r = rows[s],
+            t = add(tape, s === "QQQ" ? "div" : "button", "", "ticker");
+          add(t, "span", s);
+          add(t, "small", fmt(r?.price));
+          add(t, "bdi", pct(r?.move), tone(r?.move));
+          if (s !== "QQQ") t.onclick = () => choose(s);
+        }
+      }
+      function choose(s) {
+        if (!Object.hasOwn(companies, s)) return;
+        symbol = s;
+        data = null;
+        windowN = 0;
+        filter = "all";
+        $("pick").value = s;
+        clear("curve");
+        clear("ribbon");
+        clear("report");
+        $("hint").hidden = true;
+        put("ticker", s);
+        put("avatar", s.slice(0, 2));
+        put("fullname", companies[s]);
+        put("key", s);
+        put("price", "—");
+        put("change", "");
+        put("delta", "");
+        put("nothing", "טוען נתונים…");
+        list();
+        if (innerWidth < 760) window.scrollTo({ top: 0, behavior: "smooth" });
+        refresh();
+      }
+      function age() {
+        put("clock", et(Date.now()) + " ET");
+        let a = watch?.panel,
+          ok =
+            a &&
+            a.active &&
+            !stale &&
+            Date.now() / 1000 - a.stamp >= 0 &&
+            Date.now() / 1000 - a.stamp < 120;
+        put(
+          "foot",
+          a
+            ? (ok ? "נתוני דקה בעיכוב אפשרי" : "תמונה אחרונה") +
+                " · " +
+                a.date +
+                " · " +
+                et(a.stamp * 1000) +
+                " · " +
+                a.count +
+                "/30"
+            : "ממתין לנתוני דקה",
+        );
+        let valid =
+          layout && layout.s === symbol && layout.intraday && layout.end;
+        let fresh =
+          valid &&
+          ok &&
+          a.date === data?.session?.day &&
+          Math.abs(a.end - layout.end) <= 1 &&
+          Date.now() / 1000 - (a.stamp + 60 * (layout.end - a.end)) < 120;
+        $("mode").className = "state" + (fresh ? " live" : "");
+        put(
+          "mode",
+          stale
+            ? "החיבור הופסק"
+            : !data
+              ? "ממתין לנתונים"
+              : fresh
+                ? "נתוני דקה · עיכוב אפשרי"
+                : valid
+                  ? "תמונה אחרונה"
+                  : "סגירות היסטוריות",
+        );
+      }
+      function chart() {
+        if (!data) return;
+        let d = data.session,
+          daily = windowN !== 30 && windowN !== 0,
+          rows = [];
+        if (!daily && d) {
+          let start = windowN === 30 ? Math.max(0, d.end - 30) : 0;
+          for (let i = start; i < d.end; i++)
+            rows.push([clock(571 + i), d.a[i], d.b[i], i]);
+        }
+        if (daily)
+          rows = data.history
+            .slice(-windowN)
+            .map(([day, a, b]) => [dateText(day), a, b, day]);
+        let valid = rows.filter((x) => x[1] && (!compare || x[2])),
+          first = valid[0],
+          last = valid.at(-1);
+        let el = clear("curve"),
+          rib = clear("ribbon");
+        $("hint").hidden = true;
+        put("nothing", "");
+        layout = {
+          s: symbol,
+          intraday: !daily,
+          end: !daily && last ? last[3] + 1 : null,
+        };
+        for (let b of $("ranges").children)
+          b.classList.toggle("active", +b.dataset.r === windowN);
+        $("compare").classList.toggle("off", !compare);
+        $("compare").setAttribute("aria-pressed", String(compare));
+        if (!last || valid.length < 2) {
+          put("nothing", "אין די מחירים בחלון הזה. אפשר לבחור טווח היסטורי.");
+          for (let id of ["price", "change", "stamp", "delta"]) put(id, "—");
+          age();
+          return;
+        }
+        let move = 100 * (last[1] / first[1] - 1),
+          market = compare ? 100 * (last[2] / first[2] - 1) : null;
+        put("price", "$" + fmt(last[1]));
+        put("change", pct(move));
+        $("change").className = tone(move);
+        put(
+          "delta",
+          daily
+            ? "שינוי בין הסגירות"
+            : windowN
+              ? "מתחילת החלון"
+              : "מסגירת הדקה הראשונה הזמינה",
+        );
+        put(
+          "stamp",
+          daily ? last[0] : dateText(d.day) + " · " + last[0] + " ET",
+        );
+        age();
+        let w = $("plot").clientWidth,
+          h = $("plot").clientHeight,
+          L = 8,
+          R = w - 57,
+          T = 16,
+          B = h - 31,
+          series = rows.map((r) =>
+            r[1] && (!compare || r[2])
+              ? [r[1], compare ? (r[2] * first[1]) / first[2] : null]
+              : [null, null],
+          ),
+          vs = series.flat().filter(Number.isFinite),
+          lo = Math.min(...vs),
+          hi = Math.max(...vs),
+          span = hi - lo || 0.01;
+        let X = (i) => L + (i * (R - L)) / (rows.length - 1),
+          Y = (v) => T + ((hi - v) / span) * (B - T);
+        el.setAttribute("viewBox", "0 0 " + w + " " + h);
+        let def = svg(el, "defs"),
+          g = svg(def, "linearGradient", {
+            id: "fill",
+            x1: "0",
+            x2: "0",
+            y1: "0",
+            y2: "1",
+          });
+        for (let [offset, alpha] of [
+          [0, 0.32],
+          [0.68, 0.08],
+          [1, 0],
+        ])
+          svg(g, "stop", {
+            offset,
+            "stop-color": "#3aeaba",
+            "stop-opacity": alpha,
+          });
+        let txt = (x, y, v, align = "middle", color = "#9fb7c1") =>
+          svg(
+            el,
+            "text",
+            {
+              x,
+              y,
+              fill: color,
+              "font-size": 11,
+              "font-weight": 550,
+              "text-anchor": align,
+            },
+            v,
+          );
+        for (let j = 0; j <= 4; j++) {
+          let v = lo + (j * span) / 4,
+            y = Y(v);
+          svg(el, "path", {
+            d: "M" + L + " " + y + "H" + R,
+            stroke: "#27404a",
+            "stroke-dasharray": "3 4",
+          });
+          if (Math.abs(y - Y(last[1])) > 19) txt(R + 8, y + 4, fmt(v), "start");
+        }
+        let steps = w < 470 ? 3 : 5;
+        for (let j = 0; j <= steps; j++) {
+          let i = Math.round((j * (rows.length - 1)) / steps);
+          txt(
+            X(i),
+            h - 7,
+            rows[i][0].slice(0, 5),
+            j === 0 ? "start" : j === steps ? "end" : "middle",
+          );
+        }
+        for (let k of compare ? [1, 0] : [0]) {
+          let path = "",
+            start = 0;
+          for (let i = 0; i <= series.length; i++) {
+            let v = series[i]?.[k];
+            if (v != null) {
+              if (!path) start = i;
+              path += (path ? "L" : "M") + X(i) + "," + Y(v);
+              continue;
+            }
+            if (path) {
+              if (k === 0)
+                svg(el, "path", {
+                  d: path + "L" + X(i - 1) + "," + B + "H" + X(start) + "Z",
+                  fill: "url(#fill)",
+                });
+              svg(el, "path", {
+                d: path,
+                stroke: k ? "#bba7fe" : "#58f2be",
+                "stroke-width": k ? 1.7 : 2.6,
+                "stroke-linejoin": "round",
+                "stroke-linecap": "round",
+                fill: "none",
+                "stroke-dasharray": k ? "5 5" : "none",
+              });
+              path = "";
+            }
+          }
+        }
+        let x = X(rows.indexOf(last)),
+          y = Y(last[1]);
+        svg(el, "circle", {
+          cx: x,
+          cy: y,
+          r: 8,
+          fill: "#60f2c1",
+          opacity: 0.16,
+        });
+        svg(el, "circle", { cx: x, cy: y, r: 3.6, fill: "#65fccb" });
+        svg(el, "rect", {
+          x: R + 4,
+          y: y - 10,
+          width: 53,
+          height: 20,
+          rx: 5,
+          fill: "#6aefbf",
+        });
+        txt(R + 30, y + 4, fmt(last[1]), "middle", "#103b38");
+        let markers = new Map();
+        if (!daily)
+          for (let e of data.events) {
+            if (e.published.slice(0, 10) !== d.day || e.source === "FED")
+              continue;
+            let m =
+              Number(e.published.slice(11, 13)) * 60 +
+              Number(e.published.slice(14, 16)) -
+              570;
+            let index = rows.findIndex((a) => a[3] === m);
+            if (index < 0 || !series[index][0]) continue;
+            markers.set(index, e.title);
+            svg(el, "circle", {
+              cx: X(index),
+              cy: Y(series[index][0]),
+              r: 4.5,
+              fill: "#f4c57f",
+              stroke: "#172f34",
+              "stroke-width": 2,
+            });
+          }
+        let cross = svg(el, "line", {
+          y1: T,
+          y2: B,
+          stroke: "#95b5bb",
+          "stroke-dasharray": "3 3",
+          opacity: 0,
+        });
+        el.onpointermove = (e) => {
+          let i = Math.max(
+            0,
+            Math.min(
+              rows.length - 1,
+              Math.round(
+                ((e.clientX - el.getBoundingClientRect().left - L) *
+                  (rows.length - 1)) /
+                  (R - L),
+              ),
+            ),
+          );
+          let hint = clear("hint");
+          hint.hidden = false;
+          hint.style.left = Math.max(0, Math.min(w - 180, X(i) - 64)) + "px";
+          cross.setAttribute("x1", X(i));
+          cross.setAttribute("x2", X(i));
+          cross.setAttribute("opacity", 1);
+          add(hint, "span", rows[i][0]);
+          add(hint, "b", rows[i][1] ? "$" + fmt(rows[i][1]) : "חסר מחיר");
+          if (compare) add(hint, "small", "QQQ  " + fmt(rows[i][2]));
+          if (markers.has(i)) add(hint, "div", markers.get(i));
+        };
+        el.onpointerleave = () => {
+          $("hint").hidden = true;
+          cross.setAttribute("opacity", 0);
+        };
+        let prices = valid.map((r) => r[1]);
+        for (let [a, b] of [
+          ["שיא סגירות", fmt(Math.max(...prices))],
+          ["שפל סגירות", fmt(Math.min(...prices))],
+          ["שינוי QQQ", pct(market)],
+          ["פער בנק׳ אחוז", compare ? fmt(move - market) : "—"],
+        ]) {
+          let box = add(rib, "div");
+          add(box, "small", a);
+          add(box, "bdi", b);
+        }
+      }
+      function matrix(root, headers, rows) {
+        let box = add(root, "div", "", "scroll"),
+          t = add(box, "table"),
+          head = add(t, "tr");
+        headers.forEach((s) => add(head, "th", s));
+        for (let row of rows) {
+          let tr = add(t, "tr");
+          row.forEach((v, i) => {
+            let cell = add(tr, "td");
+            if (i === 0 && Object.hasOwn(companies, v))
+              add(cell, "button", v).onclick = () => choose(v);
+            else add(cell, "bdi", v);
+          });
+        }
+      }
+      function report() {
+        if (!data) return;
+        let p = clear("report"),
+          a = data.quarters,
+          r = a.at(-1),
+          sym = data.currency === "EUR" ? "€" : "$",
+          big = (v) => (Number.isFinite(v) ? sym + fmt(v / 1e9) + "B" : "—"),
+          m = data.links.find((x) => x.s === "QQQ"),
+          stats = (values) => {
+            let box = add(p, "div", "", "metrics");
+            for (let [t, v] of values) {
+              let b = add(box, "div");
+              add(b, "small", t);
+              add(b, "bdi", v);
+            }
+          };
+        for (let b of $("tabs").children)
+          b.classList.toggle("active", b.dataset.tab === tab);
+        if (tab === "feed" || tab === "analyst") {
+          let events = data.events;
+          if (tab === "feed") {
+            const row = watch.panel?.rows?.[symbol],
+              q = watch.panel?.rows?.QQQ;
+            if (row && q) {
+              let insight = add(p, "div", "", "item");
+              add(
+                insight,
+                "strong",
+                symbol +
+                  (row.relative > 0 ? " הקדימה את QQQ" : " פיגרה אחרי QQQ") +
+                  " ב־" +
+                  fmt(Math.abs(row.relative)) +
+                  " נקודות אחוז בחצי השעה המוצגת",
+              );
+              add(
+                insight,
+                "p",
+                "קצב המחזור בחמש הדקות האחרונות היה פי " +
+                  fmt(row.burst) +
+                  " מהממוצע בחלון. " +
+                  watch.panel.above +
+                  " מתוך " +
+                  watch.panel.count +
+                  " מניות נסחרו מעל המחיר המשוקלל במחזור. עד " +
+                  et(watch.panel.stamp * 1000) +
+                  " ET.",
+              );
+            }
+            let filters = add(p, "div", "", "chips");
+            for (let [k, v] of [
+              ["all", "הכול"],
+              ["issuer", "ערוץ החברה"],
+              ["news", "חדשות"],
+              ["macro", "הפד"],
+            ]) {
+              let b = add(filters, "button", v, k === filter ? "active" : "");
+              b.onclick = () => {
+                filter = k;
+                report();
+              };
+            }
+            events = events.filter(
+              (e) =>
+                filter === "all" ||
+                e.source ===
+                  { issuer: symbol, news: "Yahoo", macro: "FED" }[filter],
+            );
+            add(
+              p,
+              "p",
+              "הנקודות הזהובות בגרף מסמנות פרסומים בפיד המניה. כותרת עשויה לעסוק גם בחברה אחרת. התזמון אינו מוכיח מה גרם לתנועה.",
+            );
+          } else {
+            let selectedMentions = data.mentions.filter((e) =>
+              e.basket.includes(symbol),
+            );
+            const chips = add(p, "div", "", "chips");
+            for (let [k, label] of [
+              ["stock", "פיד " + symbol + " · " + selectedMentions.length],
+              ["basket", "כל הסל · " + data.mentions.length],
+            ]) {
+              let b = add(
+                chips,
+                "button",
+                label,
+                (k === "basket") === (filter === "basket") ? "active" : "",
+              );
+              b.onclick = () => {
+                filter = k;
+                report();
+              };
+            }
+            events = filter === "basket" ? data.mentions : selectedMentions;
+            add(p, "h2", "אזכורי אנליסטים בחדשות");
+            add(
+              p,
+              "p",
+              "זיהוי לפי מילות מפתח בכותרת. השיוך לפיד אינו מעיד שההמלצה נוגעת למניה המסוימת. אין כרגע הזנה מאומתת של המלצות, מחירי יעד או דירוג אישי של אנליסטים.",
+            );
+            link(
+              p,
+              "https://finance.yahoo.com/quote/" + symbol + "/analysis/",
+              "ניתוח החברה ב־Yahoo Finance ↗",
+            );
+          }
+          if (!events.length)
+            add(
+              p,
+              "div",
+              tab === "analyst"
+                ? "לא נמצאו אזכורים בכותרות שהתקבלו."
+                : "אין פרסומים זמינים בקטגוריה הזאת.",
+              "note",
+            );
+          for (let e of events.slice(0, tab === "analyst" ? 50 : 14)) {
+            let row = add(p, "div", "", "event"),
+              t = add(row, "time", e.published.slice(11, 16));
+            add(t, "small", dateText(e.published).slice(0, 5));
+            let b = add(row, "div");
+            add(
+              b,
+              "div",
+              (e.source === "Yahoo"
+                ? "חדשות"
+                : e.source === "FED"
+                  ? "הפדרל ריזרב"
+                  : "ערוץ החברה") +
+                " · " +
+                e.host +
+                (e.analyst ? " · אזכור אנליסטים" : "") +
+                (e.firm ? " · " + e.firm : ""),
+              "sub",
+            );
+            if (e.basket) add(b, "small", e.basket.join(" · "));
+            let l = link(b, e.url, e.title + " ↗");
+            l.dir = "auto";
+            add(b, "small", "נקלט " + stamp(e.seen));
+            if (e.reaction != null)
+              add(
+                b,
+                "div",
+                "פער מול QQQ ב־15 דקות סביב הפרסום, " +
+                  fmt(e.reaction) +
+                  " נקודות אחוז",
+                "m",
+              );
+          }
+          add(
+            p,
+            "p",
+            "הפער נמדד מסגירת הדקה שלפני דקת הפרסום עד סוף הדקה ה־15, רק כאשר יש רצף נתונים. המדידה בדיעבד וייתכן שהידיעה נקלטה מאוחר יותר.",
+            "note",
+          );
+        } else if (tab === "financial") {
+          add(p, "h2", "תמונת הרבעון");
+          if (!r) {
+            add(p, "p", "אין דוח זמין.");
+            return;
+          }
+          add(
+            p,
+            "p",
+            "רבעון שהסתיים ב־" +
+              dateText(r.day) +
+              " · " +
+              data.currency +
+              " · הסכומים במיליארדים · נאסף " +
+              stamp(data.health.accounts.asof),
+          );
+          stats([
+            ["הכנסות מפעילות", big(r.OperatingRevenue)],
+            ["צמיחה מול אשתקד", pct(r.growth)],
+            ["רווח נקי", big(r.NetIncome)],
+            ["הון עצמי", big(r.StockholdersEquity)],
+            ["סך החוב", big(r.TotalDebt)],
+            ["מזומן ושווי מזומן", big(r.CashAndCashEquivalents)],
+            ["רווחיות תפעולית", pct(r.OperatingIncomeMargin)],
+            ["תזרים חופשי", big(r.FreeCashFlow)],
+            ["הוצאות הוניות", big(r.CapitalExpenditure)],
+          ]);
+          matrix(
+            p,
+            [
+              "סיום רבעון",
+              "הכנסות",
+              "רווח תפעולי",
+              "שולי רווח נקי",
+              "תזרים חופשי",
+            ],
+            [...a]
+              .reverse()
+              .map((x) => [
+                dateText(x.day),
+                big(x.OperatingRevenue),
+                big(x.OperatingIncome),
+                pct(x.NetIncomeMargin),
+                big(x.FreeCashFlow),
+              ]),
+          );
+          add(
+            p,
+            "p",
+            "נתוני Yahoo עשויים להתעדכן באיחור. תאריך סיום הרבעון שונה ממועד פרסום הדוח. יש לאמת מול הדיווח המקורי. הוצאות הוניות מוצגות בסימן שדווח.",
+            "note",
+          );
+          link(
+            p,
+            "https://www.sec.gov/edgar/browse/?CIK=" +
+              symbol +
+              "&owner=exclude",
+            "חיפוש דיווחים מקוריים ב־SEC ↗",
+          );
+        } else if (tab === "pairs") {
+          let peers = data.links.filter((x) => Object.hasOwn(companies, x.s)),
+            factors = data.links.filter((x) => !Object.hasOwn(companies, x.s));
+          add(p, "h2", "מה נע יחד עם " + symbol + "?");
+          add(
+            p,
+            "p",
+            "תשואות סגירה יומיות מתואמות. עמודת הקשר נטו מנכה את הרכיב הליניארי של QQQ בשתי המניות.",
+          );
+          let h = data.history.map((x) => x[1]),
+            ma = (n) =>
+              h.length >= n
+                ? fmt(h.slice(-n).reduce((x, y) => x + y, 0) / n)
+                : "—";
+          stats([
+            ["ממוצע 20 יום", ma(20)],
+            ["ממוצע 50 יום", ma(50)],
+            ["ממוצע 200 יום", ma(200)],
+            ["בטא מול QQQ", fmt(m?.beta)],
+            ["מתאם עם QQQ", fmt(m?.corr)],
+            ["ימי כיול", m?.n ?? "—"],
+          ]);
+          add(p, "h3", "רגישות לגורמי שוק");
+          matrix(
+            p,
+            ["מדד או קרן", "מתאם", "בטא", "תאריך הפער"],
+            factors.map((x) => [
+              x.s,
+              fmt(x.corr),
+              fmt(x.beta),
+              dateText(x.day),
+            ]),
+          );
+          add(
+            p,
+            "p",
+            "SMH מייצגת שבבים, XLK טכנולוגיה, SPY שוק רחב, VIX תנודתיות ו־TNX תשואת אג״ח לעשר שנים. בטא מתייחסת לשינויים יחסיים באחוזים.",
+            "note",
+          );
+          add(p, "h3", "פערים בין מניות");
+          add(
+            p,
+            "p",
+            "מסודר לפי עוצמת הקשר נטו. פיגור בודק אם תנועת המניה השנייה אתמול קשורה לתנועת המניה הנבחרת היום, לאחר ניכוי QQQ. הפער הוא מספר סטיות התקן של התשואה החריגה ביום האחרון מול מודל זוגי שנאמד לפניו.",
+            "note",
+          );
+          matrix(
+            p,
+            ["מניה", "מתאם", "קשר נטו", "פיגור", "פער σ", "ימים"],
+            peers.map((x) => [
+              x.s,
+              fmt(x.corr),
+              fmt(x.partial),
+              fmt(x.lag),
+              fmt(x.z),
+              x.n,
+            ]),
+          );
+          add(
+            p,
+            "p",
+            "אלו קשרים תיאוריים במדגם קצר. לא נבדקה סיבתיות או מובהקות אחרי ריבוי השוואות. זיהוי ארביטראז׳ דורש מחירי קנייה ומכירה מסונכרנים, נזילות, יחס המרה ועלויות ביצוע.",
+            "note",
+          );
+        } else {
+          add(p, "h2", "כיסוי ועדכניות");
+          for (let [k, v] of Object.entries(data.health)) {
+            let b = add(p, "div", "", "item");
+            add(
+              b,
+              "strong",
+              {
+                prices: "סגירות מתואמות · Yahoo",
+                accounts: "דוחות רבעוניים · Yahoo",
+                Yahoo: "כותרות · Yahoo",
+                FED: "הודעות הפד",
+              }[k] || "פרסומי " + k,
+            );
+            add(
+              b,
+              "p",
+              (v.ok
+                ? "נקלט"
+                : v.asof
+                  ? "העדכון נכשל, מוצג עותק שמור"
+                  : "אין הזנה זמינה") +
+                " · " +
+                stamp(v.asof),
+            );
+          }
+          add(
+            p,
+            "p",
+            "נרות דקה מתעדכנים בקירוב פעם בדקה. כותרות נבדקות כל 15–20 דקות, פרסומים ישירים כל כחצי שעה, סגירות כל ארבע שעות ודוחות פעמיים ביום. השוואת QQQ מתחילה באותה נקודה כמו המניה. הקווים מקוטעים כאשר מחיר חסר.",
+            "note",
+          );
+          for (let [label, url, msg] of [
+            [
+              "SEC EDGAR",
+              "https://www.sec.gov/edgar/browse/?CIK=" +
+                symbol +
+                "&owner=exclude",
+              "חיפוש דוחות והודעות חברה. אין גישה אוטומטית מאומתת.",
+            ],
+            [
+              "Bloomberg",
+              "https://professional.bloomberg.com/products/data/enterprise-catalog/event-driven-feeds/",
+              "חדשות מובנות וחותמות פרסום. אין חיבור מורשה.",
+            ],
+            [
+              "Benzinga",
+              "https://www.benzinga.com/apis/cloud-product/analyst-ratings",
+              "שינויי דירוג ומחירי יעד לפי גוף מחקר. אין הזנה מורשית.",
+            ],
+          ]) {
+            let b = add(p, "div", "", "item");
+            link(b, url, label + " ↗");
+            add(b, "p", msg);
+          }
+        }
+      }
+      async function refresh() {
+        let token = ++serial,
+          s = symbol;
+        try {
+          let [panel, stock] = await Promise.all([
+            get("/pulse"),
+            get("/context/" + s),
+          ]);
+          if (token !== serial) return;
+          if (!watch) {
+            for (let k in panel.sectors) add($("group"), "option", k);
+          }
+          if (
+            stock.session &&
+            panel.panel?.date === stock.session.day &&
+            stock.session.end !== panel.panel.end
+          ) {
+            const retry = await get("/context/" + s);
+            if (token !== serial) return;
+            stock = retry;
+          }
+          watch = panel;
+          let first = !data;
+          data = stock;
+          stale = false;
+          if (first && !(stock.session?.a?.filter(Boolean).length >= 2))
+            windowN = 21;
+          list();
+          chart();
+          if (
+            first ||
+            !$("report").children.length ||
+            tab === "analyst" ||
+            tab === "feed" ||
+            tab === "sources"
+          )
+            report();
+        } catch {
+          if (token !== serial) return;
+          stale = true;
+          put("nothing", "העדכון נכשל. נתונים קיימים עשויים להיות ישנים.");
+          age();
+        }
+      }
+      for (let s in companies) add($("pick"), "option", s);
+      $("pick").onchange = (e) => choose(e.target.value);
+      $("search").oninput = list;
+      $("group").onchange = list;
+      $("order").onclick = () => {
+        order = order === 1 ? -1 : order === -1 ? 0 : 1;
+        put(
+          "order",
+          order === 1 ? "שינוי ↑" : order === -1 ? "סדר מקורי" : "שינוי ↓",
+        );
+        list();
+      };
+      for (let b of $("tabs").children)
+        b.onclick = () => {
+          tab = b.dataset.tab;
+          filter = "all";
+          report();
+        };
+      for (let b of $("ranges").children)
+        b.onclick = () => {
+          windowN = +b.dataset.r;
+          chart();
+        };
+      $("compare").onclick = () => {
+        compare = !compare;
+        chart();
+      };
+      window.addEventListener("resize", chart);
+      setInterval(age, 1000);
+      setInterval(refresh, 30000);
+      choose(symbol);
+    </script>
+  </body>
+</html>
