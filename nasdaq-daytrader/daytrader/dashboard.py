@@ -7,6 +7,8 @@ from datetime import date
 from pathlib import Path
 
 NAMES = {
+    "NOISE_QQQ": ("פריצת טווח תנודה ב־QQQ", "ניסוי שעתי בחשבון צל בלבד", True),
+    "VOLUME9": ("נפח פתיחה בתשע מניות", "ניסוי QQQ בחשבון צל בלבד", True),
     "TRENDHOLD": ("החזקת QQQ במגמת עלייה", "מחזיקים את מדד NASDAQ-100 רק כשהוא מעל הממוצע הנע שלו, ויוצאים למזומן כשהוא יורד מתחתיו. המטרה: להשתתף בעליות ולחסוך את רוב המפולות.", False),
     "VOLTARGET": ("QQQ עם ויסות תנודתיות", "מחזיקים יותר QQQ כשהשוק רגוע ופחות כשהוא סוער, כך שהסיכון נשאר קבוע. גישה עם תמיכה מחקרית רחבה.", False),
     "FIRSTHOUR": ("כיוון השעה הראשונה", "מניה שזזה חזק בשעה הראשונה ובנפח גבוה ממשיכה באותו כיוון עד הסגירה. נבדק על נרות שעתיים.", True),
@@ -76,7 +78,7 @@ def _qqq_curve(qqq_bars, start_iso: str, end_iso: str | None = None) -> list[tup
     xs = [b for b in qqq_bars if b.d.isoformat() >= start_iso and (end_iso is None or b.d.isoformat() <= end_iso)]
     if not xs:
         return []
-    base = xs[0].o
+    base = next((b.c for b in reversed(qqq_bars) if b.d < xs[0].d), xs[0].o)
     return [(b.d.isoformat(), b.c / base) for b in xs]
 
 
@@ -87,7 +89,7 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
     start = ledger.get("start") or date.today().isoformat()
     eq = pf["equity"]
     port_curve = [(start, 1.0)] + [(h["date"], h["equity"] / 100_000) for h in hist]
-    qqq_fwd = _qqq_curve(qqq_bars, start)
+    qqq_fwd = _qqq_curve(qqq_bars, start, ledger.get("last_date"))
     qqq_ret = (qqq_fwd[-1][1] - 1) * 100 if qqq_fwd else 0.0
     last = hist[-1] if hist else None
 
@@ -100,7 +102,7 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
         today = '<p class="muted">עדיין לא עובד יום מסחר.</p>'
     trades = [t for t in ledger["trades"] if last and t["date"] == last["date"]]
     trade_rows = "".join(f'<tr><td>{NAMES.get(t["sleeve"], (t["sleeve"],))[0]}</td><td>{t["symbol"]}</td>'
-                         f'<td>{"קנייה" if t["side"] == "long" else "שורט"}</td>'
+                         f'<td>{"קנייה" if t["side"] == "long" else ("מכירה" if t["side"]=="sell" else "שורט")}</td>'
                          f'<td class="{"g" if t["ret_pct"] > 0 else "r"}">{_pct(t["ret_pct"], 2)}</td></tr>' for t in trades)
 
     # --- research table
@@ -123,7 +125,8 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
     first_oos = min((fams[k]["oos_curve"][0][0] for k in fams if fams[k].get("oos_curve")), default=None)
     if first_oos:
         xs = [b for b in qqq_bars if b.d.isoformat() >= first_oos]
-        rets = [b.c / a.c - 1 for a, b in zip(xs, xs[1:])]
+        prev = [b for b in qqq_bars if b.d.isoformat() < first_oos][-1:]
+        rets = [b.c / a.c - 1 for a, b in zip(prev+xs, (prev+xs)[1:])]
         if rets:
             import statistics
             m, sd = statistics.fmean(rets), statistics.pstdev(rets)
@@ -155,6 +158,17 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
                      f'<td class="{"g" if r > 0 else "r"}">{_pct(r, 2)}</td><td>{_money(bk["equity"])}</td></tr>')
 
     days_run = len(hist)
+    notes = []
+    for name in ("VOLUME9","NOISE_QQQ"):
+        book = ledger["shadow"].get(name,{})
+        metrics = book.get("metrics")
+        if metrics:
+            notes.append(f'<p>{NAMES[name][0]} · {book["trades"]} עסקאות · מדד t לפני עלויות {metrics["gross"]["t"]}, אחרי עלויות {metrics["net"]["t"]} ובעלות כפולה {metrics["double"]["t"]}</p>')
+        if name=="VOLUME9" and book.get("observations"):
+            row = book["observations"][-1]
+            fact = row["fact"]
+            action = {"long":"אות קנייה מדומה","cash":"מזומן","insufficient_data":"אין מספיק נתונים"}[row["interpretation"]]
+            notes.append(f'<p>נתוני Yahoo ליום {fact["date"]} בשעה 10:00 בניו יורק · {fact.get("count","—")} מתוך 9 מעל חציון נפח הפתיחה. פירוש הניסוי — {action}. ביצועים חסרים במצטבר — {book["missing_fills"]}.</p>')
     page = f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>מכונת המסחר: לוח בקרה</title>
 <style>
@@ -186,15 +200,15 @@ ol,ul{{line-height:1.7;font-size:14px}}
 <h2>מה המכונה עשתה ביום המסחר האחרון</h2><div class="card">{today}
 {"<table><tr><th>אסטרטגיה</th><th>נייר</th><th>כיוון</th><th>תשואה</th></tr>" + trade_rows + "</table>" if trade_rows else ""}</div>
 
-<h2>מעבדת המחקר: מה הוכח ומה נפסל</h2>
-<div class="note">אסטרטגיות על נתונים יומיים נבדקות על כ-12 שנים. אסטרטגיות תוך-יומיות נבדקות על כ-3 שנים של נרות שעתיים, ברבעונים: 4 רבעונים לבחירה ורבעון אחד לבדיקה. כל אסטרטגיה נבדקת בשיטת "הליכה קדימה": הפרמטרים נבחרים על 4 שנים (או 4 רבעונים), ונבדקים <b>בלי שינוי</b> על התקופה הבאה, שהמערכת לא ראתה. העלויות מלאות: עמלה, אגרות והחלקה. כדי לעבור, אסטרטגיה צריכה <b>מובהקות סטטיסטית</b> (t ≥ 2.5), להישאר רווחית גם <b>כשהעלויות מוכפלות</b>, ולעבוד גם עם פרמטרים לא מושלמים. רק מה שעובר נכנס לתיק.</div>
+<h2>תוצאות הבדיקה ההיסטורית</h2>
+<div class="note">המערכת בוחרת פרמטרים לפי ארבע שנים קודמות או ארבעה רבעונים קודמים. הסטטוס קובע משקל בתיק המדומה. הוא אינו מעיד על יתרון מובהק מול QQQ. העלויות משוערות והנתונים אינם כוללים דיבידנדים. לשתי אסטרטגיות פער הפתיחה אין ביצוע אפשרי במחיר שנבדק והן חסומות.</div>
 <div class="card" style="margin-top:10px"><table><tr><th>אסטרטגיה</th><th>סוג</th><th>סטטוס</th><th>תשואה שנתית</th><th>שארפ</th><th>ירידה מקסימלית</th><th>שנים חיוביות</th><th>מובהקות t</th><th>שארפ בעלות כפולה</th></tr>{"".join(rrows)}</table></div>
 
-<h2>12 שנים, רק על נתונים שהמערכת לא ראתה (לוגריתמי)</h2><div class="card">{_svg_lines(series)}</div>
+<h2>תוצאות לפי תקופות הבדיקה (סולם לוגריתמי)</h2><div class="card">{_svg_lines(series)}</div>
 
 <h2>ספרי צל: כל המועמדות, כולל המסחר התוך-יומי</h2>
 <div class="card"><p class="muted" style="margin-top:0">כל אסטרטגיה סוחרת כאן בספר נפרד עם $100,000 מדומים, גם אם היא לא בתיק. ככה מצטברות ראיות כל יום. אסטרטגיה תוך-יומית תוכל להיכנס לתיק רק אחרי שתצבור מספיק ימים ותעבור את אותו מבחן.</p>
-<table><tr><th>אסטרטגיה</th><th>סטטוס</th><th>ימים</th><th>עסקאות</th><th>תשואה</th><th>שווי</th></tr>{"".join(srows) or '<tr><td colspan="6" class="muted">יתמלא מיום המסחר הראשון.</td></tr>'}</table></div>
+<table><tr><th>אסטרטגיה</th><th>סטטוס</th><th>ימים</th><th>עסקאות</th><th>תשואה</th><th>שווי</th></tr>{"".join(srows) or '<tr><td colspan="6" class="muted">יתמלא מיום המסחר הראשון.</td></tr>'}</table>{"".join(notes)}</div>
 
 <h2>איך המכונה עובדת</h2><div class="card"><ol>
 <li><b>מחקר שבועי:</b> כל האסטרטגיות נבדקות מחדש על כל ההיסטוריה ומקבלות ציון: בתיק / ניסיון / נפסל.</li>

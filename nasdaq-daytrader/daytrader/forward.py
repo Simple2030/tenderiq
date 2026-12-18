@@ -7,9 +7,7 @@
                SHADOW book, so evidence keeps accumulating without risking the portfolio.
 4. Report    - paper/index.html: portfolio vs. QQQ, today's actions, verdicts, shadow books.
 
-Everything for day D is computed only from data available at the moment each decision is
-made (daily bars up to D-1 plus D's open for day trades; minute bars in time order for
-intraday strategies), so processing D after the close gives the same result as trading it live.
+Use the saved registry for replay. Weekly selections take effect on later sessions only.
 """
 from __future__ import annotations
 
@@ -20,10 +18,11 @@ from collections import defaultdict
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
+from . import breadth, noise
 from .config import UNIVERSE, Config, CostConfig
 from .data import fetch_yahoo
 from .engine import Engine
-from .lab import FAMILIES, daily_returns, features, load_daily, regime_maps, run_lab
+from .lab import HOLD, FAMILIES, daily_returns, features, load_daily, regime_maps, run_lab
 from .models import Bar
 from .strategies import IntradayMomentum, ORB, VWAPReversion
 
@@ -41,8 +40,13 @@ def refresh_registry(force: bool = False, log=print) -> dict:
         if date.fromisoformat(reg["updated"]) > date.today() - timedelta(days=7):
             return reg
     log("running research lab (weekly) ...")
+    old = json.loads(REG.read_text()) if REG.exists() else {}
+    previous = old.get("families", {}).get("OVERNIGHT")
+    if old.get("updated") == date.today().isoformat():
+        previous = old.get("previous_overnight")
     res = run_lab(log=log)
-    reg = {"updated": date.today().isoformat(), "families": res}
+    reg = {"updated": date.today().isoformat(), "families": res,
+           "previous_overnight": previous}
     PAPER.mkdir(parents=True, exist_ok=True)
     REG.write_text(json.dumps(reg, indent=1, default=str, ensure_ascii=False))
     return reg
@@ -78,8 +82,7 @@ def archive_5m(symbols: list[str], log=print) -> dict[date, list[list[Bar]]]:
             per_day[ts.date()][ts].append(Bar(s, ts, *map(float, r[1:])))
     out = {}
     for d, by_ts in per_day.items():
-        if max(by_ts).time() >= time(15, 50):            # complete sessions only
-            out[d] = [by_ts[t] for t in sorted(by_ts)]
+        out[d] = [by_ts[t] for t in sorted(by_ts)]
     return out
 
 
@@ -110,28 +113,44 @@ def _run_intraday(name: str, equity: float, day_batches, warm_days) -> tuple[flo
 
 
 def run_daily(force_lab: bool = False, log=print) -> dict:
-    reg = refresh_registry(force_lab, log)
+    # Never apply a registry trained through D to D itself, including catch-up runs.
+    reg = json.loads(REG.read_text()) if REG.exists() else {"families": {}, "updated": str(date.today())}
+    ledger = _load_ledger()
     fams = reg["families"]
     trend, vix = regime_maps()
     daily = {s: load_daily(s, refresh=True) for s in UNIVERSE}
     feats = {s: features(daily[s], trend, vix) for s in UNIVERSE}
     costs = CostConfig()
+    # A refresh after the prior close cannot replace an already submitted overnight trade.
+    overnight = reg.get("previous_overnight")
+    previous_nights = []
+    if overnight and overnight.get("current_params"):
+        previous_nights = FAMILIES["OVERNIGHT"][0](feats,overnight["current_params"],costs)
     sims = {}
     hourly = None
+    def hours(symbol):
+        from .lab_intraday import load_hourly
+        try:
+            return load_hourly(symbol,refresh=True)
+        except Exception as exc:
+            log(f"hourly data unavailable for {symbol}: {exc}")
+            return {}
     for fam, info in fams.items():
         if not info.get("current_params"):
             continue
         if info.get("data") == "hourly":
-            from .lab_intraday import load_hourly, sim_hourly
+            from .lab_intraday import sim_hourly
             if hourly is None:
-                hourly = {s: load_hourly(s, refresh=True) for s in UNIVERSE}
+                hourly = {s: hours(s) for s in UNIVERSE}
+            if not all(hourly.values()):
+                continue
             sims[fam] = sim_hourly(hourly, fam, info["current_params"], costs)
-        elif fam in FAMILIES:
+        elif fam in FAMILIES and fam not in HOLD and fam not in {"GAPGO", "GAPFADE"}:
             sims[fam] = FAMILIES[fam][0](feats, info["current_params"], costs)
     minute = archive_5m(UNIVERSE, log)
 
-    ledger = _load_ledger()
-    all_days = sorted({f.d for fs in feats.values() for f in fs})
+    closes = {b.d:b.c for b in daily["QQQ"]}
+    all_days = [b.d for b in feats["QQQ"]]
     if ledger["last_date"] is None:
         new_days = all_days[-1:]                          # forward test starts with the latest session
         ledger["start"] = new_days[0].isoformat()
@@ -139,25 +158,54 @@ def run_daily(force_lab: bool = False, log=print) -> dict:
         new_days = [d for d in all_days if d > date.fromisoformat(ledger["last_date"])]
     log(f"processing {len(new_days)} new session(s): {[d.isoformat() for d in new_days]}")
 
+    if new_days:
+        volume = _book(ledger, breadth.NAME)
+        if not volume.get("observations"):
+            # Seed observations only. Never book historical trades as forward evidence.
+            volume["observations"] = []
+            for d in sorted(minute):
+                if d < new_days[0] and d in closes:
+                    row = breadth.decide(d,minute[d],[])
+                    row.update(returns=None, warmup=True)
+                    volume["observations"].append(row)
+        for fam in HOLD:
+            info = fams.get(fam,{})
+            if info.get("current_params"):
+                prior = ledger["shadow"].get(fam,{}).get("end_weight",0.)
+                sims[fam] = FAMILIES[fam][0](feats,info["current_params"],costs,
+                                             start=max(new_days[0],date.fromisoformat(reg["updated"])+timedelta(days=1)),previous=prior)
+
+        if hourly is None:
+            hourly = {"QQQ":hours("QQQ")}
+    prior_dates = dict(zip(all_days[1:],all_days))
     for D in new_days:
+        noise.update(_book(ledger,noise.NAME),D,hourly["QQQ"],closes)
+        breadth.update(volume,D,minute.get(D,[]),closes[D])
         sleeves, weights, todays = {}, {}, []
         for fam, info in fams.items():
-            if fam not in sims:
+            if fam not in sims or D <= date.fromisoformat(reg["updated"]):
                 continue
-            tr = [t for t in sims[fam] if t.d == D]
+            source = sims[fam]
+            if fam=="OVERNIGHT" and str(prior_dates[D])<=reg["updated"]:
+                if not overnight:
+                    continue
+                info, source = overnight, previous_nights
+            tr = [t for t in source if t.d == D]
             r = daily_returns(tr, [D])[0]
             bk = _book(ledger, fam)
             bk["equity"] *= 1 + r
-            bk["trades"] += sum(1 for t in tr if t.weight)
+            bk["trades"] += sum(t.orders for t in tr)
+            if fam in HOLD and tr:
+                bk["end_weight"] = tr[-1].end_weight
             bk["history"].append([D.isoformat(), round(r, 6)])
             w = STATUS_WEIGHT.get(info["verdict"], 0.0)
             if w:
                 sleeves[fam], weights[fam] = r, w
                 todays += [{"date": D.isoformat(), "sleeve": fam, "symbol": t.symbol,
-                            "side": "long" if t.side > 0 else "short", "ret_pct": round(t.ret * 100, 3)}
-                           for t in tr if t.weight]
-        if D in minute:                                   # intraday candidates: shadow books only
-            prior = [d for d in sorted(minute) if d < D][-20:]
+                            "side": "long" if t.side > 0 else ("sell" if fam in HOLD else "short"), "ret_pct": round(t.ret * 100, 3)}
+                           for t in tr if t.orders]
+        if D in minute and minute[D][-1][0].ts.time() == time(15,55):                                   # intraday candidates: shadow books only
+            prior = [d for d in sorted(minute) if d < D and minute[d][-1][0].ts.time() == time(15,55)][-20:]
             for name in INTRADAY:
                 bk = _book(ledger, name)
                 r, trades = _run_intraday(name, bk["equity"], minute[D], [minute[d] for d in prior])
@@ -177,6 +225,7 @@ def run_daily(force_lab: bool = False, log=print) -> dict:
 
     PAPER.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text(json.dumps(ledger, indent=1, ensure_ascii=False))
+    reg = refresh_registry(force_lab, log)
     from .dashboard import write_dashboard
     write_dashboard(reg, ledger, daily["QQQ"], PAPER / "index.html")
     return ledger

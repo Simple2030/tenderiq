@@ -50,7 +50,8 @@ def load_daily(symbol: str, refresh: bool = False) -> list[D]:
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
-    tz = timezone(timedelta(seconds=res["meta"].get("gmtoffset", -18000)))
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/New_York")
     out = []
     for i, t in enumerate(res["timestamp"]):
         vals = [q[k][i] for k in ("open", "high", "low", "close")]
@@ -160,6 +161,8 @@ class LabTrade:
     side: int
     weight: float
     ret: float          # net return on the position, after all costs
+    orders: int = 1
+    end_weight: float = 0.0
 
 
 def simulate(feats: dict[str, list[F]], rule, p: dict, costs: CostConfig, equity: float = 100_000,
@@ -206,10 +209,10 @@ def sim_overnight(feats: dict[str, list[F]], p: dict, costs: CostConfig, cost_mu
     for sym in syms:
         fs = feats[sym]
         for a, b in zip(fs, fs[1:]):
-            # decision at a's close: regime known from a's own close is approximated by b.qqq_trend (prev close)
-            if p["regime"] == "uptrend" and not b.qqq_trend:
+            # Pre-submit MOC using only the regime known before this session.
+            if p["regime"] == "uptrend" and not a.qqq_trend:
                 continue
-            if p["regime"] == "calm" and b.vix >= 22:
+            if p["regime"] == "calm" and a.vix >= 22:
                 continue
             w = 1.0 / len(syms)
             entry, exit_ = a.c * (1 + auc), b.o * (1 - auc)
@@ -219,52 +222,63 @@ def sim_overnight(feats: dict[str, list[F]], p: dict, costs: CostConfig, cost_mu
     return out
 
 
-def sim_trend_hold(feats: dict[str, list[F]], p: dict, costs: CostConfig, cost_mult: float = 1.0,
-                   equity: float = 100_000) -> list[LabTrade]:
-    """NOT a day trade: hold QQQ close-to-close while yesterday's close was above its moving average."""
-    auc = costs.auction_slippage_bps / 10_000 * cost_mult
-    fs = feats["QQQ"]
-    closes, out, held = [], [], False
-    for a, b in zip(fs, fs[1:]):
-        closes.append(a.c)
-        n = p["ma"]
-        if len(closes) < n:
+HOLD = {"TRENDHOLD", "VOLTARGET"}
+
+
+def hold_day(b, target, previous, costs, mult=1., equity=100_000):
+    """Prior holdings earn the gap. A precommitted allocation fills at the next open.
+    Fractional target weights, whole-share fee proxy, cash yield zero.
+    """
+    overnight = 1 + previous * b.gap
+    drifted = previous * (1+b.gap) / overnight
+    if target == previous:  # no rebalance order when inside the band
+        target = drifted
+    change = target - drifted
+    traded = abs(change) > 1e-9
+    friction = 0.
+    if traded:
+        qty = max(1, round(abs(change)*overnight*equity/b.o))
+        friction = mult * (abs(change)*overnight*costs.auction_slippage_bps/10000
+                           + CostModel(costs).fees(qty,b.o,change<0)/equity)
+    capital = overnight - friction
+    end = capital * (1 + target*(b.c/b.o-1))
+    weight = capital * target * b.c/b.o / end
+    side = (1 if change > 0 else -1) if traded else 0
+    return LabTrade(b.d, "QQQ", side, 1., end-1, int(traded), weight)
+
+
+def simulate_hold(feats, p, costs, cost_mult=1., equity=100_000, start=None, previous=0.):
+    closes, rets, out = [], [], []
+    for b in feats["QQQ"]:
+        closes.append(b.prev_c)
+        if len(closes)>1:
+            rets.append(closes[-1]/closes[-2]-1)
+        if start and b.d < start:
             continue
-        ma = sum(closes[-n:]) / n
-        want = a.c > ma * (1 + p["buffer"]) or (held and a.c > ma * (1 - p["buffer"]))
-        if want:
-            r = b.c / a.c - 1 - (0 if held else auc)
-            out.append(LabTrade(b.d, "QQQ", 1, 1.0, r))
-        elif held:
-            out.append(LabTrade(b.d, "QQQ", 0, 0.0, 0.0))
-        held = want
+        if "ma" in p:
+            n = p["ma"]
+            if len(closes)<n:
+                continue
+            ma = sum(closes[-n:])/n
+            threshold = ma*(1-p["buffer"] if previous else 1+p["buffer"])
+            target = float(b.prev_c > threshold)
+        else:
+            n = p["lookback"]
+            if len(rets)<max(200,n):
+                continue
+            rv = statistics.pstdev(rets[-n:])*math.sqrt(252)
+            target = min(1., p["target"]/rv) if rv else 1.
+            if abs(target-previous)<.1:
+                target = previous
+            if p["trend"] and b.prev_c < sum(closes[-200:])/200:
+                target = 0.
+        t = hold_day(b,target,previous,costs,cost_mult,equity)
+        previous = t.end_weight
+        out.append(t)
     return out
 
 
-def sim_vol_target(feats: dict[str, list[F]], p: dict, costs: CostConfig, cost_mult: float = 1.0,
-                   equity: float = 100_000) -> list[LabTrade]:
-    """NOT a day trade: hold QQQ with exposure = target vol / recent realized vol (max 1x, no leverage),
-    optionally only above the moving average.  Rebalanced at the close; costs on every change."""
-    auc = costs.auction_slippage_bps / 10_000 * cost_mult
-    fs = feats["QQQ"]
-    out, w_prev, rets, closes = [], 0.0, [], []
-    for a, b in zip(fs, fs[1:]):
-        closes.append(a.c)
-        if len(closes) >= 2:
-            rets.append(closes[-1] / closes[-2] - 1)
-        n = p["lookback"]
-        if len(rets) < max(n, 200):
-            continue
-        rv = statistics.pstdev(rets[-n:]) * math.sqrt(252)
-        w = min(1.0, p["target"] / rv) if rv > 0 else 1.0
-        if p["trend"] and a.c < sum(closes[-200:]) / 200:
-            w = 0.0
-        if abs(w - w_prev) < 0.1:                       # skip tiny rebalances
-            w = w_prev
-        r = w * (b.c / a.c - 1) - abs(w - w_prev) * auc
-        out.append(LabTrade(b.d, "QQQ", 1 if w else 0, 1.0, r))
-        w_prev = w
-    return out
+sim_trend_hold = sim_vol_target = simulate_hold
 
 
 def _wrap(rule):
@@ -341,27 +355,38 @@ def walk_forward(family: str, feats: dict[str, list[F]], train_years: int = 4,
                 best, best_s = i, s
         if best is None:
             continue
-        test_tr = [t for t in per_combo[best] if t.d.year == ty]
+        if family in HOLD:
+            prior = oos_trades[-1].end_weight if oos_trades else 0.
+            test_tr = simf({"QQQ": [b for b in feats["QQQ"] if b.d.year <= ty]},
+                           grid_list[best], costs, start=test_days[0], previous=prior)
+        else:
+            test_tr = [t for t in per_combo[best] if t.d.year == ty]
         r = daily_returns(test_tr, test_days)
         oos_rets += r
         oos_dates += test_days
         oos_trades += test_tr
-        st = stats(r, len(test_tr))
+        st = stats(r, sum(t.orders for t in test_tr))
         folds.append({"year": ty, "params": grid_list[best], "train_sharpe": best_s,
                       "test_sharpe": st["sharpe"], "test_return_pct": round((math.prod(1 + x for x in r) - 1) * 100, 2),
-                      "trades": len(test_tr)})
+                      "trades": sum(t.orders for t in test_tr)})
         log(f"  {family} {ty}: {grid_list[best]} train SR {best_s:.2f} -> test SR {st['sharpe']:.2f}, "
-            f"{folds[-1]['test_return_pct']:+.1f}%, {len(test_tr)} trades")
+            f"{folds[-1]['test_return_pct']:+.1f}%, {sum(t.orders for t in test_tr)} trades")
         # robustness: how do ALL parameter choices do in this unseen year?
         all_combo_oos.append(statistics.median(
             stats(daily_returns([t for t in per_combo[i] if t.d.year == ty], test_days))["sharpe"]
             for i in per_combo))
-    oos = stats(oos_rets, len(oos_trades))
+    oos = stats(oos_rets, sum(t.orders for t in oos_trades))
     # stress: same chosen parameters with double costs
     stressed = []
+    prior = 0.
     for fo in folds:
         p = fo["params"]
-        tr = [t for t in simf(feats, p, costs, cost_mult=2.0) if t.d.year == fo["year"]]
+        if family in HOLD:
+            tr = simf({"QQQ": [b for b in feats["QQQ"] if b.d.year <= fo["year"]]},
+                      p, costs, 2., start=date(fo["year"],1,1), previous=prior)
+            prior = tr[-1].end_weight
+        else:
+            tr = [t for t in simf(feats, p, costs, cost_mult=2.0) if t.d.year == fo["year"]]
         stressed += daily_returns(tr, [d for d in all_days if d.year == fo["year"]])
     st2 = stats(stressed, None)
     robust = statistics.median(all_combo_oos) if all_combo_oos else 0.0
@@ -390,7 +415,9 @@ def walk_forward(family: str, feats: dict[str, list[F]], train_years: int = 4,
 def verdict(oos: dict, stressed: dict, robust: float, family: str) -> str:
     if family == "DRIFT":
         return "BENCHMARK"
-    # 6 candidate families tested -> demand t > 2.5 (multiple-testing haircut) for a full pass
+    if family in {"GAPFADE", "GAPGO"}:
+        return "RETIRED"  # impossible to observe the gap and enter the same opening cross
+    # Operational triage only. See research/codex for the separate multiple-test screen.
     if oos["t"] >= 2.5 and stressed["sharpe"] > 0.3 and robust > 0:
         return "LIVE"
     if oos["t"] >= 1.5 and stressed["sharpe"] > 0 and robust > -0.2:

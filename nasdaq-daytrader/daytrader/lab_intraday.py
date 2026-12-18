@@ -71,7 +71,7 @@ def load_hourly(symbol: str, refresh: bool = False) -> dict[date, list[H]]:
         dt = datetime.fromisoformat(k)
         days.setdefault(dt.date(), []).append(H(dt.time(), *map(float, rows[k][1:])))
     # full sessions only: 09:30 ... 15:30 (7 bars)
-    return {d: bs for d, bs in days.items() if len(bs) == 7 and bs[0].t == time(9, 30) and bs[-1].t == time(15, 30)}
+    return {d: bs for d, bs in days.items() if [b.t for b in bs] == [time(h,30) for h in range(9,16)]}
 
 
 # ------------------------------------------------------------------ simulation
@@ -196,7 +196,9 @@ def walk_forward_h(fam: str, data, train_q: int = 4, costs: CostConfig | None = 
         med.append(statistics.median(stats(daily_returns([t for t in per[i] if _q(t.d) == tq], ted))["sharpe"] for i in per))
     st = stats(oos, len(oos_tr))
     stressed = []
-    for fo, tq in zip(folds, quarters[train_q:]):
+    for fo in folds:
+        year, quarter = fo["year"].split("Q")
+        tq = int(year)*4 + int(quarter)-1
         tr = [t for t in sim_hourly(data, fam, fo["params"], costs, cost_mult=2.0) if _q(t.d) == tq]
         stressed += daily_returns(tr, [d for d in all_days if _q(d) == tq])
     st2 = stats(stressed)
