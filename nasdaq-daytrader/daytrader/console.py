@@ -221,6 +221,13 @@ def feed():
     return old, snap
 
 
+ASSETS = {
+    "/studio.css": ("studio.css", "text/css"),
+    "/heebo.woff2": ("type/heebo.woff2", "font/woff2"),
+    "/manrope.woff2": ("type/manrope.woff2", "font/woff2"),
+}
+
+
 def main():
     history = {
         d: series(day, 5)
@@ -248,7 +255,10 @@ def main():
             if self.headers.get("Host") not in ("127.0.0.1:8765", "localhost:8765"):
                 return self.send_error(403)
             mime = "application/json"
-            if self.path in ("/", "/classic"):
+            if self.path in ASSETS:
+                name, mime = ASSETS[self.path]
+                body = (Path(__file__).parent / name).read_bytes()
+            elif self.path in ("/", "/classic"):
                 body = (
                     Path(__file__)
                     .with_name("pulse.html" if self.path == "/" else "console.html")
@@ -277,11 +287,14 @@ def main():
                     return self.send_error(404)
                 body = json.dumps(obj, allow_nan=False).encode()
             self.send_response(200)
-            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header(
+                "Content-Type",
+                mime if mime.startswith("font/") else mime + "; charset=utf-8",
+            )
             self.send_header("Cache-Control", "no-store")
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'self'; frame-ancestors 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'",
+                "default-src 'self'; frame-ancestors 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'",
             )
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()

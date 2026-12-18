@@ -300,10 +300,73 @@
       }
     }
   </style>
-  <header><a style="color:#ace9d6;padding:8px 4%;display:block" href="/">חזרה לרדאר 30 ←</a>
+  <link rel="stylesheet" href="/studio.css" />
+  <script>
+    const root = document.documentElement;
+    root.dataset.theme =
+      localStorage.getItem("pulse-appearance") === "day" ? "day" : "night";
+  </script>
+  <header>
     <div>
-      <strong><i></i>מעבדת נאסד״ק</strong
-      ><span>כסף מדומה בלבד　 /　ללא חיבור לברוקר</span><time id="clock"></time>
+      <a href="/" class="brand" dir="ltr" aria-label="Pulse 30"
+        ><svg viewBox="0 0 36 34" aria-hidden="true">
+          <rect x="1" y="1" width="33" height="33" rx="10" fill="var(--mint)" />
+          <path
+            d="M6 18H11L15 10L20 25L24 15L26 18H30"
+            stroke="var(--bg)"
+            stroke-width="2.6"
+            fill="none"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          /></svg
+        >PULSE <span>30</span></a
+      >
+      <nav>
+        <a href="/">רדאר שוק</a><a href="/#research">מעבדת שיטות</a
+        ><a href="/#record">מבחן קדימה</a><a href="/#agents">מרכזי ידע</a
+        ><a class="active" href="/classic">שחזור QQQ</a>
+      </nav>
+      <div class="tools">
+        <time id="clock"></time
+        ><span class="paper"
+          ><svg
+            viewBox="0 0 20 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="M10 2L18 5V11Q17 17 10 20Q3 17 2 11V5Z" />
+            <path d="M6 11L9 14L14 8" /></svg
+          >כסף מדומה בלבד</span
+        ><button
+          id="theme"
+          aria-label="החלפה בין תצוגה בהירה וכהה"
+          title="החלפת גוון המסך"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            class="sun"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"
+            /></svg
+          ><svg
+            class="moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
   <main>
@@ -325,7 +388,7 @@
         </div>
         <div class="row muted">
           <span id="ohlc">מחיר ומחזור</span
-          ><span style="color: #976309">━ ממוצע משוקלל במחזור</span>
+          ><span id="key">━ ממוצע משוקלל במחזור</span>
         </div>
         <canvas
           id="chart"
@@ -437,9 +500,13 @@
       c.height = h * ratio;
       ctx.scale(ratio, ratio);
       ctx.direction = "ltr";
-      ctx.font = "12px monospace";
+      ctx.font = "600 12px Manrope, Heebo, sans-serif";
+      const color = (token) =>
+        getComputedStyle(document.body)
+          .getPropertyValue("--" + token)
+          .trim();
       if (!rows.length) {
-        ctx.fillStyle = "#617777";
+        ctx.fillStyle = color("soft");
         ctx.textAlign = "center";
         ctx.fillText("אין רצף נרות תקין להצגה", w / 2, h / 2);
         put("ohlc", "");
@@ -455,13 +522,14 @@
         bw = Math.min(16, dx * 0.66);
       for (let j = 0; j <= 4; j++) {
         let v = low + (span * j) / 4;
-        ctx.fillStyle = "#e5eae8";
+        ctx.fillStyle = color("line");
         ctx.fillRect(0, y(v), w - 58, 1);
-        ctx.fillStyle = "#577070";
-        ctx.fillText(fmt(v), w - 52, y(v) + 4);
+        ctx.fillStyle = color("soft");
+        if (Math.abs(y(v) - y(rows.at(-1)[4])) > 20)
+          ctx.fillText(fmt(v), w - 52, y(v) + 4);
       }
       rows.forEach(([t, o, a, b, v, q], i) => {
-        ctx.fillStyle = v >= o ? "#008573" : "#c3573a";
+        ctx.fillStyle = v >= o ? color("mint") : color("rose");
         ctx.fillRect(x(i), y(a), 1, Math.max(1, y(b) - y(a)));
         ctx.fillRect(
           x(i) - bw / 2,
@@ -473,19 +541,37 @@
         ctx.fillRect(x(i) - bw / 2, h - 24, bw, (-q / vol) * 46);
         ctx.globalAlpha = 1;
         if (i % Math.ceil(55 / dx) == 0) {
-          ctx.fillStyle = "#617777";
+          ctx.fillStyle = color("soft");
           ctx.fillText(t, Math.max(0, x(i) - 14), h - 6);
         }
       });
-      ctx.strokeStyle = "#c8891b";
+      ctx.strokeStyle = color("amber");
       ctx.lineWidth = 2;
       ctx.beginPath();
       rows.forEach((r, i) => ctx.lineTo(x(i), y(r[6])));
       ctx.stroke();
+      const last = rows.at(-1),
+        latestY = y(last[4]);
+      ctx.save();
+      ctx.strokeStyle = color(last[4] >= last[1] ? "mint" : "rose");
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x(rows.length - 1), latestY);
+      ctx.lineTo(w - 54, latestY);
+      ctx.stroke();
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.beginPath();
+      ctx.roundRect(w - 56, latestY - 10, 56, 20, 5);
+      ctx.fill();
+      ctx.fillStyle = color("bg");
+      ctx.textAlign = "center";
+      ctx.fillText(fmt(last[4]), w - 28, latestY + 4);
+      ctx.restore();
       const i = hover >= 0 && hover < rows.length ? hover : rows.length - 1,
         r = rows[i];
       if (hover === i) {
-        ctx.fillStyle = "#648282";
+        ctx.fillStyle = color("soft");
         ctx.fillRect(x(i), 0, 1, h - 21);
       }
       put(
@@ -526,6 +612,7 @@
           String(Math.floor(end / 60)).padStart(2, "0") +
           ":" +
           String(end % 60).padStart(2, "0");
+      $("tag").dataset.mode = replay ? "replay" : ok ? "now" : "wait";
       put("price", q ? fmt(q[4]) : "—");
       put(
         "stamp",
@@ -544,7 +631,7 @@
           ? "שחזור היסטורי"
           : ok
             ? "מעקב דקה · עיכוב אפשרי"
-            : "אין אימות עדכניות",
+            : "הנתונים אינם מסונכרנים",
       );
       put(
         "note",
@@ -590,7 +677,7 @@
       put(
         "reason",
         blocked
-          ? "אין אישור לעשרה ניירות מסונכרנים ועדכניים. לא מופק איתות."
+          ? "הבדיקה דורשת נתונים עדכניים באותה דקה לכל תשע המניות ול־QQQ."
           : !ready
             ? "הבדיקה תתבצע אחרי חצי שעה של מסחר."
             : replay
@@ -737,8 +824,15 @@
         elem(box, "code", i.formula);
         elem(box, "p", i.failure, "muted");
         if (i.positive && i.negative) {
-          elem(box, "p", "ימי עלייה אחרי אות חיובי " + i.positive.join(" / ") +
-            " · אחרי אות שלילי " + i.negative.join(" / "), "muted");
+          elem(
+            box,
+            "p",
+            "ימי עלייה אחרי אות חיובי " +
+              i.positive.join(" / ") +
+              " · אחרי אות שלילי " +
+              i.negative.join(" / "),
+            "muted",
+          );
         }
       }
       for (let [name, value, ts, src, question] of desk.sources) {
@@ -766,6 +860,12 @@
         render();
       }
     }, 1000);
+    document.getElementById("theme").onclick = () => {
+      root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
+      localStorage.setItem("pulse-appearance", root.dataset.theme);
+      if (typeof draw === "function") draw();
+    };
+    document.fonts.ready.then(draw);
     init().catch(() => put("stamp", "הטעינה נכשלה. יש לבדוק את השרת המקומי."));
   </script>
 </html>
