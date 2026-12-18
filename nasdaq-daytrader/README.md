@@ -6,6 +6,10 @@
 
 ## המכונה היומית (העיקר)
 
+**שמונה מרכזי ידע** · [הדוח היומי](https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/paper/desk.md) · [היסטוריית הרצות](https://github.com/Simple2030/tenderiq/actions/workflows/daytrader-daily.yml)
+
+בימים שני עד שישי בשעה 21:30 UTC, תהליך GitHub Actions המקורי מריץ את הקוד ושומר את קובצי התוצאות בתיקיית paper בענף הראשי. חישוב מסחר מתבצע רק ליום חדש שהסתיים. אין צורך במפתחות ברוקר.
+
 **לוח הבקרה:** `paper/index.html` מתעדכן אוטומטית אחרי כל יום מסחר.
 
 מדי יום, אחרי סגירת השוק בארה"ב, GitHub Actions מריץ את `python -m daytrader daily`:

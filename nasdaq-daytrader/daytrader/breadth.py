@@ -120,7 +120,8 @@ def update(book, day, batches, close):
         book["trades"] += int(row["interpretation"] == "long")
     valid = [r["returns"] for r in rows if r["returns"] is not None]
     book["missing_fills"] = sum(
-        r["interpretation"] == "long" and r["returns"] is None for r in rows
+        not r.get("warmup") and r["interpretation"] == "long" and r["returns"] is None
+        for r in rows
     )
     metrics = [stats([r[k] for r in valid], book["trades"]) for k in range(3)]
     book["metrics"] = dict(zip(("gross", "net", "double"), metrics))

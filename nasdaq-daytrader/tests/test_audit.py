@@ -133,10 +133,10 @@ def test_daily_uses_old_registry_and_isolates_shadow(monkeypatch, tmp_path):
         monkeypatch.setattr(forward, k, v)
     monkeypatch.setattr("daytrader.lab_intraday.load_hourly", lambda *args, **kw: {})
     forward.REG.write_text(json.dumps(old))
-    result = forward.run_daily()
+    result = forward.run_daily(collect=lambda *a,**kw:None)
     assert result["portfolio"]["history"][0]["weights"] == {"DRIFT": 1.0}
     assert result["shadow"]["VOLUME9"]["history"] == [[str(day), 0.0]]
-    assert forward.run_daily() == result
+    assert forward.run_daily(collect=lambda *a,**kw:None) == result
     assert "נפח פתיחה" in (tmp_path / "index.html").read_text()
 
 

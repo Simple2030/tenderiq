@@ -18,7 +18,7 @@ from collections import defaultdict
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
-from . import breadth, noise
+from . import breadth, noise, centres, desk
 from .config import UNIVERSE, Config, CostConfig
 from .data import fetch_yahoo
 from .engine import Engine
@@ -112,10 +112,16 @@ def _run_intraday(name: str, equity: float, day_batches, warm_days) -> tuple[flo
     return eng.broker.equity() / equity - 1, eng.broker.trades
 
 
-def run_daily(force_lab: bool = False, log=print) -> dict:
+def run_daily(force_lab: bool = False, log=print, *, collect=centres.collect) -> dict:
     # Never apply a registry trained through D to D itself, including catch-up runs.
     reg = json.loads(REG.read_text()) if REG.exists() else {"families": {}, "updated": str(date.today())}
     ledger = _load_ledger()
+    collect(ledger,log=log)
+    for key in ledger.get("centres", {}):
+        book = _book(ledger,key)
+        book.update(trials=1,version=1,verdict="SHADOW")
+        book.setdefault("scenarios",[])
+        book.setdefault("fills",[])
     fams = reg["families"]
     trend, vix = regime_maps()
     daily = {s: load_daily(s, refresh=True) for s in UNIVERSE}
@@ -158,16 +164,18 @@ def run_daily(force_lab: bool = False, log=print) -> dict:
         new_days = [d for d in all_days if d > date.fromisoformat(ledger["last_date"])]
     log(f"processing {len(new_days)} new session(s): {[d.isoformat() for d in new_days]}")
 
+    volume = _book(ledger, breadth.NAME)
+    volume.update(trials=1, verdict="SHADOW", version=1)
+    volume.setdefault("missing_fills",0)
+    if not volume.get("observations"):
+        # Opening observations for warm-up never affect forward performance.
+        rows=volume["observations"]=[]
+        for d in sorted(minute):
+            if d in closes and (d < new_days[0] if new_days else d <= all_days[-1]):
+                row=breadth.decide(d,minute[d],rows)
+                row.update(returns=None,warmup=True)
+                rows.append(row)
     if new_days:
-        volume = _book(ledger, breadth.NAME)
-        if not volume.get("observations"):
-            # Seed observations only. Never book historical trades as forward evidence.
-            volume["observations"] = []
-            for d in sorted(minute):
-                if d < new_days[0] and d in closes:
-                    row = breadth.decide(d,minute[d],[])
-                    row.update(returns=None, warmup=True)
-                    volume["observations"].append(row)
         for fam in HOLD:
             info = fams.get(fam,{})
             if info.get("current_params"):
@@ -178,7 +186,11 @@ def run_daily(force_lab: bool = False, log=print) -> dict:
         if hourly is None:
             hourly = {"QQQ":hours("QQQ")}
     prior_dates = dict(zip(all_days[1:],all_days))
+    qqq = {b.d:b for b in daily["QQQ"]}
     for D in new_days:
+        for key,agent in ledger.get("centres",{}).items():
+            if D in prior_dates:
+                desk.settle(ledger["shadow"][key],key,agent,prior_dates[D],qqq[D])
         noise.update(_book(ledger,noise.NAME),D,hourly["QQQ"],closes)
         breadth.update(volume,D,minute.get(D,[]),closes[D])
         sleeves, weights, todays = {}, {}, []
@@ -224,7 +236,10 @@ def run_daily(force_lab: bool = False, log=print) -> dict:
         log(f"  {D}: portfolio {port_r:+.3%} -> ${pf['equity']:,.0f}")
 
     PAPER.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(json.dumps(ledger, indent=1, ensure_ascii=False))
+    temporary=LEDGER.with_suffix(".tmp")
+    temporary.write_text(json.dumps(ledger,indent=1,ensure_ascii=False,allow_nan=False))
+    temporary.replace(LEDGER)
+    (PAPER / "desk.md").write_text(desk.report(ledger))
     reg = refresh_registry(force_lab, log)
     from .dashboard import write_dashboard
     write_dashboard(reg, ledger, daily["QQQ"], PAPER / "index.html")

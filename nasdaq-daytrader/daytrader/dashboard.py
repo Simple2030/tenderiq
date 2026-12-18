@@ -1,12 +1,15 @@
 """Hebrew (RTL) dashboard for the daily machine: paper/index.html (self-contained)."""
 from __future__ import annotations
 
+from . import desk
+from .centres import AGENTS
 import html
 import math
 from datetime import date
 from pathlib import Path
 
 NAMES = {
+    **{key:(v[0],v[1],v[3]==1) for key,v in AGENTS.items()},
     "NOISE_QQQ": ("פריצת טווח תנודה ב־QQQ", "ניסוי שעתי בחשבון צל בלבד", True),
     "VOLUME9": ("נפח פתיחה בתשע מניות", "ניסוי QQQ בחשבון צל בלבד", True),
     "TRENDHOLD": ("החזקת QQQ במגמת עלייה", "מחזיקים את מדד NASDAQ-100 רק כשהוא מעל הממוצע הנע שלו, ויוצאים למזומן כשהוא יורד מתחתיו. המטרה: להשתתף בעליות ולחסוך את רוב המפולות.", False),
@@ -168,6 +171,8 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
             row = book["observations"][-1]
             fact = row["fact"]
             action = {"long":"אות קנייה מדומה","cash":"מזומן","insufficient_data":"אין מספיק נתונים"}[row["interpretation"]]
+            if row.get("warmup"):
+                continue
             notes.append(f'<p>נתוני Yahoo ליום {fact["date"]} בשעה 10:00 בניו יורק · {fact.get("count","—")} מתוך 9 מעל חציון נפח הפתיחה. פירוש הניסוי — {action}. ביצועים חסרים במצטבר — {book["missing_fills"]}.</p>')
     page = f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>מכונת המסחר: לוח בקרה</title>
@@ -206,6 +211,7 @@ ol,ul{{line-height:1.7;font-size:14px}}
 
 <h2>תוצאות לפי תקופות הבדיקה (סולם לוגריתמי)</h2><div class="card">{_svg_lines(series)}</div>
 
+{desk.panel(ledger)}
 <h2>ספרי צל: כל המועמדות, כולל המסחר התוך-יומי</h2>
 <div class="card"><p class="muted" style="margin-top:0">כל אסטרטגיה סוחרת כאן בספר נפרד עם $100,000 מדומים, גם אם היא לא בתיק. ככה מצטברות ראיות כל יום. אסטרטגיה תוך-יומית תוכל להיכנס לתיק רק אחרי שתצבור מספיק ימים ותעבור את אותו מבחן.</p>
 <table><tr><th>אסטרטגיה</th><th>סטטוס</th><th>ימים</th><th>עסקאות</th><th>תשואה</th><th>שווי</th></tr>{"".join(srows) or '<tr><td colspan="6" class="muted">יתמלא מיום המסחר הראשון.</td></tr>'}</table>{"".join(notes)}</div>
