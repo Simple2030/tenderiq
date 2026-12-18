@@ -176,6 +176,30 @@ LABELS = {
     "finance_rate_annual": "ריבית שנתית",
     "months_to_permit": "חודשים עד היתר",
     "construction_index_annual": "מדד תשומות שנתי",
+    "units": "יחידות דיור",
+    "avg_unit_sqm": "שטח דירה ממוצע, מ״ר",
+    "build_main_sqm": "שטח עיקרי לבנייה, מ״ר",
+    "build_service_sqm": "שטחי שירות וחניון, מ״ר",
+    "cost_service_per_sqm": "עלות בנייה, שירות למ״ר",
+    "dev_costs_rmi": "הוצאות פיתוח לרמ״י, ₪",
+    "levies": "היטלים ואגרות, ₪",
+    "consultants_per_unit": "יועצים ליחידה, ₪",
+    "soft_cost_rate": "ניהול, שיווק ומשפטי, מהבנייה",
+    "contingency_rate": "בלת״מ, מהבנייה",
+    "purchase_tax": "מס רכישה",
+    "project_years": "משך הפרויקט, שנים",
+    "credit_utilisation": "ניצול ממוצע של מסגרת האשראי",
+    "target_profit_on_cost": "רווח יעד על העלות",
+    "construction_months": "חודשי בנייה",
+    "presale_start_month": "חודש תחילת המכירות",
+    "buyer_down_payment": "תשלום רוכש בחתימה",
+    "buyer_delivery_payment": "תשלום רוכש במסירה",
+    "equity_share": "דרישת הון עצמי מהעלות",
+    "guarantee_fee_annual": "עמלת ערבויות חוק מכר, שנתית",
+    "price_growth_annual": "עליית מחירים שנתית",
+    "discount_rate_annual": "שיעור היוון שנתי",
+    "target_equity_irr": "תשואה נדרשת על ההון",
+    "expected_bidders": "מספר מציעים צפוי",
 }
 DIST = {"triangular": "משולשת", "normal": "נורמלית", "lognormal": "לוג־נורמלית", "uniform": "אחידה"}
 
@@ -248,6 +272,159 @@ def _cashflow_page(r) -> str:
     )
 
 
+def _cfo_page(r) -> str:
+    """The page a CFO and an analyst read first: where the profit comes from, who funds the project,
+    what each bid buys in return, risk and chance of winning, and which assumption to check first."""
+    n, d = r["numbers"], r["decision"]
+    c, mt = n["cfo"], n["cashflow"]["metrics"]
+    bid, hurdle = d["recommended_bid"], c["hurdle"]
+    su, ue = c["sources_uses"], c["unit_economics"]
+    kp = stats([
+        ("תשואה על ההון", pct(mt["equity_irr"], 1), f"רף {pct(hurdle)} · פער {(mt['equity_irr'] - hurdle) * 100:+.1f} נק׳"),
+        ("ערך מעבר לרף (NPV להון)", m(c["equity_npv_at_bid"]), f"היוון ב־{pct(hurdle)}"),
+        ("רווח מההכנסות", pct(mt["profit_on_revenue"], 1), f"על העלות {pct(mt['profit_on_cost'], 1)}"),
+        ("קרקע מההכנסות", pct(ue["land_share_of_revenue"], 1), f"{ue['land_all_in_per_unit'] / 1e3:,.0f} אלף ליחידה, כולל פיתוח ומס"),
+        ("חשיפת הון מרבית", m(su["peak_equity"]), f"מכפיל {mt['equity_multiple']:.2f} · חוזר בחודש {mt['equity_payback_month']}"),
+        ("אשראי שיא ÷ עלות", pct(su["loan_to_cost"], 1), f"רווח ÷ ריבית {su['interest_cover']:.0f}×" if su["interest_cover"] else ""),
+    ])
+
+    br = c["bridge"]
+    wf = charts.waterfall([(x["name"], x["value"]) for x in br], "גשר רווח", lambda v: f"{v / 1e6:,.1f}")
+    br_rows = [[x["name"], num(f"{x['value'] / 1e6:,.2f}"), num(f"{x['per_unit'] / 1e3:,.0f}"), num(pct(x["share_of_revenue"], 1))] for x in br]
+    biggest = sorted(br[1:-1], key=lambda x: x["value"])[:2]
+
+    src = su["sources"]
+    sh = su["shares"]
+    parts = (("equity", "הון עצמי", charts.AMBER), ("bank", "אשראי בנקאי", charts.NAVY), ("buyers", "כספי רוכשים", charts.BLUE))
+    bar = ('<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin:10px 0 6px;direction:rtl">'
+           + "".join(f'<div title="{e(nm)} {pct(sh[k], 1)}" style="width:{sh[k] * 100:.2f}%;background:{col};border-left:2px solid #fff"></div>'
+                     for k, nm, col in parts) + "</div>"
+           + '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:8px">'
+           + "".join(f'<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};margin-left:5px"></span>'
+                     f'{e(nm)} {pct(sh[k])}</span>' for k, nm, col in parts) + "</div>")
+    su_tab = table(["מקור", "מיליוני ₪", "חלק"], [
+        ["הון עצמי", num(f"{src['equity'] / 1e6:,.1f}"), num(pct(sh["equity"], 1))],
+        ["משיכות אשראי (כולל ריבית מהוונת)", num(f"{src['bank'] / 1e6:,.1f}"), num(pct(sh["bank"], 1))],
+        ["כספי רוכשים שמימנו בנייה", num(f"{src['buyers'] / 1e6:,.1f}"), num(pct(sh["buyers"], 1))],
+        ["סך השימושים", num(f"{su['uses'] / 1e6:,.1f}"), num("100%")],
+    ])
+
+    mo = n["cashflow"]["monthly"]["equity"]
+    cum, s_ = [], 0.0
+    for x in mo:
+        s_ += x
+        cum.append(s_)
+    peak_m = min(range(len(cum)), key=lambda i: cum[i])
+    path = charts.equity_path(cum, "מסלול ההון", peak_m, mt["equity_payback_month"])
+
+    out = (
+        '<h2>מה ההצעה <span class="blue">קונה לבעלים?</span></h2>'
+        '<p class="lead">המבט של סמנכ״ל הכספים: מאיפה בא הרווח, מי מממן את הפרויקט, כמה זמן ההון חשוף, ומה כל גובה הצעה קונה בתשואה, בסיכון ובסיכוי לזכות. '
+        'כל המספרים נגזרים מהתזרים החודשי, ומתיישבים איתו עד לשקל.</p>'
+        f'{kp}'
+        f'<div class="card"><div class="label">גשר רווח: מההכנסות לרווח, במיליוני ₪</div>{wf}'
+        f'<div class="note">שתי השורות הכבדות אחרי ההכנסות: {e(biggest[0]["name"])} ({pct(-biggest[0]["share_of_revenue"])} מההכנסות) ו{e(biggest[1]["name"])} '
+        f'({pct(-biggest[1]["share_of_revenue"])}). הקרקע עצמה, עם מס ופיתוח, היא {pct(ue["land_share_of_revenue"])} בלבד: '
+        'הרווח רגיש הרבה יותר למחיר המכירה ולעלות הבנייה מאשר לגובה ההצעה.</div>'
+        f'<details><summary>הגשר בטבלה, כולל ליחידה</summary>{table(["שורה", "מיליוני ₪", "אלפי ₪ ליחידה", "מההכנסות"], br_rows)}</details></div>'
+        f'<div class="grid2"><div class="card"><div class="label">מקורות ושימושים</div>{bar}{su_tab}'
+        f'<div class="note">שני שלישים מהבנייה ממומנים בכספי רוכשים. המשמעות: קצב המכירות המוקדם הוא תנאי מימון, לא רק הנחת הכנסות. '
+        f'אשראי שיא {m(su["peak_debt"])}.</div></div>'
+        f'<div class="card"><div class="label">יחידה אחת, במספרים</div>'
+        + table(["", "אלפי ₪"], [
+            ["מחיר ליחידה, נטו", num(f"{ue['price_per_unit'] / 1e3:,.0f}")],
+            ["קרקע, מס ופיתוח ליחידה", num(f"{ue['land_all_in_per_unit'] / 1e3:,.0f}")],
+            ["עלות כוללת ליחידה", num(f"{ue['cost_per_unit'] / 1e3:,.0f}")],
+            ["רווח ליחידה", num(f"{ue['profit_per_unit'] / 1e3:,.0f}")],
+            ["הכנסה למ״ר סחיר, ₪", num(f"{ue['revenue_per_sellable_sqm']:,.0f}")],
+            ["עלות למ״ר סחיר, ₪", num(f"{ue['cost_per_sellable_sqm']:,.0f}")],
+        ]) + '</div></div>'
+        f'<div class="card"><div class="label">כמה זמן ההון בחוץ?</div>{path}'
+        f'<div class="note">ההון המצטבר של הבעלים: יורד כשההון נכנס, עולה כשהפרויקט מחזיר. החשיפה המרבית {m(-cum[peak_m])} בחודש {peak_m}; '
+        f'ההון חוזר בחודש {mt["equity_payback_month"]} מתוך {mt["months"]}.'
+        + (' ההון כלוא עד סוף הפרויקט, כי העודפים משתחררים רק בסיום. הסכם ליווי שמתיר שחרור עודפים עם המסירה יקצר את החשיפה וירים את התשואה; '
+           'זו שאלה לבנק, לא הנחה.' if mt["equity_payback_month"] and mt["equity_payback_month"] >= mt["months"] - 2 else "")
+        + '</div></div>'
+    )
+
+    if c.get("ladder"):
+        marks = c["marks"]
+        tag = {marks["recommended"]: "מומלצת", marks.get("risk_adjusted_max"): "מותאם סיכון", marks.get("max"): "מרבי בבסיס"}
+        rows = []
+        for x in c["ladder"]:
+            t = tag.get(x["bid"], "")
+            style = ' style="background:#eef1fe;font-weight:700"' if t else ""
+            cells = [f"{x['bid'] / 1e6:,.1f}" + (f" · {t}" if t else ""), f"{x['ratio']:.2f}×", f"{x['land_per_unit'] / 1e3:,.0f}",
+                     pct(x["equity_irr"], 1), f"{x['equity_npv'] / 1e6:+,.1f}", pct(x["p_win"]),
+                     pct(x["p_miss_hurdle"]) if x["p_miss_hurdle"] is not None else "—", f"{x['expected_value'] / 1e6:+,.2f}"]
+            rows.append(f"<tr{style}>" + "".join(f'<td class="num">{e(v)}</td>' if i else f"<td>{e(v)}</td>" for i, v in enumerate(cells)) + "</tr>")
+        head = "".join(f"<th>{h}</th>" for h in ["הצעה (מ׳ ₪)", "÷ שומה", "קרקע ליחידה (אלפי ₪)", "IRR להון", "NPV ברף (מ׳)",
+                                                  "סיכוי זכייה", "סיכוי להחטיא את הרף", "ערך צפוי (מ׳)"])
+        lad = c["ladder"]
+        tl = charts.two_lines([x["bid"] for x in lad], [x["p_win"] for x in lad], [x["p_miss_hurdle"] or 0 for x in lad],
+                              "סיכוי זכייה מול סיכון", lambda v: f"{v / 1e6:,.0f}", lambda v: f"{v:.0%}",
+                              "סיכוי לזכות", "סיכוי להחטיא את הרף", [(bid, "ההצעה", charts.NAVY)], y0=0)
+        bv = c["best_value"]["best"]
+        rec = min(lad, key=lambda x: abs(x["bid"] - bid))
+        gap = bv["ev"] - rec["expected_value"]
+        p_miss_best = None
+        if n.get("risk_adjusted_max"):
+            from .finance import share_below
+            p_miss_best = share_below(n["risk_adjusted_max"]["worth_q"], bv["bid"])
+        verdict = (
+            f'ההצעה שממקסמת את הערך הצפוי היא {m(bv["bid"])} (פי {bv["bid"] / n["bidding"]["appraisal"]:.2f} מהשומה): סיכוי זכייה {pct(bv["p_win"])}, '
+            f'ערך צפוי {m(bv["ev"], 2)}. ההצעה המומלצת, {m(bid)}, מוותרת על {m(gap, 2)} מהערך הצפוי'
+            + (f', ובתמורה מורידה את הסיכוי להחטיא את רף התשואה מ־{pct(p_miss_best)} ל־{pct(rec["p_miss_hurdle"])}.' if p_miss_best is not None else ".")
+            if gap > 1e4 else f'ההצעה המומלצת קרובה להצעה שממקסמת את הערך הצפוי ({m(bv["bid"])}).')
+        out += (
+            f'<div class="card"><div class="label">סולם הצעות: מה כל גובה הצעה קונה</div>'
+            f'<table class="t"><tr>{head}</tr>{"".join(rows)}</table>'
+            f'<div class="note">NPV ברף: ערך הנוכחי של תזרימי ההון, מהוון בתשואה הנדרשת ({pct(hurdle)}). שלילי פירושו שההצעה משמידה ערך גם אם היא רווחית. '
+            f'ערך צפוי = סיכוי זכייה × NPV ברף. סיכוי זכייה: מודל התחרות. סיכוי להחטיא: חלק התרחישים בסימולציה שבהם ההצעה גבוהה מהמחיר שעומד ברף.</div>'
+            f'{tl}<div class="navy" style="margin-top:12px">{e(verdict)}</div></div>'
+        )
+
+    mx = c["irr_matrix"]
+    cells = []
+    for s_step, row in zip(mx["price_steps"], mx["equity_irr"]):
+        tds = []
+        for b_, v in zip(mx["bids"], row):
+            ok = v is not None and v >= hurdle
+            base = ' class="base"' if s_step == 0 and abs(b_ - bid) < 1 else ""
+            tds.append(f'<td{base} style="background:{"#dfe6fe" if ok else "#fde4e4"};color:{NAVY if ok else "#a12828"}">{pct(v, 1) if v is not None else "—"}</td>')
+        cells.append(f"<tr><th>{s_step:+.0%}</th>{''.join(tds)}</tr>")
+    head = "".join(f"<th style='text-align:center'>{b_ / 1e6:,.1f}</th>" for b_ in mx["bids"])
+    out += (f'<div class="card"><div class="label">תשואה על ההון: הצעה מול מחיר מכירה</div>'
+            f'<table class="heat"><tr><th class="corner">מחיר מכירה ↓ · הצעה (מ׳ ₪) ←</th>{head}</tr>{"".join(cells)}</table>'
+            f'<div class="note">אדום: מתחת לרף {pct(hurdle)}. ירידה של 5% במחיר מוחקת כ־{(mx["equity_irr"][2][3] - mx["equity_irr"][1][3]) * 100:.1f} נקודות תשואה; '
+            f'תוספת של 2 מיליון להצעה מוחקת כ־{(mx["equity_irr"][2][3] - mx["equity_irr"][2][4]) * 100:.1f}. זה סדר העדיפויות לבדיקת נאותות.</div></div>')
+
+    vs = n.get("montecarlo", {}).get("variance_share_irr")
+    if vs:
+        r2 = vs.get("_r2", 0)
+        items = sorted(((lab(k), v) for k, v in vs.items() if k != "_r2"), key=lambda kv: -kv[1])
+        rb = charts.ranked_bars([(k, v, i < 2) for i, (k, v) in enumerate(items)], "תרומה לשונות התשואה", lambda v: f"{v:.0%}")
+        top2 = items[0][1] + items[1][1] if len(items) > 1 else items[0][1]
+        out += (f'<div class="card"><div class="label">איזו הנחה כדאי לבדוק קודם?</div>{rb}'
+                f'<div class="note">חלק השונות של התשואה על ההון שכל הנחה מסבירה בסימולציה (מקדמי רגרסיה מתוקננים בריבוע, R² = {r2:.2f}). '
+                f'שתי ההנחות הראשונות, {e(items[0][0])} ו{e(items[1][0])}, מסבירות {pct(top2)}: לשם הולך תקציב הבדיקה. '
+                'בניגוד למתאם פשוט, החישוב מפריד בין הנחות שזזות יחד.</div></div>')
+    return out
+
+
+def _misleading(mc) -> str:
+    """Name the input whose simple correlation overstates it most, when one does."""
+    vs, dr = mc.get("variance_share") or {}, mc.get("drivers") or {}
+    gaps = [(dr[k] ** 2 - v, k) for k, v in vs.items() if k in dr]
+    if not gaps:
+        return ""
+    g, k = max(gaps)
+    if g < 0.05:
+        return "המתאמים הפשוטים מספרים כאן אותו סיפור."
+    return (f"מתאם פשוט היה מטעה: {lab(k)} מתואם {dr[k]:+.2f} עם הרווח, אבל מסביר בעצמו רק {vs[k]:.0%} מהשונות; "
+            "רוב המתאם שלו מגיע מהנחות שנדגמות יחד איתו.")
+
+
 def _uncertainty_page(r) -> str:
     n = r["numbers"]
     mc, unc = n["montecarlo"], r["uncertainty"]
@@ -271,8 +448,13 @@ def _uncertainty_page(r) -> str:
         ["רווח (מיליון ₪)"] + [num(f"{pr[k] / 1e6:,.1f}") for k in ("p5", "p10", "p25", "p50", "p75", "p90", "p95")],
         ["תשואה על ההון", num("—"), num(pct(irr["p10"], 1)), num("—"), num(pct(irr["p50"], 1)), num("—"), num(pct(irr["p90"], 1)), num("—")],
     ])
-    drows = sorted(mc["drivers"].items(), key=lambda kv: -abs(kv[1]))
-    drivers = charts.hbars([(lab(k), v) for k, v in drows], "מתאם בין כל הנחה לרווח", lambda v: f"{v:+.2f}")
+    vsh = {k: v for k, v in (mc.get("variance_share") or {}).items() if k != "_r2"}
+    if vsh:
+        items = sorted(vsh.items(), key=lambda kv: -kv[1])
+        drivers = charts.ranked_bars([(lab(k), v, i < 2) for i, (k, v) in enumerate(items)], "תרומה לשונות הרווח", lambda v: f"{v:.0%}")
+    else:
+        drows = sorted(mc["drivers"].items(), key=lambda kv: -abs(kv[1]))
+        drivers = charts.hbars([(lab(k), v) for k, v in drows], "מתאם בין כל הנחה לרווח", lambda v: f"{v:+.2f}")
     spec = []
     for k, s in unc["distributions"].items():
         params = " / ".join(val(k, s[p]) for p in ("low", "mode", "high", "mean", "sd") if p in s)
@@ -301,8 +483,9 @@ def _uncertainty_page(r) -> str:
         '<div class="note">כתום: 5% התרחישים הגרועים. VaR 5% הוא הרווח בגבול שלהם; ES 5% הוא הממוצע שלהם.</div>'
         f'{ptab}</div>'
         f'<div class="card"><div class="label">איזו הנחה מזיזה את התוצאה?</div>{drivers}'
-        '<div class="note">מתאם בין ערך ההנחה בתרחיש לבין הרווח. סימן שלילי: ככל שההנחה עולה, הרווח יורד.</div></div>'
-        f'<details><summary>ההתפלגויות והמתאמים שהוזנו</summary>{table(["הנחה", "התפלגות", "פרמטרים", "נימוק"], spec)}'
+        + (f'<div class="note">חלק שונות הרווח שכל הנחה מסבירה (R² = {mc["variance_share"]["_r2"]:.2f}). {e(_misleading(mc))}</div></div>'
+           if vsh else '<div class="note">מתאם בין ערך ההנחה בתרחיש לבין הרווח.</div></div>')
+        + f'<details><summary>ההתפלגויות והמתאמים שהוזנו</summary>{table(["הנחה", "התפלגות", "פרמטרים", "נימוק"], spec)}'
         f'{table(["זוג", "מתאם שהוזן", "מתאם שהתקבל"], corr) if corr else ""}</details>'
         f'{ra_html}'
     )
@@ -352,6 +535,17 @@ def _sensitivity_page(r) -> str:
     )
 
 
+def _comps_chart(comps, mine, t) -> str:
+    rows = [(f"{c['tender']} · {c.get('neighbourhood') or ''}"[:34], c["all_in_per_unit"], False) for c in comps]
+    rows.append((f"{t['name']} · ההצעה שלנו", mine, True))
+    rows.sort(key=lambda x: -x[1])
+    med = sorted(c["all_in_per_unit"] for c in comps)[len(comps) // 2]
+    chart = charts.ranked_bars(rows, "קרקע ופיתוח ליחידה", lambda v: f"{v / 1e3:,.0f}", med, f"חציון הדומים {med / 1e3:,.0f}")
+    return (f'<div class="card"><div class="label">כמה שילמו ליחידת דיור במכרזים הדומים? (אלפי ₪)</div>{chart}'
+            f'<div class="note">הצעה זוכה ועלויות פיתוח, חלקי יחידות. ההצעה שלנו היא {mine / med:.0%} מחציון הדומים. '
+            'הדומים נבחרו לפי יישוב וגודל; כשאין מספיק באותו יישוב הם מערים אחרות, ושם מחירי הדירות שונים, ולכן ההשוואה היא לסדר גודל.</div></div>')
+
+
 def _market_page(r) -> str:
     n = r["numbers"]
     mk, cp = n["market"], n.get("competition")
@@ -381,19 +575,23 @@ def _market_page(r) -> str:
         comp_html = (f'<div class="card"><div class="label">כמה מציעים, ומה הסיכוי שלנו?</div>{sc}'
                      f'<div class="note">ההנחה: {cp["expected_bidders"]} מציעים. ההצעה שלנו היא פי {r["numbers"]["bidding"]["bid_ratio"]:.2f} מהשומה.{cmp}</div></div>')
     ev_html = ""
-    if n.get("bid_ev"):
-        ev = n["bid_ev"]
-        pts = [(g["bid"], g["ev"]) for g in ev["grid"]]
+    cfo = n.get("cfo") or {}
+    if cfo.get("best_value"):
+        bv = cfo["best_value"]
         d = r["decision"]
-        chart = charts.curve(pts, "רווח צפוי לפי גובה ההצעה", lambda v: f"{v / 1e6:,.0f}", lambda v: f"{v / 1e6:,.0f}",
-                             [(d["recommended_bid"], "ההצעה", charts.NAVY), (ev["best"]["bid"], f"מקסימום {ev['best']['bid'] / 1e6:,.1f}", charts.AMBER)], y0=0)
-        rec = min(ev["grid"], key=lambda g: abs(g["bid"] - d["recommended_bid"]))
+        pts = [(g["bid"], g["ev"]) for g in bv["grid"]]
+        chart = charts.curve(pts, "ערך צפוי לפי גובה ההצעה", lambda v: f"{v / 1e6:,.0f}", lambda v: f"{v / 1e6:,.1f}",
+                             [(d["recommended_bid"], "ההצעה", charts.NAVY),
+                              (bv["best"]["bid"], f"מקסימום {bv['best']['bid'] / 1e6:,.1f}", charts.AMBER),
+                              (n["max_bid_by"]["binding"], "NPV = 0", charts.MUTED)])
+        old = n.get("bid_ev", {}).get("best")
         ev_html = (
-            '<div class="card"><div class="label">איזו הצעה ממקסמת את הרווח הצפוי?</div>'
-            f'{chart}<div class="note">רווח צפוי = סיכוי זכייה × רווח בזכייה, במיליוני ₪, לפי ההצעה (ציר אופקי, מיליוני ₪). '
-            f'השיא: הצעה של {m(ev["best"]["bid"])}, סיכוי {pct(ev["best"]["p_win"])}, רווח בזכייה {m(ev["best"]["profit"])}. '
-            f'ליד ההצעה שלנו: סיכוי {pct(rec["p_win"])}, רווח {m(rec["profit"])}. '
-            'המקסימום מתעלם מסיכון: הוא מניח שההנחות של תרחיש הבסיס נכונות, ולכן הוא תקרה לדיון, לא המלצה.</div></div>')
+            '<div class="card"><div class="label">איזו הצעה ממקסמת את הערך הצפוי?</div>'
+            f'{chart}<div class="note">ערך צפוי = סיכוי זכייה × NPV של ההון ברף התשואה, במיליוני ₪. השיא: {m(bv["best"]["bid"])}. '
+            'מעל המחיר המרבי בבסיס ה־NPV שלילי, ולכן הערך הצפוי יורד מתחת לאפס: זכייה שם היא הפסד כלכלי.'
+            + (f' לשם השוואה, מיקסום רווח צפוי (בלי עלות הון) היה מוביל להצעה של {m(old["bid"])}, שבה התשואה מתחת לרף: '
+               'זו הסיבה שאנחנו ממקסמים ערך ולא רווח.' if old else "")
+            + '</div></div>')
     comps = mk.get("comparables") or []
     comp_rows = [[c["tender"], c.get("neighbourhood") or "", num(c["decided"]), num(c["units"]), num(c["bidders"] if c.get("bidders") else "—"),
                   num(f"{c['ratio']:.2f}×"), num(f"{c['all_in_per_unit'] / 1e3:,.0f}")] for c in comps]
@@ -406,8 +604,9 @@ def _market_page(r) -> str:
     ] + ([("שלנו, ליחידה", f"{mine / 1e3:,.0f} אלף", "הצעה ופיתוח ÷ יחידות")] if mine else []))
     return (
         '<h2>מה השוק <span class="blue">משלם?</span></h2>'
-        f'<p class="lead">מכרזי רמ״י באותה קטגוריה שהוכרעו לפני {e(r["meta"]["date"])}. רווחי סמך בשיטת bootstrap ברמת המכרז, כדי שמכרז עם הרבה מגרשים לא ישקול יותר.</p>'
+        f'<p class="lead">מכרזי רמ״י באותה קטגוריה שהוכרעו לפני {e(r["meta"]["date"])}. רווחי סמך בדגימה חוזרת ברמת המכרז, כדי שמכרז עם הרבה מגרשים לא ישקול יותר.</p>'
         f'{kp}{reg_html}{comp_html}{ev_html}'
+        + (_comps_chart(comps, mine, t) if comps and mine else "")
         + (f'<div class="card"><div class="label">מכרזים דומים</div>{table(["מכרז", "שכונה", "הוכרע", "יח״ד", "מציעים", "יחס לשומה", "קרקע ופיתוח ליחידה (אלפי ₪)"], comp_rows)}</div>' if comp_rows else "")
     )
 
@@ -527,6 +726,9 @@ def render(r: dict) -> str:
         f'<div class="kpis">{kpi_html}</div></div>'
         f'<p class="muted">{e(meta["data_note"])}</p>'))
 
+    if n.get("cfo"):
+        sections.append(("מבט כספי", _cfo_page(r)))
+
     # The seven angles
     order = ["itay", "noa", "adam", "maya", "yael", "erez"]
     sections.append(("שבע זוויות", '<h2>מה כל אחד <span class="blue">רואה?</span></h2>' + "".join(_agent(k, r["agents"][k]) for k in order)))
@@ -582,10 +784,10 @@ def render(r: dict) -> str:
         x = v["value"]
         shown = pct(x, 1) if isinstance(x, float) and x < 1 else f"{x:,.0f}"
         arow.append(
-            f"<tr><td>{e(k)}</td><td class='num'>{shown}</td><td>{e(v['source'])}</td><td style='white-space:nowrap'>{e(v['as_of'])}</td>"
+            f"<tr><td>{e(lab(k))}</td><td class='num'>{shown}</td><td>{e(v['source'])}</td><td style='white-space:nowrap'>{e(v['as_of'])}</td>"
             f"<td><span class='chip c-{e(v.get('confidence', 'medium'))}'>{conf.get(v.get('confidence', 'medium'), '')}</span></td><td>{e(who)}</td></tr>"
         )
-    stale = "".join(f"<li>{e(s)}</li>" for s in n["stale_inputs"])
+    stale = "".join(f"<li>{e(lab(s.split(':')[0]) + ':' + s.split(':', 1)[1])}</li>" for s in n["stale_inputs"])
     missing = "".join(f"<li>{e(s)}</li>" for s in r["missing"])
     limits = "".join(f"<li>{e(s)}</li>" for s in n["limits"])
     sections.append(("ההנחות",

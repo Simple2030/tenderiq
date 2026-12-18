@@ -11,6 +11,21 @@
         "first_error": "residual_land_value does not match the model: numbers were edited by hand"
       },
       {
+        "case": "CFO bid ladder polished by hand",
+        "caught": true,
+        "first_error": "CFO page: bid ladder row 15.1M does not match the cash flow"
+      },
+      {
+        "case": "profit bridge that does not add up",
+        "caught": true,
+        "first_error": "CFO page: the profit bridge does not add up to the cash-flow profit"
+      },
+      {
+        "case": "equity hidden from sources and uses",
+        "caught": true,
+        "first_error": "CFO page: sources do not equal uses"
+      },
+      {
         "case": "price per sqm with no source",
         "caught": true,
         "first_error": "assumption price_per_sqm: no source"
@@ -171,8 +186,8 @@
         "first_error": "sensitivity grid must be 5 x 5"
       }
     ],
-    "caught": 33,
-    "total": 33,
+    "caught": 36,
+    "total": 36,
     "pass": true
   },
   "backtest": {

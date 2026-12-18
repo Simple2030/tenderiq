@@ -13,7 +13,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from . import bidding, cashflow, intel, market, model, montecarlo, rmi, sensitivity
+from . import bidding, cashflow, finance, intel, market, model, montecarlo, rmi, sensitivity
 
 AGENTS = {
     "itay": ("איתי", "סמנכ״ל פיתוח עסקי ויוזמות"),
@@ -181,8 +181,44 @@ def build(report: dict, data: dict | None = None) -> dict:
                 numbers["bid_ev"] = bidding.bid_ev(
                     lambda b: cashflow.run(a, b).metrics["profit"], appraisal,
                     lambda r: bidding.p_win_model(pred, r), appraisal * 0.5, hi, 30)
+    if "cashflow" in numbers and t_irr is not None:
+        numbers["cfo"] = _cfo(a, bid, appraisal, t_irr, numbers)
     report["numbers"] = numbers
     return report
+
+
+def _cfo(a, bid, appraisal, t_irr, numbers) -> dict:
+    """The CFO page: bridge, sources and uses, unit economics, the bid ladder and the IRR matrix."""
+    out = {
+        "hurdle": t_irr,
+        "bridge": finance.bridge(a, bid),
+        "sources_uses": finance.sources_uses(a, bid),
+        "unit_economics": finance.unit_economics(a, bid),
+        "equity_npv_at_bid": finance.equity_npv(a, bid, t_irr),
+        "irr_matrix": finance.irr_matrix(a, [bid + k * 2e6 for k in range(-3, 4)], [-0.10, -0.05, 0.0, 0.05, 0.10]),
+    }
+    if not appraisal:
+        return out
+    comp = numbers.get("competition")
+    if comp:
+        pred = comp["prediction"]
+        p_win, source = (lambda r: bidding.p_win_model(pred, r)), "competition"
+    elif "bidding" in numbers:
+        return out  # the empirical curve alone is too coarse to price bids against
+    else:
+        return out
+    ra = numbers.get("risk_adjusted_max") or {}
+    mx = numbers["max_bid_by"]["binding"]
+    marks = {"recommended": bid, "risk_adjusted_max": ra.get("bid"), "max": mx}
+    marked = [v for v in marks.values() if v]
+    grid = [round(appraisal * r, -5) for r in (0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4)]
+    levels = sorted(set(marked) | {g for g in grid if all(abs(g - v) > 0.02 * appraisal for v in marked)})
+    out["p_win_source"] = source
+    out["marks"] = marks
+    out["ladder"] = finance.ladder(a, levels, appraisal, t_irr, p_win, ra.get("worth_q"))
+    out["best_value"] = finance.best_value_bid(a, appraisal, t_irr, p_win, appraisal * 0.5,
+                                               max(mx or 0, appraisal * 1.5), 40)
+    return out
 
 
 def _nonempty(x) -> bool:
@@ -242,6 +278,25 @@ def check(report: dict) -> list[str]:
             x, y = cf["metrics"].get(k), fresh.get(k)
             if (x is None) != (y is None) or (y is not None and abs(x - y) > 1e-6 * max(1.0, abs(y))):
                 errors.append(f"cash flow {k} does not match the model at the recommended bid: numbers were edited by hand")
+    cfo = n.get("cfo")
+    if cfo and cf:
+        hurdle = cfo["hurdle"]
+        bid = d["recommended_bid"]
+        if abs(finance.equity_npv(a, bid, hurdle) - cfo["equity_npv_at_bid"]) > 1.0:
+            errors.append("CFO page: equity NPV does not match the cash flow: numbers were edited by hand")
+        if abs(sum(x["value"] for x in cfo["bridge"][:-1]) - cfo["bridge"][-1]["value"]) > 1.0 or \
+                abs(cfo["bridge"][-1]["value"] - fresh["profit"]) > 1.0:
+            errors.append("CFO page: the profit bridge does not add up to the cash-flow profit")
+        su = cfo["sources_uses"]
+        if abs(sum(su["sources"].values()) - su["uses"]) > 1.0:
+            errors.append("CFO page: sources do not equal uses")
+        for row in cfo.get("ladder", []):
+            if abs(finance.equity_npv(a, row["bid"], hurdle) - row["equity_npv"]) > 1.0:
+                errors.append(f"CFO page: bid ladder row {row['bid'] / 1e6:,.1f}M does not match the cash flow")
+                break
+        best = (cfo.get("best_value") or {}).get("best")
+        if best and best["ev"] > 0 and best["equity_npv"] < 0:
+            errors.append("CFO page: the value-maximising bid destroys value")
         again = cashflow.max_bid(a, "equity_irr", a["target_equity_irr"].value) if "target_equity_irr" in a else None
         if again is not None and abs(again - (n["max_bid_by"]["equity_irr"] or 0)) > 50_000:
             errors.append("max_bid_by does not match the cash flow model: numbers were edited by hand")

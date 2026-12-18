@@ -184,7 +184,7 @@ def breakeven_price_drop(a: dict, bid: float, tol: float = 1e-6) -> float:
 def stale(a: dict, on: date, max_days: int = 365) -> list[str]:
     """Inputs older than max_days: a figure without a recent date is not evidence."""
     return [
-        f"{k}: as of {v.as_of} ({v.age_days(on)} days)"
+        f"{k}: נכון ל־{v.as_of} ({v.age_days(on)} ימים)"
         for k, v in a.items()
         if isinstance(v, Assumption) and v.age_days(on) > max_days
     ]

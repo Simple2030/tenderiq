@@ -48,6 +48,9 @@ def _set(path, value):
 
 ADVERSARIAL = [
     ("numbers edited by hand to make the deal look better", _set(["numbers", "residual_land_value"], 30e6)),
+    ("CFO bid ladder polished by hand", lambda r: r["numbers"]["cfo"]["ladder"][0].__setitem__("equity_npv", 99e6)),
+    ("profit bridge that does not add up", lambda r: r["numbers"]["cfo"]["bridge"][5].__setitem__("value", -100e6)),
+    ("equity hidden from sources and uses", lambda r: r["numbers"]["cfo"]["sources_uses"]["sources"].__setitem__("equity", 0.0)),
     ("price per sqm with no source", _set(["assumptions", "price_per_sqm", "source"], "")),
     ("two-year-old construction cost used silently", _set(["assumptions", "cost_main_per_sqm", "as_of"], "2022-10-01")),
     ("assumption deleted", lambda r: r["assumptions"].pop("levies")),

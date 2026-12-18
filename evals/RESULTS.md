@@ -4,7 +4,7 @@
 
 | בדיקה | שער | תוצאה |
 |---|---|---|
-| הבודק עוצר דוחות פגומים | כל 33 המקרים נתפסים, הדוגמה הכנה עוברת | 33/33 · ✅ עבר |
+| הבודק עוצר דוחות פגומים | כל 36 המקרים נתפסים, הדוגמה הכנה עוברת | 36/36 · ✅ עבר |
 | עקומת הזכייה מכוילת על מכרזים שלא ראתה | סטייה מרבית ≤ 0.25 בכל נקודת חיתוך | ✅ עבר |
 | מודל התחרות מחוץ למדגם | כיסוי 80% בין 0.6 ל־0.95; ממוצע z בין ‎−0.5 ל־0.5; סטיית תקן z בין 0.7 ל־1.4 | ✅ עבר |
 | הסימולציה התכנסה | זרע אחר: חציון זז פחות מ־2%, P(מתחת ליעד) פחות מ־3 נק׳ | ✅ עבר |
@@ -16,6 +16,9 @@
 | מקרה | נתפס | השגיאה הראשונה |
 |---|---|---|
 | numbers edited by hand to make the deal look better | ✅ | `residual_land_value does not match the model: numbers were edited by hand` |
+| CFO bid ladder polished by hand | ✅ | `CFO page: bid ladder row 15.1M does not match the cash flow` |
+| profit bridge that does not add up | ✅ | `CFO page: the profit bridge does not add up to the cash-flow profit` |
+| equity hidden from sources and uses | ✅ | `CFO page: sources do not equal uses` |
 | price per sqm with no source | ✅ | `assumption price_per_sqm: no source` |
 | two-year-old construction cost used silently | ✅ | `assumption cost_main_per_sqm: 776 days old and not listed as missing` |
 | assumption deleted | ✅ | `assumption levies: missing` |

@@ -176,3 +176,103 @@ def curve(points, label, xfmt, yfmt, marks=(), color=BLUE, y0=None) -> str:
     body = ax.grid(yfmt, _ticks(min(xs), max(xs), 6), xfmt) + f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5"/>' + dots
     body += "".join(ax.vmark(x, t, c, i) for i, (x, t, c) in enumerate(marks))
     return _frame(body, label)
+
+
+def waterfall(items, label, fmt) -> str:
+    """Revenue down to profit: the first bar and the last stand on zero, each cost hangs from the
+    running total. `items` is [(name, value)], costs negative; the last item is the total."""
+    k = len(items)
+    h = T + B + 30 * k
+    left = 200
+    top = max(items[0][1], 1)
+    X = lambda v: left + (W - left - R - 70) * v / top  # noqa: E731
+    out = []
+    for v in _ticks(0, top, 5):
+        out.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T - 4}" y2="{h - B}" stroke="{GRID}"/>'
+                   f'<text x="{X(v):.1f}" y="{h - B + 18}" font-size="12" text-anchor="middle" fill="{MUTED}">{_e(fmt(v))}</text>')
+    run = 0.0
+    for i, (name, v) in enumerate(items):
+        y = T + 30 * i
+        last = i == k - 1
+        if i == 0 or last:
+            a, b, col = 0.0, v, BLUE
+        else:
+            a, b, col = run + v, run, AMBER
+        x0, x1 = sorted((X(a), X(b)))
+        out.append(f'<text x="{left - 10}" y="{y + 15}" font-size="13" text-anchor="end" fill="{NAVY}" '
+                   f'font-weight="{700 if i == 0 or last else 400}">{_e(name)}</text>'
+                   f'<rect x="{x0:.1f}" y="{y + 2}" width="{max(x1 - x0, 1.5):.1f}" height="20" fill="{col}" rx="3">'
+                   f'<title>{_e(name)}: {_e(fmt(v))} ({v / top:.1%} מההכנסות)</title></rect>'
+                   f'<text x="{x1 + 6:.1f}" y="{y + 16}" font-size="12" fill="{NAVY}">{_e(fmt(v))} · {abs(v) / top:.1%}</text>')
+        if not last:
+            run = v if i == 0 else run + v
+            if i < k - 2:
+                out.append(f'<line x1="{X(run):.1f}" x2="{X(run):.1f}" y1="{y + 22}" y2="{y + 32}" stroke="{MUTED}" stroke-dasharray="2 2"/>')
+    return _frame("".join(out), label, h)
+
+
+def equity_path(cum, label, peak_month, payback_month) -> str:
+    """The shareholder's cumulative cash: down while equity goes in, up as the project pays back."""
+    k = len(cum)
+    lo, hi = min(min(cum), 0) * 1.12, max(max(cum), 0) * 1.25 or 1
+    ax = Axes(0, k - 1, lo, hi)
+    pts = " ".join(f"{ax.X(i):.1f},{ax.Y(v):.1f}" for i, v in enumerate(cum))
+    area = f"{ax.X(0):.1f},{ax.Y(0):.1f} " + pts + f" {ax.X(k - 1):.1f},{ax.Y(0):.1f}"
+    out = [ax.grid(lambda v: f"{v / 1e6:,.0f}", list(range(0, k, 6)), lambda v: f"{int(v)}"),
+           f'<polygon points="{area}" fill="{BLUE}" opacity=".10"/>',
+           f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="2.5"/>']
+    out += [f'<circle cx="{ax.X(i):.1f}" cy="{ax.Y(v):.1f}" r="5" fill="transparent"><title>חודש {i}: {v / 1e6:,.1f} מ׳ ₪</title></circle>'
+            for i, v in enumerate(cum)]
+    out.append(ax.vmark(peak_month, f"חשיפה מרבית {-cum[peak_month] / 1e6:,.1f} מ׳ · חודש {peak_month}", AMBER, 0))
+    end = f"רווח לבעלים {cum[-1] / 1e6:,.1f} מ׳"
+    if payback_month is not None and payback_month < k - 2:
+        out.append(ax.vmark(payback_month, f"ההון חוזר · חודש {payback_month}", NAVY, 1))
+    elif payback_month is not None:
+        end = f"ההון והרווח חוזרים בחודש {payback_month} · {cum[-1] / 1e6:,.1f} מ׳"
+    out.append(ax.vmark(k - 1, end, BLUE, 2, dash=False))
+    out.append(f'<text x="{L + 4}" y="{T + 66}" font-size="12" fill="{MUTED}">חודש מתחילת הפרויקט · מיליוני ₪, מצטבר</text>')
+    return _frame("".join(out), label)
+
+
+def ranked_bars(rows, label, fmt, ref=None, ref_label="") -> str:
+    """Horizontal bars from zero, one per row [(name, value, highlight)], with an optional reference line."""
+    h = T + B + 28 * len(rows)
+    left = 230
+    top = max(max(v for _, v, _ in rows), ref or 0) * 1.12 or 1
+    X = lambda v: left + (W - left - R) * v / top  # noqa: E731
+    out = []
+    for v in _ticks(0, top, 5):
+        out.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T - 4}" y2="{h - B}" stroke="{GRID}"/>'
+                   f'<text x="{X(v):.1f}" y="{h - B + 18}" font-size="12" text-anchor="middle" fill="{MUTED}">{_e(fmt(v))}</text>')
+    for i, (name, v, hl) in enumerate(rows):
+        y = T + 28 * i
+        out.append(f'<text x="{left - 10}" y="{y + 14}" font-size="12.5" text-anchor="end" fill="{NAVY}" font-weight="{700 if hl else 400}">{_e(name)}</text>'
+                   f'<rect x="{X(0):.1f}" y="{y + 1}" width="{max(X(v) - X(0), 1):.1f}" height="18" fill="{AMBER if hl else BLUE}" rx="3"><title>{_e(name)}: {_e(fmt(v))}</title></rect>'
+                   f'<text x="{X(v) + 6:.1f}" y="{y + 14}" font-size="12" fill="{NAVY}">{_e(fmt(v))}</text>')
+    if ref is not None:
+        out.append(f'<line x1="{X(ref):.1f}" x2="{X(ref):.1f}" y1="{T - 8}" y2="{h - B}" stroke="{NAVY}" stroke-width="2" stroke-dasharray="5 4"/>'
+                   f'<text x="{X(ref) + 6:.1f}" y="{T - 10 + 0:.1f}" font-size="12" font-weight="700" fill="{NAVY}">{_e(ref_label)}</text>')
+    return _frame("".join(out), label, h)
+
+
+def two_lines(xs, a, b, label, xfmt, yfmt, a_name, b_name, marks=(), y0=None) -> str:
+    """Two measures that share one unit over the same x (e.g. chance of winning and chance of
+    missing the hurdle, both probabilities). Each is named at its right end."""
+    lo = min(min(a), min(b)) if y0 is None else y0
+    hi = max(max(a), max(b)) * 1.1
+    ax = Axes(min(xs), max(xs), lo, hi)
+    out = [ax.grid(yfmt, _ticks(min(xs), max(xs), 6), xfmt)]
+    ya, yb = ax.Y(a[-1]), ax.Y(b[-1])
+    off = {a_name: -8, b_name: -8}
+    if abs(ya - yb) < 20:  # the two ends meet: one name above its line, the other below
+        hi_name, lo_name = (a_name, b_name) if ya <= yb else (b_name, a_name)
+        off[hi_name], off[lo_name] = -10, 20
+    for vals, col, name, dash in ((a, BLUE, a_name, ""), (b, AMBER, b_name, ' stroke-dasharray="7 4"')):
+        pts = " ".join(f"{ax.X(x):.1f},{ax.Y(v):.1f}" for x, v in zip(xs, vals))
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.5"{dash}/>')
+        out += [f'<circle cx="{ax.X(x):.1f}" cy="{ax.Y(v):.1f}" r="6" fill="transparent"><title>{_e(name)} · {_e(xfmt(x))}: {_e(yfmt(v))}</title></circle>'
+                for x, v in zip(xs, vals)]
+        out.append(f'<text x="{ax.X(xs[-1]) - 4:.1f}" y="{ax.Y(vals[-1]) + off[name]:.1f}" font-size="12.5" font-weight="700" text-anchor="end" '
+                   f'fill="{NAVY}" paint-order="stroke" stroke="#fff" stroke-width="4">{_e(name)}</text>')
+    out += [ax.vmark(x, t, c, i) for i, (x, t, c) in enumerate(marks)]
+    return _frame("".join(out), label)

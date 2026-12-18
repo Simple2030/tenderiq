@@ -133,12 +133,36 @@ def simulate(a: dict, bid: float, specs: dict, correlations: dict, n: int = 2000
             for k in correlations if all(x in specs for x in k.split("|"))
         },
         "drivers": {k: pearson([d[k] for d, _ in rows], [m["profit"] for _, m in rows]) for k in specs},
+        "variance_share": variance_share(rows, specs),
+        "variance_share_irr": variance_share(rows, specs, "equity_irr"),
+        "equity_irr_q": [_pct(sorted(eirr), i / 100) for i in range(101)] if eirr else None,
     }
     if target_profit_on_cost is not None:
         out["p_below_target"] = sum(x < target_profit_on_cost for x in poc) / n
     if target_equity_irr is not None:
         out["p_equity_irr_below_target"] = sum(
             (m["equity_irr"] is None or m["equity_irr"] < target_equity_irr) for _, m in rows) / n
+    return out
+
+
+def variance_share(rows: list[tuple[dict, dict]], specs: dict, metric: str = "profit") -> dict:
+    """Each input's share of the explained variance of profit: squared standardised regression
+    coefficients, scaled to sum to the R². Unlike a correlation, it accounts for inputs that move
+    together, and it answers the CFO's question: which assumption is worth checking first."""
+    from .market import ols  # local import: market does not depend on this module
+
+    rows = [(d, m) for d, m in rows if m.get(metric) is not None]
+    names = [k for k in specs if len(rows) > len(specs) + 2 and pstdev([d[k] for d, _ in rows]) > 0]
+    if not names:
+        return {}
+    y = [m[metric] for _, m in rows]
+    fit = ols([[d[k] for k in names] for d, _ in rows], y, names)
+    sy = pstdev(y) or 1.0
+    src = {c["name"]: c["estimate"] * pstdev([d[c["name"]] for d, _ in rows]) / sy for c in fit["coefficients"][1:]}
+    total = sum(v * v for v in src.values()) or 1.0
+    r2 = fit["r2"] or 0.0
+    out = {k: r2 * src[k] ** 2 / total for k in names}
+    out["_r2"] = r2
     return out
 
 
@@ -193,5 +217,6 @@ def max_bid_at_confidence(a: dict, specs: dict, correlations: dict, target_equit
         "runs": runs,
         "worth": {f"p{q}": _pct(worth, q / 100) for q in (10, 25, 40, 50, 75, 90)},
         "below_range": sum(w <= low for w in worth) / runs,
+        "worth_q": [_pct(worth, i / 100) for i in range(101)],
         "histogram": {"edges": edges, "counts": counts},
     }
