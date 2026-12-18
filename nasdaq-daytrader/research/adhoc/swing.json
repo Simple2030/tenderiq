@@ -1,0 +1,144 @@
+{
+ "5m": {
+  "period": [
+   "2026-09-24",
+   "2026-12-17"
+  ],
+  "facts": {
+   "autocorr": 0.0218,
+   "avg_abs_move_bp": 14.9,
+   "after_2_up_next_bp": -0.34,
+   "after_2_down_next_bp": 0.08,
+   "p_up_after_2_up": 48.2,
+   "n": 45834
+  },
+  "rules": {
+   "2 נרות עולים/יורדים, לונג+שורט": {
+    "days": 60,
+    "trades": 7917,
+    "per_day": 131.9,
+    "gross": -9.67,
+    "net": -45.25,
+    "win": 31.8,
+    "avg_gross_bp": -1.26,
+    "avg_cost_bp": 6.28
+   },
+   "3 נרות עולים/יורדים, לונג+שורט": {
+    "days": 60,
+    "trades": 3472,
+    "per_day": 57.9,
+    "gross": -8.25,
+    "net": -26.29,
+    "win": 34.7,
+    "avg_gross_bp": -2.44,
+    "avg_cost_bp": 6.28
+   },
+   "3 נרות, לונג בלבד": {
+    "days": 60,
+    "trades": 1738,
+    "per_day": 29.0,
+    "gross": -11.81,
+    "net": -20.96,
+    "win": 32.8,
+    "avg_gross_bp": -7.14,
+    "avg_cost_bp": 6.28
+   },
+   "ממוצעים נעים מהיר 3/8": {
+    "days": 60,
+    "trades": 5798,
+    "per_day": 96.6,
+    "gross": -3.46,
+    "net": -33.05,
+    "win": 25.7,
+    "avg_gross_bp": -0.58,
+    "avg_cost_bp": 6.28
+   },
+   "ממוצעים נעים 6/18": {
+    "days": 60,
+    "trades": 2583,
+    "per_day": 43.0,
+    "gross": -3.48,
+    "net": -17.98,
+    "win": 28.0,
+    "avg_gross_bp": -1.27,
+    "avg_cost_bp": 6.28
+   },
+   "ממוצעים נעים איטי 12/36": {
+    "days": 60,
+    "trades": 1158,
+    "per_day": 19.3,
+    "gross": 8.27,
+    "net": 0.67,
+    "win": 37.0,
+    "avg_gross_bp": 6.99,
+    "avg_cost_bp": 6.28
+   },
+   "ממוצעים 12/36, לונג בלבד": {
+    "days": 60,
+    "trades": 566,
+    "per_day": 9.4,
+    "gross": -0.75,
+    "net": -4.22,
+    "win": 32.5,
+    "avg_gross_bp": -1.24,
+    "avg_cost_bp": 6.28
+   }
+  }
+ },
+ "1h": {
+  "period": [
+   "2024-01-23",
+   "2026-12-17"
+  ],
+  "facts": {
+   "autocorr": 0.0111,
+   "avg_abs_move_bp": 39.2,
+   "after_2_up_next_bp": -0.47,
+   "after_2_down_next_bp": -0.1,
+   "p_up_after_2_up": 49.5,
+   "n": 43284
+  },
+  "rules": {
+   "2 נרות עולים/יורדים, לונג+שורט": {
+    "days": 723,
+    "trades": 9828,
+    "per_day": 13.6,
+    "gross": -3.8,
+    "net": -48.73,
+    "win": 41.8,
+    "avg_gross_bp": -0.27,
+    "avg_cost_bp": 6.4
+   },
+   "3 נרות עולים/יורדים, לונג+שורט": {
+    "days": 723,
+    "trades": 4506,
+    "per_day": 6.2,
+    "gross": -13.49,
+    "net": -35.17,
+    "win": 42.9,
+    "avg_gross_bp": -3.1,
+    "avg_cost_bp": 6.4
+   },
+   "3 נרות, לונג בלבד": {
+    "days": 723,
+    "trades": 2295,
+    "per_day": 3.2,
+    "gross": -9.56,
+    "net": -21.92,
+    "win": 43.1,
+    "avg_gross_bp": -4.29,
+    "avg_cost_bp": 6.4
+   },
+   "ממוצעים נעים 2/4": {
+    "days": 723,
+    "trades": 8718,
+    "per_day": 12.1,
+    "gross": -17.13,
+    "net": -52.59,
+    "win": 40.2,
+    "avg_gross_bp": -2.09,
+    "avg_cost_bp": 6.4
+   }
+  }
+ }
+}
