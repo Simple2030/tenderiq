@@ -785,3 +785,10 @@ code {
     font-size: 12px;
   }
 }
+
+header .brand, header #logo {
+  letter-spacing: 0.085em;
+  font-weight: 800;
+  font-size: 20px;
+  gap: 6px;
+}
