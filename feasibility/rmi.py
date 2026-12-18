@@ -40,6 +40,7 @@ class Lot:
     decided: str  # ISO date of the tender committee (VaadaDate), or closing date
     lots_in_tender: int
     bids: list[float] = field(default_factory=list)
+    plans: list[str] = field(default_factory=list)
 
     @property
     def win_ratio(self) -> float | None:
@@ -55,6 +56,13 @@ class Lot:
 def load(path: str | Path = DEFAULT_PATH) -> dict:
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def settlement_name(data: dict, code: int | None) -> str:
+    """The settlement's name from the CBS list the fetch stores, or its code when the list is missing."""
+    if code is None:
+        return "—"
+    return (data.get("settlements") or {}).get(str(code)) or f"יישוב {code}"
 
 
 def lots(data: dict, category: str | None = None) -> list[Lot]:
@@ -77,7 +85,7 @@ def lots(data: dict, category: str | None = None) -> list[Lot]:
                         region=det.get("KodMerchav"),
                         settlement=det.get("KodYeshuv"),
                         neighbourhood=(det.get("Shchuna") or "").strip(),
-                        units=det.get("YechidotDiur") if len(tiks) == 1 else None,
+                        units=tik.get("Kibolet") or (det.get("YechidotDiur") if len(tiks) == 1 else None),
                         area_sqm=tik.get("Shetach"),
                         appraisal=tik.get("mechirShuma") or None,
                         dev_costs=tik.get("HotzaotPituach") or None,
@@ -86,6 +94,7 @@ def lots(data: dict, category: str | None = None) -> list[Lot]:
                         decided=decided,
                         lots_in_tender=len(tiks),
                         bids=sorted(bids, reverse=True),
+                        plans=tik.get("Tochnit") or sorted({p["Tochnit"] for p in tik.get("TochnitMigrash") or [] if p.get("Tochnit")}),
                     )
                 )
     return out

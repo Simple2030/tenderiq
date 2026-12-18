@@ -13,7 +13,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from . import bidding, cashflow, market, model, montecarlo, rmi, sensitivity
+from . import bidding, cashflow, intel, market, model, montecarlo, rmi, sensitivity
 
 AGENTS = {
     "itay": ("איתי", "סמנכ״ל פיתוח עסקי ויוזמות"),
@@ -143,6 +143,19 @@ def build(report: dict, data: dict | None = None) -> dict:
             "max_bid_ratio": max_bid / appraisal,
             "p_win_at_max": curve.p_win(max_bid / appraisal),
             "money_left_on_table": bidding.money_left_on_table(history),
+        }
+        code = tender.get("settlement_code")
+        region = next((x.region for x in lots if x.settlement == code and x.region is not None), None)
+        numbers["intel"] = {
+            "settlement": code, "settlement_name": tender.get("settlement") or rmi.settlement_name(data, code), "region": region,
+            "history": intel.history(lots, on, code) if code else [],
+            "dominant_settlement": intel.dominant(lots, on, settlement=code, k=6) if code else None,
+            "dominant_region": intel.dominant(lots, on, region=region, k=8) if region else None,
+            "trends_region": intel.trends(lots, on, 6, region) if region else [],
+            "trends_all": intel.trends(lots, on, 6),
+            "supply": intel.supply(lots, on, code) if code else None,
+            "outcomes_region": intel.outcomes(lots, on, region) if region else None,
+            "data_from": data.get("date_from"), "data_fetched": (data.get("fetched_at") or "")[:10],
         }
         mk = market.summary(history, on, tender.get("settlement_code"), tender.get("units"))
         numbers["market"] = mk
@@ -275,6 +288,29 @@ def check(report: dict) -> list[str]:
             errors.append("no win probability and history not listed as missing")
     elif b["curve"]["tenders"] < MIN_TENDERS and "מדגם" not in missing_text:
         errors.append(f"win probability from fewer than {MIN_TENDERS} tenders without saying the sample is thin")
+
+    # What each agent checked beyond the model, and what is still open.
+    research = report.get("research")
+    if research is None:
+        errors.append("no research section: each agent lists what they checked, the source, the date and the finding")
+    else:
+        for key in AGENTS:
+            if key == "mike":
+                continue
+            items = research.get(key) or []
+            if len(items) < 2:
+                errors.append(f"research {key}: at least two checks")
+            if items and not any(i.get("status") == "נבדק" for i in items):
+                errors.append(f"research {key}: nothing checked yet")
+            for i in items:
+                if not _nonempty(i.get("check")):
+                    errors.append(f"research {key}: a check with no question")
+                if i.get("status") == "נבדק" and not (_nonempty(i.get("source")) and _nonempty(i.get("as_of")) and _nonempty(i.get("finding"))):
+                    errors.append(f"research {key}: '{i.get('check', '')[:30]}' checked without source, date and finding")
+                if i.get("status") not in ("נבדק", "פתוח"):
+                    errors.append(f"research {key}: status must be נבדק or פתוח")
+                if i.get("status") == "פתוח" and i.get("critical") and d.get("verdict") == "לגשת":
+                    errors.append(f"'לגשת' while a critical check is open: {i.get('check', '')[:40]}")
 
     # The team, the argument against, the ways it fails.
     for key in AGENTS:

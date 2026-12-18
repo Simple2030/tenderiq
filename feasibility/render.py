@@ -412,6 +412,81 @@ def _market_page(r) -> str:
     )
 
 
+def _intel_page(r) -> str:
+    it = r["numbers"]["intel"]
+    name = it["settlement_name"]
+    out = [f'<h2>מי זכה כאן, מתי <span class="blue">ובכמה?</span></h2>'
+           f'<p class="lead">כל מה שרמ״י הכריעה ב{e(name)} ובמרחב שלה, מנתוני המכרזים מ־{e(it.get("data_from") or "")} '
+           f'(נמשכו {e(it.get("data_fetched") or "")}), עד תאריך הדוח בלבד.</p>']
+    hist = it["history"]
+    if hist:
+        rows = [[num(h["decided"]), h["tender"], h["neighbourhood"] or "", num(h["units"] or "—"),
+                 num(f"{h['ratio']:.2f}×" if h["ratio"] else "—"), num(h["bidders"] or "—"),
+                 num(f"{h['per_unit'] / 1e3:,.0f}" if h["per_unit"] else "—"), h["winner"] or h["outcome"]] for h in hist]
+        out.append(f'<div class="card"><div class="label">היסטוריית המכרזים ב{e(name)}</div>'
+                   f'{table(["הוכרע", "מכרז", "שכונה", "יח״ד", "יחס לשומה", "מציעים", "קרקע ופיתוח ליחידה (אלפי ₪)", "זוכה"], rows)}</div>')
+    sup = it.get("supply")
+    if sup:
+        years = " · ".join(f"{y}: {u:,}" for y, u in sup["by_year"].items()) or "—"
+        out.append(stats([
+            (f"יח״ד שנמכרו ב{name}, 3 שנים", f"{sup['units']:,}", f"{sup['lots']} מגרשים · {years}"),
+            ("מגרשים בלי נתון יחידות", f"{sup['units_unknown']}", "לא נספרו"),
+        ] + ([("ריכוזיות במרחב (HHI)", f"{it['dominant_region']['hhi']:.2f}",
+               f"{it['dominant_region']['distinct_winners']} זוכים שונים · 0 מפוזר, 1 שחקן אחד")] if it.get("dominant_region") and it["dominant_region"]["hhi"] is not None else [])))
+    for key, title in (("dominant_settlement", f"השחקנים ב{name}"), ("dominant_region", "השחקנים במרחב")):
+        dm = it.get(key)
+        if not dm or not dm["top"]:
+            continue
+        rows = [[x["player"], num(f"{x['units']:,}"), num(pct(x["unit_share"]) if x.get("unit_share") is not None else "—"), num(x["lots"]),
+                 num(f"{x['median_ratio']:.2f}×" if x["median_ratio"] else "—"), num(x["last"]),
+                 num(f"{x['recent_lots']} / {x['recent_units']:,}")] for x in dm["top"]]
+        out.append(f'<div class="card"><div class="label">{e(title)}: מי זכה בהכי הרבה יחידות</div>'
+                   f'{table(["שחקן", "יח״ד", "נתח", "מגרשים", "יחס חציוני", "זכייה אחרונה", "12 חודשים אחרונים: מגרשים / יח״ד"], rows)}'
+                   '<div class="note">התיאבון של שחקן נמדד במה שזכה בשנה האחרונה. שחקן שזכה הרבה לאחרונה הוא המתחרה שצריך לתמחר מולו, '
+                   'אבל ייתכן שגם הגיע לקצה המסגרת שלו. את זה בודקים מחוץ לנתוני רמ״י.</div></div>')
+    tr = [t for t in (it.get("trends_region") or []) if t["lots"] >= 3]
+    if len(tr) >= 2:
+        idx = list(range(len(tr)))
+        lbl = {i: t["period"] for i, t in enumerate(tr)}
+        c1 = charts.curve([(i, t["median_ratio"] or 0) for i, t in enumerate(tr)], "יחס זוכה לשומה לאורך זמן",
+                          lambda v: lbl.get(int(round(v)), ""), lambda v: f"{v:.1f}×", y0=0)
+        c2 = charts.curve([(i, t["sold_share"]) for i, t in enumerate(tr)], "שיעור המגרשים שנמכרו",
+                          lambda v: lbl.get(int(round(v)), ""), lambda v: f"{v:.0%}", y0=0)
+        rows = [[t["period"], num(t["tenders"]), num(t["lots"]), num(pct(t["sold_share"])),
+                 num(f"{t['median_ratio']:.2f}×" if t["median_ratio"] else "—"), num(t["median_bidders"] or "—"),
+                 num(f"{t['units_sold']:,}")] for t in tr]
+        out.append(f'<div class="card"><div class="label">מגמות במרחב, לפי חצי שנה</div><div class="grid2"><div>{c1}<div class="note">יחס זוכה לשומה, חציון</div></div>'
+                   f'<div>{c2}<div class="note">שיעור המגרשים שנמכרו</div></div></div>'
+                   f'{table(["תקופה", "מכרזים", "מגרשים", "נמכרו", "יחס חציוני", "מציעים (חציון)", "יח״ד שנמכרו"], rows)}</div>')
+    oc = it.get("outcomes_region")
+    if oc and oc["lots"]:
+        rows = [[k, num(v), num(pct(v / oc["lots"]))] for k, v in oc["counts"].items()]
+        out.append(f'<div class="card"><div class="label">מה קרה למגרשים במרחב בשנתיים האחרונות</div>{table(["תוצאה", "מגרשים", "שיעור"], rows)}'
+                   '<div class="note">מגרשים שלא נמכרו הם הסימן הישיר לשוק שמתקרר: אין הצעות, או הצעות מתחת למחיר המינימום.</div></div>')
+    return "".join(out)
+
+
+def _research_page(r) -> str:
+    res = r.get("research") or {}
+    cards = []
+    for key in ["itay", "noa", "adam", "maya", "yael", "erez"]:
+        items = res.get(key) or []
+        if not items:
+            continue
+        name, role = AGENTS[key]
+        rows = []
+        for i in items:
+            ok = i.get("status") == "נבדק"
+            chip = f'<span class="chip {"c-high" if ok else "c-low"}">{"נבדק" if ok else "פתוח"}</span>'
+            crit = ' <span class="chip c-medium">קריטי</span>' if i.get("critical") else ""
+            rows.append([f"<td>{chip}{crit}</td>", i["check"], i.get("finding") or i.get("why") or "",
+                         f'<td style="font-size:14px">{e(i.get("source") or "")}<br><span class="muted">{e(i.get("as_of") or "")}</span></td>'])
+        cards.append(f'<div class="card"><div class="label">{e(name)} · {e(role)}</div>{table(["סטטוס", "מה נבדק", "מה נמצא", "מקור"], rows)}</div>')
+    return ('<h2>מה כל אחד <span class="blue">בדק?</span></h2>'
+            '<p class="lead">מעבר למודל, כל סוכן בודק את הנתונים שהזווית שלו דורשת: תחרות, שוק, קצב מכירות, מגמות, תכנון העירייה והשחקנים. '
+            'מה שלא נבדק מסומן "פתוח", ובדיקה פתוחה שמוגדרת קריטית לא מאפשרת "לגשת" בלי תנאים.</p>' + "".join(cards))
+
+
 def render(r: dict) -> str:
     meta, n, d = r["meta"], r["numbers"], r["decision"]
     errors = check(r)
@@ -455,6 +530,10 @@ def render(r: dict) -> str:
     # The seven angles
     order = ["itay", "noa", "adam", "maya", "yael", "erez"]
     sections.append(("שבע זוויות", '<h2>מה כל אחד <span class="blue">רואה?</span></h2>' + "".join(_agent(k, r["agents"][k]) for k in order)))
+    if r.get("research"):
+        sections.append(("מה נבדק", _research_page(r)))
+    if n.get("intel"):
+        sections.append(("מודיעין", _intel_page(r)))
 
     # The numbers
     t = meta["tender"]

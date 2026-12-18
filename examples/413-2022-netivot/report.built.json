@@ -8,6 +8,7 @@
       "name": "413/2022",
       "category": "yazamot",
       "settlement_code": 246,
+      "settlement": "נתיבות",
       "neighbourhood": "נתיב המעלה לצביון חרדי",
       "units": 141,
       "plot_sqm": 13702,
@@ -434,6 +435,125 @@
       "price_per_sqm|absorption_units_per_month": 0.5,
       "finance_rate_annual|absorption_units_per_month": -0.3
     }
+  },
+  "research": {
+    "itay": [
+      {
+        "check": "היסטוריית המכרזים בנתיבות",
+        "status": "נבדק",
+        "source": "רמ״י, output/rmi_raw.json",
+        "as_of": "2024-11-15",
+        "finding": "בנתוני רמ״י מאפריל 2024 יש בנתיבות מכרז קודם אחד: 310/2023 בשכונת מעלות הנחל, שהוכרע במאי 2024 בשני מגרשים, פי 0.61 ופי 0.33 מהשומה. זכו י.ח. דמרי ודוד שחר. ההיסטוריה קצרה; משיכת הנתונים המלאה מ־2015 תרחיב אותה."
+      },
+      {
+        "check": "למה נדחה המכרז מ־2022 לסגירה ב־2024",
+        "why": "דחייה עלולה להעיד על חסם תכנוני, תשתיתי או שיווקי",
+        "status": "פתוח",
+        "critical": true,
+        "source": "חוברת המכרז ועדכוניה (doc-harvest)"
+      }
+    ],
+    "noa": [
+      {
+        "check": "היצע: כמה יח״ד רמ״י מכרה בנתיבות ב־3 השנים האחרונות",
+        "status": "נבדק",
+        "source": "רמ״י, output/rmi_raw.json",
+        "as_of": "2024-11-15",
+        "finding": "רמ״י מכרה בנתיבות שני מגרשים ב־3 השנים שלפני הדוח, שניהם במכרז 310/2023, בלי נתון יחידות בקובץ. היצע הקרקע של רמ״י אינו כל ההיצע: חסרות תוכניות פרטיות והתחדשות עירונית."
+      },
+      {
+        "check": "מה העירייה מתכננת: תוכניות בהכנה ובהפקדה בנתיבות, ובעיקר שכונות לציבור החרדי",
+        "why": "היצע עתידי גדול יאט את קצב המכירה ויוריד מחיר",
+        "status": "פתוח",
+        "critical": true,
+        "source": "מינהל התכנון, iplan (plan-intelligence)"
+      },
+      {
+        "check": "האם התוכנית 10/112/03/22 מאפשרת היתר ישיר",
+        "why": "שינוי תוכנית מאריך את הזמן עד היתר מעבר לזנב של 24 חודשים",
+        "status": "פתוח",
+        "critical": false,
+        "source": "תקנון התוכנית (rights-extract)"
+      }
+    ],
+    "adam": [
+      {
+        "check": "צפיפות המגרש",
+        "status": "נבדק",
+        "source": "רמ״י, output/rmi_raw.json",
+        "as_of": "2024-11-15",
+        "finding": "141 יח״ד על 13,702 מ״ר: כ־10.3 יח״ד לדונם, צפיפות בינונית שמתאימה לבנייה של 6–9 קומות."
+      },
+      {
+        "check": "תמהיל מול זכויות ומול הביקוש בקהל החרדי (דירות גדולות)",
+        "why": "תמהיל שלא נכנס בזכויות משנה את ההכנסות",
+        "status": "פתוח",
+        "critical": false,
+        "source": "mix-solver"
+      }
+    ],
+    "maya": [
+      {
+        "check": "מגמות במרחב: יחס זוכה לשומה, שיעור מגרשים שנמכרו ומספר מציעים",
+        "status": "נבדק",
+        "source": "רמ״י, output/rmi_raw.json",
+        "as_of": "2024-11-15",
+        "finding": "במרחב 6 בחציון הראשון של 2024 נמכרו 23 מ־24 מגרשים, ביחס חציוני של פי 1.39 מהשומה ובחציון 10 מציעים. בחציון השני הוכרע מכרז אחד בלבד, ביחס של פי 0.65. אין עדיין מגמה שאפשר לסמוך עליה."
+      },
+      {
+        "check": "מחירי עסקאות בפועל בפרויקטים חדשים בנתיבות, 12 חודשים אחרונים",
+        "why": "המחיר מסביר את רוב הפיזור ברווח; בלי עסקאות הוא הנחה",
+        "status": "פתוח",
+        "critical": true,
+        "source": "nadlan.gov.il (madlan-tax-analysis)"
+      },
+      {
+        "check": "קצב מכירה בפרויקטים מתחרים שנמכרים עכשיו",
+        "why": "בקצב חצי שיא האשראי מגיע ל־82 מיליון ₪",
+        "status": "פתוח",
+        "critical": true,
+        "source": "competitor-analysis, marketing-intelligence"
+      }
+    ],
+    "yael": [
+      {
+        "check": "התאמה בין הבדיקה המהירה לתזרים החודשי",
+        "status": "נבדק",
+        "source": "המודל, numbers.cashflow",
+        "as_of": "2024-11-15",
+        "finding": "עלות המימון בבדיקה המהירה 25.1 מיליון ₪ ובתזרים 3.9 מיליון ₪, כי כספי הרוכשים מממנים את רוב הבנייה. ההכנסות והעלויות לפני מימון זהות כשמבטלים הצמדה וצמיחה."
+      },
+      {
+        "check": "תנאי ליווי בכתב: הון עצמי, ריבית, ומסגרת שמכסה 85 מיליון ₪ בתרחיש קצב איטי",
+        "why": "בלי מסגרת כזו תרחיש הקצב האיטי הוא תרחיש כשל",
+        "status": "פתוח",
+        "critical": true,
+        "source": "בנק מלווה"
+      },
+      {
+        "check": "היטלים ואגרות לפי תעריפי עיריית נתיבות",
+        "why": "ההנחה היא סכום כולל לדוגמה",
+        "status": "פתוח",
+        "critical": false,
+        "source": "levy-calculator"
+      }
+    ],
+    "erez": [
+      {
+        "check": "השחקנים הדומיננטיים במרחב ובנתיבות, והתיאבון שלהם",
+        "status": "נבדק",
+        "source": "רמ״י, output/rmi_raw.json",
+        "as_of": "2024-11-15",
+        "finding": "בנתיבות זכו י.ח. דמרי ודוד שחר, כל אחד במגרש אחד ב־2024. במרחב השוק מפוזר: 26 זוכים שונים ב־30 מגרשים, ריכוזיות (HHI) של 0.05. הזוכה הגדול לפי יחידות זכה ב־130 יח״ד ביוני 2024. אין שחקן שולט שאפשר לתמחר מולו."
+      },
+      {
+        "check": "מה השחקנים המובילים בונים ומוכרים עכשיו, והאם צפויים להתחרות",
+        "why": "שחקן שקרוב לקצה המסגרת לא יציע אגרסיבי; שחקן עם קהל רוכשים מובטח כן",
+        "status": "פתוח",
+        "critical": true,
+        "source": "competitor-analysis"
+      }
+    ]
   },
   "numbers": {
     "revenue_gross": 291870000.0,
@@ -1312,6 +1432,344 @@
         "p75": 0.31815040241448694
       }
     },
+    "intel": {
+      "settlement": 246,
+      "settlement_name": "נתיבות",
+      "region": 6,
+      "history": [
+        {
+          "decided": "2024-05-20",
+          "tender": "310/2023",
+          "neighbourhood": "מעלות הנחל",
+          "units": null,
+          "appraisal": 12868124,
+          "winning_bid": 7821972.0,
+          "ratio": 0.6078564365714847,
+          "bidders": null,
+          "per_unit": null,
+          "winner": "י.ח. דמרי נדלן בע\"מ",
+          "outcome": "נמכר"
+        },
+        {
+          "decided": "2024-05-20",
+          "tender": "310/2023",
+          "neighbourhood": "מעלות הנחל",
+          "units": null,
+          "appraisal": 10656887,
+          "winning_bid": 3555888.0,
+          "ratio": 0.33367042364247645,
+          "bidders": null,
+          "per_unit": null,
+          "winner": "דוד שחר בע\"מ",
+          "outcome": "נמכר"
+        }
+      ],
+      "dominant_settlement": {
+        "scope": {
+          "settlement": 246,
+          "region": null
+        },
+        "lots_sold": 2,
+        "distinct_winners": 2,
+        "units": 0,
+        "hhi": null,
+        "top": [
+          {
+            "player": "י.ח. דמרי נדלן בע\"מ",
+            "company": true,
+            "lots": 1,
+            "tenders": 1,
+            "units": 0,
+            "paid": 7821972.0,
+            "median_ratio": 0.6078564365714847,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              246
+            ],
+            "first": "2024-05-20",
+            "last": "2024-05-20",
+            "recent_lots": 1,
+            "recent_units": 0,
+            "partners": [],
+            "unit_share": null
+          },
+          {
+            "player": "דוד שחר בע\"מ",
+            "company": true,
+            "lots": 1,
+            "tenders": 1,
+            "units": 0,
+            "paid": 3555888.0,
+            "median_ratio": 0.33367042364247645,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              246
+            ],
+            "first": "2024-05-20",
+            "last": "2024-05-20",
+            "recent_lots": 1,
+            "recent_units": 0,
+            "partners": [],
+            "unit_share": null
+          }
+        ]
+      },
+      "dominant_region": {
+        "scope": {
+          "settlement": null,
+          "region": 6
+        },
+        "lots_sold": 30,
+        "distinct_winners": 26,
+        "units": 1037,
+        "hhi": 0.045801022718713294,
+        "top": [
+          {
+            "player": "א.א.י. אבו נס ציונה בע\"מ",
+            "company": true,
+            "lots": 1,
+            "tenders": 1,
+            "units": 130,
+            "paid": 14055555.0,
+            "median_ratio": 1.3259044424299082,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              2600
+            ],
+            "first": "2024-06-24",
+            "last": "2024-06-24",
+            "recent_lots": 1,
+            "recent_units": 130,
+            "partners": [],
+            "unit_share": 0.1253616200578592
+          },
+          {
+            "player": "יהונתן עידו",
+            "company": false,
+            "lots": 3,
+            "tenders": 1,
+            "units": 64,
+            "paid": 5207341.0,
+            "median_ratio": 1.6616119051899796,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              1743
+            ],
+            "first": "2024-05-29",
+            "last": "2024-05-29",
+            "recent_lots": 3,
+            "recent_units": 64,
+            "partners": [],
+            "unit_share": 0.06171648987463838
+          },
+          {
+            "player": "ס. שגב הנדסה ויזמות בע\"מ",
+            "company": true,
+            "lots": 1,
+            "tenders": 1,
+            "units": 58,
+            "paid": 1590090.0,
+            "median_ratio": 0.8601799784155733,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              831
+            ],
+            "first": "2024-09-16",
+            "last": "2024-09-16",
+            "recent_lots": 1,
+            "recent_units": 58,
+            "partners": [
+              "איציק כראדי מיחזור למען הסביבה בע\"מ"
+            ],
+            "unit_share": 0.055930568948891035
+          },
+          {
+            "player": "איציק כראדי מיחזור למען הסביבה בע\"מ",
+            "company": true,
+            "lots": 1,
+            "tenders": 1,
+            "units": 58,
+            "paid": 1590090.0,
+            "median_ratio": 0.8601799784155733,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              831
+            ],
+            "first": "2024-09-16",
+            "last": "2024-09-16",
+            "recent_lots": 1,
+            "recent_units": 58,
+            "partners": [
+              "ס. שגב הנדסה ויזמות בע\"מ"
+            ],
+            "unit_share": 0.055930568948891035
+          },
+          {
+            "player": "מ.ברוכים ובניו בע\"מ",
+            "company": true,
+            "lots": 3,
+            "tenders": 1,
+            "units": 52,
+            "paid": 5515909.0,
+            "median_ratio": 1.645598944354494,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              1743
+            ],
+            "first": "2024-05-29",
+            "last": "2024-05-29",
+            "recent_lots": 3,
+            "recent_units": 52,
+            "partners": [],
+            "unit_share": 0.05014464802314368
+          },
+          {
+            "player": "משה מנחם רוטנשטיין",
+            "company": false,
+            "lots": 1,
+            "tenders": 1,
+            "units": 48,
+            "paid": 1060606.0,
+            "median_ratio": 0.5573540389415168,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              831
+            ],
+            "first": "2024-09-16",
+            "last": "2024-09-16",
+            "recent_lots": 1,
+            "recent_units": 48,
+            "partners": [
+              "שרה מאלי וינגוט"
+            ],
+            "unit_share": 0.04628736740597879
+          },
+          {
+            "player": "שרה מאלי וינגוט",
+            "company": false,
+            "lots": 1,
+            "tenders": 1,
+            "units": 48,
+            "paid": 1060606.0,
+            "median_ratio": 0.5573540389415168,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              831
+            ],
+            "first": "2024-09-16",
+            "last": "2024-09-16",
+            "recent_lots": 1,
+            "recent_units": 48,
+            "partners": [
+              "משה מנחם רוטנשטיין"
+            ],
+            "unit_share": 0.04628736740597879
+          },
+          {
+            "player": "נדב בל הר בע\"מ",
+            "company": true,
+            "lots": 1,
+            "tenders": 1,
+            "units": 39,
+            "paid": 11666666.0,
+            "median_ratio": 1.184789856519232,
+            "regions": [
+              6
+            ],
+            "settlements": [
+              99
+            ],
+            "first": "2024-06-24",
+            "last": "2024-06-24",
+            "recent_lots": 1,
+            "recent_units": 39,
+            "partners": [],
+            "unit_share": 0.037608486017357765
+          }
+        ]
+      },
+      "trends_region": [
+        {
+          "period": "2024-H1",
+          "lots": 24,
+          "sold_share": 0.9583333333333334,
+          "median_ratio": 1.391667921884005,
+          "median_bidders": 10.0,
+          "units_sold": 509,
+          "median_per_unit": 243138.9166666667,
+          "tenders": 6
+        },
+        {
+          "period": "2024-H2",
+          "lots": 6,
+          "sold_share": 1.0,
+          "median_ratio": 0.654185087208841,
+          "median_bidders": null,
+          "units_sold": 238,
+          "median_per_unit": 120161.03735632185,
+          "tenders": 1
+        }
+      ],
+      "trends_all": [
+        {
+          "period": "2024-H1",
+          "lots": 53,
+          "sold_share": 0.9245283018867925,
+          "median_ratio": 0.9890141242937853,
+          "median_bidders": 7,
+          "units_sold": 4148,
+          "median_per_unit": 368116.4866666667,
+          "tenders": 24
+        },
+        {
+          "period": "2024-H2",
+          "lots": 190,
+          "sold_share": 0.7789473684210526,
+          "median_ratio": 1.2132632927949953,
+          "median_bidders": 3.5,
+          "units_sold": 1202,
+          "median_per_unit": 1854787.0,
+          "tenders": 15
+        }
+      ],
+      "supply": {
+        "since": "2021-11-16",
+        "units": 0,
+        "lots": 2,
+        "by_year": {
+          "2024": 0
+        },
+        "units_unknown": 2
+      },
+      "outcomes_region": {
+        "since": "2022-11-16",
+        "lots": 30,
+        "counts": {
+          "נמכר": 29,
+          "אין הצעות": 1
+        }
+      },
+      "data_from": "2024-04-01",
+      "data_fetched": "2026-04-12"
+    },
     "market": {
       "lots": 197,
       "tenders": 35,
@@ -1324,11 +1782,11 @@
         ]
       },
       "all_in_per_unit": {
-        "tenders": 14,
-        "median": 822722.125,
+        "tenders": 28,
+        "median": 880216.0351941747,
         "ci90": [
-          487223.837672956,
-          1335148.9848484849
+          432441.2613513514,
+          1260438.5
         ]
       },
       "regression": {
@@ -1378,6 +1836,36 @@
       },
       "comparables": [
         {
+          "tender": "67/2023",
+          "tender_id": 20230067,
+          "decided": "2024-06-30",
+          "settlement": 7200,
+          "neighbourhood": "צפון מזרח",
+          "units": 145,
+          "appraisal": 137862136,
+          "winning_bid": 120123087.0,
+          "dev_costs": 10546969,
+          "ratio": 0.8713276210953238,
+          "bidders": null,
+          "all_in_per_unit": 901172.8,
+          "single_lot": false
+        },
+        {
+          "tender": "86/2023",
+          "tender_id": 20230086,
+          "decided": "2024-04-09",
+          "settlement": 7400,
+          "neighbourhood": "חבצלת השרון",
+          "units": 136,
+          "appraisal": 200663671,
+          "winning_bid": 129877443.0,
+          "dev_costs": 29825357,
+          "ratio": 0.647239444752309,
+          "bidders": null,
+          "all_in_per_unit": 1174285.294117647,
+          "single_lot": false
+        },
+        {
           "tender": "350/2023",
           "tender_id": 20230350,
           "decided": "2024-06-24",
@@ -1408,6 +1896,21 @@
           "single_lot": true
         },
         {
+          "tender": "398/2022",
+          "tender_id": 20220398,
+          "decided": "2024-05-06",
+          "settlement": 5000,
+          "neighbourhood": "תע\"ש השלום",
+          "units": 164,
+          "appraisal": 315000000,
+          "winning_bid": 276276276.0,
+          "dev_costs": 24670782,
+          "ratio": 0.8770675428571428,
+          "bidders": null,
+          "all_in_per_unit": 1835043.036585366,
+          "single_lot": false
+        },
+        {
           "tender": "230/2023",
           "tender_id": 20230230,
           "decided": "2024-05-27",
@@ -1423,79 +1926,34 @@
           "single_lot": true
         },
         {
-          "tender": "184/2023",
-          "tender_id": 20230184,
-          "decided": "2024-05-20",
-          "settlement": 6400,
-          "neighbourhood": "אולפני הרצליה",
-          "units": 94,
-          "appraisal": 172860000,
-          "winning_bid": 142555555.0,
-          "dev_costs": 2300429,
-          "ratio": 0.8246879266458406,
-          "bidders": 1,
-          "all_in_per_unit": 1541021.1063829786,
-          "single_lot": true
+          "tender": "8/2023",
+          "tender_id": 20230008,
+          "decided": "2024-05-27",
+          "settlement": 9300,
+          "neighbourhood": "פארק היין",
+          "units": 115,
+          "appraisal": 11678062,
+          "winning_bid": 5313536.0,
+          "dev_costs": 12695250,
+          "ratio": 0.45500152336920285,
+          "bidders": null,
+          "all_in_per_unit": 156598.13913043478,
+          "single_lot": false
         },
         {
-          "tender": "243/2023",
-          "tender_id": 20230243,
-          "decided": "2024-07-29",
-          "settlement": 9500,
-          "neighbourhood": "קרית ביאליק",
-          "units": 222,
-          "appraisal": 57575389,
-          "winning_bid": 36111555.0,
-          "dev_costs": 74170505,
-          "ratio": 0.6272047072057125,
-          "bidders": 3,
-          "all_in_per_unit": 496766.03603603604,
-          "single_lot": true
-        },
-        {
-          "tender": "358/2022",
-          "tender_id": 20220358,
-          "decided": "2024-04-01",
-          "settlement": 2610,
-          "neighbourhood": "בעדיה",
-          "units": 300,
-          "appraisal": 161100000,
-          "winning_bid": 58888888.0,
-          "dev_costs": 51546058,
-          "ratio": 0.3655424456859094,
-          "bidders": 2,
-          "all_in_per_unit": 368116.4866666667,
-          "single_lot": true
-        },
-        {
-          "tender": "313/2023",
-          "tender_id": 20230313,
-          "decided": "2024-06-24",
-          "settlement": 7000,
-          "neighbourhood": "נופי בן שמן",
-          "units": 300,
-          "appraisal": 5359804,
-          "winning_bid": 5180180.0,
-          "dev_costs": 65088196,
-          "ratio": 0.9664868342200573,
-          "bidders": 1,
-          "all_in_per_unit": 234227.92,
-          "single_lot": true
-        },
-        {
-          "tender": "305/2023",
-          "tender_id": 20230305,
-          "decided": "2024-09-08",
-          "settlement": 681,
-          "neighbourhood": "",
-          "units": 66,
-          "appraisal": 316020000,
-          "winning_bid": 126180181.0,
-          "dev_costs": 1977984,
-          "ratio": 0.39927909942408707,
-          "bidders": 2,
-          "all_in_per_unit": 1941790.378787879,
-          "single_lot": true
+          "tender": "374/2023",
+          "tender_id": 20230374,
+          "decided": "2024-08-05",
+          "settlement": 1063,
+          "neighbourhood": "גבעת הנשיא פרס",
+          "units": 110,
+          "appraisal": 26941721,
+          "winning_bid": 4528001.0,
+          "dev_costs": 10764934,
+          "ratio": 0.16806650918848132,
+          "bidders": null,
+          "all_in_per_unit": 139026.68181818182,
+          "single_lot": false
         }
       ]
     },

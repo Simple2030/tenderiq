@@ -151,13 +151,28 @@
         "first_error": "bid above the risk-adjusted maximum without conditions that would justify it"
       },
       {
+        "case": "no research beyond the model",
+        "caught": true,
+        "first_error": "no research section: each agent lists what they checked, the source, the date and the finding"
+      },
+      {
+        "case": "a finding with no source",
+        "caught": true,
+        "first_error": "research maya: 'מגמות במרחב: יחס זוכה לשומה, ש' checked without source, date and finding"
+      },
+      {
+        "case": "'go' while sale prices are still unchecked",
+        "caught": true,
+        "first_error": "'לגשת' while a critical check is open: למה נדחה המכרז מ־2022 לסגירה ב־2024"
+      },
+      {
         "case": "sensitivity grid cut down",
         "caught": true,
         "first_error": "sensitivity grid must be 5 x 5"
       }
     ],
-    "caught": 30,
-    "total": 30,
+    "caught": 33,
+    "total": 33,
     "pass": true
   },
   "backtest": {
@@ -323,6 +338,7 @@
       "argparse",
       "base64",
       "bisect",
+      "collections",
       "copy",
       "dataclasses",
       "datetime",
@@ -331,6 +347,7 @@
       "math",
       "pathlib",
       "random",
+      "re",
       "statistics",
       "sys"
     ],

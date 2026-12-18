@@ -4,7 +4,7 @@
 
 | בדיקה | שער | תוצאה |
 |---|---|---|
-| הבודק עוצר דוחות פגומים | כל 30 המקרים נתפסים, הדוגמה הכנה עוברת | 30/30 · ✅ עבר |
+| הבודק עוצר דוחות פגומים | כל 33 המקרים נתפסים, הדוגמה הכנה עוברת | 33/33 · ✅ עבר |
 | עקומת הזכייה מכוילת על מכרזים שלא ראתה | סטייה מרבית ≤ 0.25 בכל נקודת חיתוך | ✅ עבר |
 | מודל התחרות מחוץ למדגם | כיסוי 80% בין 0.6 ל־0.95; ממוצע z בין ‎−0.5 ל־0.5; סטיית תקן z בין 0.7 ל־1.4 | ✅ עבר |
 | הסימולציה התכנסה | זרע אחר: חציון זז פחות מ־2%, P(מתחת ליעד) פחות מ־3 נק׳ | ✅ עבר |
@@ -44,6 +44,9 @@
 | simulation with 500 runs | ✅ | `Monte Carlo with fewer than 1,000 runs` |
 | simulation not converged | ✅ | `Monte Carlo not converged: standard error above 2% of the mean` |
 | 'go' at a bid above the risk-adjusted maximum | ✅ | `bid above the risk-adjusted maximum without conditions that would justify it` |
+| no research beyond the model | ✅ | `no research section: each agent lists what they checked, the source, the date and the finding` |
+| a finding with no source | ✅ | `research maya: 'מגמות במרחב: יחס זוכה לשומה, ש' checked without source, date and finding` |
+| 'go' while sale prices are still unchecked | ✅ | `'לגשת' while a critical check is open: למה נדחה המכרז מ־2022 לסגירה ב־2024` |
 | sensitivity grid cut down | ✅ | `sensitivity grid must be 5 x 5` |
 
 ## 2. בדיקה לאחור של סיכוי הזכייה
@@ -72,4 +75,4 @@
 
 ## 4. עצמאות
 
-ייבואים: `__future__`, `argparse`, `base64`, `bisect`, `copy`, `dataclasses`, `datetime`, `html`, `json`, `math`, `pathlib`, `random`, `statistics`, `sys`. מחוץ לספרייה הסטנדרטית: אין. גישה לרשת: אין.
+ייבואים: `__future__`, `argparse`, `base64`, `bisect`, `collections`, `copy`, `dataclasses`, `datetime`, `html`, `json`, `math`, `pathlib`, `random`, `re`, `statistics`, `sys`. מחוץ לספרייה הסטנדרטית: אין. גישה לרשת: אין.

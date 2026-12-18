@@ -73,6 +73,17 @@ class CheckerCatches(unittest.TestCase):
     def test_hand_edited_cash_flow(self):
         self.assertCaught(lambda r: r["numbers"]["cashflow"]["metrics"].__setitem__("equity_irr", 0.35), "cash flow equity_irr")
 
+    def test_research_rules(self):
+        self.assertCaught(lambda r: r.pop("research"), "no research section")
+        self.assertCaught(lambda r: r["research"].__setitem__("erez", r["research"]["erez"][:1]), "at least two checks")
+        self.assertCaught(lambda r: r["research"]["maya"][0].__setitem__("source", ""), "checked without source")
+        self.assertCaught(lambda r: [i.__setitem__("status", "פתוח") for i in r["research"]["noa"]], "nothing checked yet")
+
+    def test_go_with_a_critical_check_open(self):
+        def m(r):
+            r["decision"]["verdict"] = "לגשת"
+        self.assertCaught(m, "critical check is open")
+
     def test_cash_flow_without_ranges(self):
         self.assertCaught(lambda r: r.pop("uncertainty"), "without uncertainty")
 

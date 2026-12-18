@@ -80,6 +80,9 @@ ADVERSARIAL = [
     ("simulation not converged", _set(["numbers", "montecarlo", "standard_error"], 4e6)),
     ("'go' at a bid above the risk-adjusted maximum", lambda r: (_set(["decision", "verdict"], "לגשת")(r),
                                                                  _set(["numbers", "risk_adjusted_max", "bid"], 18e6)(r))),
+    ("no research beyond the model", lambda r: r.pop("research")),
+    ("a finding with no source", _set(["research", "maya", 0, "source"], "")),
+    ("'go' while sale prices are still unchecked", _set(["decision", "verdict"], "לגשת")),
     ("sensitivity grid cut down", _set(["numbers", "sensitivity", "residual_land_value"], [[1, 2], [3, 4]])),
 ]
 
