@@ -214,3 +214,21 @@ def test_diverse_search(monkeypatch):
     monkeypatch.setattr(skills, "quality", lambda rows: 0.01)
     db.evolve(con, "2026-12-07", 7)
     assert db.snapshot(con)["revisions"] == 6
+
+
+def test_close_coverage_and_early_close():
+    from daytrader.entry import schedule
+
+    assert schedule("2026-12-17", 5)[-1] == 330
+    assert schedule(DAY, 5) == list(range(30, 371, 20))
+    assert schedule("2026-12-24", 5)[-1] + 15 < 210
+    assert schedule("2027-11-26", 5)[-1] + 15 < 210
+
+
+def test_closed_window_only_settles(monkeypatch):
+    con = db.connect(":memory:")
+    monkeypatch.setattr(cloud, "clock", lambda: NOW.replace(hour=15, minute=57))
+    monkeypatch.setattr(radar, "download", lambda *_: {})
+    monkeypatch.setattr(radar, "pack", lambda *_: {DAY: candles(1)})
+    assert cloud.check_window(con, True) == "settlement_only"
+    assert db.snapshot(con)["forward"] == 0

@@ -1,0 +1,95 @@
+name: PRISM paper research CI
+on:
+  schedule:
+    - cron: '30,56 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '16,36,56 10-14 * * 1-5'
+      timezone: America/New_York
+    - cron: '16,36,56 15 * * 1-5'
+      timezone: America/New_York
+    - cron: '41 19 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [audit, window, training]
+        default: audit
+        description: Paper research test
+permissions: {}
+concurrency:
+  group: prism-research-memory
+  cancel-in-progress: false
+jobs:
+  lab:
+    if: github.repository == 'Simple2030/tenderiq' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      contents: write
+    outputs:
+      verified: ${{ steps.experiment.outputs.verified }}
+    defaults:
+      run:
+        working-directory: nasdaq-daytrader
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Restore the isolated research checkpoint
+        run: |
+          set -eu
+          mkdir -p state/ci
+          ref=refs/heads/codex/prism-memory
+          found=$(git ls-remote --heads origin "$ref")
+          if [ -n "$found" ]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            git rev-parse FETCH_HEAD > state/ci/parent
+            git show FETCH_HEAD:prism.sqlite > state/ci/prism.sqlite
+            test -s state/ci/prism.sqlite
+          else
+            cp paper/prism/prism.sqlite state/ci/prism.sqlite
+            test -s state/ci/prism.sqlite
+          fi
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check --no-cache-dir requests pytest
+      - name: Run research safety tests
+        run: python -m pytest -q tests
+      - name: Evaluate walk-forward or forward paper tests
+        id: experiment
+        env:
+          MODE: ${{ inputs.mode || (github.event.schedule == '41 19 * * 1-5' && 'training') || 'window' }}
+        run: python -m daytrader.cloud "$MODE"
+      - name: Persist only derived metrics and the database
+        run: |
+          set -eu
+          git config user.name prism-research-bot
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          db=$(git hash-object -w state/ci/prism.sqlite)
+          summary=$(git hash-object -w state/ci/summary.json)
+          tree=$(printf '100644 blob %s\tprism.sqlite\n100644 blob %s\tsummary.json\n' "$db" "$summary" | git mktree)
+          if [ -s state/ci/parent ]; then
+            next=$(git commit-tree "$tree" -p "$(cat state/ci/parent)" -m "Paper research checkpoint $GITHUB_RUN_ID")
+          else
+            next=$(git commit-tree "$tree" -m "Paper research checkpoint $GITHUB_RUN_ID")
+          fi
+          git push origin "$next:refs/heads/codex/prism-memory"
+  notify:
+    needs: lab
+    if: needs.lab.outputs.verified == 'true' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      issues: write
+    steps:
+      - name: Notify the repository owner once on a validated paper result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          title='PRISM • אימות יעד הסימולציה לאורך 63 ימי מסחר'
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state all --search "in:title PRISM אימות" --json title --jq '.[].title')
+          if ! grep -Fqx "$title" <<< "$existing"; then
+            gh issue create -R "$GITHUB_REPOSITORY" --assignee "$GITHUB_REPOSITORY_OWNER" --title "$title" --body "נרשמו 63 ימי מסחר מלאים ברצף עם לפחות 1% נטו ביום, 100 עסקאות מדומות לפחות ותוצאה יומית חיובית גם בכפל עלויות. זהו ממצא בסימולציה בלבד, הטעון בדיקה עצמאית. ראיות האימות נמצאות בטבלת alerts במסד הנתונים בענף codex/prism-memory. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi

@@ -226,7 +226,7 @@ def check_window(db, scheduled):
     now = clock()
     targets = entry.schedule(str(now.date()), 5)
     if now.weekday() >= 5:
-        return
+        return "weekend"
     # Bounded wait for closed bars. Late runners never re-create historical signals.
     targets = [v for v in targets if -1 <= v - radar.minutes(now) <= 4]
     if targets and scheduled:
@@ -241,8 +241,7 @@ def check_window(db, scheduled):
     settle(db, tape, now)
     stamp = str(now.date())
     if not targets or not targets[0] <= radar.minutes(now) < targets[0] + 2:
-        print("No open test window. Settlement only.")
-        return
+        return "settlement_only"
     day = tape.get(stamp, {})
     t = targets[0]
     if (
@@ -255,13 +254,14 @@ def check_window(db, scheduled):
     calls = proposals(db, day, t, stamp)
     model = pulse_run.read(Path("paper/entry.json"), {})
     if not model:
-        return
+        raise RuntimeError("Missing paper model")
     primary = entry_live.decide(day, now, t, model)
     tickers = {c["symbol"] for c in calls.values() if c["symbol"] and not c["reasons"]}
     if primary.get("candidate"):
         tickers.add(primary["candidate"]["s"])
     news_for(tickers)
-    print("Recorded assessments", record(db, day, t, clock(), model, calls))
+    n = record(db, day, t, clock(), model, calls)
+    return f"recorded:{n}" if n else "missed_or_duplicate"
 
 
 def verify(db, dates, now):
@@ -311,10 +311,11 @@ def run(mode):
     run_id = os.getenv("GITHUB_RUN_ID", now.isoformat())
     try:
         with db:
-            if mode in ("training", "audit"):
-                nightly(db, now)
+            outcome = "training"
             if mode in ("window", "audit"):
-                check_window(db, os.getenv("GITHUB_EVENT_NAME") == "schedule")
+                outcome = check_window(db, True)
+            if mode in ("training", "audit"):
+                nightly(db, clock())
             if mode == "training":
                 if db.execute(
                     "SELECT 1 FROM forward WHERE json_extract(payload,'$.status')='pending'"
@@ -333,6 +334,14 @@ def run(mode):
             stats = store.snapshot(db)
             stats["updated"] = now.isoformat()
             stats["mode"] = mode
+            stats["outcome"] = outcome
+            stats["last_observation"] = db.execute(
+                "SELECT max(json_extract(payload,'$.at')) FROM forward"
+            ).fetchone()[0]
+            stats["windows_today"] = db.execute(
+                "SELECT count(distinct slot) FROM forward WHERE day=?",
+                (str(now.date()),),
+            ).fetchone()[0]
             stats["pending"] = db.execute(
                 "SELECT count(*) FROM forward WHERE json_extract(payload,'$.status')='pending'"
             ).fetchone()[0]
