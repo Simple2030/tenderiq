@@ -184,7 +184,7 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
                     f'{account.get("trades",0)} עסקאות · הון מדומה {account.get("equity",100000):,.2f} דולר · '
                     f'תקציב ביום האחרון {last_vote["weight"]:.1%}</div>')
     page = f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>מכונת המסחר: לוח בקרה</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>PRISM · לוח בקרה</title>
 <style>
 body{{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;background:#f5f6f8;color:#1d1d1f}}
 main{{max-width:1080px;margin:auto;padding:22px}} h1{{font-size:24px;margin:0}} h2{{font-size:17px;margin:30px 0 10px}}
@@ -199,7 +199,7 @@ th{{color:#555;background:#fafafa;font-weight:600;white-space:nowrap}} .g{{color
 .legend{{font-size:13px;margin-bottom:6px}} .note{{background:#eef4ff;border:1px solid #c6d8ff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6}}
 ol,ul{{line-height:1.7;font-size:14px}}
 </style></head><body><main>
-<h1>מכונת המסחר: לוח בקרה</h1>
+<h1>PRISM · לוח בקרה</h1>
 <div class="muted">מסחר מדומה על נתוני אמת · הון התחלתי $100,000 · עודכן {date.today().isoformat()} · מחקר עודכן {reg["updated"]}</div>
 
 <div class="kpis">
