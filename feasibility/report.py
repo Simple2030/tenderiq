@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import bidding, cashflow, finance, intel, market, model, montecarlo, rmi, sensitivity
@@ -130,6 +130,8 @@ def build(report: dict, data: dict | None = None) -> dict:
 
     if data is not None and appraisal:
         lots = rmi.lots(data, tender["category"])
+        if (tender.get("units") or 0) >= rmi.DEVELOPER_MIN_UNITS:
+            lots = rmi.developer(lots)
         history = [lot for lot in lots if lot.decided and lot.decided < on]
         curve = bidding.WinCurve.from_lots(history)
         max_bid = numbers.get("max_bid_by", {}).get("binding") or res.residual_land_value
@@ -163,18 +165,31 @@ def build(report: dict, data: dict | None = None) -> dict:
         reg = mk["regression"]
         if "error" not in reg and "expected_bidders" in a:
             nb = a["expected_bidders"].value
-            pred = bidding.predict_ratio(reg, nb, tender["units"])
+            pred = bidding.predict_ratio(reg, nb, tender["units"], appraisal)
             scen = {}
             for k in sorted({max(2, round(nb * 0.5)), round(nb), round(nb * 1.5)}):
-                pk = bidding.predict_ratio(reg, k, tender["units"])
+                pk = bidding.predict_ratio(reg, k, tender["units"], appraisal)
                 scen[str(k)] = {"median_ratio": pk["median_ratio"], "pi80": pk["pi80"],
                                 "p_win_at_bid": bidding.p_win_model(pk, bid / appraisal)}
+            loo = bidding.loo_competition(rows)
+            d_on = date.fromisoformat(on)
+            forward = [bidding.time_split_competition(rows, (d_on - timedelta(days=k)).isoformat(), on) for k in (1095, 730)]
+            forward = [f for f in forward if "error" not in f]
             numbers["limits"].append(
-                f"מודל התחרות נאמד על {reg['n']} מכרזים בלבד, ומספר המציעים הוא הנחה; בבדיקה מחוץ למדגם הטווחים צרים מדי.")
+                f"מודל התחרות מסביר {reg['r2']:.0%} מהשונות ביחס הזוכה ({reg['n']} מכרזים); מספר המציעים הוא הנחה, "
+                + ("והטווחים מחוץ למדגם צרים מדי." if loo.get("coverage80", 0.8) < 0.72 else "ולכן הטווח חשוב יותר מהחציון."))
+            if forward:
+                bias = sum(f["median_bias"] for f in forward) / len(forward)
+                numbers["limits"].append(
+                    f"נבדק קדימה בזמן: הזוכים במכרזים שאחרי נקודת הלמידה הציעו בממוצע {abs(bias):.0%} "
+                    + ("פחות" if bias < 0 else "יותר") + " מהחציון שהמודל צפה. "
+                    + ("לכן סיכוי הזכייה שהדוח נותן הוא שמרני." if bias < -0.05 else
+                       "לכן סיכוי הזכייה שהדוח נותן אופטימי." if bias > 0.05 else "ההטיה קטנה."))
             numbers["competition"] = {
                 "expected_bidders": nb, "prediction": pred, "scenarios": scen,
                 "p_win_at_bid": bidding.p_win_model(pred, bid / appraisal),
-                "validation_loo": bidding.loo_competition(rows),
+                "validation_loo": loo,
+                "validation_forward": forward,
             }
             if "cashflow" in numbers:
                 hi = max(max_bid, appraisal * pred["pi80"][1])

@@ -60,7 +60,7 @@ svg text{font-family:Heebo,Arial,sans-serif}.tip{position:fixed;pointer-events:n
 <h1>מכרזי רמ״י: <span class="blue">מי, מתי ובכמה</span></h1>
 <p class="muted">כל מגרש שרמ״י הכריעה בו: שומה, הוצאות פיתוח, הצעה זוכה, מספר מציעים והזוכה. הנתונים נמשכים ב־GitHub Action של המאגר ומוטמעים בעמוד.</p>
 <div class="filters">
-<select id="fc"></select><select id="fr"></select><select id="fs"></select>
+<select id="fc"></select><select id="fz"><option value="">כל הגדלים</option><option value="dev">מגרשי יזמים: 10 יח״ד ומעלה</option><option value="small">מגרשים קטנים: עד 9 יח״ד</option></select><select id="fr"></select><select id="fs"></select>
 <select id="fy0"></select><select id="fy1"></select>
 <input id="fp" placeholder="חיפוש שחקן, שכונה או מכרז"><button id="reset">איפוס</button><span id="pchip"></span></div>
 <div class="kpis" id="kpis"></div>
@@ -77,7 +77,7 @@ svg text{font-family:Heebo,Arial,sans-serif}.tip{position:fixed;pointer-events:n
 <script>
 const D=__DATA__, CATS=__CATS__;
 const $=id=>document.getElementById(id), fmt=(x,d=0)=>x==null||isNaN(x)?'—':x.toLocaleString('he-IL',{maximumFractionDigits:d,minimumFractionDigits:d});
-const M=x=>x?fmt(x/1e6,1)+' מ׳':'—', med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const M=x=>!x?'—':x>=1e9?fmt(x/1e9,1)+' מיליארד':fmt(x/1e6,1)+' מ׳', med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nice=(mx,cap)=>{mx=cap?Math.min(mx,cap):mx;if(!(mx>0))return{top:1,step:.25};const raw=mx/4,m=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(x=>x*m).find(x=>x>=raw);return{top:Math.ceil(mx/st)*st,step:st}};
 const half=d=>d.slice(0,4)+'-H'+(+d.slice(5,7)<=6?1:2);
@@ -88,8 +88,9 @@ opts($('fc'),Object.entries(CATS),'כל הקטגוריות');opts($('fr'),[...ne
 opts($('fy0'),years.map(y=>[y,'מ־'+y]),'מכל השנים');opts($('fy1'),years.map(y=>[y,'עד '+y]),'עד היום');
 function settlements(){const f=D.filter(x=>(!$('fc').value||x.c==$('fc').value)&&(!$('fr').value||x.r==$('fr').value));const m={};f.forEach(x=>m[x.s]=x.sn);
  const cur=$('fs').value;opts($('fs'),Object.entries(m).sort((a,b)=>a[1].localeCompare(b[1],'he')),'כל היישובים');$('fs').value=m[cur]?cur:''}
+function size(x){const z=$('fz').value;return !z||(z=='dev'?(x.u==0||x.u>=10):(x.u>0&&x.u<10))}
 function filtered(){const c=$('fc').value,r=$('fr').value,s=$('fs').value,y0=$('fy0').value,y1=$('fy1').value,q=$('fp').value.trim();
- return D.filter(x=>(!c||x.c==c)&&(!r||x.r==r)&&(!s||x.s==s)&&(!y0||x.d.slice(0,4)>=y0)&&(!y1||x.d.slice(0,4)<=y1)&&(!player||x.p.includes(player))&&
+ return D.filter(x=>size(x)&&(!c||x.c==c)&&(!r||x.r==r)&&(!s||x.s==s)&&(!y0||x.d.slice(0,4)>=y0)&&(!y1||x.d.slice(0,4)<=y1)&&(!player||x.p.includes(player))&&
   (!q||x.p.some(p=>p.includes(q))||(x.n||'').includes(q)||x.t.includes(q)||x.sn.includes(q)))}
 const tip=$('tip');function hover(ev,t){if(!t){tip.style.display='none';return}tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(ev.clientX+12,innerWidth-200)+'px';tip.style.top=(ev.clientY+12)+'px'}
 function line(el,pts,yf,minN,cap){const W=520,H=220,L=48,R=30,T=14,B=34;pts=pts.filter(p=>p.y!=null);if(pts.length<2){el.innerHTML='<div class="note">אין מספיק נתונים בסינון הזה</div>';return}
@@ -135,9 +136,9 @@ function draw(){$('pchip').innerHTML=player?`<button id="px" style="background:_
  $('tl').innerHTML='<tr>'+cols.map(([k,h])=>`<th ${k?`data-k="${k}"`:''}>${h}${sortL.k==k?(sortL.dir<0?' ▼':' ▲'):''}</th>`).join('')+'</tr>'+L2.map(x=>`<tr><td class="n">${x.d}</td><td>${esc(x.sn)}</td><td>${esc(x.t)}<br><span class="note">${esc(x.n)} ${esc(x.pl.join(' '))}</span></td><td class="n">${x.u||'—'}</td><td class="n">${M(x.a)}</td><td class="n">${M(x.w)}</td><td class="n">${x.a&&x.w?(x.w/x.a).toFixed(2)+'×':'—'}</td><td class="n">${x.b||'—'}</td><td class="n">${x.u&&x.w?fmt((x.w+x.dv)/x.u/1e3)+' א׳':'—'}</td><td>${x.p.length?x.p.map(p=>`<a class="pl" data-p="${esc(p)}">${esc(p)}</a>`).join(', '):`<span class="chip no">${esc(x.o)}</span>`}</td></tr>`).join('');
  $('tl').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{sortL={k:th.dataset.k,dir:sortL.k==th.dataset.k?-sortL.dir:-1};draw()});
  $('tl').querySelectorAll('a.pl').forEach(a=>a.onclick=()=>{player=a.dataset.p;draw()})}
-['fc','fr'].forEach(id=>$(id).onchange=()=>{settlements();draw()});['fs','fy0','fy1'].forEach(id=>$(id).onchange=draw);$('fp').oninput=draw;
-$('reset').onclick=()=>{['fc','fr','fs','fy0','fy1','fp'].forEach(id=>$(id).value='');player=null;settlements();draw()};
-$('fc').value='yazamot';settlements();draw();
+['fc','fr'].forEach(id=>$(id).onchange=()=>{settlements();draw()});['fs','fy0','fy1','fz'].forEach(id=>$(id).onchange=draw);$('fp').oninput=draw;
+$('reset').onclick=()=>{['fc','fr','fs','fy0','fy1','fp'].forEach(id=>$(id).value='');$('fz').value='dev';player=null;settlements();draw()};
+$('fc').value='yazamot';$('fz').value='dev';settlements();draw();
 </script></body></html>"""
 
 

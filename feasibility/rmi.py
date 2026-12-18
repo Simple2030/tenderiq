@@ -65,6 +65,16 @@ def settlement_name(data: dict, code: int | None) -> str:
     return (data.get("settlements") or {}).get(str(code)) or f"יישוב {code}"
 
 
+DEVELOPER_MIN_UNITS = 10  # below this a "developer" lot is mostly a build-your-own-home plot
+
+
+def developer(lots: list[Lot]) -> list[Lot]:
+    """Lots a developer competes for. RMI's developer category also holds single-family plots that
+    households buy; they have their own bidders and prices, and on the full history they are half
+    the single-lot tenders, so they would drown the developer market. A lot of unknown size stays."""
+    return [lot for lot in lots if lot.units is None or lot.units >= DEVELOPER_MIN_UNITS]
+
+
 def lots(data: dict, category: str | None = None) -> list[Lot]:
     out: list[Lot] = []
     for cat, block in data["categories"].items():

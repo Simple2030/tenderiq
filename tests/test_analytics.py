@@ -174,3 +174,43 @@ class Sensitivity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Forward(unittest.TestCase):
+    def rows(self, shift_after=None):
+        rng = random.Random(4)
+        rows = []
+        for i in range(160):
+            year = 2016 + i // 20
+            b, u = rng.randint(2, 20), rng.randint(20, 300)
+            ap = u * rng.uniform(1e5, 1e6)
+            mu = 1.0 + 0.4 * math.log(b) - 0.3 * math.log(ap / u) + 3.0
+            if shift_after and year >= shift_after:
+                mu -= 0.5
+            rows.append({"tender_id": i, "decided": f"{year}-06-01", "ratio": math.exp(mu + rng.gauss(0, 0.3)),
+                         "bidders": b, "units": u, "appraisal": ap, "single_lot": True})
+        return rows
+
+    def test_stable_market_is_unbiased_forward(self):
+        f = bidding.time_split_competition(self.rows(), "2021-01-01")
+        self.assertLess(abs(f["z_mean"]), 0.35)
+        self.assertAlmostEqual(f["coverage80"], 0.8, delta=0.12)
+
+    def test_a_market_that_cools_shows_as_negative_bias(self):
+        f = bidding.time_split_competition(self.rows(shift_after=2021), "2021-01-01")
+        self.assertLess(f["median_bias"], -0.3)
+        self.assertLess(f["z_mean"], -1.0)
+
+    def test_appraisal_per_unit_joins_the_model(self):
+        reg = market.competition_regression(self.rows())
+        self.assertIn("log_appraisal_per_unit", reg["features"])
+        self.assertAlmostEqual(reg["coefficients"][3]["estimate"], -0.3, delta=0.08)
+
+
+class DeveloperLots(unittest.TestCase):
+    def test_small_plots_are_left_out(self):
+        from feasibility import rmi
+        lots = [rmi.Lot.__new__(rmi.Lot) for _ in range(4)]
+        for lot, u in zip(lots, (1, 9, 10, None)):
+            object.__setattr__(lot, "units", u)
+        self.assertEqual([x.units for x in rmi.developer(lots)], [10, None])

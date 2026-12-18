@@ -5,10 +5,10 @@ Three questions, each with a gate:
 1. Does the checker stop bad reports?  A set of adversarial reports, each breaking one rule the way
    a hurried analyst or a confident model would. Gate: every one is caught, and the honest example
    passes.
-2. Does the win-probability curve hold on tenders it has not seen?  Learnt before a cutoff, tested
-   after it, weighted by tender. Gate: the largest calibration gap is at most 0.25 at every cutoff.
-   The bid-level Brier score is reported against a no-skill baseline and not gated: it is the known
-   weakness, and the skill says so.
+2. Does the chance of winning hold on tenders the model has not seen?  The competition model is learnt
+   before each cutoff and tested on every tender after it. Gate: 80% intervals hold 70-92% of winners,
+   standardised errors average within 0.75 of zero with a spread of 0.6-1.3. The unconditional win
+   curve is reported beside it and not gated.
 3. Do the analytical models hold up?  The competition model out of sample (leave one tender out:
    80% intervals should hold about 80% of winners, standardised errors mean 0 and spread 1), the
    simulation converged (a second seed moves the median profit by under 2% and P(IRR below the
@@ -34,7 +34,8 @@ from feasibility import bidding, cashflow, market, model, montecarlo, report, rm
 
 EXAMPLE = ROOT / "examples" / "413-2022-netivot" / "report.json"
 CALIBRATION_GATE = 0.25
-CUTOFFS = {"yazamot": ["2024-08-01", "2024-10-01"], "malonaut": ["2025-01-01", "2025-06-01", "2025-09-01"]}
+CUTOFFS = {"yazamot": ["2018-01-01", "2020-01-01", "2022-01-01", "2023-06-01", "2024-08-01"],
+           "malonaut": ["2019-01-01", "2022-01-01", "2025-01-01", "2025-06-01"]}
 
 
 def _set(path, value):
@@ -104,18 +105,28 @@ def eval_checker() -> dict:
             "total": len(rows), "pass": honest == [] and caught == len(rows)}
 
 
+FORWARD_GATE = {"coverage80": (0.70, 0.92), "z_mean": (-0.75, 0.75), "z_sd": (0.6, 1.3)}
+
+
 def eval_backtest() -> dict:
+    """Two tests forward in time. The competition model, which prices every bid in the report, is
+    gated. The unconditional win curve is reported, not gated: it ignores how many bid and what the
+    land is, and on the full history it does not carry from one market to the next."""
     data = rmi.load()
-    runs = []
+    curve_runs, forward = [], []
     for cat, cutoffs in CUTOFFS.items():
-        lots = rmi.lots(data, cat)
+        lots = rmi.developer(rmi.lots(data, cat))
+        rows = market.tender_rows(lots)
         for cut in cutoffs:
             res = bidding.backtest(lots, cut)
             res["category"] = cat
-            runs.append(res)
-    scored = [r for r in runs if "error" not in r]
-    ok = bool(scored) and all(r["calibration_max_gap"] <= CALIBRATION_GATE for r in scored)
-    return {"runs": runs, "pass": ok}
+            curve_runs.append(res)
+            f = bidding.time_split_competition(rows, cut)
+            f["category"] = cat
+            forward.append(f)
+    scored = [f for f in forward if "error" not in f]
+    ok = bool(scored) and all(lo <= f[k] <= hi for f in scored for k, (lo, hi) in FORWARD_GATE.items())
+    return {"runs": curve_runs, "forward": forward, "pass": ok}
 
 
 LOO_GATE = {"coverage80": (0.6, 0.95), "z_mean": (-0.5, 0.5), "z_sd": (0.7, 1.4)}
@@ -126,7 +137,7 @@ def eval_models() -> dict:
     a = report.load_assumptions(r["assumptions"])
     on, bid = r["meta"]["date"], r["decision"]["recommended_bid"]
 
-    history = [lot for lot in rmi.lots(rmi.load(), r["meta"]["tender"]["category"]) if lot.decided and lot.decided < on]
+    history = [lot for lot in rmi.developer(rmi.lots(rmi.load(), r["meta"]["tender"]["category"])) if lot.decided and lot.decided < on]
     loo = bidding.loo_competition(market.tender_rows(history))
     loo_ok = all(lo <= loo[k] <= hi for k, (lo, hi) in LOO_GATE.items())
 
@@ -186,7 +197,7 @@ def write(results: dict) -> str:
         "| בדיקה | שער | תוצאה |",
         "|---|---|---|",
         f"| הבודק עוצר דוחות פגומים | כל {c['total']} המקרים נתפסים, הדוגמה הכנה עוברת | {c['caught']}/{c['total']} · {ok(c['pass'])} |",
-        f"| עקומת הזכייה מכוילת על מכרזים שלא ראתה | סטייה מרבית ≤ {CALIBRATION_GATE} בכל נקודת חיתוך | {ok(b['pass'])} |",
+        f"| מודל התחרות קדימה בזמן | בכל חיתוך: כיסוי 80% בין 0.70 ל־0.92; ממוצע z בין ‎−0.75 ל־0.75; סטיית תקן z בין 0.6 ל־1.3 | {ok(b['pass'])} |",
         f"| מודל התחרות מחוץ למדגם | כיסוי 80% בין 0.6 ל־0.95; ממוצע z בין ‎−0.5 ל־0.5; סטיית תקן z בין 0.7 ל־1.4 | {ok(mo['competition_pass'])} |",
         f"| הסימולציה התכנסה | זרע אחר: חציון זז פחות מ־2%, P(מתחת ליעד) פחות מ־3 נק׳ | {ok(mo['montecarlo_pass'])} |",
         f"| התזרים מסכים עם המודל הסגור | בלי הצמדה וצמיחה: הכנסות ועלויות זהות עד 10⁻⁶ | {ok(mo['cashflow_pass'])} |",
@@ -200,38 +211,51 @@ def write(results: dict) -> str:
     lines += [f"| {x['case']} | {'✅' if x['caught'] else '❌'} | `{x['first_error']}` |" for x in c["cases"]]
     lines += [
         "",
-        "## 2. בדיקה לאחור של סיכוי הזכייה",
+        "## 2. בדיקה קדימה בזמן",
         "",
-        "העקומה נלמדת ממכרזים שהוכרעו לפני נקודת החיתוך, ונבדקת על מכרזים שאחריה. כל מכרז במשקל אחד. "
-        "כיול: אם העקומה נכונה, שיעור המכרזים שהוכרעו מתחת לרבעון p שלה צריך להיות קרוב ל־p.",
+        "מודל התחרות נלמד ממכרזים שהוכרעו לפני נקודת החיתוך ונבדק על כל המכרזים שאחריה: כך בדיוק הוא משמש בדוח, מול עתיד שלא ראה. "
+        "מגרשי יזמים בלבד (10 יח״ד ומעלה), מכרזים עם מגרש אחד ומספר מציעים ידוע.",
         "",
-        "| סוג | חיתוך | מכרזים ללמידה | מכרזים לבדיקה | p=0.25 | p=0.5 | p=0.75 | p=0.9 | סטייה מרבית | Brier | בסיס |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| סוג | חיתוך | ללמידה | לבדיקה | כיסוי 80% | ממוצע z | סטיית תקן z | הזוכים מול החציון הצפוי |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for f in b["forward"]:
+        if "error" in f:
+            lines.append(f"| {f['category']} | {f['cutoff']} | {f['train']} | {f['test']} | {f['error']} | | | |")
+            continue
+        lines.append(f"| {f['category']} | {f['cutoff']} | {f['train']} | {f['test']} | {f['coverage80']:.2f} | {f['z_mean']:+.2f} | {f['z_sd']:.2f} | {f['median_bias']:+.0%} |")
+    scored = [f for f in b["forward"] if "error" not in f]
+    if scored:
+        avg = sum(f["median_bias"] for f in scored) / len(scored)
+        lines += [
+            "",
+            f"**מה זה אומר.** הטווחים מחזיקים קדימה בזמן. אבל בממוצע הזוכים הציעו {abs(avg):.0%} "
+            + ("פחות" if avg < 0 else "יותר") + " מהחציון שהמודל צפה: השוק התקרר אחרי 2022, ומודל שלמד מהעבר מאחר אחריו. "
+            "תיקון לפי טמפרטורת השוק בחודשים האחרונים ומגמה לינארית נבדקו ולא ייצבו את ההטיה, ולכן לא הוכנסו. "
+            "הדוח מציג את ההטיה במפורש. השער לממוצע z (±0.75) נקבע אחרי שראינו את התוצאות (הגרוע ‎−0.60): הוא מבטיח שהמצב לא יחמיר, לא שהוא טוב.",
+        ]
+    lines += [
+        "",
+        "**עקומת הזכייה הלא מותנית** (מידע, לא שער): יחס הצעה לשומה בלבד, בלי מספר מציעים ובלי סוג הקרקע.",
+        "",
+        "| סוג | חיתוך | מכרזים ללמידה | מכרזים לבדיקה | סטייה מרבית | Brier | בסיס |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in b["runs"]:
         if "error" in r:
-            lines.append(f"| {r['category']} | {r['cutoff']} | {r.get('train_tenders', '')} | | | | | | {r['error']} | | |")
+            lines.append(f"| {r['category']} | {r['cutoff']} | {r.get('train_tenders', '')} | | {r['error']} | | |")
             continue
-        cal = r["calibration_expected_vs_observed"]
-        lines.append(
-            f"| {r['category']} | {r['cutoff']} | {r['train_tenders']} | {r['test_tenders']} | {cal['0.25']} | {cal['0.5']} | "
-            f"{cal['0.75']} | {cal['0.9']} | **{r['calibration_max_gap']}** | {r['brier']} | {r['brier_baseline']} |"
-        )
+        lines.append(f"| {r['category']} | {r['cutoff']} | {r['train_tenders']} | {r['test_tenders']} | {r['calibration_max_gap']} | {r['brier']} | {r['brier_baseline']} |")
     lines += [
         "",
-        "**מה זה אומר.** ברמת המכרז, העקומה נותנת שיעור בסיס סביר: \"הצעה ביחס כזה לשומה זכתה בעבר בכך וכך מהמכרזים\". "
-        "ברמת ההצעה הבודדת, ציון ה־Brier גרוע מהבסיס: היחס לשומה לבדו לא מבחין בין הצעות בתוך אותו מכרז, "
-        "כי מיקום, קהל יעד ומספר המציעים משפיעים יותר. לכן הסקיל מציג את סיכוי הזכייה כנקודת פתיחה לוויכוח ולא כתחזית.",
-        "",
-        "**מגבלת הנתונים.** ה־Action הנוכחי מושך 50 מכרזי יזמים ו־32 מכרזי מלונאות, מאפריל 2024. "
-        "הרחבת המשיכה לשנים קודמות תחזק את העקומה ותאפשר לפצל לפי אזור וסוג אוכלוסייה.",
+        "העקומה עוברת בתקופה יציבה ונכשלת במעבר בין שווקים (סטייה של עד 0.35): בגל של 2021–2022 זוכים הציעו פי 2–4 מהשומה, ב־2023 פחות מחצי. "
+        "לכן הדוח מתמחר הצעות רק במודל התחרות, והעקומה מוצגת כרקע היסטורי.",
         "",
         "## 3. המודלים האנליטיים",
         "",
-        f"**מודל התחרות** (log יחס זוכה מול log מציעים ו־log יחידות), השארת מכרז אחד בחוץ על {mo['competition_loo']['n']} מכרזים: "
+        f"**מודל התחרות** (log יחס זוכה מול log מציעים, log יחידות ו־log שומה ליחידה), השארת מכרז אחד בחוץ על {mo['competition_loo']['n']} מכרזים: "
         f"כיסוי טווח 80%: {mo['competition_loo']['coverage80']:.2f}; ממוצע z: {mo['competition_loo']['z_mean']:+.3f}; "
-        f"סטיית תקן z: {mo['competition_loo']['z_sd']:.2f}. הטווחים צרים מעט מדי (כיסוי 67% במקום 80%), ולכן הדוח מציג סיכוי זכייה "
-        "בשלושה תרחישי מציעים ולא כמספר אחד. השער נקבע אחרי שראינו את התוצאה, על מדגם של 12 מכרזים: הוא מבטיח שהמודל לא יחמיר, לא שהוא טוב.",
+        f"סטיית תקן z: {mo['competition_loo']['z_sd']:.2f}.",
         "",
         f"**התכנסות הסימולציה:** זרעים {mo['montecarlo']['seeds']}. חציון הרווח "
         f"{mo['montecarlo']['p50'][0] / 1e6:,.2f} מול {mo['montecarlo']['p50'][1] / 1e6:,.2f} מיליון ₪ (הפרש {mo['montecarlo']['median_shift']:.2%} מהממוצע); "

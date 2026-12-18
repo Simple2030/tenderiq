@@ -142,7 +142,7 @@ def backtest(lots: list[Lot], cutoff: str) -> dict:
 N01 = __import__("statistics").NormalDist()
 
 
-def predict_ratio(reg: dict, bidders: float, units: float) -> dict:
+def predict_ratio(reg: dict, bidders: float, units: float, appraisal: float | None = None) -> dict:
     """Predicted log winning ratio and its predictive spread from the competition regression.
 
     The spread adds the residual variance to the uncertainty of the coefficients at this point,
@@ -150,10 +150,14 @@ def predict_ratio(reg: dict, bidders: float, units: float) -> dict:
     """
     import math
 
-    x = [1.0, math.log(bidders), math.log(units)]
+    from .market import features_of
+
+    names = reg.get("features") or ["log_bidders", "log_units"]
+    x = [1.0] + features_of(names, bidders, units, appraisal)
+    k = len(x)
     beta = [c["estimate"] for c in reg["coefficients"]]
     mu = sum(b * v for b, v in zip(beta, x))
-    var_mean = sum(x[i] * reg["cov"][i][j] * x[j] for i in range(3) for j in range(3))
+    var_mean = sum(x[i] * reg["cov"][i][j] * x[j] for i in range(k) for j in range(k))
     sigma = math.sqrt(reg["s2"] + var_mean)
     return {"mu": mu, "sigma": sigma, "median_ratio": math.exp(mu),
             "pi80": [math.exp(mu + s * 1.2816 * sigma) for s in (-1, 1)]}
@@ -174,21 +178,51 @@ def loo_competition(rows: list[dict]) -> dict:
     import math
     from statistics import fmean, pstdev
 
-    from .market import ols, regression_data
+    from .market import feature_names, features_of, ols, regression_data
 
     data = regression_data(rows)
+    names = feature_names(data)
     z, inside = [], 0
     for i, r in enumerate(data):
         rest = data[:i] + data[i + 1:]
         if len(rest) < 6:
             return {"n": len(data), "error": "too few tenders"}
-        reg = ols([[math.log(x["bidders"]), math.log(x["units"])] for x in rest],
-                  [math.log(x["ratio"]) for x in rest], ["log_bidders", "log_units"])
-        pred = predict_ratio(reg, r["bidders"], r["units"])
+        reg = ols([features_of(names, x["bidders"], x["units"], x.get("appraisal")) for x in rest],
+                  [math.log(x["ratio"]) for x in rest], names)
+        reg["features"] = names
+        pred = predict_ratio(reg, r["bidders"], r["units"], r.get("appraisal"))
         zi = (math.log(r["ratio"]) - pred["mu"]) / pred["sigma"]
         z.append(zi)
         inside += abs(zi) <= 1.2816
     return {"n": len(data), "coverage80": inside / len(data), "z_mean": fmean(z), "z_sd": pstdev(z)}
+
+
+def time_split_competition(rows: list[dict], cutoff: str, until: str | None = None) -> dict:
+    """The competition model learnt on tenders decided before `cutoff`, tested on those decided
+    from `cutoff` to `until`: the honest test, since a bid is always priced against a future the
+    model has not seen. Leave-one-out mixes past and future and cannot see a market that turned.
+
+    median_bias is how far the actual winners fell from the predicted median, as a ratio: -0.18
+    means future winners bid 18% below what the model expected.
+    """
+    import math
+    from statistics import fmean, pstdev
+
+    from .market import competition_regression, regression_data
+
+    train = [r for r in rows if r["decided"] and r["decided"] < cutoff]
+    test = regression_data([r for r in rows if r["decided"] and r["decided"] >= cutoff and (until is None or r["decided"] < until)])
+    reg = competition_regression(train)
+    if "error" in reg or len(test) < 10:
+        return {"cutoff": cutoff, "train": reg.get("n", 0), "test": len(test), "error": "too few tenders on one side"}
+    z, resid = [], []
+    for r in test:
+        p = predict_ratio(reg, r["bidders"], r["units"], r.get("appraisal"))
+        resid.append(math.log(r["ratio"]) - p["mu"])
+        z.append(resid[-1] / p["sigma"])
+    return {"cutoff": cutoff, "train": reg["n"], "test": len(test),
+            "coverage80": sum(abs(x) <= 1.2816 for x in z) / len(z), "z_mean": fmean(z), "z_sd": pstdev(z),
+            "median_bias": math.exp(fmean(resid)) - 1}
 
 
 def bid_ev(profit_at, appraisal: float, p_win, low: float, high: float, steps: int = 40) -> dict:

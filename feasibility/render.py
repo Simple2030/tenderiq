@@ -546,12 +546,23 @@ def _comps_chart(comps, mine, t) -> str:
             'הדומים נבחרו לפי יישוב וגודל; כשאין מספיק באותו יישוב הם מערים אחרות, ושם מחירי הדירות שונים, ולכן ההשוואה היא לסדר גודל.</div></div>')
 
 
+def _calibration(loo) -> str:
+    """What the leave-one-out check says, in words, from its own numbers."""
+    cov, sd = loo["coverage80"], loo["z_sd"]
+    if cov < 0.72 or sd > 1.2:
+        return "כלומר הטווחים צרים מדי, וההסתברויות להלן בטוחות בעצמן יותר ממה שמגיע להן."
+    if cov > 0.88 or sd < 0.8:
+        return "כלומר הטווחים רחבים מעט מהנדרש, וההסתברויות להלן זהירות."
+    return "כלומר הטווחים מכוילים: אפשר לקרוא את ההסתברויות להלן כפשוטן."
+
+
 def _market_page(r) -> str:
     n = r["numbers"]
     mk, cp = n["market"], n.get("competition")
     t = r["meta"]["tender"]
     reg = mk["regression"]
-    names = {"const": "קבוע", "log_bidders": "log(מספר מציעים)", "log_units": "log(יחידות)"}
+    names = {"const": "קבוע", "log_bidders": "log(מספר מציעים)", "log_units": "log(יחידות)",
+             "log_appraisal_per_unit": "log(שומה ליחידה)"}
     reg_html = ""
     if "error" not in reg:
         coef = table(["משתנה", "מקדם", "שגיאת תקן", "t"], [
@@ -559,11 +570,20 @@ def _market_page(r) -> str:
         loo = cp["validation_loo"] if cp else None
         reg_html = (
             '<div class="card"><div class="label">מה קובע כמה מעל השומה יציע הזוכה?</div>'
-            f'<div>רגרסיה על מכרזי עבר עם מגרש אחד: log(הצעה זוכה ÷ שומה) מול log(מספר מציעים) ו־log(יחידות). n = {reg["n"]}, R² = {reg["r2"]:.2f}. '
-            f'כפל מספר המציעים מזיז את היחס הזוכה ב־{reg["reading"]["doubling_bidders_moves_ratio_by"]:+.0%}.</div>{coef}'
+            f'<div>רגרסיה על מכרזי עבר עם מגרש אחד: log(הצעה זוכה ÷ שומה) מול '
+            + " , ".join(names[f] for f in reg.get("features", ["log_bidders", "log_units"]))
+            + f'. n = {reg["n"]}, R² = {reg["r2"]:.2f}. '
+            f'כפל מספר המציעים מזיז את היחס הזוכה ב־{reg["reading"]["doubling_bidders_moves_ratio_by"]:+.0%}'
+            + (f'; כפל השומה ליחידה מזיז אותו ב־{reg["reading"]["doubling_appraisal_per_unit_moves_ratio_by"]:+.0%}: '
+               'בקרקע זולה ליחידה, בעיקר בפריפריה, הזוכים מציעים הרבה מעל השומה; בקרקע יקרה, קרוב אליה' if "doubling_appraisal_per_unit_moves_ratio_by" in reg["reading"] else "")
+            + f'. הרוב עדיין לא מוסבר: R² של {reg["r2"]:.2f} אומר שהטווח הוא הממצא, לא החציון.</div>{coef}'
             + (f'<div class="note">בדיקה מחוץ למדגם (השארת אחד בחוץ, {loo["n"]} מכרזים): {pct(loo["coverage80"])} מהזוכים נפלו בתוך טווח ה־80% '
                f'(יעד 80%); ממוצע השגיאה המתוקננת {loo["z_mean"]:+.2f} (יעד 0), סטיית התקן שלה {loo["z_sd"]:.2f} (יעד 1). '
-               f'כלומר הטווחים מעט צרים מדי, וההסתברויות להלן אופטימיות במידה.</div>' if loo else "")
+               + _calibration(loo) + '</div>' if loo else "")
+            + "".join(f'<div class="note">קדימה בזמן: נלמד על {f["train"]} מכרזים שלפני {f["cutoff"]}, נבדק על {f["test"]} שאחריו. '
+                      f'{pct(f["coverage80"])} בתוך טווח ה־80%; הזוכים הציעו {abs(f["median_bias"]):.0%} '
+                      + ("פחות" if f["median_bias"] < 0 else "יותר") + ' מהחציון הצפוי.</div>'
+                      for f in (cp or {}).get("validation_forward", []))
             + "</div>")
     comp_html = ""
     if cp:
@@ -757,7 +777,9 @@ def render(r: dict) -> str:
         bid_html = (
             f'<div class="card"><div class="label">איך נראתה התחרות בעבר?</div>{_curve(b)}'
             f'<div style="margin-top:8px">שומת רמ״י: {m(b["appraisal"])}. בחציון המכרזים הזוכה הציע פי {b["curve"]["median"]:.2f} מהשומה; '
-            f'ברבע העליון, פי {b["curve"]["p75"]:.2f} ומעלה.{gap}</div></div>'
+            f'ברבע העליון, פי {b["curve"]["p75"]:.2f} ומעלה.{gap}</div>'
+            '<div class="note">העקומה לא יודעת כמה מציעים יהיו ומה סוג הקרקע, ובבדיקה קדימה בזמן היא נכשלת במעבר בין שווקים. '
+            'היא רקע היסטורי; את ההצעה מתמחרים במודל התחרות שבעמוד השוק.</div></div>'
         )
     sections.append(("בדיקה מהירה",
         '<h2>כמה אפשר <span class="blue">לשלם?</span></h2>'

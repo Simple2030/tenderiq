@@ -108,16 +108,39 @@ def regression_data(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r["single_lot"] and r["bidders"] and r["bidders"] >= 2 and r["units"]]
 
 
+FEATURES = ["log_bidders", "log_units", "log_appraisal_per_unit"]
+
+
+def features_of(names: list[str], bidders: float, units: float, appraisal: float | None) -> list[float]:
+    """The regression's inputs for one tender, in the order `names` lists them."""
+    val = {"log_bidders": math.log(bidders), "log_units": math.log(units)}
+    if appraisal:
+        val["log_appraisal_per_unit"] = math.log(appraisal / units)
+    return [val[n] for n in names]
+
+
+def feature_names(data: list[dict]) -> list[str]:
+    """Appraisal per unit joins the model when every tender has it. On the full RMI history it is the
+    strongest predictor (cheap land per unit, mostly the periphery, is bid far above its appraisal;
+    expensive land close to it), and it raises the out-of-sample fit; region and year add nothing once
+    it is in."""
+    return FEATURES if all(r.get("appraisal") for r in data) else FEATURES[:2]
+
+
 def competition_regression(rows: list[dict]) -> dict:
-    """log(winning ratio) on log(bidders) and log(units), single-lot tenders with both known."""
+    """log(winning ratio) on log(bidders), log(units) and log(appraisal per unit), single-lot tenders."""
     data = regression_data(rows)
     if len(data) < 8:
         return {"n": len(data), "error": "too few single-lot tenders"}
-    X = [[math.log(r["bidders"]), math.log(r["units"])] for r in data]
+    names = feature_names(data)
+    X = [features_of(names, r["bidders"], r["units"], r.get("appraisal")) for r in data]
     y = [math.log(r["ratio"]) for r in data]
-    res = ols(X, y, ["log_bidders", "log_units"])
+    res = ols(X, y, names)
+    res["features"] = names
     b = res["coefficients"][1]["estimate"]
     res["reading"] = {"doubling_bidders_moves_ratio_by": 2**b - 1}
+    if "log_appraisal_per_unit" in names:
+        res["reading"]["doubling_appraisal_per_unit_moves_ratio_by"] = 2 ** res["coefficients"][3]["estimate"] - 1
     return res
 
 
