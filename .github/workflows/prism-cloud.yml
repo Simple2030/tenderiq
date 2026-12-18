@@ -69,9 +69,11 @@ jobs:
           db=$(git hash-object -w state/ci/prism.sqlite)
           summary=$(git hash-object -w state/ci/summary.json)
           tree=$(printf '100644 blob %s\tprism.sqlite\n100644 blob %s\tsummary.json\n' "$db" "$summary" | git mktree)
-          parents=()
-          if [ -s state/ci/parent ]; then parents=(-p "$(cat state/ci/parent)"); fi
-          next=$(git commit-tree "$tree" "${parents[@]}" -m "Paper research checkpoint $GITHUB_RUN_ID")
+          if [ -s state/ci/parent ]; then
+            next=$(git commit-tree "$tree" -p "$(cat state/ci/parent)" -m "Paper research checkpoint $GITHUB_RUN_ID")
+          else
+            next=$(git commit-tree "$tree" -m "Paper research checkpoint $GITHUB_RUN_ID")
+          fi
           git push origin "$next:refs/heads/codex/prism-memory"
   notify:
     needs: lab
