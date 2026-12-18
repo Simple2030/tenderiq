@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse 30 · מעבדת נאסד״ק</title>
+    <style>
+      :root {
+        --bg: #0b111b;
+        --card: #121c29;
+        --line: #233143;
+        --ink: #eaf3fa;
+        --soft: #9aafc4;
+        --mint: #52dfb0;
+        --rose: #ff897e;
+        --ice: #86b3ff;
+        --amber: #eac275;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px Arial,
+          sans-serif;
+      }
+      main,
+      header > div {
+        max-width: 1560px;
+        margin: auto;
+        width: 94%;
+      }
+      header {
+        background: #101925;
+        border-bottom: 1px solid var(--line);
+      }
+      header > div,
+      .flex,
+      nav,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header > div {
+        min-height: 72px;
+      }
+      .brand {
+        font: bold 22px Arial;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .brand span {
+        color: var(--mint);
+      }
+      .brand svg {
+        width: 41px;
+        height: 30px;
+      }
+      nav {
+        gap: 5px;
+      }
+      button,
+      select,
+      a {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: var(--soft);
+        text-decoration: none;
+        padding: 10px 13px;
+        border-radius: 7px;
+      }
+      select {
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      button:hover,
+      a:hover,
+      button:focus-visible {
+        color: white;
+        background: #1f3044;
+      }
+      button.active {
+        color: var(--mint);
+        background: #193632;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--ice);
+      }
+      bdi,
+      .mono,
+      time {
+        font:
+          500 14px ui-monospace,
+          Menlo,
+          monospace;
+        direction: ltr;
+        display: inline-block;
+        font-variant-numeric: tabular-nums;
+      }
+      .paper {
+        font-size: 13px;
+        color: var(--amber);
+        border: 1px solid #54452e;
+        border-radius: 30px;
+        padding: 6px 12px;
+      }
+      .top {
+        margin: 24px 0 19px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 28px;
+        letter-spacing: -0.7px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p,
+      small,
+      .soft {
+        color: var(--soft);
+        line-height: 1.65;
+        font-size: 14px;
+      }
+      small {
+        font-size: 13px;
+      }
+      .up {
+        color: var(--mint);
+      }
+      .down {
+        color: var(--rose);
+      }
+      .blue {
+        color: var(--ice);
+      }
+      .amber {
+        color: var(--amber);
+      }
+      .cards,
+      .layout,
+      .stockgrid,
+      .experts {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .cards {
+        margin-bottom: 16px;
+      }
+      .box,
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        min-width: 0;
+        padding: 19px;
+      }
+      .cards article {
+        padding: 15px 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cards strong,
+      .big {
+        display: block;
+        font-size: 26px;
+        letter-spacing: -0.6px;
+        margin: 6px 0;
+      }
+      .cards svg {
+        width: 38%;
+        position: absolute;
+        left: 10px;
+        top: 19px;
+      }
+      .layout {
+        grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr);
+        align-items: start;
+      }
+      .stockgrid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 7px;
+        direction: ltr;
+        margin: 14px 0;
+      }
+      .stock {
+        background: #142330;
+        text-align: left;
+        padding: 10px;
+        border-radius: 8px;
+        min-width: 0;
+        border: 1px solid #223548;
+        display: grid;
+        gap: 6px;
+        position: relative;
+        color: var(--ink);
+      }
+      .stock.rise {
+        background: #102e2d;
+        border-color: #1b403c;
+      }
+      .stock.fall {
+        background: #302129;
+        border-color: #432d37;
+      }
+      .stock:hover,
+      .stock.selected {
+        border-color: #9fc7ff;
+        box-shadow: inset 0 0 0 1px #9fc7ff;
+      }
+      .stock b {
+        font-size: 15px;
+      }
+      .stock svg {
+        width: 100%;
+        height: 23px;
+      }
+      .stock bdi {
+        font-size: 13px;
+      }
+      .stock .dot {
+        position: absolute;
+        top: 14px;
+        right: 10px;
+        border-radius: 50%;
+        background: var(--amber);
+        width: 6px;
+        height: 6px;
+      }
+      .stock:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      .side {
+        display: grid;
+        gap: 14px;
+      }
+      .bar {
+        height: 6px;
+        border-radius: 6px;
+        background: var(--line);
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .bar div {
+        background: var(--mint);
+        height: 100%;
+      }
+      .line {
+        border-bottom: 1px solid var(--line);
+        padding: 11px 0;
+        font-size: 14px;
+      }
+      .line:last-child {
+        border: none;
+      }
+      .line b {
+        font-weight: 500;
+      }
+      .chart {
+        width: 100%;
+        height: 145px;
+        display: block;
+        margin: 12px 0;
+      }
+      .switch {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .switch button,
+      .switch select {
+        font-size: 13px;
+        padding: 8px;
+      }
+      .switch button {
+        background: #1c2b3d;
+      }
+      .switch .active {
+        background: #1b3e39;
+      }
+      .banner {
+        margin: 15px 0;
+        padding: 14px 18px;
+        border-right: 3px solid var(--ice);
+        background: #132438;
+        color: #c9daf3;
+        line-height: 1.65;
+      }
+      .experts {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .experts h3 {
+        margin: 9px 0;
+      }
+      .experts article {
+        padding: 18px;
+      }
+      .tablewrap {
+        overflow: auto;
+        max-height: 565px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        padding: 13px 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      th {
+        font-size: 13px;
+        color: var(--soft);
+        position: sticky;
+        top: 0;
+        background: var(--card);
+        z-index: 1;
+      }
+      td bdi {
+        font-size: 13px;
+      }
+      tr:hover td {
+        background: #1b2a3c;
+      }
+      summary {
+        cursor: pointer;
+        line-height: 1.7;
+      }
+      details {
+        padding: 10px 0;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0 35px;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      footer a {
+        color: var(--ice);
+      }
+      .mt {
+        margin-top: 16px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .notice {
+        background: #372820;
+        color: #ffd298;
+        padding: 10px 16px;
+      }
+      .badge {
+        color: var(--ice);
+        font-size: 12px;
+        letter-spacing: 0.4px;
+      }
+      .status {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .status:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: currentColor;
+        border-radius: 50%;
+      }
+      @media (max-width: 1150px) {
+        .layout {
+          grid-template-columns: 1.8fr 1fr;
+        }
+        .stockgrid {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+        header > div {
+          padding: 12px 0;
+        }
+        .box {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 970px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .cards,
+        .experts {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stockgrid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .side {
+          grid-template-columns: 1fr 1fr;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: flex-start;
+        }
+        nav button,
+        nav a {
+          padding: 9px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 620px) {
+        .stockgrid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .side,
+        .experts {
+          grid-template-columns: 1fr;
+        }
+        .cards article {
+          padding: 10px;
+        }
+        .cards strong {
+          font-size: 20px;
+        }
+        .cards svg {
+          display: none;
+        }
+        .cards {
+          gap: 8px;
+        }
+        .cards small {
+          font-size: 12px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        nav {
+          flex-wrap: nowrap;
+          overflow: auto;
+          white-space: nowrap;
+        }
+        .paper {
+          font-size: 12px;
+        }
+        .box {
+          padding: 13px;
+        }
+        header time {
+          display: none;
+        }
+        .top {
+          margin: 16px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand" dir="ltr">
+          <svg viewBox="0 0 44 32" aria-hidden="true">
+            <path
+              d="M1 17H9L15 4L23 28L30 11L34 17H43"
+              fill="none"
+              stroke="#52dfb0"
+              stroke-width="3.6"
+              stroke-linejoin="round"
+            /></svg
+          >PULSE <span>30</span>
+        </div>
+        <nav>
+          <button data-page="market" class="active">רדאר שוק</button
+          ><button data-page="research">מעבדת שיטות</button
+          ><button data-page="record">מבחן קדימה</button
+          ><button data-page="agents">מרכזי ידע</button
+          ><a href="/classic">שחזור QQQ ↗</a>
+        </nav>
+        <div class="flex">
+          <time id="clock"></time><span class="paper">כסף מדומה בלבד</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="warning" class="notice" hidden></div>
+      <div class="top flex">
+        <div>
+          <h1 id="title">רדאר שוק</h1>
+          <p id="subtitle">30 מניות · חמש קבוצות · QQQ כמדד ייחוס</p>
+        </div>
+        <div>
+          <div class="status amber" id="status">בודק עדכניות</div>
+          <small id="asof"></small>
+        </div>
+      </div>
+      <section id="market">
+        <div class="cards" id="cards"></div>
+        <div class="layout">
+          <div class="box">
+            <div class="flex">
+              <h2>מפת המניות</h2>
+              <div class="switch">
+                <select id="sector" aria-label="קבוצת מניות">
+                  <option value="">כל הקבוצות</option></select
+                ><select id="field" aria-label="מדד להשוואה">
+                  <option value="move">שינוי 30 דק׳</option>
+                  <option value="fast">שינוי 5 דק׳</option>
+                  <option value="relative">מול QQQ</option>
+                  <option value="vwap">מול מחיר משוקלל</option>
+                  <option value="burst">קצב מחזור</option></select
+                ><button id="sort">מיון לפי ביצועים</button>
+              </div>
+            </div>
+            <div class="stockgrid" id="grid"></div>
+            <small
+              >בחירה במניה מציגה את הניתוח שלה. הקו מתאר מחירים ב־30 הדקות
+              האחרונות בסולם נפרד לכל מניה. נקודה כתומה מסמנת קצב מחזור כפול
+              לפחות. מקף מציין שאין רצף נתונים תקין.</small
+            >
+          </div>
+          <div class="side">
+            <div class="box" id="detail"></div>
+            <div class="box">
+              <div class="flex">
+                <h2>עוצמה לפי קבוצה</h2>
+                <small>30 דק׳</small>
+              </div>
+              <div id="sectors"></div>
+              <small>ממוצע שווה משקל של המניות הזמינות בכל קבוצה.</small>
+            </div>
+          </div>
+        </div>
+        <div class="banner" id="readout"></div>
+      </section>
+      <section id="research" hidden>
+        <div class="cards" id="labcards"></div>
+        <div class="box">
+          <div class="flex">
+            <h2>יומן הניסויים</h2>
+            <div class="switch">
+              <button id="all" class="active">כל הניסויים</button
+              ><button id="active">פעילים בלבד</button>
+            </div>
+          </div>
+          <p id="period"></p>
+          <div class="tablewrap"><table id="models"></table></div>
+          <details>
+            <summary>איך לקרוא את התוצאות?</summary>
+            <p>
+              כל שיטה מקבלת תיק ניסוי נפרד של 100 אלף דולר. בטבלה מוצג ממוצע
+              יומי כולל ימי הימנעות, ולצידו t המתאר את הממוצע ביחס לשגיאת התקן.
+              הביקורת משלבת תיקון לריבוי בדיקות, הכפלת עלויות והשוואה ל־QQQ
+              באותם חלונות. ימים עם מחיר ביצוע חסר פוסלים את השיטה מהסקת מסקנות.
+              אין לצרף עסקאות או תשואות של שיטות חופפות. הנתונים נבדקו בדיעבד על
+              סל שנבחר כיום.
+            </p>
+          </details>
+        </div>
+        <div class="experts mt" id="methods"></div>
+      </section>
+      <section id="record" hidden>
+        <div class="banner">
+          רישום מקומי לפני הכניסה המדומה. חלונות הבדיקה נפתחים כל רבע שעה
+          מ־10:00 עד 12:15 בניו יורק. כניסה אחרי חמש דקות, יציאה כעבור עשר דקות
+          נוספות. נדרשות לפחות 24 מניות, שלוש מכל קבוצה ו־QQQ. המחשב והשרת
+          צריכים לפעול בזמן החלון. אם חלון הוחמץ הוא אינו משוחזר.
+        </div>
+        <div class="box">
+          <h2>תצפיות מההפעלה האחרונה</h2>
+          <p id="recdate"></p>
+          <div class="tablewrap"><table id="events"></table></div>
+        </div>
+        <div class="box mt">
+          <h2>תוצאות שהבשילו לפי שיטה</h2>
+          <p>
+            ממוצע יומי באחוזים בימים עם עסקאות שהושלמו בלבד. יום פתוח עשוי להיות
+            חלקי. ניסויים ממתינים או חסרים מוצגים בנפרד.
+          </p>
+          <div class="tablewrap"><table id="forward"></table></div>
+        </div>
+      </section>
+      <section id="agents" hidden>
+        <div class="box">
+          <h2>חוקר השערות · Astra</h2>
+          <div id="astra"></div>
+        </div>
+        <div class="banner">
+          המרכזים בוחנים קשרים לטווח יומי. כל מקור מוצג עם זמן הזמינות שלו.
+          המנוע המהיר משתמש בנתוני מחיר ומחזור בלבד כדי למנוע שימוש מוקדם במידע
+          יומי.
+        </div>
+        <div class="experts" id="sources"></div>
+      </section>
+      <footer>
+        <div>Yahoo Finance · נתוני דקה בעיכוב אפשרי · אין חיבור לברוקר</div>
+        <a href="/classic">פתיחת השחזור ההיסטורי ←</a>
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        put = (id, s) => ($(id).textContent = s);
+      const node = (p, t, s = "", c = "") => {
+        let el = document.createElement(t);
+        el.className = c;
+        el.textContent = s;
+        p.append(el);
+        return el;
+      };
+      const reset = (id) => {
+        let p = $(id);
+        p.replaceChildren();
+        return p;
+      };
+      const time = (d) =>
+          new Date(d).toLocaleTimeString("en-GB", {
+            timeZone: "America/New_York",
+          }),
+        num = (v, n = 2) => (v == null ? "—" : v.toFixed(n)),
+        pct = (v, n = 2) =>
+          v == null ? "—" : (v > 0 ? "+" : "") + num(v, n) + "%",
+        tone = (x) => (x > 0 ? "up" : x < 0 ? "down" : "soft");
+      const phrases = {
+        move: "תנופה",
+        fast: "האצה",
+        relative: "חוזק יחסי",
+        vwap: "פער מממוצע",
+        burst: "קצב מחזור",
+        sector: "קבוצה",
+        break: "פריצה",
+        calm: "טווח צר",
+        follow: "המשך",
+        fade: "היפוך",
+        up: "רוחב חיובי",
+        down: "רוחב שלילי",
+        wide: "טווח רחב",
+        quiet: "טווח צר",
+        all: "כל מצב",
+        missing: "כיסוי חלקי",
+      };
+      const name = (spec) => spec.map((x) => phrases[x]).join(" · ");
+      let cache,
+        desk,
+        selected = "QQQ",
+        sort = false,
+        active = false,
+        page = "market",
+        pending = false;
+      const pages = {
+        market: "30 מניות · חמש קבוצות · QQQ כמדד ייחוס",
+        research: "בדיקה היסטורית לפי סדר הזמן · אין אישור להקצאת כסף",
+        record: "תצפיות דקה שנרשמו מראש · ספר מקומי נפרד",
+        agents: "שמונה מרכזים יומיים וחוקר השערות אחד",
+      };
+      for (let btn of document.querySelectorAll("[data-page]"))
+        btn.onclick = () => {
+          page = btn.dataset.page;
+          for (let id in pages) $(id).hidden = id !== page;
+          for (let b of document.querySelectorAll("[data-page]"))
+            b.classList.toggle("active", btn === b);
+          put("title", btn.textContent);
+          put("subtitle", pages[page]);
+          if (page === "agents") loadDesk();
+          if (cache) render();
+        };
+      function line(p, label, value, cls = "") {
+        let l = node(p, "div", "", "line");
+        node(l, "span", label);
+        node(l, "bdi", value, cls);
+      }
+      function card(p, label, value, caption, cls = "", path) {
+        let box = node(p, "article");
+        node(box, "small", label);
+        let val = node(box, "strong", value, cls);
+        if (!/[א-ת]/.test(value))
+          ((val.dir = "ltr"), (val.style.textAlign = "right"));
+        node(box, "small", caption);
+        if (path) spark(box, path, cls);
+      }
+      function spark(p, path, cls, large = false) {
+        let svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+          w = large ? 320 : 120,
+          h = large ? 145 : 32,
+          hi = Math.max(...path),
+          lo = Math.min(...path),
+          paint = cls === "down" ? "#ff897e" : "#52dfb0";
+        svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("aria-hidden", "true");
+        if (large) svg.setAttribute("class", "chart");
+        let points = path
+          .map((v, i) => [
+            (i * (w - 4)) / (path.length - 1) + 2,
+            h - 4 - ((h - 8) * (v - lo)) / (hi - lo || 1),
+          ])
+          .map((x) => x.join(","))
+          .join(" ");
+        let add = (t, attrs) => {
+          let el = document.createElementNS(svg.namespaceURI, t);
+          for (let k in attrs) el.setAttribute(k, attrs[k]);
+          svg.append(el);
+        };
+        if (large) {
+          for (let y of [4, 50, 96, 141])
+            add("line", {
+              x1: 0,
+              y1: y,
+              x2: w,
+              y2: y,
+              stroke: "#304153",
+              "stroke-dasharray": "4 4",
+            });
+          add("polygon", {
+            points: "2,145 " + points + " 318,145",
+            fill: paint,
+            opacity: 0.08,
+          });
+        }
+        add("polyline", {
+          points,
+          fill: "none",
+          stroke: paint,
+          "stroke-width": large ? 2.6 : 1.8,
+          "stroke-linejoin": "round",
+          "vector-effect": "non-scaling-stroke",
+        });
+        p.append(svg);
+      }
+      function table(id, headers, rows) {
+        let p = reset(id),
+          head = node(p, "tr");
+        headers.forEach((s) => node(head, "th", s));
+        if (!rows.length) {
+          let td = node(
+            node(p, "tr"),
+            "td",
+            "עדיין אין תצפיות מתאימות",
+            "soft",
+          );
+          td.colSpan = headers.length;
+        }
+        for (let row of rows) {
+          let tr = node(p, "tr");
+          for (let value of row) {
+            let td = node(tr, "td");
+            if (value instanceof Node) td.append(value);
+            else if (/[א-ת]/.test(value)) td.textContent = value;
+            else node(td, "bdi", value);
+          }
+        }
+      }
+      function market() {
+        let a = cache.panel || {},
+          rows = a.rows || {},
+          q = rows.QQQ,
+          sectors = cache.sectors,
+          all = Object.values(sectors).flat(),
+          cards = reset("cards");
+        card(
+          cards,
+          "QQQ · מחיר אחרון",
+          num(q?.price),
+          "שינוי חצי שעה " + pct(q?.move),
+          tone(q?.move),
+          q?.path,
+        );
+        card(
+          cards,
+          "רוחב התנועה",
+          (a.above ?? 0) + " / " + (a.count ?? 0),
+          "מעל המחיר המשוקלל",
+          "blue",
+        );
+        card(
+          cards,
+          "חציון הסל",
+          pct(a.median),
+          "שינוי בחצי השעה האחרונה",
+          tone(a.median),
+        );
+        card(
+          cards,
+          "כיסוי תקין",
+          (a.count ?? 0) + " / 30",
+          a.ready ? "סף הכיסוי התקיים" : "הבדיקה בהמתנה",
+          a.ready ? "up" : "amber",
+        );
+        let f = $("field").value,
+          universe = [...(sectors[$("sector").value] || all)],
+          grid = reset("grid");
+        if (sort)
+          universe.sort(
+            (x, y) => (rows[y]?.[f] ?? -Infinity) - (rows[x]?.[f] ?? -Infinity),
+          );
+        for (let s of universe) {
+          let r = rows[s],
+            v = r?.[f],
+            delta = f === "burst" ? v - 1 : v;
+          let button = node(
+            grid,
+            "button",
+            "",
+            "stock " +
+              (delta > 0 ? "rise" : delta < 0 ? "fall" : "") +
+              (selected === s ? " selected" : ""),
+          );
+          button.disabled = !r;
+          node(button, "b", s);
+          if (r?.burst >= 2) node(button, "span", "", "dot");
+          if (r) spark(button, r.path, tone(r.move));
+          else node(button, "small", "חסר");
+          node(
+            button,
+            "bdi",
+            f === "burst" && r ? num(v) + "×" : pct(v),
+            tone(delta),
+          );
+          button.onclick = () => {
+            selected = s;
+            market();
+          };
+        }
+        let d = reset("detail"),
+          r = rows[selected],
+          top = node(d, "div", "", "flex");
+        node(top, "h2", selected);
+        let back = node(top, "button", "חזרה ל־QQQ", "blue");
+        back.onclick = () => {
+          selected = "QQQ";
+          market();
+        };
+        back.hidden = selected === "QQQ";
+        if (r) {
+          let label = node(d, "div", "", "flex");
+          node(label, "bdi", "$" + num(r.price), "big");
+          node(label, "bdi", pct(r.move) + "  /  30m", tone(r.move));
+          spark(d, r.path, tone(r.move), true);
+          let range = node(d, "div", "", "flex soft");
+          node(range, "small", "שפל סגירות " + num(Math.min(...r.path)));
+          node(range, "small", "שיא סגירות " + num(Math.max(...r.path)));
+          line(d, "שינוי בחמש דקות", pct(r.fast), tone(r.fast));
+          line(d, "מרחק ממחיר משוקלל", pct(r.vwap), tone(r.vwap));
+          line(d, "קצב מחזור יחסי", num(r.burst) + "×");
+          if (selected !== "QQQ")
+            line(
+              d,
+              "פער מול QQQ בנקודות אחוז",
+              num(r.relative),
+              tone(r.relative),
+            );
+          node(
+            d,
+            "small",
+            "קצב המחזור משווה את חמש הדקות האחרונות לממוצע לחמש דקות בחצי השעה האחרונה.",
+          );
+        } else
+          node(
+            d,
+            "p",
+            "אין כרגע 30 נרות דקה סגורים ורצופים. אפשר לעיין במעבדת השיטות ובשחזור ההיסטורי.",
+          );
+        let group = reset("sectors");
+        for (let k of Object.keys(sectors)) {
+          let g = a.groups?.[k];
+          line(
+            group,
+            k + " (" + (g?.n || 0) + "/6)",
+            pct(g?.move),
+            tone(g?.move),
+          );
+        }
+        put(
+          "readout",
+          a.ready
+            ? "מצב השוק בחלון המוצג — " +
+                a.regime
+                  .split("-")
+                  .map((x) => phrases[x])
+                  .join(" · ") +
+                ". " +
+                (q.move > 0 && a.above < a.count / 2
+                  ? "QQQ עולה, אך פחות ממחצית המניות מעל המחיר המשוקלל שלהן."
+                  : q.move < 0 && a.above > a.count / 2
+                    ? "QQQ יורדת, אך רוב המניות מעל המחיר המשוקלל שלהן."
+                    : "הרוחב מחושב לפי מספר המניות שמעל המחיר המשוקלל במחזור. אין כאן הוראת מסחר.")
+            : "דרוש רצף של חצי שעה ב־QQQ וב־24 מניות לפחות, כולל שלוש מכל קבוצה. נתונים חסרים אינם מוחלפים באפס.",
+        );
+      }
+      function experiment() {
+        let lab = cache.lab,
+          m = lab.models,
+          c = reset("labcards");
+        card(
+          c,
+          "שיטות שנבדקו או נרשמו",
+          m.length + " / " + lab.total,
+          m.filter((x) => x.days).length + " צברו ימי בדיקה",
+          "blue",
+        );
+        card(
+          c,
+          "ניסויים פעילים",
+          String(m.filter((x) => x.active).length),
+          "תיקים מדומים נפרדים",
+        );
+        card(
+          c,
+          "שיטות עם יום של 1% נטו",
+          String(m.filter((x) => x.one).length),
+          "ללא צירוף תיקים",
+          "amber",
+        );
+        card(
+          c,
+          "עברו את ביקורת המחקר",
+          String(m.filter((x) => !x.reasons.length).length),
+          "לבדיקה נוספת בלבד",
+        );
+        put(
+          "period",
+          lab.days +
+            " ימי בדיקה עד " +
+            lab.through +
+            " · " +
+            lab.slots +
+            " חלונות · " +
+            lab.lost.length +
+            " ימים הושמטו · ממוצע יומי ולצידו t",
+        );
+        let audit = m
+          .slice()
+          .reverse()
+          .filter((x) => !active || x.active)
+          .map((x) => {
+            let info = document.createElement("details");
+            node(info, "summary", x.reasons[0] || "לבדיקה");
+            node(info, "p", x.reasons.join(" · "));
+            node(
+              info,
+              "p",
+              "מחירים חסרים " +
+                x.missing +
+                " · ערך p מתוקן בקירוב " +
+                num(x.p, 4) +
+                " · שגיאת הסתברות ממוצעת בריבוע " +
+                num(x.brier, 3),
+            );
+            for (let [k, v] of Object.entries(x.memory))
+              node(
+                info,
+                "p",
+                k
+                  .split("-")
+                  .map((z) => phrases[z])
+                  .join(" · ") +
+                  " — " +
+                  v[0] +
+                  " הצלחות מתוך " +
+                  v[1] +
+                  " מועמדים",
+              );
+            return [
+              "#" + x.id,
+              x.active ? "פעילה" : "ארכיון",
+              name(x.spec),
+              info,
+              x.days,
+              x.trades,
+              ...x.avg.map((v, i) => pct(v, 4) + " / " + num(x.t[i])),
+              x.one,
+              x.two,
+              x.loss,
+              pct(x.worst, 3),
+              x.parent ? "#" + x.parent : "בסיס",
+              x.born || "בסיס",
+            ];
+          });
+        table(
+          "models",
+          [
+            "מזהה",
+            "מצב",
+            "שיטה",
+            "ביקורת וזיכרון",
+            "ימים",
+            "עסקאות",
+            "ברוטו / t",
+            "נטו / t",
+            "כפל עלויות / t",
+            "פער מול QQQ / t",
+            "ימי 1%",
+            "ימי 2%",
+            "ימי הפסד",
+            "יום גרוע",
+            "מקור",
+            "נוצרה אחרי",
+          ],
+          audit,
+        );
+        let methods = reset("methods");
+        for (let [i, [label, txt]] of [
+          [
+            "חיזוי הסתברותי",
+            "אומדן סיכוי הרווח בכל מצב שוק מתחיל ב־50% ומתעדכן מהצלחות וכישלונות. לאחר 12 תצפיות השיטה נמנעת מתוצאה חזויה מתחת ל־45%.",
+          ],
+          [
+            "התנהגות השוק",
+            "מדידת רוחב, פריצה, תנופה, חוזק יחסי, קצב מחזור והתנהגות הקבוצה. טווח QQQ של 0.8% ומעלה מסווג כרחב.",
+          ],
+          [
+            "יצירת שיטות",
+            "שינוי גורם, כיוון או מצב שוק בשיטת אב. לאחר חמישה ימים נרשמת שיטה חדשה בכל יום תקין כל עוד נותרו שילובים.",
+          ],
+          [
+            "ביקורת עצמאית",
+            "בדיקת עלויות כפולות, השוואה ל־QQQ ותיקון לריבוי ניסויים. נדרשים לפחות 63 ימים ו־100 עסקאות לפני מעבר לבחינה נוספת.",
+          ],
+          [
+            "זיכרון מחקרי",
+            "היומן שומר תוצאות גם לשיטות שהופסקו. פתח את שדה הביקורת בטבלה כדי לעיין בתוצאות לפי מצב השוק.",
+          ],
+          [
+            "ניהול סיכון",
+            "חשיפה מרבית של " +
+              num(100 * lab.risk) +
+              "% לכל תיק ניסוי. סף הפסד יומי של 1% מפסיק כניסות נוספות. אין מינוף או חיבור לביצוע.",
+          ],
+        ].entries()) {
+          let b = node(methods, "article");
+          node(b, "bdi", "0" + (i + 1), "blue");
+          node(b, "h3", label);
+          node(b, "p", txt);
+        }
+      }
+      function record() {
+        let a = cache.panel;
+        put("recdate", a?.date || "אין עדיין נתונים");
+        table(
+          "events",
+          [
+            "נרשם בניו יורק",
+            "שיטה",
+            "מניה",
+            "סיכוי משוער לרווח",
+            "דוגמאות קודמות",
+            "מצב",
+            "נתוני אימון עד",
+          ],
+          (a?.observations || [])
+            .slice()
+            .reverse()
+            .map((r) => [
+              time(r.at),
+              r.id ? "#" + r.id : "—",
+              r.symbol || "—",
+              r.p == null ? "—" : pct(r.p * 100, 1).replace("+", ""),
+              r.n ?? "—",
+              {
+                done: "הושלם",
+                pending: "ממתין",
+                missing: "חסר מחיר",
+                skip: "הימנעות",
+              }[r.status],
+              r.trained,
+            ]),
+        );
+        table(
+          "forward",
+          [
+            "שיטה",
+            "ימים",
+            "עסקאות",
+            "ממתינות",
+            "חסרות",
+            "ברוטו / t",
+            "נטו / t",
+            "כפל עלויות / t",
+            "ימי 1%",
+            "ימי 2%",
+          ],
+          cache.tracked.map((x) => [
+            "#" + x.id,
+            x.days,
+            x.trades,
+            x.pending,
+            x.missing,
+            ...[0, 1, 2].map((i) => pct(x.avg[i], 4) + " / " + num(x.t[i])),
+            x.one,
+            x.two,
+          ]),
+        );
+      }
+      async function loadDesk() {
+        try {
+          desk = await get("/desk");
+          let b = reset("astra");
+          for (let item of desk.ideas) {
+            let d = node(b, "details");
+            d.open = item === desk.ideas[0];
+            node(
+              d,
+              "summary",
+              item.day +
+                " · " +
+                item.calls +
+                " תצפיות, " +
+                item.hits +
+                " נכונות",
+            );
+            node(d, "p", item.hypothesis);
+            node(d, "p", item.failure);
+            node(d, "bdi", item.formula, "blue").style.overflowWrap =
+              "anywhere";
+          }
+          if (!desk.ideas.length) node(b, "p", "טרם נרשמה השערה מקומית.");
+          let sources = reset("sources");
+          for (let [label, value, ts, src, q] of desk.sources) {
+            let el = node(sources, "article");
+            node(el, "small", src, "badge");
+            node(el, "h3", label);
+            node(el, "p", value);
+            node(el, "p", q);
+            node(el, "small", ts.slice(0, 10) + " · " + time(ts) + " ET");
+          }
+        } catch {
+          put("astra", "היומן היומי אינו זמין כרגע");
+        }
+      }
+      function status() {
+        let a = cache?.panel,
+          age = Date.now() / 1000 - a?.stamp,
+          ok = a?.active && a.ready && age >= 0 && age < 120;
+        $("status").className = "status " + (ok ? "up" : "amber");
+        put(
+          "status",
+          ok
+            ? "מעקב דקה · עיכוב אפשרי"
+            : a?.ready
+              ? "תמונה שמורה · אינה עדכנית"
+              : "ממתינים לכיסוי תקין",
+        );
+        put(
+          "asof",
+          a ? a.date + " · " + time(a.stamp * 1000) + " ET" : "ללא נתון אחרון",
+        );
+      }
+      function render() {
+        status();
+        if (page === "market") market();
+        if (page === "research") experiment();
+        if (page === "record") record();
+      }
+      async function get(url) {
+        let r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw Error();
+        return r.json();
+      }
+      async function refresh() {
+        if (pending) return;
+        pending = true;
+        try {
+          let next = await get("/pulse");
+          if (!cache)
+            for (let group in next.sectors) node($("sector"), "option", group);
+          const stable =
+            page === "research" &&
+            cache &&
+            cache.lab.through === next.lab.through;
+          cache = next;
+          $("warning").hidden = true;
+          if (stable) status();
+          else render();
+        } catch {
+          $("warning").hidden = false;
+          put(
+            "warning",
+            "אין חיבור תקין למנוע המקומי. התצוגה עשויה להיות ישנה.",
+          );
+          if (cache?.panel) cache.panel.active = false;
+          status();
+        } finally {
+          pending = false;
+        }
+      }
+      $("sector").onchange = () => {
+        selected = "QQQ";
+        market();
+      };
+      $("field").onchange = market;
+      $("sort").onclick = () => {
+        sort = !sort;
+        $("sort").classList.toggle("active", sort);
+        market();
+      };
+      for (let id of ["all", "active"])
+        $(id).onclick = () => {
+          active = id === "active";
+          $("all").classList.toggle("active", !active);
+          $("active").classList.toggle("active", active);
+          experiment();
+        };
+      refresh();
+      setInterval(() => {
+        put("clock", time(Date.now()) + " ET");
+        status();
+      }, 1000);
+      setInterval(refresh, 25000);
+    </script>
+  </body>
+</html>

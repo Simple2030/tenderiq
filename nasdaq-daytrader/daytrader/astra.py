@@ -6,7 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import director
+from . import director, pulse_run
 from .feeds import ET
 from .research_features import FACTORS, QUESTIONS
 
@@ -46,6 +46,21 @@ def sync():
         )
     )
 
+    raw = subprocess.run(
+        ["git", "show", "FETCH_HEAD:nasdaq-daytrader/paper/pulse.json"],
+        capture_output=True,
+        check=False,
+        timeout=20,
+    )
+    if raw.returncode == 0:
+        incoming = json.loads(raw.stdout)
+        if (
+            incoming["version"] == 1
+            and incoming["last"]
+            and incoming["last"] >= (pulse_run.state_now()["last"] or "")
+        ):
+            pulse_run.save(pulse_run.LOCAL, incoming)
+
 
 def context():
     ledger = json.loads(
@@ -53,6 +68,11 @@ def context():
     )
     return {
         "factors": FACTORS,
+        "intraday_research": [
+            {k: m[k] for k in ("spec", "trades", "days", "reasons")}
+            for m in pulse_run.report(pulse_run.state_now())["models"]
+            if m["active"]
+        ],
         "through": ledger["last_date"],
         "evaluated": [
             {

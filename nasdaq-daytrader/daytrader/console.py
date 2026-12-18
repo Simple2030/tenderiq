@@ -4,18 +4,17 @@ import json
 import math
 import threading
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from statistics import fmean, stdev
 from urllib.parse import urlparse
 
-from . import astra
+from . import astra, pulse_run, radar
 from .committee import POLICY
 from .config import CostConfig
 from .costs import CostModel
-from .data import _load, fetch_yahoo
+from .data import _load
 from .feeds import ET
 from .research_features import QUESTIONS
 
@@ -205,20 +204,21 @@ def view(day, charts, width, now=None):
 
 
 def feed():
-    try:
-        with ThreadPoolExecutor(4) as pool:
-            tasks = {s: pool.submit(fetch_yahoo, s, "1m", "1d") for s in SYMS}
-            streams = {}
-            for s, task in tasks.items():
-                try:
-                    streams[s] = task.result()
-                except (OSError, ValueError, LookupError, TypeError, OverflowError):
-                    streams[s] = []
-        now = datetime.now(ET)
-        day = str(now.date())
-        return view(day, series(group(streams, 1, now).get(day, {}), 1), 1, now)
-    except (OSError, ValueError, LookupError, TypeError, OverflowError):
-        return {"offline": True}
+    streams = radar.download("1m", "1d")
+    now = datetime.now(ET)
+    day = str(now.date())
+    old = view(
+        day,
+        series(group({s: streams[s] for s in SYMS}, 1, now).get(day, {}), 1),
+        1,
+        now,
+    )
+    snap, slots = radar.current(streams, now)
+    state = pulse_run.state_now()
+    snap["observations"] = pulse_run.observe(state, slots, now)
+    if snap["ready"]:
+        pulse_run.save(Path("state/panel.json"), snap)
+    return old, snap
 
 
 def main():
@@ -229,25 +229,41 @@ def main():
         ).items()
     }
     live = {"offline": True}
+    panel = pulse_run.read(Path("state/panel.json"), None)
 
     def refresh():
-        nonlocal live
+        nonlocal live, panel
         while True:
             now = datetime.now(ET)
             if now.weekday() < 5 and time(9, 30) <= now.time() <= time(16, 3):
-                live = feed()
-            threading.Event().wait(60)
+                try:
+                    live, panel = feed()
+                except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
+                    print("Monitor waiting:", type(exc).__name__, flush=True)
+                    live, panel = {"offline": True}, None
+            threading.Event().wait(45)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.headers.get("Host") not in ("127.0.0.1:8765", "localhost:8765"):
                 return self.send_error(403)
             mime = "application/json"
-            if self.path == "/":
-                body = Path(__file__).with_suffix(".html").read_bytes()
+            if self.path in ("/", "/classic"):
+                body = (
+                    Path(__file__)
+                    .with_name("pulse.html" if self.path == "/" else "console.html")
+                    .read_bytes()
+                )
                 mime = "text/html"
             else:
-                if self.path == "/desk":
+                if self.path == "/pulse":
+                    obj = {
+                        "sectors": radar.GROUPS,
+                        "panel": panel,
+                        "lab": pulse_run.report(pulse_run.state_now()),
+                        "tracked": pulse_run.track(),
+                    }
+                elif self.path == "/desk":
                     ledger = Path("state/astra-ledger.json")
                     if not ledger.exists():
                         ledger = Path("paper/ledger.json")
