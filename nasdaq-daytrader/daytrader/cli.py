@@ -89,7 +89,9 @@ def main() -> None:
             refresh_registry(force=True)
         else:
             from .forward import run_daily
+            from .pulse_run import daily as run_pulse
             run_daily(force_lab=a.force_lab)
+            run_pulse()
             print("dashboard: paper/index.html")
         return
 

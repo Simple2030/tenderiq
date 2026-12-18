@@ -1,0 +1,771 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>מעבדת נאסד״ק · QQQ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f5f0;
+      color: #142f31;
+      font:
+        16px Arial,
+        sans-serif;
+      --teal: #007666;
+      --red: #bb4b32;
+      --line: #dfe5df;
+      --gray: #566e70;
+    }
+    main,
+    header > div {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 4%;
+    }
+    header {
+      background: #112f32;
+      color: white;
+    }
+    header > div,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      min-height: 70px;
+    }
+    header strong {
+      font-size: 21px;
+    }
+    header i {
+      display: inline-block;
+      width: 6px;
+      height: 19px;
+      background: #9fe4c3;
+      box-shadow:
+        9px -5px #9fe4c3,
+        18px -10px #9fe4c3;
+      transform: skew(-14deg);
+      margin: 0 23px -4px 14px;
+    }
+    header span {
+      color: #b9ead8;
+      font-size: 14px;
+    }
+    bdi,
+    time,
+    .num,
+    code {
+      direction: ltr;
+      display: inline-block;
+      font-family: ui-monospace, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    h1 {
+      font-size: 32px;
+      margin: 0 0 5px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    small,
+    .muted {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    button,
+    select {
+      background: white;
+      color: inherit;
+      border: 1px solid #cbd7d2;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--teal);
+    }
+    button.on {
+      background: #13554f;
+      color: white;
+      border-color: transparent;
+    }
+    nav {
+      gap: 5px;
+    }
+    .top {
+      margin: 27px 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(290px, 1fr);
+      gap: 16px;
+    }
+    section {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 14px;
+      min-width: 0;
+    }
+    #price {
+      font:
+        bold 34px ui-monospace,
+        monospace;
+      letter-spacing: -1px;
+    }
+    #ticker {
+      font-size: 20px;
+    }
+    #tag {
+      background: #faf0da;
+      color: #805912;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .good {
+      color: var(--teal);
+    }
+    .bad {
+      color: var(--red);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      margin: 9px 0 0;
+      touch-action: pan-y;
+    }
+    #scrub {
+      flex: 1;
+      min-width: 80px;
+      accent-color: #007666;
+    }
+    #replayBar {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    #verdict {
+      font-size: 25px;
+      margin: 18px 0 8px;
+    }
+    #reason {
+      min-height: 44px;
+    }
+    .rule {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .rule b {
+      font-size: 14px;
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+      margin: 12px 0;
+      direction: ltr;
+    }
+    .strip div {
+      text-align: center;
+      border-radius: 6px;
+      padding: 10px 1px;
+      background: #edf1f1;
+      font: 13px monospace;
+    }
+    .strip .up {
+      color: #006655;
+      background: #dbf3e9;
+    }
+    .strip .down {
+      color: #9e3f29;
+      background: #ffebe4;
+    }
+    .band {
+      margin-top: 16px;
+    }
+    p {
+      line-height: 1.55;
+      margin: 10px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+      font-size: 15px;
+    }
+    th,
+    td {
+      text-align: right;
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-weight: 400;
+      color: var(--gray);
+    }
+    tr:nth-child(3) {
+      background: #eff7f4;
+      font-weight: bold;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    article {
+      background: #f5f7f4;
+      border-radius: 9px;
+      padding: 15px;
+      overflow-wrap: anywhere;
+    }
+    article p {
+      font-size: 15px;
+    }
+    code {
+      color: #065b54;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      font-size: 14px;
+    }
+    .score {
+      font-size: 29px;
+      color: #065b54;
+      font-weight: bold;
+    }
+    footer {
+      padding: 20px 0 45px;
+      color: var(--gray);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 940px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .tiles {
+        grid-template-columns: 1fr 1fr;
+      }
+      .strip {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      header > div {
+        padding-block: 14px;
+      }
+      section {
+        padding: 14px;
+      }
+      .tiles {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      canvas {
+        height: 230px;
+      }
+      .top {
+        margin: 18px 0;
+      }
+      .strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      button,
+      select {
+        padding: 8px;
+        font-size: 14px;
+      }
+      #price {
+        font-size: 28px;
+      }
+    }
+  </style>
+  <header><a style="color:#ace9d6;padding:8px 4%;display:block" href="/">חזרה לרדאר 30 ←</a>
+    <div>
+      <strong><i></i>מעבדת נאסד״ק</strong
+      ><span>כסף מדומה בלבד　 /　ללא חיבור לברוקר</span><time id="clock"></time>
+    </div>
+  </header>
+  <main>
+    <div class="row top">
+      <div>
+        <h1>מעקב תוך־יומי</h1>
+        <small id="stamp">טוען נתוני מסחר…</small>
+      </div>
+      <nav>
+        <button id="now">מעקב דקה</button><button id="past">שחזור מסחר</button
+        ><select id="dates" aria-label="יום לשחזור"></select>
+      </nav>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="row">
+          <div dir="ltr"><b id="ticker">QQQ</b>　<bdi id="price">—</bdi></div>
+          <span id="tag">ממתין לנתונים</span>
+        </div>
+        <div class="row muted">
+          <span id="ohlc">מחיר ומחזור</span
+          ><span style="color: #976309">━ ממוצע משוקלל במחזור</span>
+        </div>
+        <canvas
+          id="chart"
+          aria-label="נרות מחיר ומחזור המסחר לפי שעון ניו יורק"
+        ></canvas>
+        <div id="replayBar" class="row" hidden>
+          <button id="play">▶ הפעלה</button
+          ><input
+            type="range"
+            dir="ltr"
+            min="1"
+            value="1"
+            id="scrub"
+            aria-label="זמן השחזור"
+          /><button id="step">צעד נוסף</button>
+        </div>
+        <small id="note"></small>
+      </section>
+      <section>
+        <div class="row">
+          <h2>בדיקת פריצה</h2>
+          <bdi>10:00 ET</bdi>
+        </div>
+        <h2 id="verdict"></h2>
+        <div class="muted" id="reason"></div>
+        <div id="rules"></div>
+        <p class="muted">
+          בודקים אם QQQ עברה את שיא רבע השעה הראשונה עם תמיכה של לפחות 6 מניות.
+          בניסוי ההיסטורי בלבד מדמים כניסה בפתיחת הנר הבא ויציאה ב־11:00.
+        </p>
+      </section>
+    </div>
+    <section class="band">
+      <div class="row">
+        <h2>מי משתתפת במהלך?</h2>
+        <small id="breadth"></small>
+      </div>
+      <div id="strip" class="strip"></div>
+      <small
+        >מרחק כל מניה מהממוצע שלה, משוקלל במחזור מתחילת המסחר. המניות הן מדגם
+        קבוע מתוך הנאסד״ק.</small
+      >
+    </section>
+    <section class="band">
+      <div class="row">
+        <h2>כמה ימים הגיעו ליעד של 1% נטו?</h2>
+        <bdi class="score" id="hits"></bdi>
+      </div>
+      <p id="sample"></p>
+      <div style="overflow: auto"><table id="stats"></table></div>
+      <p id="risk" class="muted"></p>
+    </section>
+    <section class="band">
+      <div class="row">
+        <h2>מעבדת השערות · Astra</h2>
+        <small id="lab"></small>
+      </div>
+      <div id="idea"></div>
+    </section>
+    <section class="band">
+      <h2>שמונת מרכזי הידע</h2>
+      <p class="muted">
+        תמונת המחקר היומית האחרונה, בנפרד מהגרף ומהשחזור. לכל מקור מוצג מועד
+        הזמינות בניו יורק. נתוני היום אינם משנים בדיעבד את החלטות העבר.
+      </p>
+      <div id="tiles" class="tiles"></div>
+    </section>
+    <footer>
+      Yahoo Finance · נתוני הנרות עלולים להתעכב או להשתנות. המסך מיועד לתצפית
+      ולמחקר בלבד.
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      put = (id, s) => ($(id).textContent = s),
+      fmt = (n) => n.toFixed(2),
+      clock = (d) =>
+        new Date(d).toLocaleTimeString("en-GB", {
+          timeZone: "America/New_York",
+        }),
+      percent = (n) => (n > 0 ? "+" : "") + n.toFixed(3) + "%";
+    const elem = (p, t, s, cls = "") => {
+      let el = document.createElement(t);
+      el.textContent = s;
+      el.className = cls;
+      p.append(el);
+      return el;
+    };
+    let data,
+      desk,
+      replay = false,
+      timer,
+      idx = 0,
+      seq = 0,
+      rows = [],
+      hover = -1;
+    async function get(path) {
+      let r = await fetch(path);
+      if (!r.ok) throw Error();
+      return r.json();
+    }
+    function draw() {
+      const c = $("chart"),
+        w = c.clientWidth,
+        h = c.clientHeight,
+        ratio = devicePixelRatio,
+        ctx = c.getContext("2d");
+      c.width = w * ratio;
+      c.height = h * ratio;
+      ctx.scale(ratio, ratio);
+      ctx.direction = "ltr";
+      ctx.font = "12px monospace";
+      if (!rows.length) {
+        ctx.fillStyle = "#617777";
+        ctx.textAlign = "center";
+        ctx.fillText("אין רצף נרות תקין להצגה", w / 2, h / 2);
+        put("ohlc", "");
+        return;
+      }
+      let low = Math.min(...rows.map((r) => r[3])),
+        hi = Math.max(...rows.map((r) => r[2])),
+        span = hi - low || 1,
+        vol = Math.max(...rows.map((r) => r[5])),
+        dx = (w - 60) / Math.max(12, rows.length),
+        x = (i) => (i + 0.5) * dx,
+        y = (v) => 12 + ((hi - v) / span) * (h - 100),
+        bw = Math.min(16, dx * 0.66);
+      for (let j = 0; j <= 4; j++) {
+        let v = low + (span * j) / 4;
+        ctx.fillStyle = "#e5eae8";
+        ctx.fillRect(0, y(v), w - 58, 1);
+        ctx.fillStyle = "#577070";
+        ctx.fillText(fmt(v), w - 52, y(v) + 4);
+      }
+      rows.forEach(([t, o, a, b, v, q], i) => {
+        ctx.fillStyle = v >= o ? "#008573" : "#c3573a";
+        ctx.fillRect(x(i), y(a), 1, Math.max(1, y(b) - y(a)));
+        ctx.fillRect(
+          x(i) - bw / 2,
+          Math.min(y(o), y(v)),
+          bw,
+          Math.max(1, Math.abs(y(o) - y(v))),
+        );
+        ctx.globalAlpha = 0.36;
+        ctx.fillRect(x(i) - bw / 2, h - 24, bw, (-q / vol) * 46);
+        ctx.globalAlpha = 1;
+        if (i % Math.ceil(55 / dx) == 0) {
+          ctx.fillStyle = "#617777";
+          ctx.fillText(t, Math.max(0, x(i) - 14), h - 6);
+        }
+      });
+      ctx.strokeStyle = "#c8891b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      rows.forEach((r, i) => ctx.lineTo(x(i), y(r[6])));
+      ctx.stroke();
+      const i = hover >= 0 && hover < rows.length ? hover : rows.length - 1,
+        r = rows[i];
+      if (hover === i) {
+        ctx.fillStyle = "#648282";
+        ctx.fillRect(x(i), 0, 1, h - 21);
+      }
+      put(
+        "ohlc",
+        r[0] +
+          "　פתיחה " +
+          fmt(r[1]) +
+          "　גבוה " +
+          fmt(r[2]) +
+          "　נמוך " +
+          fmt(r[3]) +
+          "　סגירה " +
+          fmt(r[4]),
+      );
+      c.onpointermove = (e) => {
+        let j = Math.floor(e.offsetX / dx);
+        if (j !== hover) {
+          hover = j;
+          draw();
+        }
+      };
+    }
+    $("chart").onpointerleave = () => {
+      hover = -1;
+      draw();
+    };
+    window.onresize = draw;
+    function render() {
+      let a = data?.charts || { QQQ: [] },
+        n = replay ? idx : a.QQQ.length,
+        width = replay ? 5 : 1,
+        age = (Date.now() - Date.parse(data?.asof)) / 1000,
+        ok = !replay && data?.fresh && age >= 0 && age < 120;
+      rows = a.QQQ.slice(0, n);
+      let q = rows.at(-1);
+      let end = 570 + n * width,
+        et =
+          String(Math.floor(end / 60)).padStart(2, "0") +
+          ":" +
+          String(end % 60).padStart(2, "0");
+      put("price", q ? fmt(q[4]) : "—");
+      put(
+        "stamp",
+        q
+          ? data.day +
+              "　·　עד " +
+              et +
+              " ניו יורק　·　נרות של " +
+              width +
+              " דק׳"
+          : "אין כרגע נתונים רציפים מהפתיחה",
+      );
+      put(
+        "tag",
+        replay
+          ? "שחזור היסטורי"
+          : ok
+            ? "מעקב דקה · עיכוב אפשרי"
+            : "אין אימות עדכניות",
+      );
+      put(
+        "note",
+        replay
+          ? "הזז את המחוון כדי לחשוף נרות בהדרגה. השחזור נעצר בפער הראשון בנתוני QQQ."
+          : "בדיקה כל דקה · נרות סגורים בלבד · " +
+              (q
+                ? "גיל הנתון " + Math.floor(Math.max(0, age) / 60) + " דק׳"
+                : "אפשר לעבור לשחזור מסחר"),
+      );
+      let group = $("strip");
+      group.replaceChildren();
+      let count = 0,
+        available = 0;
+      for (let s of "NVDA TSLA AMD AAPL MSFT META AMZN AVGO GOOGL".split(" ")) {
+        let r = a[s]?.[n - 1],
+          z = r ? (r[4] / r[6] - 1) * 100 : null;
+        if (r) {
+          available++;
+          count += z > 0;
+        }
+        let e = elem(group, "div", s, z === null ? "" : z > 0 ? "up" : "down");
+        elem(e, "br", "");
+        elem(e, "bdi", r ? (z > 0 ? "+" : "") + fmt(z) + "%" : "—");
+      }
+      put("breadth", count + " מעל הממוצע מתוך " + available + " זמינות");
+      let ready = n * width >= 30,
+        check = ready ? data?.check : null,
+        pass = check && check.above && check.breakout && check.breadth >= 6,
+        blocked = !replay && !ok;
+      put(
+        "verdict",
+        blocked
+          ? "המעקב בהמתנה"
+          : !ready
+            ? "ממתינים לסיום חלון הפתיחה"
+            : !check
+              ? "אין מספיק נתונים"
+              : pass
+                ? "התנאים התקיימו ב־10:00"
+                : "התנאים לא התקיימו",
+      );
+      put(
+        "reason",
+        blocked
+          ? "אין אישור לעשרה ניירות מסונכרנים ועדכניים. לא מופק איתות."
+          : !ready
+            ? "הבדיקה תתבצע אחרי חצי שעה של מסחר."
+            : replay
+              ? "הבדיקה נעשית רק לפי הנתונים עד 10:00."
+              : "תצפית דקה בלבד. חישוב הממוצע עשוי להיות שונה מנרות חמש דקות.",
+      );
+      $("rules").replaceChildren();
+      for (let [k, v, yes] of [
+        ["מעל שיא הפתיחה", check?.breakout, check?.breakout],
+        ["מעל הממוצע המשוקלל", check?.above, check?.above],
+        ["רוחב העלייה", check?.breadth, check?.breadth >= 6],
+      ]) {
+        let r = elem($("rules"), "div", k, "rule row");
+        elem(
+          r,
+          "bdi",
+          blocked || !check
+            ? "—"
+            : typeof v === "boolean"
+              ? v
+                ? "✓ כן"
+                : "× לא"
+              : v + " / 9",
+          blocked || !check ? "" : yes ? "good" : "bad",
+        );
+      }
+      draw();
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      put("play", "▶ הפעלה");
+    }
+    async function load(past) {
+      stop();
+      let token = ++seq;
+      replay = past;
+      for (let id of ["dates", "replayBar"]) $(id).hidden = !past;
+      $("now").classList.toggle("on", !past);
+      $("past").classList.toggle("on", past);
+      let res = await get(past ? "/day/" + $("dates").value : "/now").catch(
+        () => null,
+      );
+      if (token !== seq) return;
+      data = res;
+      idx = Math.min(42, res?.charts?.QQQ.length || 0);
+      for (let id of ["scrub", "step", "play"]) $(id).disabled = !idx;
+      $("scrub").max = String(idx ? res.charts.QQQ.length : 1);
+      $("scrub").value = idx;
+      render();
+    }
+    $("now").onclick = () => load(false);
+    $("past").onclick = $("dates").onchange = () => load(true);
+    $("scrub").oninput = (e) => {
+      stop();
+      idx = +e.target.value;
+      render();
+    };
+    function step() {
+      if (idx >= +$("scrub").max) {
+        stop();
+        return;
+      }
+      $("scrub").value = ++idx;
+      render();
+    }
+    $("step").onclick = step;
+    $("play").onclick = () => {
+      if (timer) return stop();
+      if (idx >= +$("scrub").max) idx = 0;
+      put("play", "Ⅱ עצירה");
+      timer = setInterval(step, 480);
+    };
+    async function init() {
+      desk = await get("/desk");
+      for (let d of [...desk.dates].reverse()) elem($("dates"), "option", d);
+      let a = desk.audit;
+      put("hits", (a.stats[1]?.one ?? 0) + " / " + a.days);
+      put(
+        "sample",
+        desk.dates[0] +
+          " — " +
+          desk.dates.at(-1) +
+          "　·　" +
+          a.trades +
+          " עסקאות מדומות　·　" +
+          a.excluded +
+          " ימים נפסלו בגלל רצף נתונים חסר או לא תקין. הממוצע כולל ימים ללא עסקה.",
+      );
+      [
+        [
+          "הנחת עלות",
+          "ממוצע יומי",
+          "יום גרוע",
+          "ימי הפסד",
+          "לפחות 1%",
+          "לפחות 2%",
+          "t",
+        ],
+        ...a.stats.map((s, i) => [
+          ["לפני עלויות", "אחרי עלויות", "עלות כפולה"][i],
+          percent(s.avg),
+          percent(s.worst),
+          s.loss,
+          s.one,
+          s.two,
+          s.t == null ? "—" : fmt(s.t),
+        ]),
+      ].forEach((r, i) => {
+        let line = elem($("stats"), "tr", "");
+        r.forEach((v) => (elem(line, i ? "td" : "th", v).dir = "ltr"));
+      });
+      put(
+        "risk",
+        "ניסוי היסטורי יחיד על תיק קבוע של 100,000 דולר, בחשיפה של עד " +
+          fmt(a.cap * 100) +
+          "%. העלויות כוללות עמלות, מרווח והחלקה משוערת. מדד t מתאר את הממוצע ביחס לאי־הוודאות. זהו מדגם קטן שנבדק בדיעבד, ללא אישור ועדת השקעות.",
+      );
+      put(
+        "lab",
+        desk.trials +
+          " נוסחאות במנוע היומי · " +
+          desk.forward +
+          " ימי מעקב · עד " +
+          desk.last,
+      );
+      if (!desk.ideas.length) put("idea", "טרם נרשמו השערות מקומיות.");
+      for (let i of desk.ideas) {
+        let box = elem($("idea"), "details", "");
+        box.open = i === desk.ideas[0];
+        elem(
+          box,
+          "summary",
+          i.day +
+            " · " +
+            Object.keys(i.proposal)[0] +
+            " · " +
+            i.calls +
+            " תחזיות כיוון, " +
+            i.hits +
+            " נכונות",
+        );
+        elem(box, "p", i.hypothesis);
+        elem(box, "code", i.formula);
+        elem(box, "p", i.failure, "muted");
+        if (i.positive && i.negative) {
+          elem(box, "p", "ימי עלייה אחרי אות חיובי " + i.positive.join(" / ") +
+            " · אחרי אות שלילי " + i.negative.join(" / "), "muted");
+        }
+      }
+      for (let [name, value, ts, src, question] of desk.sources) {
+        let b = elem($("tiles"), "article", "");
+        elem(b, "b", name);
+        elem(b, "p", value);
+        elem(b, "p", question, "muted");
+        elem(b, "small", src + " · " + ts.slice(0, 10) + " " + clock(ts)).dir =
+          "ltr";
+      }
+      await load(false);
+      if (!data?.charts?.QQQ.length) await load(true);
+      setInterval(() => {
+        if (!replay) load(false);
+      }, 30000);
+    }
+    setInterval(() => {
+      put("clock", clock(Date.now()) + " ET");
+      if (
+        !replay &&
+        data?.fresh &&
+        Date.now() - Date.parse(data.asof) >= 120000
+      ) {
+        data.fresh = false;
+        render();
+      }
+    }, 1000);
+    init().catch(() => put("stamp", "הטעינה נכשלה. יש לבדוק את השרת המקומי."));
+  </script>
+</html>
