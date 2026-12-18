@@ -1,0 +1,15 @@
+{
+  "TRENDHOLD": {
+    "ma": 200,
+    "buffer": 0.02
+  },
+  "VOLTARGET": {
+    "target": 0.12,
+    "lookback": 20,
+    "trend": true
+  },
+  "OVERNIGHT": {
+    "universe": "all",
+    "regime": "uptrend"
+  }
+}

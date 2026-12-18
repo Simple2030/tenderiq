@@ -1,0 +1,1893 @@
+{
+  "equity": 87479.10084188028,
+  "history": [
+    [
+      "2026-10-28",
+      0.0
+    ],
+    [
+      "2026-10-30",
+      -0.010421338955680664
+    ],
+    [
+      "2026-11-02",
+      -0.019773140773328327
+    ],
+    [
+      "2026-11-03",
+      0.0
+    ],
+    [
+      "2026-11-04",
+      -0.010261256340108185
+    ],
+    [
+      "2026-11-05",
+      -0.027682843782008356
+    ],
+    [
+      "2026-11-06",
+      -0.007577266458525065
+    ],
+    [
+      "2026-11-09",
+      0.009281938675651457
+    ],
+    [
+      "2026-11-10",
+      0.0
+    ],
+    [
+      "2026-11-11",
+      0.0
+    ],
+    [
+      "2026-11-12",
+      0.003107570756415456
+    ],
+    [
+      "2026-11-13",
+      0.0020378149446139368
+    ],
+    [
+      "2026-11-17",
+      0.0
+    ],
+    [
+      "2026-11-18",
+      0.0
+    ],
+    [
+      "2026-11-19",
+      -0.042164827661044464
+    ],
+    [
+      "2026-11-20",
+      -0.05052031982531358
+    ],
+    [
+      "2026-11-23",
+      0.00023940820248899707
+    ],
+    [
+      "2026-11-24",
+      0.0
+    ],
+    [
+      "2026-11-27",
+      0.0
+    ],
+    [
+      "2026-11-30",
+      0.0
+    ],
+    [
+      "2026-12-01",
+      0.0
+    ],
+    [
+      "2026-12-02",
+      0.0
+    ],
+    [
+      "2026-12-03",
+      0.0
+    ],
+    [
+      "2026-12-07",
+      0.0
+    ],
+    [
+      "2026-12-08",
+      0.0
+    ],
+    [
+      "2026-12-09",
+      0.0
+    ],
+    [
+      "2026-12-10",
+      0.0
+    ],
+    [
+      "2026-12-11",
+      0.0
+    ],
+    [
+      "2026-12-14",
+      0.0
+    ],
+    [
+      "2026-12-15",
+      0.0
+    ],
+    [
+      "2026-12-16",
+      0.009385373362609554
+    ],
+    [
+      "2026-12-17",
+      0.013726083772808477
+    ]
+  ],
+  "trades": 13,
+  "observations": [
+    {
+      "fact": {
+        "date": "2026-09-24",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-09-24T10:00:00-04:00",
+        "volume": {
+          "NVDA": 11788102.0,
+          "TSLA": 4343849.0,
+          "AMD": 6454455.0,
+          "AAPL": 3793877.0,
+          "MSFT": 2748681.0,
+          "META": 8461231.0,
+          "AMZN": 5096897.0,
+          "AVGO": 3614923.0,
+          "GOOGL": 4162211.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-09-25",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-09-25T10:00:00-04:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-09-28",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-09-28T10:00:00-04:00",
+        "volume": {
+          "NVDA": 39617544.0,
+          "TSLA": 6738705.0,
+          "AMD": 4366349.0,
+          "AAPL": 4757649.0,
+          "MSFT": 3910188.0,
+          "META": 7583922.0,
+          "AMZN": 5843784.0,
+          "AVGO": 2572951.0,
+          "GOOGL": 2897806.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-09-29",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-09-29T10:00:00-04:00",
+        "volume": {
+          "NVDA": 17913209.0,
+          "TSLA": 5542101.0,
+          "AMD": 4007258.0,
+          "AAPL": 5028564.0,
+          "MSFT": 2011531.0,
+          "META": 3057315.0,
+          "AMZN": 3186530.0,
+          "AVGO": 4177440.0,
+          "GOOGL": 2952213.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-09-30",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-09-30T10:00:00-04:00",
+        "volume": {
+          "NVDA": 16644291.0,
+          "TSLA": 7216611.0,
+          "AMD": 3189778.0,
+          "AAPL": 5121868.0,
+          "MSFT": 2875050.0,
+          "META": 3301851.0,
+          "AMZN": 4168248.0,
+          "AVGO": 1996273.0,
+          "GOOGL": 5043130.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-01",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-01T10:00:00-04:00",
+        "volume": {
+          "NVDA": 16948796.0,
+          "TSLA": 4673519.0,
+          "AMD": 3543169.0,
+          "AAPL": 5037232.0,
+          "MSFT": 4123937.0,
+          "META": 2508710.0,
+          "AMZN": 6386862.0,
+          "AVGO": 2879526.0,
+          "GOOGL": 7022709.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-02",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-02T10:00:00-04:00",
+        "volume": {
+          "NVDA": 37996043.0,
+          "TSLA": 13165128.0,
+          "AMD": 5068826.0,
+          "AAPL": 4121347.0,
+          "MSFT": 2595739.0,
+          "META": 2541321.0,
+          "AMZN": 7533586.0,
+          "AVGO": 5120033.0,
+          "GOOGL": 4830635.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-05",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-05T10:00:00-04:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-06",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-06T10:00:00-04:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-07",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-07T10:00:00-04:00",
+        "volume": {
+          "NVDA": 15651625.0,
+          "TSLA": 5332428.0,
+          "AMD": 5045703.0,
+          "AAPL": 5702283.0,
+          "MSFT": 2155553.0,
+          "META": 2393721.0,
+          "AMZN": 5057472.0,
+          "AVGO": 3286782.0,
+          "GOOGL": 3515453.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-08",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-08T10:00:00-04:00",
+        "volume": {
+          "NVDA": 14855535.0,
+          "TSLA": 4858896.0,
+          "AMD": 3107576.0,
+          "AAPL": 2887157.0,
+          "MSFT": 2363966.0,
+          "META": 3278811.0,
+          "AMZN": 3288871.0,
+          "AVGO": 3206011.0,
+          "GOOGL": 5271556.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-09",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-09T10:00:00-04:00",
+        "volume": {
+          "NVDA": 14946664.0,
+          "TSLA": 10684711.0,
+          "AMD": 3156787.0,
+          "AAPL": 10755801.0,
+          "MSFT": 2234012.0,
+          "META": 1896526.0,
+          "AMZN": 5436757.0,
+          "AVGO": 3221863.0,
+          "GOOGL": 2677747.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-12",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-12T10:00:00-04:00",
+        "volume": {
+          "NVDA": 12084405.0,
+          "TSLA": 4015000.0,
+          "AMD": 2991048.0,
+          "AAPL": 4785845.0,
+          "MSFT": 2915732.0,
+          "META": 4484748.0,
+          "AMZN": 4135332.0,
+          "AVGO": 2008142.0,
+          "GOOGL": 2962850.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-13",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-13T10:00:00-04:00",
+        "volume": {
+          "NVDA": 14973487.0,
+          "TSLA": 3772904.0,
+          "AMD": 3549558.0,
+          "AAPL": 9527556.0,
+          "MSFT": 5310744.0,
+          "META": 6136780.0,
+          "AMZN": 4970686.0,
+          "AVGO": 2827907.0,
+          "GOOGL": 5072512.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-14",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-14T10:00:00-04:00",
+        "volume": {
+          "NVDA": 14568262.0,
+          "TSLA": 5705009.0,
+          "AMD": 3681031.0,
+          "AAPL": 6301402.0,
+          "MSFT": 2459719.0,
+          "META": 2995923.0,
+          "AMZN": 4160508.0,
+          "AVGO": 2788408.0,
+          "GOOGL": 4326300.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-15",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-15T10:00:00-04:00",
+        "volume": {
+          "NVDA": 32871100.0,
+          "TSLA": 5185596.0,
+          "AMD": 7136607.0,
+          "AAPL": 7231296.0,
+          "MSFT": 3735212.0,
+          "META": 3301362.0,
+          "AMZN": 6586377.0,
+          "AVGO": 5195139.0,
+          "GOOGL": 4732031.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-16",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-16T10:00:00-04:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-19",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-19T10:00:00-04:00",
+        "volume": {
+          "NVDA": 16494527.0,
+          "TSLA": 7784074.0,
+          "AMD": 4432125.0,
+          "AAPL": 5063472.0,
+          "MSFT": 2416783.0,
+          "META": 3059528.0,
+          "AMZN": 5817084.0,
+          "AVGO": 2561732.0,
+          "GOOGL": 3598164.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-20",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-20T10:00:00-04:00",
+        "volume": {
+          "NVDA": 15798504.0,
+          "TSLA": 5797207.0,
+          "AMD": 2737337.0,
+          "AAPL": 4972078.0,
+          "MSFT": 2327632.0,
+          "META": 3322425.0,
+          "AMZN": 7710484.0,
+          "AVGO": 1967020.0,
+          "GOOGL": 2179511.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-21",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-21T10:00:00-04:00",
+        "volume": {
+          "NVDA": 15735069.0,
+          "TSLA": 11508403.0,
+          "AMD": 3769225.0,
+          "AAPL": 4394804.0,
+          "MSFT": 2177072.0,
+          "META": 3090317.0,
+          "AMZN": 5500801.0,
+          "AVGO": 2052097.0,
+          "GOOGL": 7612787.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-22",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-22T10:00:00-04:00",
+        "volume": {
+          "NVDA": 16113805.0,
+          "TSLA": 12778807.0,
+          "AMD": 4204269.0,
+          "AAPL": 4404020.0,
+          "MSFT": 2298829.0,
+          "META": 11387884.0,
+          "AMZN": 8460991.0,
+          "AVGO": 3074702.0,
+          "GOOGL": 4294249.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-23",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-23T10:00:00-04:00",
+        "volume": {
+          "NVDA": 14575284.0,
+          "TSLA": 7907305.0,
+          "AMD": 2862478.0,
+          "AAPL": 7156640.0,
+          "MSFT": 2298370.0,
+          "META": 3600191.0,
+          "AMZN": 6240611.0,
+          "AVGO": 1915791.0,
+          "GOOGL": 3239441.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-26",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-26T10:00:00-04:00",
+        "volume": {
+          "NVDA": 14329647.0,
+          "TSLA": 13930220.0,
+          "AMD": 2430054.0,
+          "AAPL": 5595096.0,
+          "MSFT": 1789597.0,
+          "META": 5376786.0,
+          "AMZN": 5018201.0,
+          "AVGO": 2047635.0,
+          "GOOGL": 3240092.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-27",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-27T10:00:00-04:00",
+        "volume": {
+          "NVDA": 15649032.0,
+          "TSLA": 11236283.0,
+          "AMD": 4156387.0,
+          "AAPL": 3588834.0,
+          "MSFT": 2203120.0,
+          "META": 10697457.0,
+          "AMZN": 3858556.0,
+          "AVGO": 4868513.0,
+          "GOOGL": 4946899.0
+        }
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-28",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-28T10:00:00-04:00",
+        "volume": {
+          "NVDA": 11649372.0,
+          "TSLA": 8270080.0,
+          "AMD": 3105662.0,
+          "AAPL": 3319582.0,
+          "MSFT": 2238316.0,
+          "META": 6487192.0,
+          "AMZN": 4137362.0,
+          "AVGO": 3511807.0,
+          "GOOGL": 5689369.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 6267956.0,
+          "AMD": 3725128.0,
+          "AAPL": 5032898.0,
+          "MSFT": 2390374.5,
+          "META": 3301606.5,
+          "AMZN": 5266827.0,
+          "AVGO": 2853716.5,
+          "GOOGL": 4228230.0
+        },
+        "count": 4
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-10-29",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-29T10:00:00-04:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-10-30",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-10-30T10:00:00-04:00",
+        "volume": {
+          "NVDA": 21616882.0,
+          "TSLA": 7380514.0,
+          "AMD": 6776630.0,
+          "AAPL": 8572706.0,
+          "MSFT": 5618902.0,
+          "META": 3221401.0,
+          "AMZN": 28099509.0,
+          "AVGO": 4328210.0,
+          "GOOGL": 12988077.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 6977658.0,
+          "AMD": 3615294.5,
+          "AAPL": 5032898.0,
+          "MSFT": 2345799.0,
+          "META": 3301606.5,
+          "AMZN": 5247114.5,
+          "AVGO": 2853716.5,
+          "GOOGL": 4310274.5
+        },
+        "count": 8
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 697.4660034179688,
+        "close": 690.489990234375,
+        "shares": 143,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-10-30T16:15:00-04:00"
+      },
+      "returns": [
+        -0.009975698852539062,
+        -0.010421338955680664,
+        -0.010866979058822265
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-02",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-02T10:00:00-05:00",
+        "volume": {
+          "NVDA": 17084613.0,
+          "TSLA": 8256591.0,
+          "AMD": 3809008.0,
+          "AAPL": 6774445.0,
+          "MSFT": 4623914.0,
+          "META": 3060057.0,
+          "AMZN": 11428975.0,
+          "AVGO": 2509855.0,
+          "GOOGL": 8868490.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 7298562.5,
+          "AMD": 3615294.5,
+          "AAPL": 5050352.0,
+          "MSFT": 2345799.0,
+          "META": 3290086.5,
+          "AMZN": 5247114.5,
+          "AVGO": 2977114.0,
+          "GOOGL": 4529165.5
+        },
+        "count": 7
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 694.5599975585938,
+        "close": 681.0900268554688,
+        "shares": 142,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-02T16:15:00-05:00"
+      },
+      "returns": [
+        -0.019328790273480705,
+        -0.019773140773328327,
+        -0.02021749127317595
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-03",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-03T10:00:00-05:00",
+        "volume": {
+          "NVDA": 17427880.0,
+          "TSLA": 4750797.0,
+          "AMD": 6316339.0,
+          "AAPL": 17317781.0,
+          "MSFT": 2523140.0,
+          "META": 1896104.0,
+          "AMZN": 5413420.0,
+          "AVGO": 2777489.0,
+          "GOOGL": 6230247.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 7582294.0,
+          "AMD": 3615294.5,
+          "AAPL": 5092670.0,
+          "MSFT": 2390374.5,
+          "META": 3290086.5,
+          "AMZN": 5468779.0,
+          "AVGO": 2853716.5,
+          "GOOGL": 4781333.0
+        },
+        "count": 5
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-04",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-04T10:00:00-05:00",
+        "volume": {
+          "NVDA": 30683199.0,
+          "TSLA": 13516105.0,
+          "AMD": 19913814.0,
+          "AAPL": 16505839.0,
+          "MSFT": 10134690.0,
+          "META": 7212709.0,
+          "AMZN": 25658991.0,
+          "AVGO": 3338456.0,
+          "GOOGL": 12267058.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 7582294.0,
+          "AMD": 3725128.0,
+          "AAPL": 5329284.0,
+          "MSFT": 2390374.5,
+          "META": 3250106.0,
+          "AMZN": 5468779.0,
+          "AVGO": 2853716.5,
+          "GOOGL": 4781333.0
+        },
+        "count": 9
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 698.8499755859375,
+        "close": 691.9500122070312,
+        "shares": 138,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-04T16:15:00-05:00"
+      },
+      "returns": [
+        -0.009816325527460484,
+        -0.010261256340108185,
+        -0.010706187152755885
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-05",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-05T10:00:00-05:00",
+        "volume": {
+          "NVDA": 45828111.0,
+          "TSLA": 16605303.0,
+          "AMD": 13514562.0,
+          "AAPL": 11050515.0,
+          "MSFT": 5865905.0,
+          "META": 3931324.0,
+          "AMZN": 14348520.0,
+          "AVGO": 6546261.0,
+          "GOOGL": 9065180.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 7845689.5,
+          "AMD": 3789116.5,
+          "AAPL": 5648689.5,
+          "MSFT": 2390374.5,
+          "META": 3290086.5,
+          "AMZN": 5468779.0,
+          "AVGO": 2951304.5,
+          "GOOGL": 4781333.0
+        },
+        "count": 9
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 665.2100219726562,
+        "close": 647.0499877929688,
+        "shares": 144,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-05T16:15:00-05:00"
+      },
+      "returns": [
+        -0.027238404328681406,
+        -0.027682843782008356,
+        -0.028127283235335303
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-06",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-06T10:00:00-05:00",
+        "volume": {
+          "NVDA": 46725268.0,
+          "TSLA": 7985143.0,
+          "AMD": 13497523.0,
+          "AAPL": 7407232.0,
+          "MSFT": 4140111.0,
+          "META": 2864279.0,
+          "AMZN": 7925324.0,
+          "AVGO": 6061825.0,
+          "GOOGL": 8441821.0
+        },
+        "median": {
+          "NVDA": 15693347.0,
+          "TSLA": 7845689.5,
+          "AMD": 3789116.5,
+          "AAPL": 6001842.5,
+          "MSFT": 2390374.5,
+          "META": 3311893.5,
+          "AMZN": 5468779.0,
+          "AVGO": 2951304.5,
+          "GOOGL": 4839465.0
+        },
+        "count": 8
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 660.8200073242188,
+        "close": 656.0999755859375,
+        "shares": 141,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-06T16:15:00-05:00"
+      },
+      "returns": [
+        -0.007129492087669645,
+        -0.007577266458525065,
+        -0.008025040829380485
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-09",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-09T10:00:00-05:00",
+        "volume": {
+          "NVDA": 141988155.0,
+          "TSLA": 7459972.0,
+          "AMD": 11431903.0,
+          "AAPL": 6138094.0,
+          "MSFT": 3945821.0,
+          "META": 3817497.0,
+          "AMZN": 13037079.0,
+          "AVGO": 6795000.0,
+          "GOOGL": 8319663.0
+        },
+        "median": {
+          "NVDA": 15766786.5,
+          "TSLA": 7946224.0,
+          "AMD": 3789116.5,
+          "AAPL": 6537923.5,
+          "MSFT": 2438251.0,
+          "META": 3311893.5,
+          "AMZN": 5658942.5,
+          "AVGO": 2951304.5,
+          "GOOGL": 5009705.5
+        },
+        "count": 7
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 672.77001953125,
+        "close": 679.3499755859375,
+        "shares": 137,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-09T16:15:00-05:00"
+      },
+      "returns": [
+        0.009730640234495862,
+        0.009281938675651457,
+        0.00883323711680705
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-10",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-10T10:00:00-05:00",
+        "volume": {
+          "NVDA": 87389682.0,
+          "TSLA": 5721867.0,
+          "AMD": 10762505.0,
+          "AAPL": 5313965.0,
+          "MSFT": 2194464.0,
+          "META": 1702002.0,
+          "AMZN": 7040702.0,
+          "AVGO": 5364538.0,
+          "GOOGL": 5519105.0
+        },
+        "median": {
+          "NVDA": 15956154.5,
+          "TSLA": 7946224.0,
+          "AMD": 3982697.5,
+          "AAPL": 6537923.5,
+          "MSFT": 2491429.5,
+          "META": 3461308.0,
+          "AMZN": 6028847.5,
+          "AVGO": 2951304.5,
+          "GOOGL": 5009705.5
+        },
+        "count": 5
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-11",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-11T10:00:00-05:00",
+        "volume": {
+          "NVDA": 72558210.0,
+          "TSLA": 5488819.0,
+          "AMD": 9394661.0,
+          "AAPL": 5833244.0,
+          "MSFT": 3617610.0,
+          "META": 2807677.0,
+          "AMZN": 6295066.0,
+          "AVGO": 7064118.0,
+          "GOOGL": 4024507.0
+        },
+        "median": {
+          "NVDA": 16304166.0,
+          "TSLA": 7845689.5,
+          "AMD": 4180328.0,
+          "AAPL": 6219748.0,
+          "MSFT": 2491429.5,
+          "META": 3461308.0,
+          "AMZN": 6413494.0,
+          "AVGO": 2951304.5,
+          "GOOGL": 5295808.5
+        },
+        "count": 4
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-12",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-12T10:00:00-05:00",
+        "volume": {
+          "NVDA": 293589673.0,
+          "TSLA": 4904368.0,
+          "AMD": 16896588.0,
+          "AAPL": 5902027.0,
+          "MSFT": 2830587.0,
+          "META": 1598377.0,
+          "AMZN": 8118752.0,
+          "AVGO": 12459469.0,
+          "GOOGL": 7534893.0
+        },
+        "median": {
+          "NVDA": 16789570.0,
+          "TSLA": 7845689.5,
+          "AMD": 4318197.0,
+          "AAPL": 6219748.0,
+          "MSFT": 2491429.5,
+          "META": 3311893.5,
+          "AMZN": 6440721.5,
+          "AVGO": 3206579.0,
+          "GOOGL": 5295808.5
+        },
+        "count": 6
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 685.7249755859375,
+        "close": 688.1699829101562,
+        "shares": 136,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-12T16:15:00-05:00"
+      },
+      "returns": [
+        0.0035563494366850357,
+        0.003107570756415456,
+        0.0026587920761458766
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-13",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-13T10:00:00-05:00",
+        "volume": {
+          "NVDA": 99827349.0,
+          "TSLA": 9490812.0,
+          "AMD": 9145903.0,
+          "AAPL": 6615234.0,
+          "MSFT": 4452755.0,
+          "META": 2393610.0,
+          "AMZN": 4362784.0,
+          "AVGO": 5861433.0,
+          "GOOGL": 6164126.0
+        },
+        "median": {
+          "NVDA": 17256246.5,
+          "TSLA": 7845689.5,
+          "AMD": 5374232.0,
+          "AAPL": 6020060.5,
+          "MSFT": 2491429.5,
+          "META": 3261381.5,
+          "AMZN": 6813539.5,
+          "AVGO": 3425131.5,
+          "GOOGL": 5604237.0
+        },
+        "count": 7
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 678.2000122070312,
+        "close": 679.8900146484375,
+        "shares": 138,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-13T16:15:00-05:00"
+      },
+      "returns": [
+        0.0024865904671257416,
+        0.0020378149446139368,
+        0.0015890394221021319
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-16",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-16T10:00:00-05:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-11-17",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-17T10:00:00-05:00",
+        "volume": {
+          "NVDA": 51772259.0,
+          "TSLA": 3350094.0,
+          "AMD": 5698935.0,
+          "AAPL": 5188184.0,
+          "MSFT": 2259771.0,
+          "META": 2287352.0,
+          "AMZN": 5719954.0,
+          "AVGO": 3073192.0,
+          "GOOGL": 3858991.0
+        },
+        "median": {
+          "NVDA": 19522381.0,
+          "TSLA": 7946224.0,
+          "AMD": 6546484.5,
+          "AAPL": 6020060.5,
+          "MSFT": 2676863.5,
+          "META": 3261381.5,
+          "AMZN": 6813539.5,
+          "AVGO": 3920008.5,
+          "GOOGL": 5926747.5
+        },
+        "count": 1
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-18",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-18T10:00:00-05:00",
+        "volume": {
+          "NVDA": 85093789.0,
+          "TSLA": 4749222.0,
+          "AMD": 6425008.0,
+          "AAPL": 6270545.0,
+          "MSFT": 2349675.0,
+          "META": 1692845.0,
+          "AMZN": 5663186.0,
+          "AVGO": 3242796.0,
+          "GOOGL": 3671194.0
+        },
+        "median": {
+          "NVDA": 19522381.0,
+          "TSLA": 7946224.0,
+          "AMD": 6007637.0,
+          "AAPL": 5867635.5,
+          "MSFT": 2469961.5,
+          "META": 3155859.0,
+          "AMZN": 6667884.0,
+          "AVGO": 3425131.5,
+          "GOOGL": 5926747.5
+        },
+        "count": 3
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-19",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-19T10:00:00-05:00",
+        "volume": {
+          "NVDA": 68024884.0,
+          "TSLA": 4452843.0,
+          "AMD": 7016703.0,
+          "AAPL": 8150287.0,
+          "MSFT": 4947190.0,
+          "META": 2079713.0,
+          "AMZN": 8087332.0,
+          "AVGO": 4861989.0,
+          "GOOGL": 8003844.0
+        },
+        "median": {
+          "NVDA": 26150040.5,
+          "TSLA": 7946224.0,
+          "AMD": 6370673.5,
+          "AAPL": 6020060.5,
+          "MSFT": 2436407.5,
+          "META": 3155859.0,
+          "AMZN": 6667884.0,
+          "AVGO": 3425131.5,
+          "GOOGL": 5926747.5
+        },
+        "count": 7
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 673.25,
+        "close": 645.0399780273438,
+        "shares": 139,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-19T16:15:00-05:00"
+      },
+      "returns": [
+        -0.04172265717351943,
+        -0.042164827661044464,
+        -0.0426069981485695
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-20",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-20T10:00:00-05:00",
+        "volume": {
+          "NVDA": 88641593.0,
+          "TSLA": 5729726.0,
+          "AMD": 12177800.0,
+          "AAPL": 11155863.0,
+          "MSFT": 6569659.0,
+          "META": 4335014.0,
+          "AMZN": 13082172.0,
+          "AVGO": 7028540.0,
+          "GOOGL": 9690820.0
+        },
+        "median": {
+          "NVDA": 38255655.0,
+          "TSLA": 7946224.0,
+          "AMD": 6600819.0,
+          "AAPL": 6204319.5,
+          "MSFT": 2676863.5,
+          "META": 3075187.0,
+          "AMZN": 6667884.0,
+          "AVGO": 3920008.5,
+          "GOOGL": 6197186.5
+        },
+        "count": 8
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 640.6500244140625,
+        "close": 608.4500122070312,
+        "shares": 140,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-20T16:15:00-05:00"
+      },
+      "returns": [
+        -0.050078005799661165,
+        -0.05052031982531358,
+        -0.050962633850966
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-23",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-23T10:00:00-05:00",
+        "volume": {
+          "NVDA": 270788727.0,
+          "TSLA": 11993424.0,
+          "AMD": 13385165.0,
+          "AAPL": 8998879.0,
+          "MSFT": 5600636.0,
+          "META": 3479399.0,
+          "AMZN": 11250058.0,
+          "AVGO": 8106256.0,
+          "GOOGL": 9728949.0
+        },
+        "median": {
+          "NVDA": 46276689.5,
+          "TSLA": 7683638.5,
+          "AMD": 6896666.5,
+          "AAPL": 6442889.5,
+          "MSFT": 3224098.5,
+          "META": 3140729.0,
+          "AMZN": 7483013.0,
+          "AVGO": 4595099.5,
+          "GOOGL": 6197186.5
+        },
+        "count": 9
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 650.5800170898438,
+        "close": 651.030029296875,
+        "shares": 131,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-11-23T16:15:00-05:00"
+      },
+      "returns": [
+        0.0006897200794271682,
+        0.00023940820248899707,
+        -0.00021090367444917405
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-24",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-24T10:00:00-05:00",
+        "volume": {
+          "NVDA": 84438470.0,
+          "TSLA": 6160437.0,
+          "AMD": 9648975.0,
+          "AAPL": 5990619.0,
+          "MSFT": 2606551.0,
+          "META": 1549427.0,
+          "AMZN": 4973221.0,
+          "AVGO": 3981070.0,
+          "GOOGL": 5087400.0
+        },
+        "median": {
+          "NVDA": 49248763.5,
+          "TSLA": 7683638.5,
+          "AMD": 8081303.0,
+          "AAPL": 6694839.5,
+          "MSFT": 3781715.5,
+          "META": 3140729.0,
+          "AMZN": 7483013.0,
+          "AVGO": 4865251.0,
+          "GOOGL": 6882570.0
+        },
+        "count": 2
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-25",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-25T10:00:00-05:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-11-27",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-27T10:00:00-05:00",
+        "volume": {
+          "NVDA": 55146130.0,
+          "TSLA": 6195159.0,
+          "AMD": 5471313.0,
+          "AAPL": 3990989.0,
+          "MSFT": 1968823.0,
+          "META": 2532901.0,
+          "AMZN": 5000420.0,
+          "AVGO": 3546169.0,
+          "GOOGL": 4371985.0
+        },
+        "median": {
+          "NVDA": 59898571.5,
+          "TSLA": 7420243.0,
+          "AMD": 9270282.0,
+          "AAPL": 6442889.5,
+          "MSFT": 3781715.5,
+          "META": 2962168.0,
+          "AMZN": 7483013.0,
+          "AVGO": 4865251.0,
+          "GOOGL": 6882570.0
+        },
+        "count": 0
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-11-30",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-11-30T10:00:00-05:00",
+        "volume": {
+          "NVDA": 45680764.0,
+          "TSLA": 11228866.0,
+          "AMD": 4633987.0,
+          "AAPL": 4622800.0,
+          "MSFT": 3583134.0,
+          "META": 2947902.0,
+          "AMZN": 5462790.0,
+          "AVGO": 3759518.0,
+          "GOOGL": 6027086.0
+        },
+        "median": {
+          "NVDA": 61585507.0,
+          "TSLA": 6787836.5,
+          "AMD": 9270282.0,
+          "AAPL": 6442889.5,
+          "MSFT": 3781715.5,
+          "META": 2835978.0,
+          "AMZN": 7483013.0,
+          "AVGO": 4865251.0,
+          "GOOGL": 6882570.0
+        },
+        "count": 2
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-01",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-01T10:00:00-05:00",
+        "volume": {
+          "NVDA": 58705334.0,
+          "TSLA": 7167381.0,
+          "AMD": 5093222.0,
+          "AAPL": 4689198.0,
+          "MSFT": 5096197.0,
+          "META": 1847475.0,
+          "AMZN": 8987289.0,
+          "AVGO": 3382413.0,
+          "GOOGL": 6182830.0
+        },
+        "median": {
+          "NVDA": 61585507.0,
+          "TSLA": 6787836.5,
+          "AMD": 9270282.0,
+          "AAPL": 6442889.5,
+          "MSFT": 3781715.5,
+          "META": 2835978.0,
+          "AMZN": 7483013.0,
+          "AVGO": 4595099.5,
+          "GOOGL": 6882570.0
+        },
+        "count": 3
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-02",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-02T10:00:00-05:00",
+        "volume": {
+          "NVDA": 40937836.0,
+          "TSLA": 4591495.0,
+          "AMD": 4538150.0,
+          "AAPL": 3689968.0,
+          "MSFT": 3026995.0,
+          "META": 1646560.0,
+          "AMZN": 12487980.0,
+          "AVGO": 3707109.0,
+          "GOOGL": 3787223.0
+        },
+        "median": {
+          "NVDA": 63365109.0,
+          "TSLA": 6681270.0,
+          "AMD": 9270282.0,
+          "AAPL": 6442889.5,
+          "MSFT": 4042966.0,
+          "META": 2670289.0,
+          "AMZN": 8006328.0,
+          "AVGO": 4595099.5,
+          "GOOGL": 6882570.0
+        },
+        "count": 1
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-03",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-03T10:00:00-05:00",
+        "volume": {
+          "NVDA": 52999295.0,
+          "TSLA": 5175398.0,
+          "AMD": 4744135.0,
+          "AAPL": 6019764.0,
+          "MSFT": 3057569.0,
+          "META": 1524471.0,
+          "AMZN": 6623268.0,
+          "AVGO": 2437058.0,
+          "GOOGL": 3780180.0
+        },
+        "median": {
+          "NVDA": 63365109.0,
+          "TSLA": 6177798.0,
+          "AMD": 9270282.0,
+          "AAPL": 6204319.5,
+          "MSFT": 3781715.5,
+          "META": 2463255.5,
+          "AMZN": 8006328.0,
+          "AVGO": 4421529.5,
+          "GOOGL": 6206538.5
+        },
+        "count": 0
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-04",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-04T10:00:00-05:00",
+        "volume": null
+      },
+      "interpretation": "insufficient_data",
+      "returns": null
+    },
+    {
+      "fact": {
+        "date": "2026-12-07",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-07T10:00:00-05:00",
+        "volume": {
+          "NVDA": 105815102.0,
+          "TSLA": 23302307.0,
+          "AMD": 5322975.0,
+          "AAPL": 4909189.0,
+          "MSFT": 3570423.0,
+          "META": 3244277.0,
+          "AMZN": 6098527.0,
+          "AVGO": 3938672.0,
+          "GOOGL": 5757570.0
+        },
+        "median": {
+          "NVDA": 63365109.0,
+          "TSLA": 5945081.5,
+          "AMD": 9270282.0,
+          "AAPL": 6078929.0,
+          "MSFT": 3600372.0,
+          "META": 2340481.0,
+          "AMZN": 7483013.0,
+          "AVGO": 4421529.5,
+          "GOOGL": 6173478.0
+        },
+        "count": 3
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-08",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-08T10:00:00-05:00",
+        "volume": {
+          "NVDA": 47267817.0,
+          "TSLA": 11021530.0,
+          "AMD": 3927786.0,
+          "AAPL": 4058636.0,
+          "MSFT": 4484216.0,
+          "META": 4994999.0,
+          "AMZN": 5454403.0,
+          "AVGO": 1971171.0,
+          "GOOGL": 4157330.0
+        },
+        "median": {
+          "NVDA": 70291547.0,
+          "TSLA": 6177798.0,
+          "AMD": 9270282.0,
+          "AAPL": 6005191.5,
+          "MSFT": 3600372.0,
+          "META": 2463255.5,
+          "AMZN": 7483013.0,
+          "AVGO": 4421529.5,
+          "GOOGL": 6095606.0
+        },
+        "count": 3
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-09",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-09T10:00:00-05:00",
+        "volume": {
+          "NVDA": 63406617.0,
+          "TSLA": 5354322.0,
+          "AMD": 3839072.0,
+          "AAPL": 3719551.0,
+          "MSFT": 3754956.0,
+          "META": 1531735.0,
+          "AMZN": 3474149.0,
+          "AVGO": 3428022.0,
+          "GOOGL": 6515669.0
+        },
+        "median": {
+          "NVDA": 70291547.0,
+          "TSLA": 6177798.0,
+          "AMD": 8081303.0,
+          "AAPL": 5946323.0,
+          "MSFT": 3600372.0,
+          "META": 2463255.5,
+          "AMZN": 6831985.0,
+          "AVGO": 4421529.5,
+          "GOOGL": 5892328.0
+        },
+        "count": 2
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-10",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-10T10:00:00-05:00",
+        "volume": {
+          "NVDA": 47757964.0,
+          "TSLA": 7692563.0,
+          "AMD": 4433850.0,
+          "AAPL": 3430000.0,
+          "MSFT": 2865538.0,
+          "META": 2817644.0,
+          "AMZN": 4108662.0,
+          "AVGO": 13559717.0,
+          "GOOGL": 6941030.0
+        },
+        "median": {
+          "NVDA": 70291547.0,
+          "TSLA": 5945081.5,
+          "AMD": 6720855.5,
+          "AAPL": 5867635.5,
+          "MSFT": 3600372.0,
+          "META": 2340481.0,
+          "AMZN": 6459167.0,
+          "AVGO": 3959871.0,
+          "GOOGL": 5892328.0
+        },
+        "count": 4
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-11",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-11T10:00:00-05:00",
+        "volume": {
+          "NVDA": 56678984.0,
+          "TSLA": 5045615.0,
+          "AMD": 3634675.0,
+          "AAPL": 4226626.0,
+          "MSFT": 2221131.0,
+          "META": 4018583.0,
+          "AMZN": 3787160.0,
+          "AVGO": 8118027.0,
+          "GOOGL": 9623367.0
+        },
+        "median": {
+          "NVDA": 70291547.0,
+          "TSLA": 5945081.5,
+          "AMD": 6061971.5,
+          "AAPL": 5573604.5,
+          "MSFT": 3576778.5,
+          "META": 2340481.0,
+          "AMZN": 6196796.5,
+          "AVGO": 3959871.0,
+          "GOOGL": 5892328.0
+        },
+        "count": 3
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-14",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-14T10:00:00-05:00",
+        "volume": {
+          "NVDA": 40888676.0,
+          "TSLA": 12171119.0,
+          "AMD": 4850959.0,
+          "AAPL": 4564327.0,
+          "MSFT": 2869643.0,
+          "META": 3343927.0,
+          "AMZN": 4928474.0,
+          "AVGO": 6542841.0,
+          "GOOGL": 5937816.0
+        },
+        "median": {
+          "NVDA": 65715750.5,
+          "TSLA": 5725796.5,
+          "AMD": 5585124.0,
+          "AAPL": 5251074.5,
+          "MSFT": 3313996.0,
+          "META": 2340481.0,
+          "AMZN": 5909240.5,
+          "AVGO": 3959871.0,
+          "GOOGL": 5892328.0
+        },
+        "count": 4
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-15",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-15T10:00:00-05:00",
+        "volume": {
+          "NVDA": 44924482.0,
+          "TSLA": 9453724.0,
+          "AMD": 3970236.0,
+          "AAPL": 4708145.0,
+          "MSFT": 3702297.0,
+          "META": 2606203.0,
+          "AMZN": 4539492.0,
+          "AVGO": 4016988.0,
+          "GOOGL": 2937914.0
+        },
+        "median": {
+          "NVDA": 61055975.5,
+          "TSLA": 5945081.5,
+          "AMD": 5397144.0,
+          "AAPL": 5048686.5,
+          "MSFT": 3313996.0,
+          "META": 2463255.5,
+          "AMZN": 5691570.0,
+          "AVGO": 3959871.0,
+          "GOOGL": 5982451.0
+        },
+        "count": 4
+      },
+      "interpretation": "cash",
+      "returns": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-16",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-16T10:00:00-05:00",
+        "volume": {
+          "NVDA": 60470317.0,
+          "TSLA": 5591285.0,
+          "AMD": 5908743.0,
+          "AAPL": 6134390.0,
+          "MSFT": 4081426.0,
+          "META": 2248965.0,
+          "AMZN": 6197424.0,
+          "AVGO": 4822124.0,
+          "GOOGL": 5438488.0
+        },
+        "median": {
+          "NVDA": 57692159.0,
+          "TSLA": 6177798.0,
+          "AMD": 5208098.5,
+          "AAPL": 4808667.0,
+          "MSFT": 3313996.0,
+          "META": 2463255.5,
+          "AMZN": 5562988.0,
+          "AVGO": 3959871.0,
+          "GOOGL": 5982451.0
+        },
+        "count": 6
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 632.7100219726562,
+        "close": 638.9400024414062,
+        "shares": 135,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-12-16T16:15:00-05:00"
+      },
+      "returns": [
+        0.009837704463397904,
+        0.009385373362609554,
+        0.008933042261821204
+      ]
+    },
+    {
+      "fact": {
+        "date": "2026-12-17",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+        "available_at": "2026-12-17T10:00:00-05:00",
+        "volume": {
+          "NVDA": 97316017.0,
+          "TSLA": 6325849.0,
+          "AMD": 6026480.0,
+          "AAPL": 6086545.0,
+          "MSFT": 4230559.0,
+          "META": 3839158.0,
+          "AMZN": 6367053.0,
+          "AVGO": 5773798.0,
+          "GOOGL": 5386198.0
+        },
+        "median": {
+          "NVDA": 57692159.0,
+          "TSLA": 6177798.0,
+          "AMD": 5208098.5,
+          "AAPL": 4808667.0,
+          "MSFT": 3576778.5,
+          "META": 2463255.5,
+          "AMZN": 5562988.0,
+          "AVGO": 3959871.0,
+          "GOOGL": 5847693.0
+        },
+        "count": 8
+      },
+      "interpretation": "long",
+      "execution": {
+        "entry": 658.0499877929688,
+        "close": 667.3900146484375,
+        "shares": 131,
+        "source": "Yahoo QQQ 5m + 1d",
+        "available_at": "2026-12-17T16:15:00-05:00"
+      },
+      "returns": [
+        0.014178677729404088,
+        0.013726083772808477,
+        0.013273489816212864
+      ]
+    }
+  ],
+  "trials": 1,
+  "verdict": "SHADOW",
+  "version": 1,
+  "missing_fills": 0,
+  "metrics": {
+    "gross": {
+      "days": 32,
+      "trades": 13,
+      "sharpe": -4.71,
+      "t": -1.68,
+      "cagr_pct": -63.48,
+      "maxdd_pct": 14.1,
+      "avg_daily_pct": -0.39
+    },
+    "net": {
+      "days": 32,
+      "trades": 13,
+      "sharpe": -4.9,
+      "t": -1.75,
+      "cagr_pct": -65.13,
+      "maxdd_pct": 14.5,
+      "avg_daily_pct": -0.4082
+    },
+    "double": {
+      "days": 32,
+      "trades": 13,
+      "sharpe": -5.08,
+      "t": -1.81,
+      "cagr_pct": -66.7,
+      "maxdd_pct": 14.9,
+      "avg_daily_pct": -0.4264
+    }
+  },
+  "screen": "RETIRED"
+}

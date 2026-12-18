@@ -1,0 +1,3067 @@
+[
+ {
+  "ts": "2026-11-02T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $100,000.00"
+ },
+ {
+  "ts": "2026-11-02T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-03T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $100,000.00"
+ },
+ {
+  "ts": "2026-11-03T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.00] QQQ long x49 stop 500.74 | IMOM: close->10:00 return +0.91%"
+ },
+ {
+  "ts": "2026-11-03T15:37:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x49 @ 500.59 [stop] net $-115.98 (-1.09R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-03T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-04T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,884.02"
+ },
+ {
+  "ts": "2026-11-04T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.80] QQQ long x48 stop 509.89 | IMOM: close->10:00 return +1.11%"
+ },
+ {
+  "ts": "2026-11-04T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-04T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x48 @ 513.43 [eod] net $61.26 (+0.58R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-05T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,945.28"
+ },
+ {
+  "ts": "2026-11-05T09:55:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=1.00] NVDA long x123 stop 200.98 | ORB5 long: relvol 1.6x, ATR 12.27, range 198.16-202.12"
+ },
+ {
+  "ts": "2026-11-05T09:56:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] NVDA long x123 @ 200.92 [stop] net $-168.44 (-1.06R, costs $2.71)"
+ },
+ {
+  "ts": "2026-11-05T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.91] QQQ long x47 stop 521.20 | IMOM: close->10:00 return +2.06%"
+ },
+ {
+  "ts": "2026-11-05T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-05T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x47 @ 524.49 [eod] net $46.45 (+0.44R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-06T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,823.29"
+ },
+ {
+  "ts": "2026-11-06T12:49:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.00] AMZN short x102 stop 244.40 | VWAPREV short: +3.36 from VWAP 239.02 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-06T12:49:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.00] GOOGL short x80 stop 312.93 | VWAPREV short: +4.19 from VWAP 306.22 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-06T13:07:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x80 @ 313.02 [stop] net $-218.90 (-1.05R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-06T13:18:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.81] MSFT short x51 stop 489.74 | VWAPREV short: +4.65 from VWAP 482.30 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-06T13:35:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.81] NVDA long x121 stop 201.75 | VWAPREV long: -4.28 from VWAP 208.60 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-11-06T14:05:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.81] META long x38 stop 637.20 | VWAPREV long: -7.58 from VWAP 649.33 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-06T14:19:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] AAPL long: max open positions"
+ },
+ {
+  "ts": "2026-11-06T14:22:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "MSFT stop moved to breakeven 486.80"
+ },
+ {
+  "ts": "2026-11-06T14:27:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x51 @ 482.30 [target] net $227.05 (+1.52R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-06T14:34:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x38 @ 637.01 [stop] net $-190.03 (-1.06R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-06T14:47:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 242.31"
+ },
+ {
+  "ts": "2026-11-06T14:48:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x121 @ 201.69 [stop] net $-328.27 (-1.03R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-06T14:58:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x102 @ 239.02 [target] net $332.85 (+1.56R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-06T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-09T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,645.99"
+ },
+ {
+  "ts": "2026-11-09T09:49:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.81] TSLA short x64 stop 388.54 | ORB5 short: relvol 1.7x, ATR 31.32, range 385.44-394.86"
+ },
+ {
+  "ts": "2026-11-09T09:54:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] TSLA short x64 @ 388.66 [stop] net $-217.99 (-1.05R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-09T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.99] QQQ short x49 stop 500.06 | IMOM: close->10:00 return -2.23%"
+ },
+ {
+  "ts": "2026-11-09T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-09T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x49 @ 495.12 [eod] net $134.62 (+1.28R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-10T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,562.62"
+ },
+ {
+  "ts": "2026-11-10T11:11:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] AMD short x101 stop 249.28 | VWAPREV short: +5.64 from VWAP 240.26 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-10T11:40:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] TSLA short x64 stop 393.55 | VWAPREV short: +11.40 from VWAP 375.31 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-10T12:20:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x64 @ 393.67 [stop] net $-455.60 (-1.02R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-10T13:28:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 245.83"
+ },
+ {
+  "ts": "2026-11-10T13:57:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x101 @ 240.26 [target] net $559.25 (+1.60R, costs $2.71)"
+ },
+ {
+  "ts": "2026-11-10T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.17] QQQ short x49 stop 505.72 | IMOM: close->10:00 return -0.34%"
+ },
+ {
+  "ts": "2026-11-10T15:34:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x49 @ 505.88 [stop] net $-116.26 (-1.10R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-10T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-11T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,550.01"
+ },
+ {
+  "ts": "2026-11-11T11:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.65] AAPL short x108 stop 231.05 | ORB5 short: relvol 1.6x, ATR 8.57, range 230.58-233.14"
+ },
+ {
+  "ts": "2026-11-11T11:14:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AAPL short x108 @ 231.12 [stop] net $-110.26 (-1.10R, costs $2.71)"
+ },
+ {
+  "ts": "2026-11-11T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-12T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,439.75"
+ },
+ {
+  "ts": "2026-11-12T09:36:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.51] AMD short x106 stop 235.25 | ORB5 short: relvol 1.6x, ATR 16.59, range 233.76-240.39"
+ },
+ {
+  "ts": "2026-11-12T09:44:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AMD short x106 @ 235.32 [stop] net $-193.44 (-1.06R, costs $2.71)"
+ },
+ {
+  "ts": "2026-11-12T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.01] QQQ short x49 stop 499.35 | IMOM: close->10:00 return -0.33%"
+ },
+ {
+  "ts": "2026-11-12T15:42:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x49 @ 499.50 [stop] net $-114.82 (-1.10R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-12T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-13T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,131.49"
+ },
+ {
+  "ts": "2026-11-13T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.88] QQQ long x48 stop 507.44 | IMOM: close->10:00 return +0.40%"
+ },
+ {
+  "ts": "2026-11-13T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-13T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x48 @ 509.10 [eod] net $-28.40 (-0.27R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-16T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,103.09"
+ },
+ {
+  "ts": "2026-11-16T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.06] AMD short x95 stop 263.63 | VWAPREV short: +6.23 from VWAP 253.66 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-16T11:23:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 259.81"
+ },
+ {
+  "ts": "2026-11-16T11:49:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x95 @ 259.89 [breakeven] net $-10.11 (-0.03R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-16T13:24:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] AMZN short x105 stop 236.39 | VWAPREV short: +3.75 from VWAP 230.39 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-16T14:41:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 234.07"
+ },
+ {
+  "ts": "2026-11-16T15:06:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x105 @ 230.39 [target] net $383.49 (+1.57R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-16T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.85] QQQ short x49 stop 505.84 | IMOM: close->10:00 return -1.16%"
+ },
+ {
+  "ts": "2026-11-16T15:38:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x49 @ 505.99 [stop] net $-116.28 (-1.10R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-16T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-17T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,360.19"
+ },
+ {
+  "ts": "2026-11-17T09:35:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.39] TSLA long x65 stop 359.31 | ORB5 long: relvol 1.7x, ATR 29.69, range 352.56-362.23"
+ },
+ {
+  "ts": "2026-11-17T09:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] TSLA long x65 @ 359.20 [stop] net $-209.75 (-1.05R, costs $2.66)"
+ },
+ {
+  "ts": "2026-11-17T11:06:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.22] TSLA short x66 stop 380.05 | VWAPREV short: +10.61 from VWAP 363.07 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-17T11:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x66 @ 380.16 [stop] net $-437.77 (-1.02R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-17T13:53:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.10] NVDA long x142 stop 170.90 | VWAPREV long: -4.40 from VWAP 177.94 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-17T14:17:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.10] AMD short x91 stop 274.44 | VWAPREV short: +6.60 from VWAP 263.88 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-17T15:17:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x142 @ 170.85 [stop] net $-392.29 (-1.03R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-17T15:28:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 270.40"
+ },
+ {
+  "ts": "2026-11-17T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.74] QQQ short x49 stop 505.30 | IMOM: close->10:00 return -0.50%"
+ },
+ {
+  "ts": "2026-11-17T15:31:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x91 @ 263.88 [target] net $590.12 (+1.61R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-17T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-17T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x49 @ 500.22 [eod] net $140.34 (+1.32R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-18T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,050.83"
+ },
+ {
+  "ts": "2026-11-18T11:28:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.15] TSLA long x71 stop 338.86 | VWAPREV long: -10.61 from VWAP 355.83 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-18T12:18:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA long x71 @ 338.75 [stop] net $-469.16 (-1.02R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-18T12:49:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] AVGO short x71 stop 349.13 | VWAPREV short: +7.53 from VWAP 337.08 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-18T13:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] AMD short x91 stop 274.41 | VWAPREV short: +6.37 from VWAP 264.22 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-18T13:32:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x91 @ 274.49 [stop] net $-365.39 (-1.03R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-18T13:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO short x71 @ 349.24 [stop] net $-338.44 (-1.03R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-18T13:44:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] MSFT short x57 stop 427.01 | VWAPREV short: +5.29 from VWAP 418.55 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-18T14:06:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] AAPL short x109 stop 225.59 | VWAPREV short: +3.06 from VWAP 220.69 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-18T15:18:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "MSFT stop moved to breakeven 423.71"
+ },
+ {
+  "ts": "2026-11-18T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.89] QQQ long x48 stop 501.52 | IMOM: close->10:00 return +1.14%"
+ },
+ {
+  "ts": "2026-11-18T15:44:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x57 @ 423.84 [breakeven] net $-9.93 (-0.05R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-18T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-18T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x109 @ 223.80 [eod] net $-15.15 (-0.07R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-18T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x48 @ 510.24 [eod] net $311.99 (+3.00R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-19T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $98,164.75"
+ },
+ {
+  "ts": "2026-11-19T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.20] QQQ long x46 stop 522.76 | IMOM: close->10:00 return +0.32%"
+ },
+ {
+  "ts": "2026-11-19T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-19T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x46 @ 526.44 [eod] net $62.85 (+0.61R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-20T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $98,227.60"
+ },
+ {
+  "ts": "2026-11-20T11:13:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] AVGO long x73 stop 328.71 | VWAPREV long: -8.44 from VWAP 342.21 (0.40 ATR)"
+ },
+ {
+  "ts": "2026-11-20T12:02:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] META short x43 stop 575.83 | VWAPREV short: +9.07 from VWAP 561.32 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-20T12:29:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x43 @ 576.01 [stop] net $-251.55 (-1.04R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-20T12:35:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.81] GOOGL short x87 stop 283.48 | VWAPREV short: +5.04 from VWAP 275.42 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-20T12:39:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.81] NVDA short x130 stop 191.27 | VWAPREV short: +4.52 from VWAP 184.04 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-20T12:55:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.81] AMD short x85 stop 289.10 | VWAPREV short: +6.23 from VWAP 279.13 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-20T13:26:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x85 @ 289.19 [stop] net $-335.30 (-1.03R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-20T13:42:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.75] AAPL short x103 stop 238.89 | VWAPREV short: +3.32 from VWAP 233.58 (0.39 ATR)"
+ },
+ {
+  "ts": "2026-11-20T13:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x87 @ 283.57 [stop] net $-280.39 (-1.04R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-20T13:53:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AVGO stop moved to breakeven 333.87"
+ },
+ {
+  "ts": "2026-11-20T13:55:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMZN short x23 stop 238.62 | VWAPREV short: +3.41 from VWAP 233.17 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-20T14:09:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x23 @ 238.69 [stop] net $-52.42 (-1.08R, costs $2.16)"
+ },
+ {
+  "ts": "2026-11-20T14:10:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x130 @ 191.33 [stop] net $-370.25 (-1.03R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-20T14:54:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 236.83"
+ },
+ {
+  "ts": "2026-11-20T15:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO long x73 @ 333.77 [breakeven] net $-10.00 (-0.03R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-20T15:39:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x103 @ 233.58 [target] net $332.30 (+1.56R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-20T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-23T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $97,259.99"
+ },
+ {
+  "ts": "2026-11-23T11:06:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD long x12 stop 279.05 | VWAPREV long: -6.67 from VWAP 289.72 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-23T11:36:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] META short x8 stop 598.65 | VWAPREV short: +9.44 from VWAP 583.55 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-23T13:07:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] TSLA short x7 stop 396.34 | VWAPREV short: +10.41 from VWAP 379.68 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-23T13:26:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "META stop moved to breakeven 592.81"
+ },
+ {
+  "ts": "2026-11-23T13:41:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x8 @ 583.55 [target] net $71.93 (+1.54R, costs $2.13)"
+ },
+ {
+  "ts": "2026-11-23T14:03:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 283.13"
+ },
+ {
+  "ts": "2026-11-23T14:06:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD long x12 @ 289.72 [target] net $76.92 (+1.57R, costs $2.10)"
+ },
+ {
+  "ts": "2026-11-23T14:08:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x7 @ 396.45 [stop] net $-47.44 (-1.07R, costs $2.08)"
+ },
+ {
+  "ts": "2026-11-23T14:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] AAPL short x102 stop 238.24 | VWAPREV short: +3.20 from VWAP 233.12 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-11-23T15:53:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x102 @ 238.31 [stop] net $-213.33 (-1.05R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-23T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-24T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $97,148.07"
+ },
+ {
+  "ts": "2026-11-24T12:39:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.78] NVDA short x117 stop 209.04 | VWAPREV short: +4.94 from VWAP 201.13 (0.39 ATR)"
+ },
+ {
+  "ts": "2026-11-24T12:39:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.78] TSLA short x45 stop 452.25 | VWAPREV short: +13.85 from VWAP 430.09 (0.45 ATR)"
+ },
+ {
+  "ts": "2026-11-24T12:39:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.78] AAPL short x97 stop 250.59 | VWAPREV short: +4.13 from VWAP 243.98 (0.48 ATR)"
+ },
+ {
+  "ts": "2026-11-24T13:01:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.78] META short x39 stop 619.80 | VWAPREV short: +9.65 from VWAP 604.36 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-24T13:23:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 206.01"
+ },
+ {
+  "ts": "2026-11-24T13:41:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "META stop moved to breakeven 613.83"
+ },
+ {
+  "ts": "2026-11-24T13:45:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 248.04"
+ },
+ {
+  "ts": "2026-11-24T13:59:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x97 @ 243.98 [target] net $391.12 (+1.58R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-24T14:04:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.86] AMZN long x102 stop 237.76 | VWAPREV long: -3.43 from VWAP 243.25 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-24T14:08:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x117 @ 201.13 [target] net $568.33 (+1.60R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-24T14:08:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "TSLA stop moved to breakeven 443.81"
+ },
+ {
+  "ts": "2026-11-24T14:09:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x39 @ 604.36 [target] net $366.47 (+1.57R, costs $2.67)"
+ },
+ {
+  "ts": "2026-11-24T14:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.02] AVGO long x74 stop 326.75 | VWAPREV long: -8.11 from VWAP 339.73 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-24T14:19:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x45 @ 430.09 [target] net $614.57 (+1.62R, costs $2.56)"
+ },
+ {
+  "ts": "2026-11-24T14:53:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AVGO stop moved to breakeven 331.72"
+ },
+ {
+  "ts": "2026-11-24T15:08:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 239.89"
+ },
+ {
+  "ts": "2026-11-24T15:14:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO long x74 @ 331.62 [breakeven] net $-10.06 (-0.03R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-24T15:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN long x102 @ 239.82 [breakeven] net $-10.04 (-0.05R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-24T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-25T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $99,068.46"
+ },
+ {
+  "ts": "2026-11-25T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.09] AMD short x59 stop 326.87 | VWAPREV short: +15.03 from VWAP 302.82 (0.80 ATR)"
+ },
+ {
+  "ts": "2026-11-25T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.09] META short x38 stop 647.81 | VWAPREV short: +11.31 from VWAP 629.72 (0.41 ATR)"
+ },
+ {
+  "ts": "2026-11-25T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.09] AMZN short x98 stop 253.32 | VWAPREV short: +4.32 from VWAP 246.41 (0.46 ATR)"
+ },
+ {
+  "ts": "2026-11-25T11:03:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.09] AVGO short x71 stop 351.93 | VWAPREV short: +7.86 from VWAP 339.35 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-25T11:04:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] MSFT short: max open positions"
+ },
+ {
+  "ts": "2026-11-25T11:05:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] NVDA short: max open positions"
+ },
+ {
+  "ts": "2026-11-25T11:11:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] TSLA short: max open positions"
+ },
+ {
+  "ts": "2026-11-25T11:17:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO short x71 @ 352.03 [stop] net $-352.44 (-1.03R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-25T11:20:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x38 @ 648.01 [stop] net $-275.19 (-1.04R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-25T11:26:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x98 @ 253.40 [stop] net $-271.24 (-1.04R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-25T12:46:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 317.75"
+ },
+ {
+  "ts": "2026-11-25T12:46:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.95] GOOGL long x87 stop 280.02 | VWAPREV long: -4.75 from VWAP 287.62 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-25T13:12:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x87 @ 279.93 [stop] net $-265.53 (-1.04R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-25T13:24:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x59 @ 302.82 [target] net $878.76 (+1.63R, costs $2.53)"
+ },
+ {
+  "ts": "2026-11-25T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.25] QQQ long x45 stop 544.39 | IMOM: close->10:00 return +0.94%"
+ },
+ {
+  "ts": "2026-11-25T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-25T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x45 @ 546.63 [eod] net $-8.00 (-0.08R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-26T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $98,774.81"
+ },
+ {
+  "ts": "2026-11-26T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.23] QQQ long x44 stop 551.40 | IMOM: close->10:00 return +0.58%"
+ },
+ {
+  "ts": "2026-11-26T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-26T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x44 @ 553.13 [eod] net $-30.94 (-0.30R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-27T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $98,743.88"
+ },
+ {
+  "ts": "2026-11-27T11:22:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.98] AAPL short x95 stop 260.76 | VWAPREV short: +3.26 from VWAP 255.55 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-27T11:52:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.98] TSLA short x49 stop 506.40 | VWAPREV short: +11.96 from VWAP 487.26 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-27T12:03:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x95 @ 260.84 [stop] net $-203.19 (-1.05R, costs $2.70)"
+ },
+ {
+  "ts": "2026-11-27T12:40:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.94] AMZN short x93 stop 265.01 | VWAPREV short: +3.72 from VWAP 259.06 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-27T13:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.94] META short x36 stop 684.76 | VWAPREV short: +10.48 from VWAP 667.99 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-27T14:08:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x49 @ 506.55 [stop] net $-369.09 (-1.03R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-27T14:08:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x36 @ 684.96 [stop] net $-243.71 (-1.04R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-27T15:20:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 262.70"
+ },
+ {
+  "ts": "2026-11-27T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.19] QQQ short x43 stop 559.86 | IMOM: close->10:00 return -1.55%"
+ },
+ {
+  "ts": "2026-11-27T15:52:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x93 @ 262.78 [breakeven] net $-10.02 (-0.05R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-27T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-27T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x43 @ 558.26 [eod] net $-36.85 (-0.36R, costs $2.67)"
+ },
+ {
+  "ts": "2026-11-30T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $97,881.02"
+ },
+ {
+  "ts": "2026-11-30T11:37:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] AMZN short x93 stop 265.20 | VWAPREV short: +3.89 from VWAP 258.98 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-11-30T11:55:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] NVDA short x111 stop 221.89 | VWAPREV short: +4.55 from VWAP 214.61 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-11-30T11:57:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] GOOGL short x85 stop 288.58 | VWAPREV short: +4.77 from VWAP 280.95 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-11-30T11:58:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] QQQ short x43 stop 564.28 | VWAPREV short: +5.27 from VWAP 555.85 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-11-30T11:58:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] AAPL short: max open positions"
+ },
+ {
+  "ts": "2026-11-30T12:19:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 219.09"
+ },
+ {
+  "ts": "2026-11-30T12:35:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x111 @ 219.16 [breakeven] net $-9.99 (-0.03R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-30T12:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] QQQ short x43 @ 564.45 [stop] net $-153.11 (-1.07R, costs $2.68)"
+ },
+ {
+  "ts": "2026-11-30T13:43:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x85 @ 288.67 [stop] net $-260.70 (-1.04R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-30T13:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x93 @ 265.28 [stop] net $-234.44 (-1.04R, costs $2.69)"
+ },
+ {
+  "ts": "2026-11-30T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.15] QQQ short x43 stop 563.35 | IMOM: close->10:00 return -1.30%"
+ },
+ {
+  "ts": "2026-11-30T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-11-30T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x43 @ 561.47 [eod] net $-25.33 (-0.24R, costs $2.68)"
+ },
+ {
+  "ts": "2026-12-01T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $97,197.46"
+ },
+ {
+  "ts": "2026-12-01T13:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.71] NVDA short x58 stop 234.76 | VWAPREV short: +9.82 from VWAP 219.05 (0.76 ATR)"
+ },
+ {
+  "ts": "2026-12-01T13:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.71] META short x34 stop 706.60 | VWAPREV short: +14.99 from VWAP 682.62 (0.50 ATR)"
+ },
+ {
+  "ts": "2026-12-01T13:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.71] AMZN short x93 stop 262.89 | VWAPREV short: +4.04 from VWAP 256.42 (0.39 ATR)"
+ },
+ {
+  "ts": "2026-12-01T13:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.71] GOOGL short x85 stop 288.50 | VWAPREV short: +4.80 from VWAP 280.82 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-01T13:17:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] MSFT short: max open positions"
+ },
+ {
+  "ts": "2026-12-01T13:20:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] TSLA short: max open positions"
+ },
+ {
+  "ts": "2026-12-01T13:20:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] AVGO short: max open positions"
+ },
+ {
+  "ts": "2026-12-01T13:38:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] AMD short: max open positions"
+ },
+ {
+  "ts": "2026-12-01T14:23:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "META stop moved to breakeven 697.40"
+ },
+ {
+  "ts": "2026-12-01T14:49:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x85 @ 288.58 [stop] net $-261.93 (-1.04R, costs $2.69)"
+ },
+ {
+  "ts": "2026-12-01T15:16:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 260.38"
+ },
+ {
+  "ts": "2026-12-01T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.13] QQQ long x43 stop 560.98 | IMOM: close->10:00 return +0.38%"
+ },
+ {
+  "ts": "2026-12-01T15:42:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x43 @ 560.81 [stop] net $-114.06 (-1.10R, costs $2.68)"
+ },
+ {
+  "ts": "2026-12-01T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-01T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x58 @ 234.05 [eod] net $-306.81 (-0.89R, costs $2.38)"
+ },
+ {
+  "ts": "2026-12-01T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x34 @ 692.61 [eod] net $160.30 (+0.51R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-01T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x93 @ 259.27 [eod] net $100.92 (+0.43R, costs $2.69)"
+ },
+ {
+  "ts": "2026-12-02T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $96,775.88"
+ },
+ {
+  "ts": "2026-12-02T09:42:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.29] AMD short x65 stop 296.65 | ORB5 short: relvol 1.9x, ATR 21.34, range 294.58-301.71"
+ },
+ {
+  "ts": "2026-12-02T11:50:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AMD short x65 @ 296.74 [stop] net $-152.76 (-1.06R, costs $2.54)"
+ },
+ {
+  "ts": "2026-12-02T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.04] QQQ short x44 stop 550.68 | IMOM: close->10:00 return -1.80%"
+ },
+ {
+  "ts": "2026-12-02T15:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x44 @ 550.85 [stop] net $-113.72 (-1.10R, costs $2.68)"
+ },
+ {
+  "ts": "2026-12-02T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-03T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $96,509.40"
+ },
+ {
+  "ts": "2026-12-03T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.96] QQQ long x42 stop 571.04 | IMOM: close->10:00 return +2.69%"
+ },
+ {
+  "ts": "2026-12-03T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-03T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x42 @ 575.94 [eod] net $99.60 (+0.96R, costs $2.68)"
+ },
+ {
+  "ts": "2026-12-04T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $96,609.00"
+ },
+ {
+  "ts": "2026-12-04T09:36:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] QQQ long x41 stop 574.14 | ORB5 long: relvol 1.7x, ATR 15.46, range 570.56-575.46"
+ },
+ {
+  "ts": "2026-12-04T09:41:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] QQQ long x41 @ 573.97 [stop] net $-80.19 (-1.14R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-04T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT long x14 stop 446.71 | VWAPREV long: -5.67 from VWAP 455.78 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-04T11:04:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AVGO long x10 stop 286.87 | VWAPREV long: -7.78 from VWAP 299.32 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-04T11:52:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA long x16 stop 225.38 | VWAPREV long: -4.90 from VWAP 233.22 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-04T12:17:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL long x24 stop 240.49 | VWAPREV long: -3.30 from VWAP 245.77 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-04T12:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x16 @ 225.31 [stop] net $-51.35 (-1.07R, costs $2.10)"
+ },
+ {
+  "ts": "2026-12-04T13:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT long x14 @ 446.58 [stop] net $-53.55 (-1.08R, costs $2.18)"
+ },
+ {
+  "ts": "2026-12-04T14:02:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO long x10 @ 286.78 [stop] net $-50.52 (-1.06R, costs $2.08)"
+ },
+ {
+  "ts": "2026-12-04T14:11:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] META long x5 stop 668.05 | VWAPREV long: -14.89 from VWAP 691.87 (0.50 ATR)"
+ },
+ {
+  "ts": "2026-12-04T15:15:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "META stop moved to breakeven 677.18"
+ },
+ {
+  "ts": "2026-12-04T15:34:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 242.54"
+ },
+ {
+  "ts": "2026-12-04T15:51:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x5 @ 676.98 [breakeven] net $-3.11 (-0.07R, costs $2.09)"
+ },
+ {
+  "ts": "2026-12-04T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-04T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL long x24 @ 244.73 [eod] net $50.24 (+1.02R, costs $2.17)"
+ },
+ {
+  "ts": "2026-12-07T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $96,420.52"
+ },
+ {
+  "ts": "2026-12-07T13:03:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD short x9 stop 343.56 | VWAPREV short: +8.40 from VWAP 330.12 (0.39 ATR)"
+ },
+ {
+  "ts": "2026-12-07T13:03:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x24 stop 253.10 | VWAPREV short: +3.33 from VWAP 247.77 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-07T13:23:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 251.02"
+ },
+ {
+  "ts": "2026-12-07T13:43:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x9 @ 343.66 [stop] net $-49.30 (-1.07R, costs $2.09)"
+ },
+ {
+  "ts": "2026-12-07T14:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA short x14 stop 234.05 | VWAPREV short: +5.47 from VWAP 225.30 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-07T14:01:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] META short x7 stop 704.87 | VWAPREV short: +10.65 from VWAP 687.83 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-07T14:03:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] TSLA short x5 stop 568.42 | VWAPREV short: +14.59 from VWAP 545.07 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-07T14:13:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x24 @ 251.10 [breakeven] net $-3.98 (-0.08R, costs $2.17)"
+ },
+ {
+  "ts": "2026-12-07T14:14:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x5 @ 568.59 [stop] net $-47.55 (-1.07R, costs $2.08)"
+ },
+ {
+  "ts": "2026-12-07T14:21:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x14 @ 234.12 [stop] net $-50.00 (-1.07R, costs $2.09)"
+ },
+ {
+  "ts": "2026-12-07T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=1.03] QQQ long x41 stop 574.94 | IMOM: close->10:00 return +1.76%"
+ },
+ {
+  "ts": "2026-12-07T15:37:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x41 @ 574.77 [stop] net $-111.50 (-1.10R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-07T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-07T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x7 @ 693.84 [eod] net $28.89 (+0.63R, costs $2.14)"
+ },
+ {
+  "ts": "2026-12-08T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $96,187.08"
+ },
+ {
+  "ts": "2026-12-08T09:39:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] META long x34 stop 702.50 | ORB5 long: relvol 1.5x, ATR 30.91, range 693.00-703.80"
+ },
+ {
+  "ts": "2026-12-08T09:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] META long x34 @ 702.29 [stop] net $-122.14 (-1.09R, costs $2.67)"
+ },
+ {
+  "ts": "2026-12-08T09:50:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] AMZN short x87 stop 274.97 | ORB5 short: relvol 1.7x, ATR 10.15, range 274.09-277.39"
+ },
+ {
+  "ts": "2026-12-08T09:54:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AMZN short x87 @ 275.06 [stop] net $-105.28 (-1.10R, costs $2.68)"
+ },
+ {
+  "ts": "2026-12-08T10:13:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] AVGO short x56 stop 311.44 | ORB5 short: relvol 1.6x, ATR 21.13, range 309.49-317.56"
+ },
+ {
+  "ts": "2026-12-08T10:30:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AVGO short x56 @ 311.54 [stop] net $-131.28 (-1.06R, costs $2.49)"
+ },
+ {
+  "ts": "2026-12-08T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.95] QQQ short x42 stop 563.00 | IMOM: close->10:00 return -0.36%"
+ },
+ {
+  "ts": "2026-12-08T15:38:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x42 @ 563.17 [stop] net $-111.03 (-1.10R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-08T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-09T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $95,717.35"
+ },
+ {
+  "ts": "2026-12-09T09:45:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] NVDA long x77 stop 228.10 | ORB5 long: relvol 1.9x, ATR 15.36, range 223.84-229.44"
+ },
+ {
+  "ts": "2026-12-09T10:14:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] NVDA long x77 @ 228.04 [stop] net $-131.31 (-1.06R, costs $2.50)"
+ },
+ {
+  "ts": "2026-12-09T14:07:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.72] GOOGL long x85 stop 248.24 | VWAPREV long: -6.74 from VWAP 259.02 (0.54 ATR)"
+ },
+ {
+  "ts": "2026-12-09T14:13:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.72] META long x35 stop 663.34 | VWAPREV long: -11.43 from VWAP 681.63 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-09T14:44:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x35 @ 663.15 [stop] net $-256.60 (-1.04R, costs $2.65)"
+ },
+ {
+  "ts": "2026-12-09T15:13:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x85 @ 248.16 [stop] net $-359.06 (-1.03R, costs $2.60)"
+ },
+ {
+  "ts": "2026-12-09T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.88] QQQ long x42 stop 558.15 | IMOM: close->10:00 return +0.30%"
+ },
+ {
+  "ts": "2026-12-09T15:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x42 @ 557.98 [stop] net $-110.90 (-1.10R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-09T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-10T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,859.48"
+ },
+ {
+  "ts": "2026-12-10T09:42:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] GOOGL long x91 stop 248.69 | ORB5 long: relvol 1.8x, ATR 12.90, range 245.87-249.84"
+ },
+ {
+  "ts": "2026-12-10T09:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] GOOGL long x91 @ 248.62 [stop] net $-133.66 (-1.08R, costs $2.64)"
+ },
+ {
+  "ts": "2026-12-10T13:04:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD long x8 stop 302.62 | VWAPREV long: -9.31 from VWAP 317.52 (0.40 ATR)"
+ },
+ {
+  "ts": "2026-12-10T15:26:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD long x8 @ 302.53 [stop] net $-48.25 (-1.06R, costs $2.07)"
+ },
+ {
+  "ts": "2026-12-10T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-11T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,677.57"
+ },
+ {
+  "ts": "2026-12-11T12:10:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] META short x6 stop 687.46 | VWAPREV short: +11.60 from VWAP 668.90 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-11T12:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x6 @ 687.67 [stop] net $-46.35 (-1.08R, costs $2.11)"
+ },
+ {
+  "ts": "2026-12-11T12:50:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD short x8 stop 309.57 | VWAPREV short: +9.06 from VWAP 295.07 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-11T15:16:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x8 @ 309.66 [stop] net $-47.04 (-1.06R, costs $2.07)"
+ },
+ {
+  "ts": "2026-12-11T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-14T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,584.18"
+ },
+ {
+  "ts": "2026-12-14T09:39:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] NVDA short x74 stop 240.65 | ORB5 short: relvol 1.6x, ATR 15.85, range 239.23-245.13"
+ },
+ {
+  "ts": "2026-12-14T09:46:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] NVDA short x74 @ 240.73 [stop] net $-130.41 (-1.06R, costs $2.50)"
+ },
+ {
+  "ts": "2026-12-14T09:46:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] TSLA long x25 stop 585.77 | ORB5 long: relvol 1.7x, ATR 46.83, range 570.60-588.91"
+ },
+ {
+  "ts": "2026-12-14T09:51:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] TSLA long x25 @ 585.59 [stop] net $-128.30 (-1.06R, costs $2.41)"
+ },
+ {
+  "ts": "2026-12-14T11:07:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA short x13 stop 251.67 | VWAPREV short: +5.96 from VWAP 242.14 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-14T12:29:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 248.03"
+ },
+ {
+  "ts": "2026-12-14T12:51:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x13 @ 242.14 [target] net $74.38 (+1.57R, costs $2.09)"
+ },
+ {
+  "ts": "2026-12-14T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.81] QQQ short x41 stop 576.45 | IMOM: close->10:00 return -0.21%"
+ },
+ {
+  "ts": "2026-12-14T15:38:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x41 @ 576.62 [stop] net $-110.97 (-1.10R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-14T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-15T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,288.88"
+ },
+ {
+  "ts": "2026-12-15T12:47:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] GOOGL short x16 stop 273.14 | VWAPREV short: +4.63 from VWAP 265.73 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-15T12:51:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT short x14 stop 469.98 | VWAPREV short: +5.27 from VWAP 461.55 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-15T13:07:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x14 @ 470.12 [stop] net $-50.37 (-1.09R, costs $2.18)"
+ },
+ {
+  "ts": "2026-12-15T13:10:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] TSLA short x4 stop 621.99 | VWAPREV short: +17.01 from VWAP 594.77 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-15T13:51:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "TSLA stop moved to breakeven 611.60"
+ },
+ {
+  "ts": "2026-12-15T13:54:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x25 stop 259.80 | VWAPREV short: +3.14 from VWAP 254.78 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-15T14:21:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x16 @ 273.22 [stop] net $-49.19 (-1.08R, costs $2.12)"
+ },
+ {
+  "ts": "2026-12-15T15:02:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x4 @ 594.77 [target] net $65.23 (+1.57R, costs $2.07)"
+ },
+ {
+  "ts": "2026-12-15T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.75] QQQ short x40 stop 579.83 | IMOM: close->10:00 return -0.81%"
+ },
+ {
+  "ts": "2026-12-15T15:52:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 257.84"
+ },
+ {
+  "ts": "2026-12-15T15:54:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x40 @ 580.00 [stop] net $-108.94 (-1.10R, costs $2.65)"
+ },
+ {
+  "ts": "2026-12-15T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-15T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x25 @ 256.29 [eod] net $36.71 (+0.75R, costs $2.18)"
+ },
+ {
+  "ts": "2026-12-16T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,182.32"
+ },
+ {
+  "ts": "2026-12-16T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ short x20 stop 565.06 | IMOM: close->10:00 return -2.06%"
+ },
+ {
+  "ts": "2026-12-16T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-16T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x20 @ 562.90 [eod] net $-7.47 (-0.15R, costs $2.32)"
+ },
+ {
+  "ts": "2026-12-17T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,174.85"
+ },
+ {
+  "ts": "2026-12-17T09:37:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] QQQ short x41 stop 566.90 | ORB5 short: relvol 1.9x, ATR 17.01, range 566.03-572.57"
+ },
+ {
+  "ts": "2026-12-17T09:51:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] QQQ short x41 @ 567.07 [stop] net $-86.32 (-1.13R, costs $2.65)"
+ },
+ {
+  "ts": "2026-12-17T11:22:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMZN short x21 stop 283.34 | VWAPREV short: +3.67 from VWAP 277.47 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-17T11:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x21 @ 283.43 [stop] net $-51.94 (-1.08R, costs $2.17)"
+ },
+ {
+  "ts": "2026-12-17T11:56:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x26 stop 263.96 | VWAPREV short: +2.94 from VWAP 259.25 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-17T11:58:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AVGO short x12 stop 279.66 | VWAPREV short: +6.09 from VWAP 269.91 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-17T12:19:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 262.11"
+ },
+ {
+  "ts": "2026-12-17T12:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x26 @ 259.25 [target] net $72.26 (+1.51R, costs $2.19)"
+ },
+ {
+  "ts": "2026-12-17T13:04:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AVGO stop moved to breakeven 275.92"
+ },
+ {
+  "ts": "2026-12-17T13:25:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO short x12 @ 269.91 [target] net $70.05 (+1.56R, costs $2.09)"
+ },
+ {
+  "ts": "2026-12-17T14:17:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT short x13 stop 475.32 | VWAPREV short: +5.76 from VWAP 466.10 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-17T14:58:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x13 @ 475.46 [stop] net $-50.80 (-1.09R, costs $2.17)"
+ },
+ {
+  "ts": "2026-12-17T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ long x20 stop 573.44 | IMOM: close->10:00 return +0.51%"
+ },
+ {
+  "ts": "2026-12-17T15:46:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x20 @ 573.27 [stop] net $-55.28 (-1.12R, costs $2.32)"
+ },
+ {
+  "ts": "2026-12-17T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-18T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,072.82"
+ },
+ {
+  "ts": "2026-12-18T11:12:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x21 stop 266.30 | VWAPREV short: +3.71 from VWAP 260.37 (0.47 ATR)"
+ },
+ {
+  "ts": "2026-12-18T11:12:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMZN short x20 stop 277.94 | VWAPREV short: +3.88 from VWAP 271.73 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-18T11:49:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AAPL stop moved to breakeven 264.00"
+ },
+ {
+  "ts": "2026-12-18T12:22:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x20 @ 278.02 [stop] net $-52.04 (-1.08R, costs $2.16)"
+ },
+ {
+  "ts": "2026-12-18T12:31:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x21 @ 260.37 [target] net $74.05 (+1.53R, costs $2.16)"
+ },
+ {
+  "ts": "2026-12-18T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-21T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,094.83"
+ },
+ {
+  "ts": "2026-12-21T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA short x13 stop 274.15 | VWAPREV short: +5.99 from VWAP 264.57 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-12-21T11:03:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x26 stop 267.60 | VWAPREV short: +2.95 from VWAP 262.88 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-21T11:21:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD short x9 stop 308.29 | VWAPREV short: +8.64 from VWAP 294.47 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-21T11:27:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x26 @ 267.68 [stop] net $-52.39 (-1.09R, costs $2.20)"
+ },
+ {
+  "ts": "2026-12-21T13:44:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x13 @ 274.23 [stop] net $-50.93 (-1.07R, costs $2.10)"
+ },
+ {
+  "ts": "2026-12-21T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ long x20 stop 568.51 | IMOM: close->10:00 return +1.14%"
+ },
+ {
+  "ts": "2026-12-21T15:54:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x20 @ 568.34 [stop] net $-54.82 (-1.12R, costs $2.32)"
+ },
+ {
+  "ts": "2026-12-21T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-21T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x9 @ 299.56 [eod] net $29.06 (+0.61R, costs $2.08)"
+ },
+ {
+  "ts": "2026-12-22T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,965.75"
+ },
+ {
+  "ts": "2026-12-22T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ short x21 stop 559.21 | IMOM: close->10:00 return -0.70%"
+ },
+ {
+  "ts": "2026-12-22T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-22T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x21 @ 555.63 [eod] net $22.58 (+0.45R, costs $2.33)"
+ },
+ {
+  "ts": "2026-12-23T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,988.33"
+ },
+ {
+  "ts": "2026-12-23T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ long x21 stop 544.55 | IMOM: close->10:00 return +0.90%"
+ },
+ {
+  "ts": "2026-12-23T15:42:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x21 @ 544.39 [stop] net $-55.12 (-1.12R, costs $2.32)"
+ },
+ {
+  "ts": "2026-12-23T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-24T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,933.21"
+ },
+ {
+  "ts": "2026-12-24T12:54:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] TSLA long x3 stop 492.02 | VWAPREV long: -24.55 from VWAP 531.30 (0.58 ATR)"
+ },
+ {
+  "ts": "2026-12-24T12:54:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMZN long x15 stop 281.49 | VWAPREV long: -5.03 from VWAP 289.54 (0.47 ATR)"
+ },
+ {
+  "ts": "2026-12-24T12:56:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT long x13 stop 458.37 | VWAPREV long: -5.82 from VWAP 467.68 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-24T13:03:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA long x13 stop 258.96 | VWAPREV long: -5.93 from VWAP 268.45 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-24T13:17:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] AVGO long: max open positions"
+ },
+ {
+  "ts": "2026-12-24T13:28:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x13 @ 258.88 [stop] net $-50.42 (-1.07R, costs $2.10)"
+ },
+ {
+  "ts": "2026-12-24T13:31:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] QQQ long x13 stop 537.18 | VWAPREV long: -5.86 from VWAP 546.55 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-12-24T13:31:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT long x13 @ 458.23 [stop] net $-51.15 (-1.08R, costs $2.17)"
+ },
+ {
+  "ts": "2026-12-24T14:48:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 284.60"
+ },
+ {
+  "ts": "2026-12-24T15:48:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "QQQ stop moved to breakeven 540.85"
+ },
+ {
+  "ts": "2026-12-24T15:52:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "TSLA stop moved to breakeven 506.90"
+ },
+ {
+  "ts": "2026-12-24T15:54:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA long x3 @ 531.30 [target] net $71.15 (+1.59R, costs $2.04)"
+ },
+ {
+  "ts": "2026-12-24T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-24T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN long x15 @ 287.91 [eod] net $47.65 (+1.02R, costs $2.12)"
+ },
+ {
+  "ts": "2026-12-24T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] QQQ long x13 @ 544.90 [eod] net $50.38 (+1.05R, costs $2.20)"
+ },
+ {
+  "ts": "2026-12-25T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,000.82"
+ },
+ {
+  "ts": "2026-12-25T12:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD short x9 stop 328.64 | VWAPREV short: +7.97 from VWAP 315.89 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-12-25T12:10:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AVGO short x14 stop 272.79 | VWAPREV short: +5.26 from VWAP 264.37 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-25T13:02:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AVGO stop moved to breakeven 269.55"
+ },
+ {
+  "ts": "2026-12-25T13:13:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO short x14 @ 264.37 [target] net $70.40 (+1.55R, costs $2.11)"
+ },
+ {
+  "ts": "2026-12-25T13:32:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] TSLA long x5 stop 525.90 | VWAPREV long: -15.15 from VWAP 550.14 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-25T13:32:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] META long x7 stop 611.49 | VWAPREV long: -10.27 from VWAP 627.92 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-25T14:11:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "TSLA stop moved to breakeven 535.15"
+ },
+ {
+  "ts": "2026-12-25T14:14:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x22 stop 284.67 | VWAPREV short: +3.52 from VWAP 279.04 (0.43 ATR)"
+ },
+ {
+  "ts": "2026-12-25T14:15:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA long x5 @ 550.14 [target] net $72.88 (+1.58R, costs $2.08)"
+ },
+ {
+  "ts": "2026-12-25T14:27:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 323.76"
+ },
+ {
+  "ts": "2026-12-25T14:29:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x9 @ 315.89 [target] net $68.80 (+1.57R, costs $2.08)"
+ },
+ {
+  "ts": "2026-12-25T14:49:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x22 @ 284.76 [stop] net $-52.36 (-1.08R, costs $2.18)"
+ },
+ {
+  "ts": "2026-12-25T15:05:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x7 @ 611.31 [stop] net $-47.83 (-1.08R, costs $2.12)"
+ },
+ {
+  "ts": "2026-12-25T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ long x21 stop 537.50 | IMOM: close->10:00 return +0.54%"
+ },
+ {
+  "ts": "2026-12-25T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-25T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x21 @ 539.90 [eod] net $-0.72 (-0.01R, costs $2.32)"
+ },
+ {
+  "ts": "2026-12-28T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,112.00"
+ },
+ {
+  "ts": "2026-12-28T11:15:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] AMD long x76 stop 301.47 | VWAPREV long: -8.26 from VWAP 314.68 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-28T11:38:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 306.51"
+ },
+ {
+  "ts": "2026-12-28T11:51:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD long x76 @ 314.68 [target] net $617.73 (+1.61R, costs $2.68)"
+ },
+ {
+  "ts": "2026-12-28T11:52:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.88] NVDA short x86 stop 275.80 | VWAPREV short: +5.76 from VWAP 266.59 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-28T12:06:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 272.27"
+ },
+ {
+  "ts": "2026-12-28T12:15:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x86 @ 266.59 [target] net $485.50 (+1.60R, costs $2.67)"
+ },
+ {
+  "ts": "2026-12-28T13:13:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] MSFT long x50 stop 464.61 | VWAPREV long: -5.41 from VWAP 473.27 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-28T13:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] GOOGL long x81 stop 288.98 | VWAPREV long: -4.62 from VWAP 296.37 (0.37 ATR)"
+ },
+ {
+  "ts": "2026-12-28T13:50:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT long x50 @ 464.47 [stop] net $-179.01 (-1.06R, costs $2.65)"
+ },
+ {
+  "ts": "2026-12-28T14:05:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x81 @ 288.89 [stop] net $-241.27 (-1.04R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-28T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ short x22 stop 540.36 | IMOM: close->10:00 return -0.38%"
+ },
+ {
+  "ts": "2026-12-28T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-28T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x22 @ 535.23 [eod] net $59.66 (+1.17R, costs $2.33)"
+ },
+ {
+  "ts": "2026-12-29T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,854.61"
+ },
+ {
+  "ts": "2026-12-29T11:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] AMD short x71 stop 337.82 | VWAPREV short: +8.77 from VWAP 323.79 (0.41 ATR)"
+ },
+ {
+  "ts": "2026-12-29T11:16:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] AAPL short x82 stop 287.97 | VWAPREV short: +2.91 from VWAP 283.31 (0.36 ATR)"
+ },
+ {
+  "ts": "2026-12-29T11:21:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] GOOGL short x78 stop 302.69 | VWAPREV short: +4.43 from VWAP 295.60 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-29T11:22:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.99] NVDA short x84 stop 283.70 | VWAPREV short: +5.66 from VWAP 274.64 (0.35 ATR)"
+ },
+ {
+  "ts": "2026-12-29T11:27:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x71 @ 337.92 [stop] net $-390.56 (-1.03R, costs $2.67)"
+ },
+ {
+  "ts": "2026-12-29T11:47:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.95] MSFT short x50 stop 474.38 | VWAPREV short: +6.01 from VWAP 464.77 (0.38 ATR)"
+ },
+ {
+  "ts": "2026-12-29T11:58:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x84 @ 283.78 [stop] net $-302.34 (-1.03R, costs $2.67)"
+ },
+ {
+  "ts": "2026-12-29T11:59:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x50 @ 474.53 [stop] net $-197.04 (-1.05R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-29T12:14:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x82 @ 288.05 [stop] net $-160.15 (-1.06R, costs $2.67)"
+ },
+ {
+  "ts": "2026-12-29T12:48:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x78 @ 302.78 [stop] net $-223.88 (-1.05R, costs $2.66)"
+ },
+ {
+  "ts": "2026-12-29T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-30T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,580.65"
+ },
+ {
+  "ts": "2026-12-30T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ short x22 stop 520.00 | IMOM: close->10:00 return -0.75%"
+ },
+ {
+  "ts": "2026-12-30T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-30T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x22 @ 518.43 [eod] net $-16.64 (-0.34R, costs $2.32)"
+ },
+ {
+  "ts": "2026-12-31T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,564.01"
+ },
+ {
+  "ts": "2026-12-31T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ long x21 stop 536.41 | IMOM: close->10:00 return +1.21%"
+ },
+ {
+  "ts": "2026-12-31T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2026-12-31T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x21 @ 542.87 [eod] net $84.74 (+1.74R, costs $2.32)"
+ },
+ {
+  "ts": "2027-01-01T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,648.75"
+ },
+ {
+  "ts": "2027-01-01T12:51:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] TSLA long x24 stop 537.33 | VWAPREV long: -26.11 from VWAP 579.11 (0.63 ATR)"
+ },
+ {
+  "ts": "2027-01-01T12:57:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] GOOGL long x79 stop 292.75 | VWAPREV long: -4.10 from VWAP 299.31 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-01T13:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] AMZN long x84 stop 274.97 | VWAPREV long: -4.46 from VWAP 282.11 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-01T13:01:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] NVDA long x82 stop 281.10 | VWAPREV long: -6.09 from VWAP 290.84 (0.36 ATR)"
+ },
+ {
+  "ts": "2027-01-01T13:29:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "TSLA stop moved to breakeven 553.17"
+ },
+ {
+  "ts": "2027-01-01T13:32:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 277.73"
+ },
+ {
+  "ts": "2027-01-01T13:34:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "GOOGL stop moved to breakeven 295.30"
+ },
+ {
+  "ts": "2027-01-01T13:41:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] AAPL long: max open positions"
+ },
+ {
+  "ts": "2027-01-01T13:48:00-05:00",
+  "kind": "SKIP",
+  "msg": "[VWAPREV] QQQ long: max open positions"
+ },
+ {
+  "ts": "2027-01-01T13:59:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x82 @ 281.01 [stop] net $-316.15 (-1.03R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-01T14:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.83] META long x38 stop 606.13 | VWAPREV long: -9.73 from VWAP 621.70 (0.36 ATR)"
+ },
+ {
+  "ts": "2027-01-01T14:00:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x79 @ 295.21 [breakeven] net $-9.66 (-0.05R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-01T14:10:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA long x24 @ 579.11 [target] net $620.36 (+1.63R, costs $2.39)"
+ },
+ {
+  "ts": "2027-01-01T14:28:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN long x84 @ 282.11 [target] net $365.31 (+1.57R, costs $2.67)"
+ },
+ {
+  "ts": "2027-01-01T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.73] QQQ long x43 stop 544.54 | IMOM: close->10:00 return +1.72%"
+ },
+ {
+  "ts": "2027-01-01T15:30:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x38 @ 605.95 [stop] net $-238.29 (-1.04R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-01T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-01T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x43 @ 547.66 [eod] net $30.09 (+0.30R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-04T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,100.40"
+ },
+ {
+  "ts": "2027-01-04T12:12:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.02] GOOGL long x82 stop 280.68 | VWAPREV long: -5.98 from VWAP 290.25 (0.51 ATR)"
+ },
+ {
+  "ts": "2027-01-04T13:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.02] AMD short x68 stop 349.49 | VWAPREV short: +9.32 from VWAP 334.58 (0.42 ATR)"
+ },
+ {
+  "ts": "2027-01-04T13:28:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMD stop moved to breakeven 343.80"
+ },
+ {
+  "ts": "2027-01-04T13:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x68 @ 334.58 [target] net $623.76 (+1.61R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-04T14:23:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.12] MSFT long x47 stop 492.17 | VWAPREV long: -6.84 from VWAP 503.12 (0.40 ATR)"
+ },
+ {
+  "ts": "2027-01-04T14:52:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT long x47 @ 492.03 [stop] net $-209.61 (-1.05R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-04T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.75] QQQ short x43 stop 546.19 | IMOM: close->10:00 return -1.16%"
+ },
+ {
+  "ts": "2027-01-04T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-04T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x82 @ 285.14 [eod] net $62.05 (+0.21R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-04T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x43 @ 542.74 [eod] net $44.82 (+0.45R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-05T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,621.40"
+ },
+ {
+  "ts": "2027-01-05T09:35:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] META long x40 stop 579.69 | ORB5 long: relvol 1.6x, ATR 27.34, range 574.06-582.14"
+ },
+ {
+  "ts": "2027-01-05T09:37:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] META long x40 @ 579.51 [stop] net $-125.95 (-1.08R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-05T09:57:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] AAPL long x79 stop 297.25 | ORB5 long: relvol 1.8x, ATR 9.14, range 294.74-298.11"
+ },
+ {
+  "ts": "2027-01-05T11:00:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.07] AMD short x67 stop 357.62 | VWAPREV short: +8.09 from VWAP 344.68 (0.38 ATR)"
+ },
+ {
+  "ts": "2027-01-05T11:07:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.07] AVGO short x89 stop 267.19 | VWAPREV short: +4.85 from VWAP 259.43 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-05T11:15:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x67 @ 357.73 [stop] net $-342.13 (-1.03R, costs $2.67)"
+ },
+ {
+  "ts": "2027-01-05T12:55:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.07] MSFT short x46 stop 507.80 | VWAPREV short: +6.23 from VWAP 497.83 (0.36 ATR)"
+ },
+ {
+  "ts": "2027-01-05T13:00:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO short x89 @ 267.27 [stop] net $-275.98 (-1.04R, costs $2.67)"
+ },
+ {
+  "ts": "2027-01-05T13:07:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.07] GOOGL long x83 stop 279.37 | VWAPREV long: -4.12 from VWAP 285.96 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-05T13:43:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x46 @ 507.95 [stop] net $-188.61 (-1.05R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-05T13:43:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "GOOGL stop moved to breakeven 281.92"
+ },
+ {
+  "ts": "2027-01-05T13:46:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.97] TSLA short x41 stop 572.62 | VWAPREV short: +15.86 from VWAP 547.25 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-05T13:49:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x83 @ 285.96 [target] net $332.59 (+1.57R, costs $2.67)"
+ },
+ {
+  "ts": "2027-01-05T14:01:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.00] NVDA short x83 stop 288.36 | VWAPREV short: +7.23 from VWAP 276.79 (0.43 ATR)"
+ },
+ {
+  "ts": "2027-01-05T14:53:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 283.93"
+ },
+ {
+  "ts": "2027-01-05T14:59:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x83 @ 276.79 [target] net $590.23 (+1.61R, costs $2.67)"
+ },
+ {
+  "ts": "2027-01-05T14:59:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "TSLA stop moved to breakeven 562.94"
+ },
+ {
+  "ts": "2027-01-05T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.78] QQQ long x43 stop 545.44 | IMOM: close->10:00 return +1.64%"
+ },
+ {
+  "ts": "2027-01-05T15:39:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA short x41 @ 563.11 [breakeven] net $-9.57 (-0.02R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-05T15:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x43 @ 545.28 [stop] net $-110.95 (-1.10R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-05T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-05T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AAPL long x79 @ 302.68 [eod] net $347.27 (+4.38R, costs $2.68)"
+ },
+ {
+  "ts": "2027-01-06T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,838.30"
+ },
+ {
+  "ts": "2027-01-06T11:01:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] AMZN short x80 stop 295.39 | VWAPREV short: +4.31 from VWAP 288.49 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-06T12:47:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] TSLA long x43 stop 534.96 | VWAPREV long: -15.80 from VWAP 560.24 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-06T13:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] META long x42 stop 551.06 | VWAPREV long: -10.27 from VWAP 567.49 (0.39 ATR)"
+ },
+ {
+  "ts": "2027-01-06T13:09:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "AMZN stop moved to breakeven 292.71"
+ },
+ {
+  "ts": "2027-01-06T13:29:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=1.05] AMD long x61 stop 380.29 | VWAPREV long: -9.27 from VWAP 395.12 (0.40 ATR)"
+ },
+ {
+  "ts": "2027-01-06T13:50:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD long x61 @ 380.17 [stop] net $-356.04 (-1.03R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-06T14:03:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x42 @ 550.89 [stop] net $-275.33 (-1.04R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-06T14:08:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x80 @ 288.49 [target] net $335.09 (+1.57R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-06T14:16:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] TSLA long x43 @ 534.80 [stop] net $-424.31 (-1.02R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-06T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.74] QQQ short x42 stop 552.02 | IMOM: close->10:00 return -1.00%"
+ },
+ {
+  "ts": "2027-01-06T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-06T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x42 @ 550.46 [eod] net $-36.25 (-0.37R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-07T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,081.45"
+ },
+ {
+  "ts": "2027-01-07T09:46:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.25] META long x42 stop 550.62 | ORB5 long: relvol 1.6x, ATR 26.71, range 544.92-551.20"
+ },
+ {
+  "ts": "2027-01-07T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.73] QQQ long x42 stop 561.29 | IMOM: close->10:00 return +2.43%"
+ },
+ {
+  "ts": "2027-01-07T15:51:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x42 @ 561.12 [stop] net $-111.51 (-1.10R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-07T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-07T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] META long x42 @ 572.29 [eod] net $788.28 (+6.62R, costs $2.68)"
+ },
+ {
+  "ts": "2027-01-08T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $94,758.23"
+ },
+ {
+  "ts": "2027-01-08T09:49:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.55] AMZN long x77 stop 305.54 | ORB5 long: relvol 1.7x, ATR 12.10, range 301.86-305.60"
+ },
+ {
+  "ts": "2027-01-08T09:50:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AMZN long x77 @ 305.45 [stop] net $-110.01 (-1.10R, costs $2.67)"
+ },
+ {
+  "ts": "2027-01-08T12:47:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.95] AMZN short x75 stop 315.43 | VWAPREV short: +4.82 from VWAP 307.72 (0.40 ATR)"
+ },
+ {
+  "ts": "2027-01-08T12:47:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.95] GOOGL short x81 stop 291.47 | VWAPREV short: +4.51 from VWAP 284.26 (0.39 ATR)"
+ },
+ {
+  "ts": "2027-01-08T13:15:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMZN short x75 @ 315.52 [stop] net $-233.51 (-1.04R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-08T13:23:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.95] AMD short x54 stop 435.67 | VWAPREV short: +9.34 from VWAP 420.73 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-08T13:43:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x81 @ 291.56 [stop] net $-235.82 (-1.04R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-08T14:14:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD short x54 @ 435.81 [stop] net $-319.31 (-1.03R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-08T14:17:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.89] NVDA short x77 stop 306.04 | VWAPREV short: +6.37 from VWAP 295.85 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-08T14:26:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.89] META short x40 stop 589.48 | VWAPREV short: +10.44 from VWAP 572.77 (0.38 ATR)"
+ },
+ {
+  "ts": "2027-01-08T14:29:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x77 @ 306.13 [stop] net $-310.85 (-1.03R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-08T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.10] QQQ short x20 stop 562.89 | IMOM: close->10:00 return -1.68%"
+ },
+ {
+  "ts": "2027-01-08T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-08T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META short x40 @ 578.90 [eod] net $162.60 (+0.63R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-08T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x20 @ 558.78 [eod] net $31.77 (+0.66R, costs $2.31)"
+ },
+ {
+  "ts": "2027-01-11T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,743.10"
+ },
+ {
+  "ts": "2027-01-11T09:40:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.49] NVDA short x78 stop 300.61 | ORB5 short: relvol 1.5x, ATR 17.47, range 298.88-304.26"
+ },
+ {
+  "ts": "2027-01-11T09:42:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] NVDA short x78 @ 300.70 [stop] net $-152.94 (-1.07R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-11T09:46:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] AVGO short x33 stop 269.00 | ORB5 short: relvol 1.7x, ATR 14.08, range 268.56-273.63"
+ },
+ {
+  "ts": "2027-01-11T09:47:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AVGO short x33 @ 269.08 [stop] net $-54.02 (-1.10R, costs $2.25)"
+ },
+ {
+  "ts": "2027-01-11T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.72] QQQ short x43 stop 544.04 | IMOM: close->10:00 return -0.88%"
+ },
+ {
+  "ts": "2027-01-11T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-11T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x43 @ 538.68 [eod] net $127.46 (+1.27R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-12T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,663.60"
+ },
+ {
+  "ts": "2027-01-12T09:38:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] AAPL short x47 stop 315.69 | ORB5 short: relvol 1.7x, ATR 9.94, range 315.76-319.28"
+ },
+ {
+  "ts": "2027-01-12T09:42:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AAPL short x47 @ 315.79 [stop] net $-58.02 (-1.13R, costs $2.42)"
+ },
+ {
+  "ts": "2027-01-12T12:48:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.96] GOOGL long x79 stop 256.58 | VWAPREV long: -9.39 from VWAP 271.60 (0.79 ATR)"
+ },
+ {
+  "ts": "2027-01-12T12:57:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.96] MSFT short x45 stop 514.50 | VWAPREV short: +6.51 from VWAP 504.08 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-12T13:55:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.96] META long x43 stop 530.00 | VWAPREV long: -13.48 from VWAP 551.57 (0.50 ATR)"
+ },
+ {
+  "ts": "2027-01-12T14:04:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.96] AAPL short x72 stop 322.96 | VWAPREV short: +3.52 from VWAP 317.33 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-12T14:12:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x72 @ 323.06 [stop] net $-168.58 (-1.06R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-12T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.78] QQQ short x43 stop 538.19 | IMOM: close->10:00 return -0.61%"
+ },
+ {
+  "ts": "2027-01-12T15:55:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "MSFT stop moved to breakeven 510.44"
+ },
+ {
+  "ts": "2027-01-12T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-12T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL long x79 @ 259.93 [eod] net $-188.76 (-0.42R, costs $2.58)"
+ },
+ {
+  "ts": "2027-01-12T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x45 @ 506.51 [eod] net $173.98 (+0.95R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-12T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x43 @ 543.19 [eod] net $209.57 (+0.59R, costs $2.66)"
+ },
+ {
+  "ts": "2027-01-12T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x43 @ 529.42 [eod] net $275.58 (+2.78R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-13T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,907.36"
+ },
+ {
+  "ts": "2027-01-13T09:35:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] AMD long x15 stop 444.53 | ORB5 long: relvol 1.6x, ATR 29.67, range 433.77-445.47"
+ },
+ {
+  "ts": "2027-01-13T09:36:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] NVDA long x27 stop 310.52 | ORB5 long: relvol 1.9x, ATR 17.19, range 303.86-311.29"
+ },
+ {
+  "ts": "2027-01-13T09:36:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AMD long x15 @ 444.40 [stop] net $-50.70 (-1.09R, costs $2.19)"
+ },
+ {
+  "ts": "2027-01-13T09:37:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] NVDA long x27 @ 310.43 [stop] net $-53.70 (-1.10R, costs $2.24)"
+ },
+ {
+  "ts": "2027-01-13T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.89] QQQ long x43 stop 540.56 | IMOM: close->10:00 return +0.43%"
+ },
+ {
+  "ts": "2027-01-13T15:39:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x43 @ 540.40 [stop] net $-109.98 (-1.10R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-13T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-14T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,692.98"
+ },
+ {
+  "ts": "2027-01-14T09:43:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] TSLA short x10 stop 586.46 | ORB5 short: relvol 1.9x, ATR 44.70, range 583.29-599.42"
+ },
+ {
+  "ts": "2027-01-14T11:05:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.75] AVGO long x80 stop 288.46 | VWAPREV long: -5.36 from VWAP 297.04 (0.36 ATR)"
+ },
+ {
+  "ts": "2027-01-14T13:19:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO long x80 @ 288.38 [stop] net $-273.90 (-1.04R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-14T13:31:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT long x12 stop 512.29 | VWAPREV long: -6.25 from VWAP 522.29 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-14T14:33:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT long x12 @ 512.13 [stop] net $-50.91 (-1.09R, costs $2.17)"
+ },
+ {
+  "ts": "2027-01-14T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.89] QQQ short x43 stop 535.29 | IMOM: close->10:00 return -0.29%"
+ },
+ {
+  "ts": "2027-01-14T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-14T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] TSLA short x10 @ 572.89 [eod] net $87.07 (+1.87R, costs $2.16)"
+ },
+ {
+  "ts": "2027-01-14T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x43 @ 532.78 [eod] net $6.83 (+0.07R, costs $2.64)"
+ },
+ {
+  "ts": "2027-01-15T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,462.07"
+ },
+ {
+  "ts": "2027-01-15T09:37:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] GOOGL long x36 stop 278.35 | ORB5 long: relvol 1.5x, ATR 12.96, range 276.06-279.45"
+ },
+ {
+  "ts": "2027-01-15T09:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] GOOGL long x36 @ 278.27 [stop] net $-54.95 (-1.11R, costs $2.28)"
+ },
+ {
+  "ts": "2027-01-15T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.87] QQQ long x44 stop 521.15 | IMOM: close->10:00 return +0.85%"
+ },
+ {
+  "ts": "2027-01-15T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-15T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x44 @ 524.29 [eod] net $36.76 (+0.37R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-18T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,443.88"
+ },
+ {
+  "ts": "2027-01-18T11:05:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] GOOGL long x35 stop 294.87 | ORB5 long: relvol 2.0x, ATR 13.14, range 290.95-296.17"
+ },
+ {
+  "ts": "2027-01-18T11:13:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] GOOGL long x35 @ 294.78 [stop] net $-54.49 (-1.11R, costs $2.29)"
+ },
+ {
+  "ts": "2027-01-18T12:17:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA short x11 stop 351.93 | VWAPREV short: +6.96 from VWAP 340.80 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-18T12:19:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT short x11 stop 525.25 | VWAPREV short: +6.51 from VWAP 514.83 (0.36 ATR)"
+ },
+ {
+  "ts": "2027-01-18T12:25:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] GOOGL short x15 stop 302.71 | VWAPREV short: +4.87 from VWAP 294.92 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-18T12:29:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AAPL short x19 stop 359.94 | VWAPREV short: +4.08 from VWAP 353.41 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-18T13:46:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "MSFT stop moved to breakeven 521.18"
+ },
+ {
+  "ts": "2027-01-18T13:50:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 347.66"
+ },
+ {
+  "ts": "2027-01-18T13:53:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT short x11 @ 514.83 [target] net $67.71 (+1.52R, costs $2.16)"
+ },
+ {
+  "ts": "2027-01-18T13:54:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA short x11 @ 340.80 [target] net $73.27 (+1.56R, costs $2.11)"
+ },
+ {
+  "ts": "2027-01-18T14:32:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "GOOGL stop moved to breakeven 299.70"
+ },
+ {
+  "ts": "2027-01-18T14:47:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AAPL short x19 @ 360.05 [stop] net $-52.84 (-1.09R, costs $2.19)"
+ },
+ {
+  "ts": "2027-01-18T14:47:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] GOOGL short x15 @ 294.92 [target] net $69.50 (+1.54R, costs $2.13)"
+ },
+ {
+  "ts": "2027-01-18T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.87] QQQ long x44 stop 528.32 | IMOM: close->10:00 return +2.18%"
+ },
+ {
+  "ts": "2027-01-18T15:52:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x44 @ 528.16 [stop] net $-109.99 (-1.10R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-18T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-19T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,437.05"
+ },
+ {
+  "ts": "2027-01-19T12:44:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA long x10 stop 308.54 | VWAPREV long: -7.17 from VWAP 320.01 (0.36 ATR)"
+ },
+ {
+  "ts": "2027-01-19T13:58:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x10 @ 308.44 [stop] net $-46.98 (-1.07R, costs $2.09)"
+ },
+ {
+  "ts": "2027-01-19T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.77] QQQ long x44 stop 521.49 | IMOM: close->10:00 return +0.83%"
+ },
+ {
+  "ts": "2027-01-19T15:49:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x44 @ 521.33 [stop] net $-108.59 (-1.10R, costs $2.64)"
+ },
+ {
+  "ts": "2027-01-19T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-20T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,281.48"
+ },
+ {
+  "ts": "2027-01-20T09:38:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[ORB w=0.10] AVGO long x31 stop 276.34 | ORB5 long: relvol 1.8x, ATR 14.94, range 271.64-277.14"
+ },
+ {
+  "ts": "2027-01-20T09:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[ORB] AVGO long x31 @ 276.25 [stop] net $-53.70 (-1.10R, costs $2.24)"
+ },
+ {
+  "ts": "2027-01-20T11:15:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AMD long x6 stop 511.69 | VWAPREV long: -12.67 from VWAP 531.96 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-20T11:20:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] AVGO long x14 stop 263.06 | VWAPREV long: -5.53 from VWAP 271.91 (0.37 ATR)"
+ },
+ {
+  "ts": "2027-01-20T11:25:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AMD long x6 @ 511.53 [stop] net $-49.56 (-1.06R, costs $2.09)"
+ },
+ {
+  "ts": "2027-01-20T11:48:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] AVGO long x14 @ 262.99 [stop] net $-50.75 (-1.07R, costs $2.10)"
+ },
+ {
+  "ts": "2027-01-20T11:58:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] NVDA long x10 stop 293.40 | VWAPREV long: -7.69 from VWAP 305.71 (0.38 ATR)"
+ },
+ {
+  "ts": "2027-01-20T11:58:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] META long x6 stop 502.14 | VWAPREV long: -11.59 from VWAP 520.68 (0.43 ATR)"
+ },
+ {
+  "ts": "2027-01-20T12:13:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.10] MSFT long x13 stop 498.87 | VWAPREV long: -5.82 from VWAP 508.18 (0.35 ATR)"
+ },
+ {
+  "ts": "2027-01-20T13:15:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "NVDA stop moved to breakeven 298.11"
+ },
+ {
+  "ts": "2027-01-20T13:44:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x10 @ 305.71 [target] net $73.97 (+1.57R, costs $2.09)"
+ },
+ {
+  "ts": "2027-01-20T14:45:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] MSFT long x13 @ 498.72 [stop] net $-51.50 (-1.09R, costs $2.18)"
+ },
+ {
+  "ts": "2027-01-20T15:43:00-05:00",
+  "kind": "STOP->BE",
+  "msg": "META stop moved to breakeven 509.24"
+ },
+ {
+  "ts": "2027-01-20T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-20T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] META long x6 @ 516.21 [eod] net $39.69 (+0.93R, costs $2.09)"
+ },
+ {
+  "ts": "2027-01-21T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,189.63"
+ },
+ {
+  "ts": "2027-01-21T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.77] QQQ short x45 stop 509.32 | IMOM: close->10:00 return -0.82%"
+ },
+ {
+  "ts": "2027-01-21T15:41:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ short x45 @ 509.47 [stop] net $-107.68 (-1.10R, costs $2.64)"
+ },
+ {
+  "ts": "2027-01-21T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-22T09:30:00-05:00",
+  "kind": "DAY",
+  "msg": "session start, equity $93,081.95"
+ },
+ {
+  "ts": "2027-01-22T11:09:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[VWAPREV w=0.82] NVDA long x83 stop 274.57 | VWAPREV long: -7.52 from VWAP 286.60 (0.38 ATR)"
+ },
+ {
+  "ts": "2027-01-22T12:40:00-05:00",
+  "kind": "EXIT",
+  "msg": "[VWAPREV] NVDA long x83 @ 274.49 [stop] net $-390.86 (-1.02R, costs $2.65)"
+ },
+ {
+  "ts": "2027-01-22T15:30:00-05:00",
+  "kind": "ENTRY",
+  "msg": "[IMOM w=0.77] QQQ long x46 stop 495.66 | IMOM: close->10:00 return +0.41%"
+ },
+ {
+  "ts": "2027-01-22T15:55:00-05:00",
+  "kind": "FLAT",
+  "msg": "end of day -> flatten all positions"
+ },
+ {
+  "ts": "2027-01-22T15:55:00-05:00",
+  "kind": "EXIT",
+  "msg": "[IMOM] QQQ long x46 @ 499.74 [eod] net $86.63 (+0.88R, costs $2.65)"
+ }
+]

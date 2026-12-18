@@ -1,0 +1,179 @@
+[
+  {
+    "strategy": "ORB",
+    "folds": [
+      {
+        "test_from": "2026-11-12",
+        "params": {
+          "minutes": 15,
+          "min_rel_volume": 1.0,
+          "stop_atr": 0.2,
+          "reward_risk": 2.0
+        },
+        "train_score": 1.34,
+        "test_trades": 12,
+        "test_pnl": -364.05,
+        "test_avg_r": -0.247
+      },
+      {
+        "test_from": "2026-11-19",
+        "params": {
+          "minutes": 15,
+          "min_rel_volume": 1.0,
+          "stop_atr": 0.2,
+          "reward_risk": 2.0
+        },
+        "train_score": 0.96,
+        "test_trades": 14,
+        "test_pnl": -935.75,
+        "test_avg_r": -0.421
+      },
+      {
+        "test_from": "2026-11-30",
+        "params": {
+          "minutes": 5,
+          "min_rel_volume": 1.5,
+          "stop_atr": 0.2,
+          "reward_risk": null
+        },
+        "train_score": 0.91,
+        "test_trades": 2,
+        "test_pnl": -496.75,
+        "test_avg_r": -1.043
+      },
+      {
+        "test_from": "2026-12-07",
+        "params": {
+          "minutes": 5,
+          "min_rel_volume": 1.5,
+          "stop_atr": 0.2,
+          "reward_risk": 2.0
+        },
+        "train_score": 1.62,
+        "test_trades": 4,
+        "test_pnl": 1309.68,
+        "test_avg_r": 1.117
+      }
+    ],
+    "oos_trades": 32,
+    "oos_net_pnl": -486.86,
+    "oos_avg_r": -0.202,
+    "oos_profit_factor": 0.9,
+    "oos_t_stat": -0.92,
+    "verdict": "FAIL: no out-of-sample edge after costs - do not trade"
+  },
+  {
+    "strategy": "IMOM",
+    "folds": [
+      {
+        "test_from": "2026-11-12",
+        "params": {
+          "threshold": 0.001,
+          "stop_pct": 0.006
+        },
+        "train_score": -2.95,
+        "test_trades": 5,
+        "test_pnl": -254.29,
+        "test_avg_r": -0.325
+      },
+      {
+        "test_from": "2026-11-19",
+        "params": {
+          "threshold": 0.002,
+          "stop_pct": 0.006
+        },
+        "train_score": -2.74,
+        "test_trades": 5,
+        "test_pnl": -611.95,
+        "test_avg_r": -0.77
+      },
+      {
+        "test_from": "2026-11-30",
+        "params": {
+          "threshold": 0.002,
+          "stop_pct": 0.006
+        },
+        "train_score": -3.89,
+        "test_trades": 4,
+        "test_pnl": -95.29,
+        "test_avg_r": -0.155
+      },
+      {
+        "test_from": "2026-12-07",
+        "params": {
+          "threshold": 0.002,
+          "stop_pct": 0.003
+        },
+        "train_score": -2.98,
+        "test_trades": 5,
+        "test_pnl": 334.12,
+        "test_avg_r": 0.776
+      }
+    ],
+    "oos_trades": 19,
+    "oos_net_pnl": -627.41,
+    "oos_avg_r": -0.116,
+    "oos_profit_factor": 0.47,
+    "oos_t_stat": -0.44,
+    "verdict": "not enough trades to judge"
+  },
+  {
+    "strategy": "VWAPREV",
+    "folds": [
+      {
+        "test_from": "2026-11-12",
+        "params": {
+          "stretch_atr": 0.5,
+          "stop_mult": 1.0,
+          "max_market_move": 0.006
+        },
+        "train_score": 2.01,
+        "test_trades": 0,
+        "test_pnl": 0,
+        "test_avg_r": 0.0
+      },
+      {
+        "test_from": "2026-11-19",
+        "params": {
+          "stretch_atr": 0.5,
+          "stop_mult": 1.0,
+          "max_market_move": 0.006
+        },
+        "train_score": 2.19,
+        "test_trades": 1,
+        "test_pnl": -571.21,
+        "test_avg_r": -1.153
+      },
+      {
+        "test_from": "2026-11-30",
+        "params": {
+          "stretch_atr": 0.5,
+          "stop_mult": 0.5,
+          "max_market_move": 0.006
+        },
+        "train_score": 1.22,
+        "test_trades": 0,
+        "test_pnl": 0,
+        "test_avg_r": 0.0
+      },
+      {
+        "test_from": "2026-12-07",
+        "params": {
+          "stretch_atr": 0.35,
+          "stop_mult": 0.5,
+          "max_market_move": 0.006
+        },
+        "train_score": 0.09,
+        "test_trades": 4,
+        "test_pnl": 890.29,
+        "test_avg_r": 1.489
+      }
+    ],
+    "oos_trades": 5,
+    "oos_net_pnl": 319.08,
+    "oos_avg_r": 0.961,
+    "oos_profit_factor": 1.56,
+    "oos_t_stat": 1.7,
+    "verdict": "not enough trades to judge"
+  }
+]
