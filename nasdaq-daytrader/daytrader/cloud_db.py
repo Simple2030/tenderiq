@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from collections import Counter
 
 from . import cloud_skills as skills
 
@@ -78,7 +79,16 @@ def evolve(db, day, turn):
             ranking.append((score, item["id"], item))
         elif item["parent"] and len(records(db, item["id"], day + "Z")) >= 20:
             ranking.append((-1e6, item["id"], item))
-    for score, uid, parent in sorted(ranking, reverse=True):
+    # Prefer underrepresented domains, then rank by conservative net outcomes.
+    # This prevents a low-turnover family from owning every research slot.
+    population = Counter(row["agent"] for row in rows)
+    attempts = Counter(r[0] for r in db.execute("SELECT agent FROM skills"))
+
+    def order(x):
+        family = x[2]["agent"]
+        return (population[family], attempts[family], -x[0], x[1])
+
+    for score, uid, parent in sorted(ranking, key=order):
         if score == -1e6:
             continue
         spec = skills.mutate(json.loads(parent["spec"]), used, turn, parent["agent"])
@@ -86,10 +96,14 @@ def evolve(db, day, turn):
             continue
         retired = None
         if len(rows) >= 12:
-            choices = [x for x in ranking if x[1] != uid and x[2]["parent"]]
+            choices = [
+                x for x in ranking if x[1] != uid and x[2]["parent"] and x[0] <= 0
+            ]
             if not choices:
                 return
-            retired = min(choices)[1]
+            retired = min(
+                choices, key=lambda x: (-population[x[2]["agent"]], x[0], x[1])
+            )[1]
             db.execute("UPDATE skills SET retired=? WHERE id=?", (day, retired))
         child = register(db, parent["agent"], spec, day, uid)
         db.execute(
@@ -99,7 +113,13 @@ def evolve(db, day, turn):
                 uid,
                 child,
                 retired,
-                encode({"score": score, "objective": "stressed_vs_qqq"}),
+                encode(
+                    {
+                        "score": score,
+                        "objective": "balanced_stressed_vs_qqq",
+                        "prior_attempts": attempts[parent["agent"]] - 1,
+                    }
+                ),
             ),
         )
         return
