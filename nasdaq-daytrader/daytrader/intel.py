@@ -305,7 +305,9 @@ def context(s, session, root=ROOT):
                 or (
                     event["firm"]
                     and re.search(
-                        r"\b(targets?|rating|cuts?|raises?)\b", event["title"], re.IGNORECASE
+                        r"\b(targets?|rating|cuts?|raises?)\b",
+                        event["title"],
+                        re.IGNORECASE,
                     )
                 )
             ):
@@ -315,6 +317,14 @@ def context(s, session, root=ROOT):
                 key, event | {"basket": [], "source": "Yahoo", "reaction": None}
             )
             mention["basket"].append(ticker)
+    from . import public_data
+
+    for label in ("BEA", "SEC"):
+        source = pulse_run.read(public_data.ROOT / (label + ".json"), {})
+        health[label] = {"ok": bool(source), "asof": source.get("asof")}
+        for event in source.get("data", []):
+            events.append(event | {"source": label, "reaction": None})
+    events.sort(key=lambda x: x["published"], reverse=True)
     accounts = read("accounts", s)
     for k, source in [("accounts", accounts), ("prices", records[s])]:
         health[k] = {"ok": source.get("ok"), "asof": source.get("asof")}
@@ -325,6 +335,7 @@ def context(s, session, root=ROOT):
     ]
     return {
         "s": s,
+        "public": public_data.panel(s),
         "health": health,
         "events": events,
         "mentions": sorted(

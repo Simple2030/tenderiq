@@ -4,7 +4,7 @@ import re
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
-from . import entry, intel, pulse, pulse_run, radar
+from . import entry, flow_lab, intel, public_data, pulse, pulse_run, radar
 from .feeds import ET
 
 MODEL = Path("paper/entry.json")
@@ -216,7 +216,51 @@ def decide(day, now, t, model, stop=None, root=intel.ROOT):
     return result
 
 
-def observe(day, now, root=LOG, news_root=intel.ROOT, model=None):
+def public_check(record, day, now):
+    record["revision"] = "public-v1"
+    symbol = record.get("candidate", {}).get("s")
+    if not symbol:
+        return
+    halt = public_data.halt_status(symbol, now)
+    if halt:
+        record["reasons"].append(halt)
+        record["status"] = "skip"
+    root = public_data.ROOT
+    reports = [
+        r
+        for r in public_data.archive()
+        if r["date"] < str(now.date())
+        and all(
+            r.get(k, {}).get("seen", "9999") <= now.isoformat()
+            for k in ("occ", "finra")
+        )
+    ]
+    if len(reports) < 3:
+        return
+    source = reports[-3]
+    analysts = pulse_run.read(root / "analysts.json", {})
+    ctx = {s: public_data.features(source, analysts, s) for s in radar.STOCKS}
+    frame = entry.window(entry.folded(day), record["t"], 5)
+    if not frame:
+        return
+    choices = flow_lab.candidates(frame, ctx)
+    memory = pulse_run.read(root / "shadow.json", {})
+    estimates = (
+        memory.get("est", {}) if memory.get("through", "9999") < str(now.date()) else {}
+    )
+    record["shadow"] = {
+        "source": source["date"],
+        "values": ctx[symbol],
+        "picks": choices,
+        "pass": [
+            k
+            for k, s in choices.items()
+            if k in estimates and entry.hurdle(frame[s]["price"], estimates[k])["pass"]
+        ],
+    }
+
+
+def observe(day, now, root=LOG, news_root=intel.ROOT, model=None, public=False):
     date = str(now.date())
     path = root / (date + ".json")
     log = pulse_run.read(path, [])
@@ -242,6 +286,8 @@ def observe(day, now, root=LOG, news_root=intel.ROOT, model=None):
         record = decide(day, now, t, model, risk(log, prior, model), news_root)
         if record["reasons"] == ["coverage"] and minute == t:
             continue
+        if public:
+            public_check(record, day, now)
         log.append(record)
         changed = True
     if changed:
