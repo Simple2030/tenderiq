@@ -90,6 +90,11 @@ def main() -> None:
         else:
             from .forward import run_daily
             from .pulse_run import daily as run_pulse
+            if os.getenv("GITHUB_REPOSITORY") == "Simple2030/tenderiq" and os.getenv("GITHUB_RUN_ID"):
+                from . import cloud_daily, cloud
+                cloud_daily.daily()
+                if (cloud.clock().hour, cloud.clock().minute) < (16, 10):
+                    return
             run_daily(force_lab=a.force_lab)
             run_pulse()
             print("dashboard: paper/index.html")
