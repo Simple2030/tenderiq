@@ -133,3 +133,76 @@ def backtest(lots: list[Lot], cutoff: str) -> dict:
         "brier": round(brier, 4) if brier is not None else None,
         "brier_baseline": round(baseline, 4) if baseline is not None else None,
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# Competition model: the winning ratio given how many will bid
+# ---------------------------------------------------------------------------------------------
+
+N01 = __import__("statistics").NormalDist()
+
+
+def predict_ratio(reg: dict, bidders: float, units: float) -> dict:
+    """Predicted log winning ratio and its predictive spread from the competition regression.
+
+    The spread adds the residual variance to the uncertainty of the coefficients at this point,
+    so a tender unlike the ones the model learnt from gets a wider interval, as it should.
+    """
+    import math
+
+    x = [1.0, math.log(bidders), math.log(units)]
+    beta = [c["estimate"] for c in reg["coefficients"]]
+    mu = sum(b * v for b, v in zip(beta, x))
+    var_mean = sum(x[i] * reg["cov"][i][j] * x[j] for i in range(3) for j in range(3))
+    sigma = math.sqrt(reg["s2"] + var_mean)
+    return {"mu": mu, "sigma": sigma, "median_ratio": math.exp(mu),
+            "pi80": [math.exp(mu + s * 1.2816 * sigma) for s in (-1, 1)]}
+
+
+def p_win_model(pred: dict, ratio: float) -> float:
+    import math
+
+    return N01.cdf((math.log(ratio) - pred["mu"]) / pred["sigma"]) if ratio > 0 else 0.0
+
+
+def loo_competition(rows: list[dict]) -> dict:
+    """Leave-one-tender-out check of the competition model: fit without a tender, predict it.
+
+    If the model is honest about its uncertainty, about 80% of tenders fall inside their 80%
+    interval, and the standardised errors have mean near 0 and spread near 1.
+    """
+    import math
+    from statistics import fmean, pstdev
+
+    from .market import ols, regression_data
+
+    data = regression_data(rows)
+    z, inside = [], 0
+    for i, r in enumerate(data):
+        rest = data[:i] + data[i + 1:]
+        if len(rest) < 6:
+            return {"n": len(data), "error": "too few tenders"}
+        reg = ols([[math.log(x["bidders"]), math.log(x["units"])] for x in rest],
+                  [math.log(x["ratio"]) for x in rest], ["log_bidders", "log_units"])
+        pred = predict_ratio(reg, r["bidders"], r["units"])
+        zi = (math.log(r["ratio"]) - pred["mu"]) / pred["sigma"]
+        z.append(zi)
+        inside += abs(zi) <= 1.2816
+    return {"n": len(data), "coverage80": inside / len(data), "z_mean": fmean(z), "z_sd": pstdev(z)}
+
+
+def bid_ev(profit_at, appraisal: float, p_win, low: float, high: float, steps: int = 40) -> dict:
+    """Expected profit of each bid: chance of winning times the profit if we win.
+
+    A higher bid wins more often and earns less when it does; the peak of the product is the bid
+    that maximises expected profit. It is a reference point, not the answer: it ignores the cost of
+    tying up equity in a tender we lose and the value of the next tender.
+    """
+    grid = []
+    for k in range(steps + 1):
+        b = low + (high - low) * k / steps
+        p = p_win(b / appraisal)
+        prof = profit_at(b)
+        grid.append({"bid": b, "p_win": p, "profit": prof, "ev": p * prof})
+    best = max(grid, key=lambda g: g["ev"])
+    return {"grid": grid, "best": best}

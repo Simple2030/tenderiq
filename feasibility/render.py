@@ -11,6 +11,7 @@ import base64
 import html
 from pathlib import Path
 
+from . import charts
 from .report import AGENTS, check
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -80,6 +81,14 @@ td.num{{color:{BLUE};font-weight:700;direction:ltr;text-align:left;white-space:n
 .foot{{display:flex;justify-content:space-between;color:{MUTED};font-size:15px;margin-top:22px;padding-top:12px;border-top:1px solid #e4e1d6}}
 .errors{{background:#fde4e4;color:#a12828;border-radius:14px;padding:14px 20px;font-weight:700}}
 svg text{{font-family:Heebo,Arial,sans-serif}}
+.stat{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}}
+.stat div{{background:#fff;border:1px solid #e9e6dc;border-radius:14px;padding:10px 14px}}
+.stat b{{display:block;font-size:22px;font-weight:800;color:{BLUE};direction:ltr;text-align:right;white-space:nowrap}}
+.stat small{{color:{MUTED};font-size:13px}}
+table.t td,table.t th{{font-size:15px;padding:7px 10px}}
+table.t th{{text-align:center}} table.t th:first-child{{text-align:right}} table.t td.num{{text-align:center}}
+.note{{font-size:14px;color:{MUTED};margin-top:6px}}
+details{{margin:8px 0}} summary{{cursor:pointer;color:{BLUE};font-weight:700;font-size:15px}}
 """
 
 
@@ -160,46 +169,294 @@ def _curve(b: dict) -> str:
     )
 
 
+LABELS = {
+    "price_per_sqm": "מחיר מכירה למ״ר",
+    "cost_main_per_sqm": "עלות בנייה, עיקרי למ״ר",
+    "absorption_units_per_month": "קצב מכירה, דירות בחודש",
+    "finance_rate_annual": "ריבית שנתית",
+    "months_to_permit": "חודשים עד היתר",
+    "construction_index_annual": "מדד תשומות שנתי",
+}
+DIST = {"triangular": "משולשת", "normal": "נורמלית", "lognormal": "לוג־נורמלית", "uniform": "אחידה"}
+
+
+def lab(k: str) -> str:
+    return LABELS.get(k, k)
+
+
+def stats(items) -> str:
+    return '<div class="stat">' + "".join(f"<div><small>{e(a)}</small><b>{e(v)}</b><small>{e(s)}</small></div>" for a, v, s in items) + "</div>"
+
+
+def table(head, rows, cls="t") -> str:
+    th = "".join(f"<th>{e(h)}</th>" for h in head)
+    body = "".join("<tr>" + "".join(c if c.startswith("<td") else f"<td>{e(c)}</td>" for c in row) + "</tr>" for row in rows)
+    return f'<table class="{cls}"><tr>{th}</tr>{body}</table>'
+
+
+def num(x) -> str:
+    return f'<td class="num">{e(x)}</td>'
+
+
+def val(k: str, v: float) -> str:
+    if "rate" in k or "index" in k or k.endswith("_share") or k.startswith("buyer_"):
+        return pct(v, 1)
+    return f"{v:,.0f}" if abs(v) >= 100 else f"{v:,.1f}"
+
+
+def _cashflow_page(r) -> str:
+    n, d = r["numbers"], r["decision"]
+    cf, mx = n["cashflow"], n["max_bid_by"]
+    mt, mo = cf["metrics"], cf["monthly"]
+    a = r["assumptions"]
+    eq_bal, run = [], 0.0
+    for x in mo["equity"]:
+        run -= x
+        eq_bal.append(max(run, 0.0))
+    chart = charts.cashflow(mo["costs"], mo["receipts"], mo["debt"], eq_bal, "תזרים חודשי")
+    kp = stats([
+        ("תשואה על ההון (IRR)", pct(mt["equity_irr"], 1), f"יעד {pct(a['target_equity_irr']['value'])}" if "target_equity_irr" in a else ""),
+        ("IRR פרויקט", pct(mt["project_irr"], 1), "לפני מימון"),
+        ("NPV", m(mt["npv"]), f"היוון {pct(a['discount_rate_annual']['value'])}"),
+        ("שיא הון עצמי", m(mt["peak_equity"]), f"מכפיל {mt['equity_multiple']:.2f}"),
+        ("שיא אשראי", m(mt["peak_debt"]), "יתרה בסוף חודש"),
+        ("החזר ההון", f"חודש {mt['equity_payback_month']}", f"מסירה {mt['delivery_month']} · סיום מכירות {mt['sellout_month']}"),
+    ])
+    st = n["at_recommended_bid"]
+    rec = table(["שורה", "בדיקה מהירה", "תזרים חודשי"], [
+        ["הכנסות נטו", num(m(n["revenue_net"])), num(m(mt["revenue_net"]))],
+        ["מימון וערבויות", num(m(st["finance_cost"])), num(m(mt["interest"] + mt["guarantee_fees"]))],
+        ["רווח", num(m(st["profit"])), num(m(mt["profit"]))],
+        ["רווח על העלות", num(pct(st["profit_on_cost"], 1)), num(pct(mt["profit_on_cost"], 1))],
+    ])
+    rows = [["בדיקה מהירה: שווי קרקע שיורי ברווח היעד", num(m(mx["static_residual"], 2))],
+            [f"תזרים חודשי: רווח על העלות {pct(a['target_profit_on_cost']['value'])}", num(m(mx["profit_on_cost"], 2))]]
+    if mx.get("equity_irr"):
+        rows.append([f"תזרים חודשי: תשואה על ההון {pct(a['target_equity_irr']['value'])}", num(m(mx["equity_irr"], 2))])
+    if n.get("risk_adjusted_max"):
+        ra = n["risk_adjusted_max"]
+        rows.append([f"מותאם סיכון: הרף מתקיים ב־{pct(ra['confidence'])} מהתרחישים", num(m(ra["bid"], 2))])
+    rows.append(["ההצעה המומלצת", num(m(d["recommended_bid"], 2))])
+    return (
+        '<h2>מתי הכסף <span class="blue">יוצא ונכנס?</span></h2>'
+        f'<p class="lead">התזרים חודש אחר חודש, בליווי בנקאי: הון עצמי קודם, אחריו כספי רוכשים לפי חוק המכר, ורק אז אשראי. עלויות הבנייה מוצמדות למדד ומתפרסות בעקומת S.</p>'
+        f'{kp}<div class="card">{chart}<div class="note">עמודות כתומות: עלויות בחודש. עמודות כחולות: תקבולים מרוכשים. הקווים: יתרת האשראי וההון העצמי שבפרויקט. ריחוף מעל עמודה מציג את הסכום.</div></div>'
+        f'<div class="grid2"><div class="card"><div class="label">כמה אפשר לשלם, לפי כל רף?</div>{table(["רף", "מחיר מרבי לקרקע"], rows)}'
+        '<div class="note">הרף המחייב הוא הנמוך מבין הרפים. המחיר המותאם סיכון נמוך מהבסיס כשהטווחים של ההנחות לא סימטריים.</div></div>'
+        f'<div class="card"><div class="label">למה הבדיקה המהירה והתזרים לא מסכימים?</div>{rec}'
+        '<div class="note">הבדיקה המהירה מניחה ניצול קבוע של מסגרת האשראי לאורך כל הפרויקט. בתזרים, כספי הרוכשים מממנים את רוב הבנייה, ולכן הריבית בפועל נמוכה בהרבה.</div></div></div>'
+    )
+
+
+def _uncertainty_page(r) -> str:
+    n = r["numbers"]
+    mc, unc = n["montecarlo"], r["uncertainty"]
+    a = r["assumptions"]
+    t_irr = a.get("target_equity_irr", {}).get("value")
+    pr = mc["profit"]
+    h = mc["histogram"]
+    hist = charts.histogram(h["edges"], h["counts"], "התפלגות הרווח", lambda v: f"{v / 1e6:,.0f}",
+                            [(mc["var5"], f"VaR 5%: {mc['var5'] / 1e6:,.1f}", charts.AMBER), (pr["p50"], f"חציון {pr['p50'] / 1e6:,.1f}", charts.NAVY)],
+                            shade_below=mc["var5"])
+    kp = stats([
+        ("סיכוי להפסד", pct(mc["p_loss"], 1), f"{mc['runs']:,} תרחישים"),
+        ("רווח על העלות מתחת ליעד", pct(mc["p_below_target"], 1), f"יעד {pct(a['target_profit_on_cost']['value'])}"),
+        ("תשואה על ההון מתחת ליעד", pct(mc.get("p_equity_irr_below_target", 0), 1), f"יעד {pct(t_irr)}" if t_irr else ""),
+        ("ES 5%", m(mc["expected_shortfall5"]), "ממוצע 5% הגרועים"),
+        ("שגיאת תקן של הממוצע", m(mc["standard_error"], 2), f"{mc['standard_error'] / mc['profit_mean']:.1%} מהממוצע"),
+        ("שיא הון, אחוזון 90", m(mc["peak_equity_p90"]), "כמה הון לשריין"),
+    ])
+    irr = mc["equity_irr"]
+    ptab = table(["", "P5", "P10", "P25", "P50", "P75", "P90", "P95"], [
+        ["רווח (מיליון ₪)"] + [num(f"{pr[k] / 1e6:,.1f}") for k in ("p5", "p10", "p25", "p50", "p75", "p90", "p95")],
+        ["תשואה על ההון", num("—"), num(pct(irr["p10"], 1)), num("—"), num(pct(irr["p50"], 1)), num("—"), num(pct(irr["p90"], 1)), num("—")],
+    ])
+    drows = sorted(mc["drivers"].items(), key=lambda kv: -abs(kv[1]))
+    drivers = charts.hbars([(lab(k), v) for k, v in drows], "מתאם בין כל הנחה לרווח", lambda v: f"{v:+.2f}")
+    spec = []
+    for k, s in unc["distributions"].items():
+        params = " / ".join(val(k, s[p]) for p in ("low", "mode", "high", "mean", "sd") if p in s)
+        spec.append([lab(k), DIST.get(s["dist"], s["dist"]), num(params), s.get("why", "")])
+    corr = [[" ↔ ".join(lab(x) for x in pair.split("|")), num(f"{v:+.2f}"), num(f"{mc['input_correlation_achieved'].get(pair, 0):+.2f}")]
+            for pair, v in unc.get("correlations", {}).items()]
+    ra = n.get("risk_adjusted_max")
+    ra_html = ""
+    if ra:
+        rh = ra["histogram"]
+        ra_chart = charts.histogram(rh["edges"], rh["counts"], "המחיר המרבי בכל תרחיש", lambda v: f"{v / 1e6:,.0f}",
+                                    [(ra["bid"], f"מותאם סיכון {ra['bid'] / 1e6:,.1f}", charts.AMBER),
+                                     (r["decision"]["recommended_bid"], "ההצעה", charts.NAVY)])
+        w = ra["worth"]
+        ra_html = (
+            f'<div class="card"><div class="label">כמה שווה הקרקע בכל תרחיש?</div>'
+            f'<div>לכל אחד מ־{ra["runs"]} תרחישים חישבנו את המחיר הגבוה ביותר שעדיין עומד ביעד התשואה על ההון. '
+            f'המחיר המותאם סיכון הוא האחוזון שמשאיר את היעד ב־{pct(ra["confidence"])} מהתרחישים.</div>{ra_chart}'
+            + table(["P10", "P25", "P50", "P75", "P90", "תרחישים שאין בהם מחיר שעומד ביעד"],
+                    [[num(f"{w[k] / 1e6:,.1f}") for k in ("p10", "p25", "p50", "p75", "p90")] + [num(pct(ra["below_range"], 1))]])
+            + "</div>")
+    return (
+        '<h2>מה הטווח, ולא רק <span class="blue">הבסיס?</span></h2>'
+        f'<p class="lead">סימולציית מונטה קרלו: {mc["runs"]:,} תרחישים, זרע {mc["seed"]}. ההנחות נדגמות יחד עם המתאמים ביניהן (קופולה גאוסית), וכל תרחיש עובר את התזרים החודשי המלא.</p>'
+        f'{kp}<div class="card"><div class="label">התפלגות הרווח, במיליוני ₪</div>{hist}'
+        '<div class="note">כתום: 5% התרחישים הגרועים. VaR 5% הוא הרווח בגבול שלהם; ES 5% הוא הממוצע שלהם.</div>'
+        f'{ptab}</div>'
+        f'<div class="card"><div class="label">איזו הנחה מזיזה את התוצאה?</div>{drivers}'
+        '<div class="note">מתאם בין ערך ההנחה בתרחיש לבין הרווח. סימן שלילי: ככל שההנחה עולה, הרווח יורד.</div></div>'
+        f'<details><summary>ההתפלגויות והמתאמים שהוזנו</summary>{table(["הנחה", "התפלגות", "פרמטרים", "נימוק"], spec)}'
+        f'{table(["זוג", "מתאם שהוזן", "מתאם שהתקבל"], corr) if corr else ""}</details>'
+        f'{ra_html}'
+    )
+
+
+def _sensitivity_page(r) -> str:
+    n = r["numbers"]
+    tor = n.get("tornado") or []
+    tor_html = ""
+    if tor:
+        rows = [{"name": lab(t["input"]), "lo": t["profit_at_p10"], "hi": t["profit_at_p90"],
+                 "lo_label": val(t["input"], t["p10"]), "hi_label": val(t["input"], t["p90"])} for t in tor]
+        chart = charts.tornado(rows, tor[0]["base_profit"], "טורנדו", lambda v: f"{v / 1e6:,.0f}")
+        tab = table(["הנחה", "P10", "בסיס", "P90", "רווח ב־P10", "רווח ב־P90", "תשואה על ההון"], [
+            [lab(t["input"]), num(val(t["input"], t["p10"])), num(val(t["input"], t["base"])), num(val(t["input"], t["p90"])),
+             num(f"{t['profit_at_p10'] / 1e6:,.1f}"), num(f"{t['profit_at_p90'] / 1e6:,.1f}"),
+             num(f"{pct(t['irr_at_p10'], 1)} – {pct(t['irr_at_p90'], 1)}")] for t in tor])
+        tor_html = (f'<div class="card"><div class="label">טורנדו: הרווח כשכל הנחה לבדה זזה לאחוזון 10 ו־90 שלה</div>{chart}'
+                    f'<div class="note">כתום: הרווח כשההנחה באחוזון 10. כחול: באחוזון 90. מיליוני ₪.</div><details><summary>הטבלה</summary>{tab}</details></div>')
+    stress = table(["תרחיש", "רווח", "רווח על העלות", "תשואה על ההון", "שיא הון", "שיא אשראי"], [
+        [s["scenario"], num(f"{s['profit'] / 1e6:,.1f}"), num(pct(s["profit_on_cost"], 1)),
+         num(pct(s["equity_irr"], 1) if s["equity_irr"] is not None else "—"),
+         num(f"{s['peak_equity'] / 1e6:,.1f}"), num(f"{s['peak_debt'] / 1e6:,.1f}")] for s in n["stress"]])
+    def margin(b, at):
+        if at is None:
+            return "—"
+        k, d = b["input"], at - b["base"]
+        if "rate" in k or "index" in k:
+            return f"{d * 100:+.1f} נק׳"
+        if "months" in k:
+            return f"{d:+.1f} חודשים"
+        return f"{d / b['base']:+.1%}"
+
+    be = table(["הנחה", "בסיס", "רווח אפס", "מרווח", "יעד רווח", "מרווח"], [
+        [lab(b["input"]), num(val(b["input"], b["base"])),
+         num(val(b["input"], b["at_zero_profit"]) if b["at_zero_profit"] is not None else "מחוץ לטווח"),
+         num(margin(b, b["at_zero_profit"])),
+         num(val(b["input"], b["at_target"]) if b["at_target"] is not None else "מחוץ לטווח"),
+         num(margin(b, b["at_target"]))] for b in n["breakeven"]])
+    return (
+        '<h2>מה <span class="blue">שובר</span> את העסקה?</h2>'
+        '<p class="lead">שלוש בדיקות: כל הנחה לבדה בקצוות שלה, תרחישי לחץ משולבים, ונקודת השבירה של כל הנחה. כל המספרים בהצעה המומלצת ובתזרים החודשי.</p>'
+        f'{tor_html}<div class="card"><div class="label">תרחישי לחץ (מיליוני ₪)</div>{stress}'
+        '<div class="note">שיא האשראי בתרחישי הקצב האיטי הוא המספר שצריך להופיע בהסכם הליווי.</div></div>'
+        f'<div class="card"><div class="label">נקודות שבירה</div>{be}'
+        '<div class="note">באיזה ערך של כל הנחה, כשכל השאר בבסיס, הרווח יורד לאפס או ליעד הרווח על העלות.</div></div>'
+    )
+
+
+def _market_page(r) -> str:
+    n = r["numbers"]
+    mk, cp = n["market"], n.get("competition")
+    t = r["meta"]["tender"]
+    reg = mk["regression"]
+    names = {"const": "קבוע", "log_bidders": "log(מספר מציעים)", "log_units": "log(יחידות)"}
+    reg_html = ""
+    if "error" not in reg:
+        coef = table(["משתנה", "מקדם", "שגיאת תקן", "t"], [
+            [names.get(c["name"], c["name"]), num(f"{c['estimate']:+.3f}"), num(f"{c['se']:.3f}"), num(f"{c['t']:+.2f}")] for c in reg["coefficients"]])
+        loo = cp["validation_loo"] if cp else None
+        reg_html = (
+            '<div class="card"><div class="label">מה קובע כמה מעל השומה יציע הזוכה?</div>'
+            f'<div>רגרסיה על מכרזי עבר עם מגרש אחד: log(הצעה זוכה ÷ שומה) מול log(מספר מציעים) ו־log(יחידות). n = {reg["n"]}, R² = {reg["r2"]:.2f}. '
+            f'כפל מספר המציעים מזיז את היחס הזוכה ב־{reg["reading"]["doubling_bidders_moves_ratio_by"]:+.0%}.</div>{coef}'
+            + (f'<div class="note">בדיקה מחוץ למדגם (השארת אחד בחוץ, {loo["n"]} מכרזים): {pct(loo["coverage80"])} מהזוכים נפלו בתוך טווח ה־80% '
+               f'(יעד 80%); ממוצע השגיאה המתוקננת {loo["z_mean"]:+.2f} (יעד 0), סטיית התקן שלה {loo["z_sd"]:.2f} (יעד 1). '
+               f'כלומר הטווחים מעט צרים מדי, וההסתברויות להלן אופטימיות במידה.</div>' if loo else "")
+            + "</div>")
+    comp_html = ""
+    if cp:
+        sc = table(["מציעים", "יחס זוכה צפוי (חציון)", "טווח 80%", "סיכוי זכייה בהצעה"], [
+            [num(k), num(f"{v['median_ratio']:.2f}×"), num(f"{v['pi80'][0]:.2f}× – {v['pi80'][1]:.2f}×"), num(pct(v["p_win_at_bid"]))]
+            for k, v in cp["scenarios"].items()])
+        b = n.get("bidding")
+        cmp = (f' עקומת הזכייה ההיסטורית, שלא יודעת כמה מציעים יהיו, נותנת {pct(b["p_win"])}.' if b else "")
+        comp_html = (f'<div class="card"><div class="label">כמה מציעים, ומה הסיכוי שלנו?</div>{sc}'
+                     f'<div class="note">ההנחה: {cp["expected_bidders"]} מציעים. ההצעה שלנו היא פי {r["numbers"]["bidding"]["bid_ratio"]:.2f} מהשומה.{cmp}</div></div>')
+    ev_html = ""
+    if n.get("bid_ev"):
+        ev = n["bid_ev"]
+        pts = [(g["bid"], g["ev"]) for g in ev["grid"]]
+        d = r["decision"]
+        chart = charts.curve(pts, "רווח צפוי לפי גובה ההצעה", lambda v: f"{v / 1e6:,.0f}", lambda v: f"{v / 1e6:,.0f}",
+                             [(d["recommended_bid"], "ההצעה", charts.NAVY), (ev["best"]["bid"], f"מקסימום {ev['best']['bid'] / 1e6:,.1f}", charts.AMBER)], y0=0)
+        rec = min(ev["grid"], key=lambda g: abs(g["bid"] - d["recommended_bid"]))
+        ev_html = (
+            '<div class="card"><div class="label">איזו הצעה ממקסמת את הרווח הצפוי?</div>'
+            f'{chart}<div class="note">רווח צפוי = סיכוי זכייה × רווח בזכייה, במיליוני ₪, לפי ההצעה (ציר אופקי, מיליוני ₪). '
+            f'השיא: הצעה של {m(ev["best"]["bid"])}, סיכוי {pct(ev["best"]["p_win"])}, רווח בזכייה {m(ev["best"]["profit"])}. '
+            f'ליד ההצעה שלנו: סיכוי {pct(rec["p_win"])}, רווח {m(rec["profit"])}. '
+            'המקסימום מתעלם מסיכון: הוא מניח שההנחות של תרחיש הבסיס נכונות, ולכן הוא תקרה לדיון, לא המלצה.</div></div>')
+    comps = mk.get("comparables") or []
+    comp_rows = [[c["tender"], c.get("neighbourhood") or "", num(c["decided"]), num(c["units"]), num(c["bidders"] if c.get("bidders") else "—"),
+                  num(f"{c['ratio']:.2f}×"), num(f"{c['all_in_per_unit'] / 1e3:,.0f}")] for c in comps]
+    mine = (r["decision"]["recommended_bid"] + t.get("dev_costs", 0)) / t["units"] if t.get("units") else None
+    ratio = mk["ratio"]
+    aiu = mk["all_in_per_unit"]
+    kp = stats([
+        ("יחס זוכה לשומה, חציון", f"{ratio['median']:.2f}×", f"CI90 {ratio['ci90'][0]:.2f}–{ratio['ci90'][1]:.2f} · {ratio['tenders']} מכרזים"),
+        ("קרקע ופיתוח ליחידה, חציון", f"{aiu['median'] / 1e3:,.0f} אלף", f"CI90 {aiu['ci90'][0] / 1e3:,.0f}–{aiu['ci90'][1] / 1e3:,.0f} · {aiu['tenders']} מכרזים"),
+    ] + ([("שלנו, ליחידה", f"{mine / 1e3:,.0f} אלף", "הצעה ופיתוח ÷ יחידות")] if mine else []))
+    return (
+        '<h2>מה השוק <span class="blue">משלם?</span></h2>'
+        f'<p class="lead">מכרזי רמ״י באותה קטגוריה שהוכרעו לפני {e(r["meta"]["date"])}. רווחי סמך בשיטת bootstrap ברמת המכרז, כדי שמכרז עם הרבה מגרשים לא ישקול יותר.</p>'
+        f'{kp}{reg_html}{comp_html}{ev_html}'
+        + (f'<div class="card"><div class="label">מכרזים דומים</div>{table(["מכרז", "שכונה", "הוכרע", "יח״ד", "מציעים", "יחס לשומה", "קרקע ופיתוח ליחידה (אלפי ₪)"], comp_rows)}</div>' if comp_rows else "")
+    )
+
+
 def render(r: dict) -> str:
     meta, n, d = r["meta"], r["numbers"], r["decision"]
     errors = check(r)
     at = n["at_recommended_bid"]
     b = n.get("bidding")
-    pages: list[str] = []
-    total = 6 + (1 if r.get("retro") else 0)
+    sections: list[tuple[str, str]] = []
 
-    # 1. The question
-    kpis = [
-        ("מחיר מרבי לקרקע", m(n["residual_land_value"], 2), f"ברווח יעד {pct(r['assumptions']['target_profit_on_cost']['value'])}"),
-        ("הצעה מומלצת", m(d["recommended_bid"], 2), f"רווח {pct(at['profit_on_cost'], 1)} על העלות"),
-    ]
-    if b:
-        kpis.append(("סיכוי זכייה היסטורי", pct(b["p_win"]), f"פי {b['bid_ratio']:.2f} מהשומה"))
-    kpis.append(("מרווח ביטחון", pct(n["breakeven_price_drop"], 1), "ירידת מחיר עד רווח אפס"))
-    kpi_html = "".join(f'<div class="kpi"><small>{e(a)}</small><strong>{e(v)}</strong><small>{e(s)}</small></div>' for a, v, s in kpis)
+    # The question
+    a = r["assumptions"]
+    mc, cp, ra = n.get("montecarlo"), n.get("competition"), n.get("risk_adjusted_max")
+    if mc and ra:
+        kpis = [
+            ("הצעה מומלצת", m(d["recommended_bid"], 2), f"פי {d['recommended_bid'] / b['appraisal']:.2f} מהשומה" if b else ""),
+            ("מחיר מרבי מותאם סיכון", m(ra["bid"], 2), f"יעד תשואה ב־{pct(ra['confidence'])} מהתרחישים"),
+            ("תשואה על ההון, חציון", pct(mc["equity_irr"]["p50"], 1), f"P10 {pct(mc['equity_irr']['p10'])} · P90 {pct(mc['equity_irr']['p90'])}"),
+            ("סיכוי זכייה", pct(cp["p_win_at_bid"]) if cp else pct(b["p_win"]) if b else "—",
+             f"ב־{cp['expected_bidders']} מציעים" if cp else "היסטורי"),
+            ("סיכוי להפסד", pct(mc["p_loss"], 1), f"רווח P5 {mc['profit']['p5'] / 1e6:,.1f} מ׳"),
+        ]
+    else:
+        kpis = [
+            ("מחיר מרבי לקרקע", m(n["residual_land_value"], 2), f"ברווח יעד {pct(a['target_profit_on_cost']['value'])}"),
+            ("הצעה מומלצת", m(d["recommended_bid"], 2), f"רווח {pct(at['profit_on_cost'], 1)} על העלות"),
+        ]
+        if b:
+            kpis.append(("סיכוי זכייה היסטורי", pct(b["p_win"]), f"פי {b['bid_ratio']:.2f} מהשומה"))
+        kpis.append(("מרווח ביטחון", pct(n["breakeven_price_drop"], 1), "ירידת מחיר עד רווח אפס"))
+    kpi_html = "".join(f'<div class="kpi"><small>{e(x)}</small><strong>{e(v)}</strong><small>{e(s)}</small></div>' for x, v, s in kpis)
     err_html = (
         '<div class="errors">הדוח לא עבר את בדיקת האיכות ואינו מוצג כהמלצה:<br>' + "<br>".join(map(e, errors)) + "</div>"
         if errors else ""
     )
-    pages.append(
-        f'<section class="page">{_top("דוח היתכנות", 1)}{err_html}'
-        f'<h1>{e(r["question"]["lead"])}<br><span class="blue">{e(r["question"]["ask"])}</span></h1>'
+    sections.append(("דוח היתכנות",
+        f'{err_html}<h1>{e(r["question"]["lead"])}<br><span class="blue">{e(r["question"]["ask"])}</span></h1>'
         f'<p class="lead">{e(r["question"]["sub"])}</p>'
         f'<div class="navy"><div class="label">{e(meta["title"])} · ההחלטה</div>'
         f'<div style="margin:6px 0 10px"><span class="verdict">{e(d["verdict"])}</span></div>{e(d["rationale"])}'
         f'<div class="kpis">{kpi_html}</div></div>'
-        f'<p class="muted">{e(meta["data_note"])}</p>{_foot(meta, 1, total)}</section>'
-    )
+        f'<p class="muted">{e(meta["data_note"])}</p>'))
 
-    # 2. The seven angles
+    # The seven angles
     order = ["itay", "noa", "adam", "maya", "yael", "erez"]
-    pages.append(
-        f'<section class="page">{_top("שבע זוויות", 2)}<h2>מה כל אחד <span class="blue">רואה?</span></h2>'
-        + "".join(_agent(k, r["agents"][k]) for k in order)
-        + _foot(meta, 2, total) + "</section>"
-    )
+    sections.append(("שבע זוויות", '<h2>מה כל אחד <span class="blue">רואה?</span></h2>' + "".join(_agent(k, r["agents"][k]) for k in order)))
 
-    # 3. The numbers
+    # The numbers
     t = meta["tender"]
     rows = [
         ("הכנסות כולל מע״מ", n["revenue_gross"]),
@@ -221,57 +478,63 @@ def render(r: dict) -> str:
             f'<div style="margin-top:8px">שומת רמ״י: {m(b["appraisal"])}. בחציון המכרזים הזוכה הציע פי {b["curve"]["median"]:.2f} מהשומה; '
             f'ברבע העליון, פי {b["curve"]["p75"]:.2f} ומעלה.{gap}</div></div>'
         )
-    pages.append(
-        f'<section class="page">{_top("המספרים", 3)}<h2>כמה אפשר <span class="blue">לשלם?</span></h2>'
-        f'<p class="lead">{e(t["units"])} יח״ד על {t["plot_sqm"]:,} מ״ר · תוכנית {e(t["plan"])} · נסגר {e(t["closing"])}</p>'
+    sections.append(("בדיקה מהירה",
+        '<h2>כמה אפשר <span class="blue">לשלם?</span></h2>'
+        f'<p class="lead">{e(t["units"])} יח״ד על {t["plot_sqm"]:,} מ״ר · תוכנית {e(t["plan"])} · נסגר {e(t["closing"])}. '
+        'שווי קרקע שיורי: הכנסות פחות עלויות ורווח יעד, בנוסחה סגורה. זו נקודת הפתיחה; העמודים הבאים בודקים אותה.</p>'
         f'<table><tr><th>שורה</th><th style="text-align:left">סכום</th></tr>{money}</table>'
         f'<div class="card"><div class="label">מה קורה אם טעינו במחיר או בעלות?</div>{_heat(n["sensitivity"], d["recommended_bid"])}</div>'
-        f'{bid_html}{_foot(meta, 3, total)}</section>'
-    )
+        f'{bid_html}'))
 
-    # 4. Assumptions
+    if "cashflow" in n:
+        sections.append(("תזרים", _cashflow_page(r)))
+    if mc:
+        sections.append(("אי ודאות", _uncertainty_page(r)))
+    if "stress" in n:
+        sections.append(("רגישות ולחץ", _sensitivity_page(r)))
+    if "market" in n:
+        sections.append(("שוק ותחרות", _market_page(r)))
+
+    # Assumptions
     conf = {"high": "גבוהה", "medium": "בינונית", "low": "נמוכה"}
     arow = []
     for k, v in r["assumptions"].items():
         who = AGENTS.get(v.get("owner", ""), ("",))[0]
-        val = v["value"]
-        shown = pct(val, 1) if isinstance(val, float) and val < 1 else f"{val:,.0f}"
+        x = v["value"]
+        shown = pct(x, 1) if isinstance(x, float) and x < 1 else f"{x:,.0f}"
         arow.append(
-            f"<tr><td>{e(k)}</td><td class='num'>{shown}</td><td>{e(v['source'])}</td><td>{e(v['as_of'])}</td>"
+            f"<tr><td>{e(k)}</td><td class='num'>{shown}</td><td>{e(v['source'])}</td><td style='white-space:nowrap'>{e(v['as_of'])}</td>"
             f"<td><span class='chip c-{e(v.get('confidence', 'medium'))}'>{conf.get(v.get('confidence', 'medium'), '')}</span></td><td>{e(who)}</td></tr>"
         )
     stale = "".join(f"<li>{e(s)}</li>" for s in n["stale_inputs"])
     missing = "".join(f"<li>{e(s)}</li>" for s in r["missing"])
     limits = "".join(f"<li>{e(s)}</li>" for s in n["limits"])
-    pages.append(
-        f'<section class="page">{_top("ההנחות", 4)}<h2>על מה זה <span class="blue">נשען?</span></h2>'
-        f'<p class="lead">לכל מספר יש מקור, תאריך ורמת ודאות. מספר בלי תאריך אינו נתון.</p>'
-        f'<table><tr><th>הנחה</th><th>ערך</th><th>מקור</th><th>נכון ל־</th><th>ודאות</th><th>אחראי</th></tr>{"".join(arow)}</table>'
+    sections.append(("ההנחות",
+        '<h2>על מה זה <span class="blue">נשען?</span></h2>'
+        '<p class="lead">לכל מספר יש מקור, תאריך ורמת ודאות. מספר בלי תאריך אינו נתון.</p>'
+        f'<table class="t"><tr><th>הנחה</th><th>ערך</th><th>מקור</th><th>נכון ל־</th><th>ודאות</th><th>אחראי</th></tr>{"".join(arow)}</table>'
         f'<div class="grid2"><div class="card"><div class="label">ראיות שחסרות לנו</div><ul>{missing}</ul>'
         f'{"<div class=label>נתונים ישנים</div><ul>" + stale + "</ul>" if stale else ""}</div>'
-        f'<div class="card"><div class="label">מה המודל לא מחשב</div><ul class="muted">{limits}</ul></div></div>'
-        f'{_foot(meta, 4, total)}</section>'
-    )
+        f'<div class="card"><div class="label">מה המודל לא מחשב</div><ul class="muted">{limits}</ul></div></div>'))
 
-    # 5. The case against
+    # The case against
     cc = r["counter_case"]
     pm = "".join(
         f'<div class="card"><div class="label">{e(p["cause"])}</div>סבירות: {e(p.get("likelihood", "—"))} · '
         f'סימן מוקדם: {e(p["early_signal"])}</div>'
         for p in r["premortem"]
     )
-    pages.append(
-        f'<section class="page">{_top("הטיעון נגד", 5)}<h2>למה <span class="blue">לא?</span></h2>'
+    sections.append(("הטיעון נגד",
+        '<h2>למה <span class="blue">לא?</span></h2>'
         + _agent(cc["by"], {"headline": "הטיעון החזק ביותר נגד ההמלצה", "finding": cc["argument"], "question": cc["answer"]}).replace(
             "שאלה שעשויה לשנות את ההחלטה · ", "התשובה · ")
         + '<div class="tint"><div class="label">ניתוח לאחר כישלון</div>'
-        f'שנתיים אחרי הזכייה, הפרויקט בהפסד. מה הכי סביר שקרה?</div>{pm}{_foot(meta, 5, total)}</section>'
-    )
+        f'שנתיים אחרי הזכייה, הפרויקט בהפסד. מה הכי סביר שקרה?</div>{pm}'))
 
-    # 6. Leaving the room
+    # Leaving the room
     alts = "".join(
-        f'<div class="card"><div class="label">{e(a["name"])}</div>{e(a["cost"])}<div class="muted">עדיפה כאשר: {e(a["when_better"])}</div></div>'
-        for a in r["alternatives"]
+        f'<div class="card"><div class="label">{e(x["name"])}</div>{e(x["cost"])}<div class="muted">עדיפה כאשר: {e(x["when_better"])}</div></div>'
+        for x in r["alternatives"]
     )
     conds = "".join(f"<tr><td>{e(c['what'])}</td><td>{e(c['owner'])}</td><td style='white-space:nowrap'>{e(c['by'])}</td></tr>" for c in d.get("conditions") or [])
     cond_html = f'<table><tr><th>תנאי</th><th>אחראי</th><th>עד</th></tr>{conds}</table>' if conds else ""
@@ -280,27 +543,28 @@ def render(r: dict) -> str:
         f"<tr><td>{e(k)}</td><td>{e(ns[f])}</td></tr>"
         for k, f in [("הצעד הבא", "action"), ("אחראי", "owner"), ("מועד", "due"), ("מדד הצלחה", "success"), ("תנאי לעצירה", "stop")]
     )
-    pages.append(
-        f'<section class="page">{_top("ההחלטה", 6)}<h2>עם מה יוצאים <span class="blue">מהחדר?</span></h2>'
+    sections.append(("ההחלטה",
+        '<h2>עם מה יוצאים <span class="blue">מהחדר?</span></h2>'
         + _agent("mike", r["agents"]["mike"])
         + f'<div class="grid2">{alts}</div>{cond_html}'
         f'<div class="tint"><div class="label">שאלת הסיום של מייק</div>{e(r["flip_fact"])}</div>'
         f'<table><tr><th>מה מתעדים</th><th>בפרויקט הזה</th></tr>{sheet}</table>'
-        f'<p class="muted">ההנהלה האנושית מחליטה. הדוח מרכז את הראיות ואת החלופות.</p>{_foot(meta, 6, total)}</section>'
-    )
+        '<p class="muted">ההנהלה האנושית מחליטה. הדוח מרכז את הראיות ואת החלופות.</p>'))
 
-    # 7. Retro, once the result is known
+    # Retro, once the result is known
     if r.get("retro"):
         rt = r["retro"]
-        pages.append(
-            f'<section class="page">{_top("בדיעבד", 7)}<h2>מה קרה <span class="blue">בפועל?</span></h2>'
+        sections.append(("בדיעבד",
+            '<h2>מה קרה <span class="blue">בפועל?</span></h2>'
             f'<div class="navy"><div class="label">התוצאה · נכתב {e(rt["written"])}</div>{e(rt["outcome"])}</div>'
-            f'<div class="tint"><div class="label">הלקח שנשמר לפעם הבאה</div>{e(rt["lesson"])}</div>{_foot(meta, 7, total)}</section>'
-        )
+            f'<div class="tint"><div class="label">הלקח שנשמר לפעם הבאה</div>{e(rt["lesson"])}</div>'))
 
+    total = len(sections)
+    pages = "".join(f'<section class="page">{_top(title, i)}{body}{_foot(meta, i, total)}</section>'
+                    for i, (title, body) in enumerate(sections, 1))
     return (
         f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(meta["title"])} · דוח היתכנות</title>'
-        f'<meta name="claude:search" content="דוח היתכנות למכרז קרקע של רמ״י: מחיר מרבי לקרקע, טבלת רגישות, סיכוי זכייה מהיסטוריית מכרזים, הטיעון נגד, ניתוח לאחר כישלון ודף הכרעה. מעוצב כמדריך הנהלה בעברית, רקע שמנת, נייבי וכחול. נקרא גם דוח אפס או ניתוח כלכלי לעסקה.">'
-        f"<style>{CSS}</style></head><body>{''.join(pages)}</body></html>"
+        f'<meta name="claude:search" content="דוח היתכנות למכרז קרקע של רמ״י: שווי קרקע שיורי, תזרים חודשי בליווי בנקאי ו־IRR, סימולציית מונטה קרלו עם VaR, מחיר מרבי מותאם סיכון, טורנדו, תרחישי לחץ, נקודות שבירה, רגרסיית תחרות לפי מספר מציעים, רווח צפוי לפי הצעה, הטיעון נגד ודף הכרעה. בעברית, רקע שמנת, נייבי וכחול. נקרא גם דוח אפס או ניתוח כלכלי לעסקה.">'
+        f"<style>{CSS}</style></head><body>{pages}</body></html>"
     )

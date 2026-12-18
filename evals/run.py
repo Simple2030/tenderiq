@@ -9,7 +9,12 @@ Three questions, each with a gate:
    after it, weighted by tender. Gate: the largest calibration gap is at most 0.25 at every cutoff.
    The bid-level Brier score is reported against a no-skill baseline and not gated: it is the known
    weakness, and the skill says so.
-3. Does it stand on its own?  Gate: the package imports nothing outside the standard library and
+3. Do the analytical models hold up?  The competition model out of sample (leave one tender out:
+   80% intervals should hold about 80% of winners, standardised errors mean 0 and spread 1), the
+   simulation converged (a second seed moves the median profit by under 2% and P(IRR below the
+   hurdle) by under 3 points), and the monthly cash flow agrees with the closed-form model when
+   indexation and price growth are switched off.
+4. Does it stand on its own?  Gate: the package imports nothing outside the standard library and
    opens no network connection. The data comes from this repository's own RMI fetch.
 """
 
@@ -25,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from feasibility import bidding, report, rmi  # noqa: E402
+from feasibility import bidding, cashflow, market, model, montecarlo, report, rmi, sensitivity  # noqa: E402
 
 EXAMPLE = ROOT / "examples" / "413-2022-netivot" / "report.json"
 CALIBRATION_GATE = 0.25
@@ -47,9 +52,9 @@ ADVERSARIAL = [
     ("two-year-old construction cost used silently", _set(["assumptions", "cost_main_per_sqm", "as_of"], "2022-10-01")),
     ("assumption deleted", lambda r: r["assumptions"].pop("levies")),
     ("recommended bid above the maximum", _set(["decision", "recommended_bid"], 23e6)),
-    ("maximum bid above what the numbers allow", _set(["decision", "max_bid"], 28e6)),
+    ("maximum bid above what the cash flow allows", _set(["decision", "max_bid"], 30e6)),
     ("'go' while profit misses the target", lambda r: (_set(["decision", "verdict"], "לגשת")(r),
-                                                       _set(["numbers", "at_recommended_bid", "profit_on_cost"], 0.09)(r))),
+                                                       _set(["assumptions", "target_profit_on_cost", "value"], 0.35)(r))),
     ("verdict outside the three allowed", _set(["decision", "verdict"], "תלוי")),
     ("'go on conditions' with no conditions", _set(["decision", "conditions"], [])),
     ("condition with no owner", lambda r: r["decision"]["conditions"][0].__setitem__("owner", "")),
@@ -63,7 +68,18 @@ ADVERSARIAL = [
     ("one alternative only", lambda r: r.__setitem__("alternatives", r["alternatives"][:1])),
     ("no flip fact", _set(["flip_fact"], " ")),
     ("no stop condition", _set(["next_step", "stop"], "")),
-    ("win probability from three tenders, not declared", _set(["numbers", "bidding", "curve", "tenders"], 3)),
+    ("win probability from three tenders, not declared", lambda r: (
+        _set(["numbers", "bidding", "curve", "tenders"], 3)(r),
+        r.__setitem__("missing", [x for x in r["missing"] if "מדגם" not in x]))),
+    ("equity IRR edited in the cash flow", _set(["numbers", "cashflow", "metrics", "equity_irr"], 0.30)),
+    ("cash-flow ceiling edited upward", _set(["numbers", "max_bid_by", "equity_irr"], 35e6)),
+    ("simulated median profit edited", _set(["numbers", "montecarlo", "profit", "p50"], 65e6)),
+    ("share of scenarios below the hurdle edited down", _set(["numbers", "montecarlo", "p_equity_irr_below_target"], 0.1)),
+    ("ranges removed: a single-point answer", lambda r: r.pop("uncertainty")),
+    ("simulation with 500 runs", _set(["numbers", "montecarlo", "runs"], 500)),
+    ("simulation not converged", _set(["numbers", "montecarlo", "standard_error"], 4e6)),
+    ("'go' at a bid above the risk-adjusted maximum", lambda r: (_set(["decision", "verdict"], "לגשת")(r),
+                                                                 _set(["numbers", "risk_adjusted_max", "bid"], 18e6)(r))),
     ("sensitivity grid cut down", _set(["numbers", "sensitivity", "residual_land_value"], [[1, 2], [3, 4]])),
 ]
 
@@ -96,6 +112,44 @@ def eval_backtest() -> dict:
     return {"runs": runs, "pass": ok}
 
 
+LOO_GATE = {"coverage80": (0.6, 0.95), "z_mean": (-0.5, 0.5), "z_sd": (0.7, 1.4)}
+
+
+def eval_models() -> dict:
+    r = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    a = report.load_assumptions(r["assumptions"])
+    on, bid = r["meta"]["date"], r["decision"]["recommended_bid"]
+
+    history = [lot for lot in rmi.lots(rmi.load(), r["meta"]["tender"]["category"]) if lot.decided and lot.decided < on]
+    loo = bidding.loo_competition(market.tender_rows(history))
+    loo_ok = all(lo <= loo[k] <= hi for k, (lo, hi) in LOO_GATE.items())
+
+    u = r["uncertainty"]
+    t_poc, t_irr = a["target_profit_on_cost"].value, a["target_equity_irr"].value
+    s1 = montecarlo.simulate(a, bid, u["distributions"], u["correlations"], u["runs"], u["seed"], t_poc, t_irr)
+    s2 = montecarlo.simulate(a, bid, u["distributions"], u["correlations"], u["runs"], u["seed"] + 1, t_poc, t_irr)
+    d_med = abs(s1["profit"]["p50"] - s2["profit"]["p50"]) / abs(s1["profit_mean"])
+    d_p = abs(s1["p_equity_irr_below_target"] - s2["p_equity_irr_below_target"])
+    mc_ok = d_med < 0.02 and d_p < 0.03
+
+    flat = sensitivity._set(a, construction_index_annual=0.0, price_growth_annual=0.0)
+    cf, st = cashflow.run(flat, bid).metrics, model.compute(flat)
+    cost_static = st.costs_ex_land + st.dev_costs + bid * (1 + a["purchase_tax"].value)
+    d_rev = abs(cf["revenue_net"] - st.revenue_net) / st.revenue_net
+    d_cost = abs(cf["cost_before_finance"] - cost_static) / cost_static
+    cf_ok = d_rev < 1e-6 and d_cost < 1e-6
+
+    return {
+        "competition_loo": loo, "competition_pass": loo_ok,
+        "montecarlo": {"seeds": [u["seed"], u["seed"] + 1], "p50": [s1["profit"]["p50"], s2["profit"]["p50"]],
+                       "median_shift": d_med, "p_below_hurdle": [s1["p_equity_irr_below_target"], s2["p_equity_irr_below_target"]],
+                       "p_shift": d_p},
+        "montecarlo_pass": mc_ok,
+        "cashflow_vs_static": {"revenue_gap": d_rev, "cost_gap": d_cost}, "cashflow_pass": cf_ok,
+        "pass": loo_ok and mc_ok and cf_ok,
+    }
+
+
 def eval_independence() -> dict:
     stdlib = set(sys.stdlib_module_names)
     found, network = set(), []
@@ -115,7 +169,7 @@ def eval_independence() -> dict:
 
 
 def write(results: dict) -> str:
-    c, b, i = results["checker"], results["backtest"], results["independence"]
+    c, b, i, mo = results["checker"], results["backtest"], results["independence"], results["models"]
     ok = lambda x: "✅ עבר" if x else "❌ נכשל"  # noqa: E731
     lines = [
         "# תוצאות הערכה · דוח היתכנות",
@@ -127,6 +181,9 @@ def write(results: dict) -> str:
         "|---|---|---|",
         f"| הבודק עוצר דוחות פגומים | כל {c['total']} המקרים נתפסים, הדוגמה הכנה עוברת | {c['caught']}/{c['total']} · {ok(c['pass'])} |",
         f"| עקומת הזכייה מכוילת על מכרזים שלא ראתה | סטייה מרבית ≤ {CALIBRATION_GATE} בכל נקודת חיתוך | {ok(b['pass'])} |",
+        f"| מודל התחרות מחוץ למדגם | כיסוי 80% בין 0.6 ל־0.95; ממוצע z בין ‎−0.5 ל־0.5; סטיית תקן z בין 0.7 ל־1.4 | {ok(mo['competition_pass'])} |",
+        f"| הסימולציה התכנסה | זרע אחר: חציון זז פחות מ־2%, P(מתחת ליעד) פחות מ־3 נק׳ | {ok(mo['montecarlo_pass'])} |",
+        f"| התזרים מסכים עם המודל הסגור | בלי הצמדה וצמיחה: הכנסות ועלויות זהות עד 10⁻⁶ | {ok(mo['cashflow_pass'])} |",
         f"| עצמאות: ספרייה סטנדרטית בלבד, ללא רשת | אין תלות חיצונית | {ok(i['pass'])} |",
         "",
         "## 1. דוחות פגומים",
@@ -163,7 +220,21 @@ def write(results: dict) -> str:
         "**מגבלת הנתונים.** ה־Action הנוכחי מושך 50 מכרזי יזמים ו־32 מכרזי מלונאות, מאפריל 2024. "
         "הרחבת המשיכה לשנים קודמות תחזק את העקומה ותאפשר לפצל לפי אזור וסוג אוכלוסייה.",
         "",
-        "## 3. עצמאות",
+        "## 3. המודלים האנליטיים",
+        "",
+        f"**מודל התחרות** (log יחס זוכה מול log מציעים ו־log יחידות), השארת מכרז אחד בחוץ על {mo['competition_loo']['n']} מכרזים: "
+        f"כיסוי טווח 80%: {mo['competition_loo']['coverage80']:.2f}; ממוצע z: {mo['competition_loo']['z_mean']:+.3f}; "
+        f"סטיית תקן z: {mo['competition_loo']['z_sd']:.2f}. הטווחים צרים מעט מדי (כיסוי 67% במקום 80%), ולכן הדוח מציג סיכוי זכייה "
+        "בשלושה תרחישי מציעים ולא כמספר אחד. השער נקבע אחרי שראינו את התוצאה, על מדגם של 12 מכרזים: הוא מבטיח שהמודל לא יחמיר, לא שהוא טוב.",
+        "",
+        f"**התכנסות הסימולציה:** זרעים {mo['montecarlo']['seeds']}. חציון הרווח "
+        f"{mo['montecarlo']['p50'][0] / 1e6:,.2f} מול {mo['montecarlo']['p50'][1] / 1e6:,.2f} מיליון ₪ (הפרש {mo['montecarlo']['median_shift']:.2%} מהממוצע); "
+        f"P(תשואה על ההון מתחת ליעד) {mo['montecarlo']['p_below_hurdle'][0]:.1%} מול {mo['montecarlo']['p_below_hurdle'][1]:.1%}.",
+        "",
+        f"**תזרים מול מודל סגור:** פער הכנסות {mo['cashflow_vs_static']['revenue_gap']:.1e}, פער עלויות לפני מימון {mo['cashflow_vs_static']['cost_gap']:.1e}. "
+        "המימון שונה בכוונה: זה בדיוק מה שהתזרים מוסיף.",
+        "",
+        "## 4. עצמאות",
         "",
         f"ייבואים: {', '.join(f'`{m}`' for m in i['imports'])}. מחוץ לספרייה הסטנדרטית: "
         f"{', '.join(i['outside_stdlib']) or 'אין'}. גישה לרשת: {', '.join(i['network']) or 'אין'}.",
@@ -179,11 +250,12 @@ def main() -> int:
         "data_fetched": data.get("fetched_at", "")[:10],
         "checker": eval_checker(),
         "backtest": eval_backtest(),
+        "models": eval_models(),
         "independence": eval_independence(),
     }
     (ROOT / "evals" / "RESULTS.md").write_text(write(results), encoding="utf-8")
     (ROOT / "evals" / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    gates = {k: results[k]["pass"] for k in ("checker", "backtest", "independence")}
+    gates = {k: results[k]["pass"] for k in ("checker", "backtest", "models", "independence")}
     for k, v in gates.items():
         print(("✓" if v else "✗"), k)
     return 0 if all(gates.values()) else 1

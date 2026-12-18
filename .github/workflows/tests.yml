@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Unit and mutation tests
         run: python -m unittest discover -s tests -t . -v
-      - name: Evals (checker, backtest, independence)
+      - name: Evals (checker, backtest, models, independence)
         run: python -m evals.run
       - name: Example report passes its own check
         run: python -m feasibility examples/413-2022-netivot/report.json

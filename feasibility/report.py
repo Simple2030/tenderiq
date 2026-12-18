@@ -8,11 +8,12 @@ place it falls short. A report with errors is not shown as a recommendation.
 
 from __future__ import annotations
 
+import copy
 import json
 from datetime import date
 from pathlib import Path
 
-from . import bidding, model, rmi
+from . import bidding, cashflow, market, model, montecarlo, rmi, sensitivity
 
 AGENTS = {
     "itay": ("איתי", "סמנכ״ל פיתוח עסקי ויוזמות"),
@@ -35,11 +36,27 @@ def load_assumptions(raw: dict) -> dict:
     }
 
 
+_MC_CACHE: dict[str, dict] = {}
+
+
+def _simulate(report: dict, a: dict, bid: float) -> dict:
+    """The Monte Carlo for this report's inputs, run once per distinct input and remembered, so the
+    checker can recompute it without paying for it twice."""
+    unc = report.get("uncertainty", {})
+    key = json.dumps([report["assumptions"], bid, unc], sort_keys=True, default=str)
+    if key not in _MC_CACHE:
+        t_irr = a["target_equity_irr"].value if "target_equity_irr" in a else None
+        _MC_CACHE[key] = montecarlo.simulate(a, bid, unc.get("distributions", {}), unc.get("correlations", {}),
+                                             unc.get("runs", 2000), unc.get("seed", 7), a["target_profit_on_cost"].value, t_irr)
+    return copy.deepcopy(_MC_CACHE[key])
+
+
 def build(report: dict, data: dict | None = None) -> dict:
     """Fill report['numbers'] from the assumptions, the proposed bid and the tender history.
 
     The history is cut at the report date: a report written before a tender closes must not learn
-    from tenders decided after it.
+    from tenders decided after it. Every analysis is deterministic for a given report (seeds are
+    stored), so the checker can recompute any figure and catch a hand-edited one.
     """
     a = load_assumptions(report["assumptions"])
     on = report["meta"]["date"]
@@ -47,6 +64,9 @@ def build(report: dict, data: dict | None = None) -> dict:
     bid = report["decision"]["recommended_bid"]
     tender = report["meta"]["tender"]
     appraisal = tender.get("appraisal")
+    unc = report.get("uncertainty", {})
+    t_poc = a["target_profit_on_cost"].value
+    t_irr = a["target_equity_irr"].value if "target_equity_irr" in a else None
 
     numbers = {
         "revenue_gross": res.revenue_gross,
@@ -58,11 +78,61 @@ def build(report: dict, data: dict | None = None) -> dict:
         "breakeven_price_drop": model.breakeven_price_drop(a, bid),
         "sensitivity": model.sensitivity(a),
         "stale_inputs": model.stale(a, date.fromisoformat(on)),
-        "limits": list(model.LIMITS),
+        "limits": [
+            "מע״מ על הקרקע מוחזר במלואו; עלות המימון שלו לא מחושבת.",
+            "מגורים בלבד: בלי מסחר, תעסוקה ומבני ציבור.",
+            "לפני מס חברות ובלי עלויות התקורה של החברה.",
+        ],
     }
+
+    if all(k in a for k in cashflow.TIMELINE):
+        cf = cashflow.run(a, bid)
+        numbers["cashflow"] = {
+            "metrics": cf.metrics,
+            "monthly": {k: [round(x) for x in getattr(cf, k)] for k in ("costs", "receipts", "equity", "debt", "interest")},
+            "units_sold": cf.units_sold,
+        }
+        numbers["limits"] += [
+            "התזרים מניח קצב מכירה קבוע ועליית מחירים אחידה; בפועל המכירות מתרכזות בהשקה ובמסירה.",
+            "התפלגויות ההנחות והמתאמים ביניהן הם שיפוט של הצוות, לא אמידה מנתונים.",
+        ]
+        numbers["max_bid_by"] = {
+            "static_residual": res.residual_land_value,
+            "profit_on_cost": cashflow.max_bid(a, "profit_on_cost", t_poc),
+            "equity_irr": cashflow.max_bid(a, "equity_irr", t_irr) if t_irr is not None else None,
+        }
+        binding = [v for v in (numbers["max_bid_by"]["profit_on_cost"], numbers["max_bid_by"]["equity_irr"]) if v is not None]
+        numbers["max_bid_by"]["binding"] = min(binding) if binding else None
+
+        specs, corr = unc.get("distributions", {}), unc.get("correlations", {})
+        if specs:
+            numbers["montecarlo"] = _simulate(report, a, bid)
+            numbers["tornado"] = sensitivity.tornado(a, bid, specs)
+            if t_irr is not None:
+                conf = unc.get("confidence", 0.6)
+                numbers["risk_adjusted_max"] = montecarlo.max_bid_at_confidence(
+                    a, specs, corr, t_irr, conf, 0.0, max(res.revenue_net * 0.4, bid * 2), seed=unc.get("seed", 7))
+        numbers["stress"] = sensitivity.stress(a, bid)
+        val = lambda k: a[k].value  # noqa: E731
+        numbers["breakeven"] = [
+            sensitivity.breakeven(a, bid, "price_per_sqm", t_poc, val("price_per_sqm") * 0.4, val("price_per_sqm") * 1.6),
+            sensitivity.breakeven(a, bid, "cost_main_per_sqm", t_poc, val("cost_main_per_sqm") * 0.5, val("cost_main_per_sqm") * 2.5),
+            sensitivity.breakeven(a, bid, "construction_index_annual", t_poc, -0.05, 0.40),
+            sensitivity.breakeven(a, bid, "months_to_permit", t_poc, 0, 120),
+            sensitivity.breakeven(a, bid, "finance_rate_annual", t_poc, 0.0, 0.6),
+        ]
+
+    if "cashflow" not in numbers:
+        numbers["limits"] += [
+            "אין תזרים חודשי: המימון הוא ריבית ממוצעת אחת וניצול ממוצע של המסגרת, והוא מגזים בעלות כשכספי רוכשים מממנים את הבנייה.",
+            "הצמדת עלויות הבנייה למדד לא מחושבת; יש להוסיף אותה לעלות למ״ר.",
+        ]
+
     if data is not None and appraisal:
-        history = [lot for lot in rmi.lots(data, tender["category"]) if lot.decided and lot.decided < on]
+        lots = rmi.lots(data, tender["category"])
+        history = [lot for lot in lots if lot.decided and lot.decided < on]
         curve = bidding.WinCurve.from_lots(history)
+        max_bid = numbers.get("max_bid_by", {}).get("binding") or res.residual_land_value
         numbers["bidding"] = {
             "appraisal": appraisal,
             "history_until": on,
@@ -70,10 +140,34 @@ def build(report: dict, data: dict | None = None) -> dict:
             "curve_points": [[round(curve.ratio_for(p / 20), 3), p / 20] for p in range(1, 21)],
             "bid_ratio": bid / appraisal,
             "p_win": curve.p_win(bid / appraisal),
-            "max_bid_ratio": res.residual_land_value / appraisal,
-            "p_win_at_max": curve.p_win(res.residual_land_value / appraisal),
+            "max_bid_ratio": max_bid / appraisal,
+            "p_win_at_max": curve.p_win(max_bid / appraisal),
             "money_left_on_table": bidding.money_left_on_table(history),
         }
+        mk = market.summary(history, on, tender.get("settlement_code"), tender.get("units"))
+        numbers["market"] = mk
+        rows = [r for r in market.tender_rows(history)]
+        reg = mk["regression"]
+        if "error" not in reg and "expected_bidders" in a:
+            nb = a["expected_bidders"].value
+            pred = bidding.predict_ratio(reg, nb, tender["units"])
+            scen = {}
+            for k in sorted({max(2, round(nb * 0.5)), round(nb), round(nb * 1.5)}):
+                pk = bidding.predict_ratio(reg, k, tender["units"])
+                scen[str(k)] = {"median_ratio": pk["median_ratio"], "pi80": pk["pi80"],
+                                "p_win_at_bid": bidding.p_win_model(pk, bid / appraisal)}
+            numbers["limits"].append(
+                f"מודל התחרות נאמד על {reg['n']} מכרזים בלבד, ומספר המציעים הוא הנחה; בבדיקה מחוץ למדגם הטווחים צרים מדי.")
+            numbers["competition"] = {
+                "expected_bidders": nb, "prediction": pred, "scenarios": scen,
+                "p_win_at_bid": bidding.p_win_model(pred, bid / appraisal),
+                "validation_loo": bidding.loo_competition(rows),
+            }
+            if "cashflow" in numbers:
+                hi = max(max_bid, appraisal * pred["pi80"][1])
+                numbers["bid_ev"] = bidding.bid_ev(
+                    lambda b: cashflow.run(a, b).metrics["profit"], appraisal,
+                    lambda r: bidding.p_win_model(pred, r), appraisal * 0.5, hi, 30)
     report["numbers"] = numbers
     return report
 
@@ -127,10 +221,42 @@ def check(report: dict) -> list[str]:
         errors.append(f"verdict must be one of {VERDICTS}")
     if d["recommended_bid"] > d["max_bid"] * 1.0001:
         errors.append("recommended bid is above the maximum bid")
-    if d["max_bid"] > recomputed * 1.0001:
+    cf = n.get("cashflow")
+    if cf:
+        ceiling = n["max_bid_by"]["binding"]
+        fresh = cashflow.run(a, d["recommended_bid"]).metrics
+        for k in ("profit", "profit_on_cost", "equity_irr", "peak_equity", "peak_debt"):
+            x, y = cf["metrics"].get(k), fresh.get(k)
+            if (x is None) != (y is None) or (y is not None and abs(x - y) > 1e-6 * max(1.0, abs(y))):
+                errors.append(f"cash flow {k} does not match the model at the recommended bid: numbers were edited by hand")
+        again = cashflow.max_bid(a, "equity_irr", a["target_equity_irr"].value) if "target_equity_irr" in a else None
+        if again is not None and abs(again - (n["max_bid_by"]["equity_irr"] or 0)) > 50_000:
+            errors.append("max_bid_by does not match the cash flow model: numbers were edited by hand")
+        if ceiling is not None and d["max_bid"] > ceiling * 1.0001:
+            errors.append("maximum bid is above what the cash flow allows at the hurdles")
+    elif d["max_bid"] > recomputed * 1.0001:
         errors.append("maximum bid is above the residual land value at the target profit")
     target = a["target_profit_on_cost"].value
-    profit = n["at_recommended_bid"]["profit_on_cost"]
+    profit = cf["metrics"]["profit_on_cost"] if cf else n["at_recommended_bid"]["profit_on_cost"]
+    mc = n.get("montecarlo")
+    if cf and "uncertainty" not in report:
+        errors.append("a cash flow without uncertainty ranges: add distributions for the inputs that matter")
+    if mc:
+        if mc["runs"] < 1000:
+            errors.append("Monte Carlo with fewer than 1,000 runs")
+        again = _simulate(report, a, d["recommended_bid"])
+        for k, x, y in (("profit p50", mc["profit"]["p50"], again["profit"]["p50"]),
+                        ("P(IRR below target)", mc.get("p_equity_irr_below_target", 0), again.get("p_equity_irr_below_target", 0)),
+                        ("P(loss)", mc["p_loss"], again["p_loss"])):
+            if abs(x - y) > 1e-6 * max(1.0, abs(y)):
+                errors.append(f"Monte Carlo {k} does not match a rerun with the stored seed: numbers were edited by hand")
+        if mc["standard_error"] > 0.02 * abs(mc["profit_mean"]):
+            errors.append("Monte Carlo not converged: standard error above 2% of the mean")
+        if d.get("verdict") == "לגשת" and mc.get("p_equity_irr_below_target", 0) > 0.5:
+            errors.append("'לגשת' while the equity IRR misses the hurdle in most scenarios")
+    ra = n.get("risk_adjusted_max")
+    if ra and ra.get("bid") is not None and d["recommended_bid"] > ra["bid"] * 1.0001 and d.get("verdict") != "לגשת בתנאים":
+        errors.append("bid above the risk-adjusted maximum without conditions that would justify it")
     if d.get("verdict") == "לגשת" and profit < target - 1e-6:
         errors.append(f"verdict 'לגשת' with profit {profit:.1%} below the target {target:.1%}")
     if d.get("verdict") == "לגשת בתנאים":

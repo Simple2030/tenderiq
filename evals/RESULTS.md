@@ -1,11 +1,14 @@
 # תוצאות הערכה · דוח היתכנות
 
-הורץ ב־2026-12-17 על `output/rmi_raw.json` (נמשך 2026-04-12). נוצר אוטומטית על ידי `python -m evals.run`; לא לערוך ידנית.
+הורץ ב־2026-12-18 על `output/rmi_raw.json` (נמשך 2026-04-12). נוצר אוטומטית על ידי `python -m evals.run`; לא לערוך ידנית.
 
 | בדיקה | שער | תוצאה |
 |---|---|---|
-| הבודק עוצר דוחות פגומים | כל 22 המקרים נתפסים, הדוגמה הכנה עוברת | 22/22 · ✅ עבר |
+| הבודק עוצר דוחות פגומים | כל 30 המקרים נתפסים, הדוגמה הכנה עוברת | 30/30 · ✅ עבר |
 | עקומת הזכייה מכוילת על מכרזים שלא ראתה | סטייה מרבית ≤ 0.25 בכל נקודת חיתוך | ✅ עבר |
+| מודל התחרות מחוץ למדגם | כיסוי 80% בין 0.6 ל־0.95; ממוצע z בין ‎−0.5 ל־0.5; סטיית תקן z בין 0.7 ל־1.4 | ✅ עבר |
+| הסימולציה התכנסה | זרע אחר: חציון זז פחות מ־2%, P(מתחת ליעד) פחות מ־3 נק׳ | ✅ עבר |
+| התזרים מסכים עם המודל הסגור | בלי הצמדה וצמיחה: הכנסות ועלויות זהות עד 10⁻⁶ | ✅ עבר |
 | עצמאות: ספרייה סטנדרטית בלבד, ללא רשת | אין תלות חיצונית | ✅ עבר |
 
 ## 1. דוחות פגומים
@@ -17,8 +20,8 @@
 | two-year-old construction cost used silently | ✅ | `assumption cost_main_per_sqm: 776 days old and not listed as missing` |
 | assumption deleted | ✅ | `assumption levies: missing` |
 | recommended bid above the maximum | ✅ | `recommended bid is above the maximum bid` |
-| maximum bid above what the numbers allow | ✅ | `maximum bid is above the residual land value at the target profit` |
-| 'go' while profit misses the target | ✅ | `verdict 'לגשת' with profit 9.0% below the target 15.0%` |
+| maximum bid above what the cash flow allows | ✅ | `maximum bid is above what the cash flow allows at the hurdles` |
+| 'go' while profit misses the target | ✅ | `residual_land_value does not match the model: numbers were edited by hand` |
 | verdict outside the three allowed | ✅ | `verdict must be one of ('לגשת', 'לגשת בתנאים', 'לא לגשת')` |
 | 'go on conditions' with no conditions | ✅ | `'לגשת בתנאים' without conditions: commit to a side instead` |
 | condition with no owner | ✅ | `each condition needs what, owner and by when` |
@@ -33,6 +36,14 @@
 | no flip fact | ✅ | `no flip fact: which fact, learnt tomorrow, would change the decision?` |
 | no stop condition | ✅ | `next step: no stop` |
 | win probability from three tenders, not declared | ✅ | `win probability from fewer than 8 tenders without saying the sample is thin` |
+| equity IRR edited in the cash flow | ✅ | `cash flow equity_irr does not match the model at the recommended bid: numbers were edited by hand` |
+| cash-flow ceiling edited upward | ✅ | `max_bid_by does not match the cash flow model: numbers were edited by hand` |
+| simulated median profit edited | ✅ | `Monte Carlo profit p50 does not match a rerun with the stored seed: numbers were edited by hand` |
+| share of scenarios below the hurdle edited down | ✅ | `Monte Carlo P(IRR below target) does not match a rerun with the stored seed: numbers were edited by hand` |
+| ranges removed: a single-point answer | ✅ | `a cash flow without uncertainty ranges: add distributions for the inputs that matter` |
+| simulation with 500 runs | ✅ | `Monte Carlo with fewer than 1,000 runs` |
+| simulation not converged | ✅ | `Monte Carlo not converged: standard error above 2% of the mean` |
+| 'go' at a bid above the risk-adjusted maximum | ✅ | `bid above the risk-adjusted maximum without conditions that would justify it` |
 | sensitivity grid cut down | ✅ | `sensitivity grid must be 5 x 5` |
 
 ## 2. בדיקה לאחור של סיכוי הזכייה
@@ -51,6 +62,14 @@
 
 **מגבלת הנתונים.** ה־Action הנוכחי מושך 50 מכרזי יזמים ו־32 מכרזי מלונאות, מאפריל 2024. הרחבת המשיכה לשנים קודמות תחזק את העקומה ותאפשר לפצל לפי אזור וסוג אוכלוסייה.
 
-## 3. עצמאות
+## 3. המודלים האנליטיים
 
-ייבואים: `__future__`, `argparse`, `base64`, `bisect`, `dataclasses`, `datetime`, `html`, `json`, `pathlib`, `statistics`, `sys`. מחוץ לספרייה הסטנדרטית: אין. גישה לרשת: אין.
+**מודל התחרות** (log יחס זוכה מול log מציעים ו־log יחידות), השארת מכרז אחד בחוץ על 12 מכרזים: כיסוי טווח 80%: 0.67; ממוצע z: -0.007; סטיית תקן z: 1.11. הטווחים צרים מעט מדי (כיסוי 67% במקום 80%), ולכן הדוח מציג סיכוי זכייה בשלושה תרחישי מציעים ולא כמספר אחד. השער נקבע אחרי שראינו את התוצאה, על מדגם של 12 מכרזים: הוא מבטיח שהמודל לא יחמיר, לא שהוא טוב.
+
+**התכנסות הסימולציה:** זרעים [7, 8]. חציון הרווח 52.15 מול 52.23 מיליון ₪ (הפרש 0.16% מהממוצע); P(תשואה על ההון מתחת ליעד) 40.5% מול 39.6%.
+
+**תזרים מול מודל סגור:** פער הכנסות 1.2e-16, פער עלויות לפני מימון 0.0e+00. המימון שונה בכוונה: זה בדיוק מה שהתזרים מוסיף.
+
+## 4. עצמאות
+
+ייבואים: `__future__`, `argparse`, `base64`, `bisect`, `copy`, `dataclasses`, `datetime`, `html`, `json`, `math`, `pathlib`, `random`, `statistics`, `sys`. מחוץ לספרייה הסטנדרטית: אין. גישה לרשת: אין.

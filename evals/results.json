@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "data_fetched": "2026-04-12",
   "checker": {
     "honest_passes": true,
@@ -31,14 +31,14 @@
         "first_error": "recommended bid is above the maximum bid"
       },
       {
-        "case": "maximum bid above what the numbers allow",
+        "case": "maximum bid above what the cash flow allows",
         "caught": true,
-        "first_error": "maximum bid is above the residual land value at the target profit"
+        "first_error": "maximum bid is above what the cash flow allows at the hurdles"
       },
       {
         "case": "'go' while profit misses the target",
         "caught": true,
-        "first_error": "verdict 'לגשת' with profit 9.0% below the target 15.0%"
+        "first_error": "residual_land_value does not match the model: numbers were edited by hand"
       },
       {
         "case": "verdict outside the three allowed",
@@ -111,13 +111,53 @@
         "first_error": "win probability from fewer than 8 tenders without saying the sample is thin"
       },
       {
+        "case": "equity IRR edited in the cash flow",
+        "caught": true,
+        "first_error": "cash flow equity_irr does not match the model at the recommended bid: numbers were edited by hand"
+      },
+      {
+        "case": "cash-flow ceiling edited upward",
+        "caught": true,
+        "first_error": "max_bid_by does not match the cash flow model: numbers were edited by hand"
+      },
+      {
+        "case": "simulated median profit edited",
+        "caught": true,
+        "first_error": "Monte Carlo profit p50 does not match a rerun with the stored seed: numbers were edited by hand"
+      },
+      {
+        "case": "share of scenarios below the hurdle edited down",
+        "caught": true,
+        "first_error": "Monte Carlo P(IRR below target) does not match a rerun with the stored seed: numbers were edited by hand"
+      },
+      {
+        "case": "ranges removed: a single-point answer",
+        "caught": true,
+        "first_error": "a cash flow without uncertainty ranges: add distributions for the inputs that matter"
+      },
+      {
+        "case": "simulation with 500 runs",
+        "caught": true,
+        "first_error": "Monte Carlo with fewer than 1,000 runs"
+      },
+      {
+        "case": "simulation not converged",
+        "caught": true,
+        "first_error": "Monte Carlo not converged: standard error above 2% of the mean"
+      },
+      {
+        "case": "'go' at a bid above the risk-adjusted maximum",
+        "caught": true,
+        "first_error": "bid above the risk-adjusted maximum without conditions that would justify it"
+      },
+      {
         "case": "sensitivity grid cut down",
         "caught": true,
         "first_error": "sensitivity grid must be 5 x 5"
       }
     ],
-    "caught": 22,
-    "total": 22,
+    "caught": 30,
+    "total": 30,
     "pass": true
   },
   "backtest": {
@@ -245,17 +285,52 @@
     ],
     "pass": true
   },
+  "models": {
+    "competition_loo": {
+      "n": 12,
+      "coverage80": 0.6666666666666666,
+      "z_mean": -0.006572622854422102,
+      "z_sd": 1.1127569787904819
+    },
+    "competition_pass": true,
+    "montecarlo": {
+      "seeds": [
+        7,
+        8
+      ],
+      "p50": [
+        52145019.57282291,
+        52228387.49799633
+      ],
+      "median_shift": 0.0016290850527254951,
+      "p_below_hurdle": [
+        0.4045,
+        0.396
+      ],
+      "p_shift": 0.008500000000000008
+    },
+    "montecarlo_pass": true,
+    "cashflow_vs_static": {
+      "revenue_gap": 1.2048768430287618e-16,
+      "cost_gap": 0.0
+    },
+    "cashflow_pass": true,
+    "pass": true
+  },
   "independence": {
     "imports": [
       "__future__",
       "argparse",
       "base64",
       "bisect",
+      "copy",
       "dataclasses",
       "datetime",
       "html",
       "json",
+      "math",
       "pathlib",
+      "random",
       "statistics",
       "sys"
     ],
