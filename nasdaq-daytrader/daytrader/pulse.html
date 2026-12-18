@@ -479,21 +479,36 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/studio.css" />
+    <script>
+      const root = document.documentElement;
+      root.dataset.theme =
+        localStorage.getItem("pulse-appearance") === "day" ? "day" : "night";
+    </script>
   </head>
   <body>
     <header>
       <div>
-        <div class="brand" dir="ltr">
-          <svg viewBox="0 0 44 32" aria-hidden="true">
+        <a href="/" class="brand" dir="ltr" aria-label="Pulse 30"
+          ><svg viewBox="0 0 36 34" aria-hidden="true">
+            <rect
+              x="1"
+              y="1"
+              width="33"
+              height="33"
+              rx="10"
+              fill="var(--mint)"
+            />
             <path
-              d="M1 17H9L15 4L23 28L30 11L34 17H43"
+              d="M6 18H11L15 10L20 25L24 15L26 18H30"
+              stroke="var(--bg)"
+              stroke-width="2.6"
               fill="none"
-              stroke="#52dfb0"
-              stroke-width="3.6"
               stroke-linejoin="round"
+              stroke-linecap="round"
             /></svg
-          >PULSE <span>30</span>
-        </div>
+          >PULSE <span>30</span></a
+        >
         <nav>
           <button data-page="market" class="active">רדאר שוק</button
           ><button data-page="research">מעבדת שיטות</button
@@ -501,8 +516,46 @@
           ><button data-page="agents">מרכזי ידע</button
           ><a href="/classic">שחזור QQQ ↗</a>
         </nav>
-        <div class="flex">
-          <time id="clock"></time><span class="paper">כסף מדומה בלבד</span>
+        <div class="tools">
+          <time id="clock"></time
+          ><span class="paper"
+            ><svg
+              viewBox="0 0 20 22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M10 2L18 5V11Q17 17 10 20Q3 17 2 11V5Z" />
+              <path d="M6 11L9 14L14 8" /></svg
+            >כסף מדומה בלבד</span
+          ><button
+            id="theme"
+            aria-label="החלפה בין תצוגה בהירה וכהה"
+            title="החלפת גוון המסך"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              class="sun"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"
+              /></svg
+            ><svg
+              class="moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
@@ -707,7 +760,7 @@
           h = large ? 145 : 32,
           hi = Math.max(...path),
           lo = Math.min(...path),
-          paint = cls === "down" ? "#ff897e" : "#52dfb0";
+          paint = cls === "down" ? "var(--rose)" : "var(--mint)";
         svg.setAttribute("viewBox", "0 0 " + w + " " + h);
         svg.setAttribute("preserveAspectRatio", "none");
         svg.setAttribute("aria-hidden", "true");
@@ -731,7 +784,7 @@
               y1: y,
               x2: w,
               y2: y,
-              stroke: "#304153",
+              stroke: "var(--line)",
               "stroke-dasharray": "4 4",
             });
           add("polygon", {
@@ -748,6 +801,17 @@
           "stroke-linejoin": "round",
           "vector-effect": "non-scaling-stroke",
         });
+        if (large) {
+          let last = points.split(" ").at(-1).split(",");
+          add("circle", {
+            cx: last[0] - 2,
+            cy: last[1],
+            r: 4,
+            fill: paint,
+            stroke: "var(--card)",
+            "stroke-width": 1.6,
+          });
+        }
         p.append(svg);
       }
       function table(id, headers, rows) {
@@ -784,7 +848,7 @@
           cards,
           "QQQ · מחיר אחרון",
           num(q?.price),
-          "שינוי חצי שעה " + pct(q?.move),
+          "שינוי חצי שעה \u2066" + pct(q?.move) + "\u2069",
           tone(q?.move),
           q?.path,
         );
@@ -842,6 +906,11 @@
           button.onclick = () => {
             selected = s;
             market();
+            if (matchMedia("(max-width:1000px)").matches)
+              $("detail").scrollIntoView({
+                block: "start",
+                behavior: "smooth",
+              });
           };
         }
         let d = reset("detail"),
@@ -854,11 +923,51 @@
           market();
         };
         back.hidden = selected === "QQQ";
+        let returnMap = node(d, "button", "חזרה למפה ↑", "maplink");
+        returnMap.onclick = () =>
+          $("grid").parentElement.scrollIntoView({ block: "start" });
         if (r) {
           let label = node(d, "div", "", "flex");
           node(label, "bdi", "$" + num(r.price), "big");
           node(label, "bdi", pct(r.move) + "  /  30m", tone(r.move));
-          spark(d, r.path, tone(r.move), true);
+          let plot = node(d, "div", "", "plot");
+          spark(plot, r.path, tone(r.move), true);
+          const svg = plot.querySelector("svg"),
+            tip = node(plot, "bdi", "", "tip"),
+            cross = node(plot, "span", "", "cross");
+          const times = node(plot, "div", "", "times");
+          function at(i) {
+            return time((a.stamp - 60 * (r.path.length - 1 - i)) * 1000).slice(
+              0,
+              5,
+            );
+          }
+          for (let i of [0, 10, 20, 29]) node(times, "bdi", at(i));
+          function point(i) {
+            const x = ((2 + (316 * i) / (r.path.length - 1)) / 320) * 100;
+            tip.textContent = at(i) + "  ·  $" + num(r.path[i]);
+            tip.style.left = "clamp(60px," + x + "%, 100% - 60px)";
+            cross.style.left = x + "%";
+            cross.hidden = tip.hidden = false;
+          }
+          const hide = () => (cross.hidden = tip.hidden = true);
+          hide();
+          svg.onpointermove = (e) => {
+            const bounds = svg.getBoundingClientRect();
+            point(
+              Math.max(
+                0,
+                Math.min(
+                  r.path.length - 1,
+                  Math.round(
+                    ((e.clientX - bounds.left) / bounds.width) *
+                      (r.path.length - 1),
+                  ),
+                ),
+              ),
+            );
+          };
+          svg.onpointerleave = hide;
           let range = node(d, "div", "", "flex soft");
           node(range, "small", "שפל סגירות " + num(Math.min(...r.path)));
           node(range, "small", "שיא סגירות " + num(Math.max(...r.path)));
@@ -892,6 +1001,21 @@
             pct(g?.move),
             tone(g?.move),
           );
+          if (g?.move != null) {
+            let parent = group.lastElementChild;
+            let meter = document.createElement("span");
+            meter.className = "meter";
+            meter.setAttribute("aria-hidden", "true");
+            parent.insertBefore(meter, parent.lastChild);
+            let bar = node(meter, "i", "", tone(g.move));
+            let peak = Math.max(
+              0.01,
+              ...Object.values(a.groups).map((x) => Math.abs(x.move || 0)),
+            );
+            let size = (50 * Math.abs(g.move)) / peak;
+            bar.style.left = (g.move > 0 ? 50 : 50 - size) + "%";
+            bar.style.width = size + "%";
+          }
         }
         put(
           "readout",
@@ -1223,6 +1347,15 @@
           $("active").classList.toggle("active", active);
           experiment();
         };
+      document.getElementById("theme").onclick = () => {
+        root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
+        localStorage.setItem("pulse-appearance", root.dataset.theme);
+        if (typeof draw === "function") draw();
+      };
+      const hashButton = Array.from(
+        document.querySelectorAll("[data-page]"),
+      ).find((b) => b.dataset.page === location.hash.slice(1));
+      if (hashButton) hashButton.click();
       refresh();
       setInterval(() => {
         put("clock", time(Date.now()) + " ET");
