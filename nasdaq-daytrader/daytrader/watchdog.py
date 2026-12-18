@@ -148,9 +148,59 @@ def cycle():
         sleep(65)
 
 
+def qualified(summary):
+    if not isinstance(summary, dict) or summary.get("verified") is not True:
+        return False
+    proof = summary.get("evidence")
+    return (
+        isinstance(proof, dict)
+        and proof.get("type") == "preregistered_paper"
+        and proof.get("days") == 63
+        and proof.get("trades", 0) >= 100
+        and proof.get("minimum", 0) >= 0.01
+        and proof.get("min_stress", 0) > 0
+        and summary.get("trial_days", 0) >= 63
+        and bool(proof.get("book"))
+    )
+
+
+def cloud_alert(now, root=ROOT):
+    if sys.platform != "darwin" or (root / "cloud-notified.json").exists():
+        return
+    cache = root / "cloud-check.json"
+    if pulse_run.read(cache, {}).get("date") == str(now.date()):
+        return
+    url = "https://raw.githubusercontent.com/Simple2030/tenderiq/main/nasdaq-daytrader/paper/prism/summary.json"
+    response = requests.get(url, timeout=12)
+    response.raise_for_status()
+    summary = response.json()
+    if qualified(summary):
+        subprocess.run(
+            [
+                "/usr/bin/osascript",
+                "-e",
+                'display notification "שיטה שהוגדרה מראש השיגה לפחות 1% נטו בכל אחד מ־63 ימי סימולציה. נדרשת בדיקה עצמאית." with title "PRISM • מחקר בענן"',
+            ],
+            check=True,
+            timeout=10,
+        )
+        pulse_run.save(root / "cloud-notified.json", summary["evidence"])
+    pulse_run.save(cache, {"date": str(now.date())})
+
+
 def update():
     while True:
         now = datetime.now(ET)
+        try:
+            cloud_alert(now)
+        except (
+            OSError,
+            ValueError,
+            TypeError,
+            LookupError,
+            subprocess.SubprocessError,
+        ):
+            pass
         official(now)
         try:
             if now.hour >= 4 and pulse_run.read(ROOT / "maintenance.json", {}).get(

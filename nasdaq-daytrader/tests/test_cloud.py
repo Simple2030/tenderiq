@@ -142,3 +142,63 @@ def test_registered_plan_cannot_be_rewritten():
         daily.evaluate(con, {"2026-12-21": bars}, run)
     assert con.execute("SELECT count(*) FROM trials").fetchone()[0] == 6
     assert not daily.evidence(con, ["2026-12-21"])
+
+
+def test_summary_alert_is_strict():
+    from daytrader.watchdog import qualified
+
+    proof = {
+        "type": "preregistered_paper",
+        "days": 63,
+        "minimum": 0.01,
+        "min_stress": 0.001,
+        "trades": 100,
+        "book": "x",
+    }
+    summary = {"verified": True, "trial_days": 63, "evidence": proof}
+    assert qualified(summary)
+    for bad in [
+        {"minimum": 0.00999},
+        {"trades": 99},
+        {"min_stress": 0},
+        {"days": 62},
+        {"type": "replay"},
+    ]:
+        assert not qualified(summary | {"evidence": proof | bad})
+    assert not qualified({"verified": True})
+    assert not qualified(summary | {"verified": False})
+
+
+def test_preregistered_evidence():
+    from daytrader import cloud_daily as daily
+
+    con = db.connect(":memory:")
+    con.executescript(daily.SCHEMA)
+    dates = []
+    for i in range(1, 100):
+        day = NOW - timedelta(days=i)
+        if day.weekday() > 4:
+            continue
+        d = str(day.date())
+        dates.append(d)
+        p = str((day - timedelta(days=1)).date())
+        con.execute(
+            "INSERT INTO plans VALUES(?,?,?,?)", (p, p + "T18:00:00-05:00", "1", "{}")
+        )
+        log = [{"status": "done", "t": t, "r": [0.007, 0.006, 0.004]} for t in [30, 50]]
+        rec = {
+            "log": log,
+            "valid": True,
+            "run": "2",
+            "net": 0.012,
+            "stress": 0.008,
+            "trades": 2,
+        }
+        con.execute("INSERT INTO trials VALUES(?,?,?,?)", (d, "a", p, db.encode(rec)))
+        if len(dates) == 63:
+            break
+    assert daily.evidence(con, sorted(dates))["trades"] == 126
+    con.execute(
+        "UPDATE trials SET record=? WHERE day=?", (db.encode(rec | {"log": []}), d)
+    )
+    assert not daily.evidence(con, sorted(dates))

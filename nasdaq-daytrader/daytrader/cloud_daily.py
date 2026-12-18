@@ -127,6 +127,21 @@ def evaluate(db, days, run):
             )
 
 
+def valid_log(r):
+    log = r["log"]
+    slots = [item["t"] for item in log]
+    return (
+        len(log) == r["trades"]
+        and slots == sorted(set(slots))
+        and all(
+            item["status"] == "done" and item["r"][0] >= item["r"][1] >= item["r"][2]
+            for item in log
+        )
+        and sum(item["r"][1] for item in log) == r["net"]
+        and sum(item["r"][2] for item in log) == r["stress"]
+    )
+
+
 def evidence(db, dates):
     if len(set(dates)) < 63 or dates != sorted(set(dates)):
         return
@@ -149,6 +164,8 @@ def evidence(db, dates):
                 and r["run"].isdigit()
                 and at[:10] < d
                 and r["valid"]
+                and valid_log(r)
+                and all(x["t"] in entry.schedule(d, 5) for x in r["log"])
                 and r["net"] >= 0.01
                 and r["stress"] > 0
             ):
@@ -175,11 +192,11 @@ def daily():
     db.executescript(SCHEMA)
     try:
         with db:
+            if now.hour < 16:
+                cloud.check_window(db, True)
             days = cloud.nightly(db, now)
             evaluate(db, days, run)
             freeze(db, now, run)
-            if now.hour < 16:
-                cloud.check_window(db, False)
             count = db.execute("SELECT count(DISTINCT day) FROM trials").fetchone()[0]
             if count >= 63:
                 dates = cloud.sessions(now)
