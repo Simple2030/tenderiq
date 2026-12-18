@@ -2498,5 +2498,367 @@
    "cooldown": 0,
    "trades": 0
   }
+ },
+ "discovery": {
+  "version": "discovery-v1",
+  "last": "2026-12-17",
+  "trials": 16,
+  "registry": {
+   "1": {
+    "domain": "RATES",
+    "expr": "real_level_move",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "2": {
+    "domain": "RATES",
+    "expr": [
+     "product",
+     "belly_move",
+     "slope_move"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "3": {
+    "domain": "VXN",
+    "expr": "implied_gap",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "4": {
+    "domain": "VXN",
+    "expr": [
+     "product",
+     "fast_slow",
+     "weekly_slow"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "5": {
+    "domain": "EARNINGS",
+    "expr": "sales_growth",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "6": {
+    "domain": "EARNINGS",
+    "expr": [
+     "product",
+     "margin_change",
+     "profit_gap"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "7": {
+    "domain": "CAPEX",
+    "expr": "investment_growth",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "8": {
+    "domain": "CAPEX",
+    "expr": [
+     "product",
+     "intensity_change",
+     "sales_gap"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "9": {
+    "domain": "INDEX",
+    "expr": "turnover",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "10": {
+    "domain": "INDEX",
+    "expr": [
+     "product",
+     "notice_days",
+     "pre_runup"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "11": {
+    "domain": "FOMC",
+    "expr": "announcement_move",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "12": {
+    "domain": "FOMC",
+    "expr": [
+     "product",
+     "pre_move",
+     "reversal"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "13": {
+    "domain": "POLICY",
+    "expr": "tightening",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "14": {
+    "domain": "POLICY",
+    "expr": [
+     "product",
+     "chip_intensity",
+     "title_alignment"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "15": {
+    "domain": "VOLUME9",
+    "expr": "signed_flow",
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   },
+   "16": {
+    "domain": "VOLUME9",
+    "expr": [
+     "product",
+     "concentration",
+     "participation"
+    ],
+    "parent": null,
+    "after": "2026-12-17",
+    "weight": 0.0,
+    "precision": 1.0,
+    "n": 0,
+    "gain": 0.0,
+    "recent": [],
+    "stage": "shadow",
+    "results": [],
+    "checks": []
+   }
+  },
+  "labs": {
+   "RATES": {
+    "active": [
+     "1",
+     "2"
+    ],
+    "seen": {
+     "real_level_move": "1",
+     "product(belly_move,slope_move)": "2"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "VXN": {
+    "active": [
+     "3",
+     "4"
+    ],
+    "seen": {
+     "implied_gap": "3",
+     "product(fast_slow,weekly_slow)": "4"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "EARNINGS": {
+    "active": [
+     "5",
+     "6"
+    ],
+    "seen": {
+     "sales_growth": "5",
+     "product(margin_change,profit_gap)": "6"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "CAPEX": {
+    "active": [
+     "7",
+     "8"
+    ],
+    "seen": {
+     "investment_growth": "7",
+     "product(intensity_change,sales_gap)": "8"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "INDEX": {
+    "active": [
+     "9",
+     "10"
+    ],
+    "seen": {
+     "turnover": "9",
+     "product(notice_days,pre_runup)": "10"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "FOMC": {
+    "active": [
+     "11",
+     "12"
+    ],
+    "seen": {
+     "announcement_move": "11",
+     "product(pre_move,reversal)": "12"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "POLICY": {
+    "active": [
+     "13",
+     "14"
+    ],
+    "seen": {
+     "tightening": "13",
+     "product(chip_intensity,title_alignment)": "14"
+    },
+    "events": 0,
+    "missing": 0
+   },
+   "VOLUME9": {
+    "active": [
+     "15",
+     "16"
+    ],
+    "seen": {
+     "signed_flow": "15",
+     "product(concentration,participation)": "16"
+    },
+    "events": 0,
+    "missing": 0
+   }
+  },
+  "days": []
  }
 }
