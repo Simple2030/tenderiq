@@ -1,0 +1,144 @@
+from datetime import datetime, timedelta
+
+import pytest
+
+from daytrader import cloud, radar
+from daytrader import cloud_db as db
+from daytrader import cloud_skills as skills
+from daytrader.feeds import ET
+from daytrader.models import Bar
+
+NOW = datetime(2026, 12, 18, 10, 0, 30, tzinfo=ET)
+DAY = "2026-12-18"
+
+
+def candles(width):
+    return {
+        s: {
+            t: Bar(
+                s,
+                NOW.replace(hour=9, minute=30, second=0) + timedelta(minutes=t),
+                100,
+                102,
+                99,
+                101 if i < 10 else 100,
+                100,
+            )
+            for t in range(0, 350, width)
+        }
+        for i, s in enumerate(radar.ALL)
+    }
+
+
+def test_learn(tmp_path):
+    path = tmp_path / "research.sqlite"
+    con = db.connect(path)
+    with pytest.raises(ValueError):
+        db.register(con, "trend", ("bad",), "seed")
+    bars = candles(5)
+    days = {str(NOW.date() - timedelta(days=i)): bars for i in range(1, 22)}
+    with con:
+        db.replay(con, days)
+    first = db.snapshot(con)
+    assert first["revisions"] and first["active"] <= 12
+    assert not con.execute(
+        "SELECT * FROM scores JOIN skills ON skill=id WHERE day<=born AND parent IS NOT NULL"
+    ).fetchall()
+    con.close()
+    con = db.connect(path)
+    db.replay(con, days)
+    assert first == db.snapshot(con)
+    calls = cloud.proposals(con, candles(1), 30, DAY)
+    assert calls and all(r["asof"] < DAY for r in calls.values())
+    assert len(set(map(skills.identity, skills.grammar()))) == 840
+
+
+def test_future_rejected(monkeypatch):
+    con = db.connect(":memory:")
+    assert not cloud.record(con, {}, 30, NOW + timedelta(minutes=2), {}, {})
+    row = {"status": "pending", "t": 30, "symbol": "AMD", "run": "1"}
+    db.put(con, DAY, "a", row)
+    with pytest.raises(ValueError):
+        db.put(con, DAY, "a", row | {"symbol": "QQQ", "status": "done"})
+    with pytest.raises(ValueError):
+        db.put(con, DAY, "b", row | {"status": "done"})
+    monkeypatch.setenv("GITHUB_RUN_ID", "1")
+    tape = {DAY: candles(1)}
+    cloud.settle(con, tape, NOW + timedelta(minutes=20))
+    assert db.logs(con, "a")[DAY] == [row]
+    monkeypatch.setenv("GITHUB_RUN_ID", "2")
+    cloud.settle(con, tape, NOW + timedelta(minutes=20))
+    assert db.logs(con, "a")[DAY][0]["status"] == "done"
+
+
+def test_feedback():
+    con = db.connect(":memory:")
+    for i in range(5):
+        row = {"t": 30 + i * 20, "status": "pending"}
+        db.put(con, DAY, "a", row)
+        db.put(con, DAY, "a", row | {"status": "done", "r": [0, -0.001, -0.002]})
+    assert not db.feedback(con, "a", DAY)["pause"]
+    assert db.feedback(con, "a", "2026-12-21")["pause"]
+    assert not db.feedback(con, "a", "2027-01-10")["pause"]
+
+
+def test_alert():
+    con = db.connect(":memory:")
+    dates = []
+    for i in range(1, 100):
+        day = NOW - timedelta(days=i)
+        if day.weekday() > 4:
+            continue
+        d = str(day.date())
+        dates.append(d)
+        for t in cloud.entry.schedule(d, 5):
+            at = day + timedelta(minutes=t - 30)
+            row = {
+                "t": t,
+                "status": "pending",
+                "revision": "public-v1",
+                "at": at.isoformat(),
+                "asof": "2026-01-01",
+                "run": "1",
+                "reasons": [],
+            }
+            db.put(con, d, "a", row)
+            db.put(
+                con,
+                d,
+                "a",
+                row
+                | {
+                    "status": "done",
+                    "r": [0.003, 0.002, 0.001],
+                    "settlement_run": "2",
+                    "settled": (at + timedelta(minutes=20)).isoformat(),
+                },
+            )
+        if len(dates) == 63:
+            break
+    assert not cloud.verify(con, dates[:-1], NOW)
+    assert cloud.verify(con, dates, NOW)["book"] == "a"
+    con.execute("DELETE FROM forward WHERE day=? AND slot=30", (dates[0],))
+    assert not cloud.verify(con, dates, NOW)
+
+
+def test_registered_plan_cannot_be_rewritten():
+    from daytrader import cloud_daily as daily
+
+    con = db.connect(":memory:")
+    con.executescript(daily.SCHEMA)
+    bars = candles(5)
+    db.replay(con, {"2026-12-17": bars})
+    daily.freeze(con, NOW, "1")
+    assert not con.execute("SELECT * FROM plans").fetchall()
+    close = NOW.replace(hour=17)
+    daily.freeze(con, close, "1")
+    daily.freeze(con, close, "2")
+    assert con.execute("SELECT run FROM plans").fetchone()[0] == "1"
+    daily.evaluate(con, {"2026-12-21": bars}, "1")
+    assert not con.execute("SELECT * FROM trials").fetchall()
+    for run in ["2", "3"]:
+        daily.evaluate(con, {"2026-12-21": bars}, run)
+    assert con.execute("SELECT count(*) FROM trials").fetchone()[0] == 6
+    assert not daily.evidence(con, ["2026-12-21"])
