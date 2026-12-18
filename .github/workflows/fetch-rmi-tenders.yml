@@ -1,11 +1,24 @@
 name: Fetch RMI Tenders
 
+# Every decided RMI tender in the three categories since DATE_FROM, with each lot's appraisal,
+# development costs, winner and all bids, plus settlement names. Only the fields the analysis reads
+# are kept, so the full history fits in the repository. A tender already in the previous file with
+# a committee date more than 60 days old is reused instead of fetched again.
+
 on:
   workflow_dispatch:
+    inputs:
+      date_from:
+        description: "Earliest committee date (YYYY-MM-DD)"
+        default: "2015-01-01"
+      max_details:
+        description: "Most tender details to fetch in this run (0 = all)"
+        default: "0"
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     permissions:
       contents: write
     steps:
@@ -16,107 +29,135 @@ jobs:
       - run: pip install requests
 
       - name: Fetch tenders from RMI
+        env:
+          DATE_FROM: ${{ github.event.inputs.date_from || '2015-01-01' }}
+          MAX_DETAILS: ${{ github.event.inputs.max_details || '0' }}
         run: |
           python3 << 'PYEOF'
-          import json, time, sys
-          from datetime import datetime
+          import json, os, time
+          from datetime import datetime, timedelta, timezone
           import requests
 
-          # Hardcoded parameters
-          DATE_FROM = datetime(2024, 4, 1)
-          DATE_TO   = datetime(2026, 4, 12)
-
+          DATE_FROM = os.environ["DATE_FROM"]
+          MAX_DETAILS = int(os.environ["MAX_DETAILS"] or 0)
           BASE = "https://apps.land.gov.il/MichrazimSite/api"
-          HEADERS = {
+          S = requests.Session()
+          S.headers.update({
               "User-Agent": "datagov-external-client",
               "Content-Type": "application/json",
               "Accept": "application/json, text/plain, */*",
               "Origin": "https://apps.land.gov.il",
               "Referer": "https://apps.land.gov.il/MichrazimSite/",
-          }
-          S = requests.Session()
-          S.headers.update(HEADERS)
+          })
 
-          # Step 1: Fetch ALL tenders with results (no date filter - API ignores it)
-          payload = {
-              "ActiveQuickSearch": False,
-              "ActiveMichraz": False,
-              "hasResults": True,
-          }
-          print(f"[1] Fetching all tenders with results...", flush=True)
-          r = S.post(f"{BASE}/SearchApi/Search", json=payload, timeout=60)
-          r.raise_for_status()
-          data = r.json()
-          all_tenders = data if isinstance(data, list) else data.get("results", [])
-          print(f"[1] Got {len(all_tenders)} total tenders from API", flush=True)
-
-          # Step 2: Client-side filter by VaadaDate
-          def parse_date(s):
-              if not s: return None
-              try: return datetime.fromisoformat(s.replace("+03:00","").replace("+02:00",""))
-              except: return None
-
-          filtered = []
-          for t in all_tenders:
-              vd = parse_date(t.get("VaadaDate"))
-              if vd and DATE_FROM <= vd <= DATE_TO:
-                  filtered.append(t)
-          print(f"[2] After date filter ({DATE_FROM.date()} to {DATE_TO.date()}): {len(filtered)} tenders", flush=True)
-
-          # Step 3: Split by category
-          cats = {
-              "mechir_lemishtaken": [],  # SugMichraz 2 or 3
-              "yazamot": [],             # SugMichraz 1
-              "malonaut": [],            # YeudMichraz 4, 6, or 7
-          }
-          for t in filtered:
-              sug = t.get("KodSugMichraz")
-              yeud = t.get("KodYeudMichraz")
-              if yeud in (4, 6, 7):
-                  cats["malonaut"].append(t)
-              elif sug in (2, 3):
-                  cats["mechir_lemishtaken"].append(t)
-              elif sug == 1:
-                  cats["yazamot"].append(t)
-
-          for name, lst in cats.items():
-              print(f"  {name}: {len(lst)} tenders", flush=True)
-
-          # Step 4: Fetch details for up to 50 per category
-          out = {
-              "fetched_at": datetime.utcnow().isoformat(),
-              "date_from": str(DATE_FROM.date()),
-              "date_to": str(DATE_TO.date()),
-              "total_with_results": len(all_tenders),
-              "total_in_date_range": len(filtered),
-              "categories": {},
-          }
-
-          for name, basics in cats.items():
-              print(f"\n=== {name} ({len(basics)} basics, fetching details for max 50) ===", flush=True)
-              basics = basics[:50]
-              cat = {"search_count": len(basics), "tenders": []}
-              for i, b in enumerate(basics, 1):
-                  mid = b.get("MichrazID")
-                  if not mid: continue
+          def call(method, url, **kw):
+              for attempt in range(5):
                   try:
-                      time.sleep(0.5)
-                      r2 = S.get(f"{BASE}/MichrazDetailsApi/Get",
-                                 params={"michrazID": mid}, timeout=30)
-                      r2.raise_for_status()
-                      det = r2.json()
-                      cat["tenders"].append({"basic": b, "details": det})
-                      vaada = b.get("VaadaDate","")[:10]
-                      mname = b.get("MichrazName","?")
-                      print(f"  [{i}/{len(basics)}] {mname} vaada={vaada} OK", flush=True)
+                      r = S.request(method, url, timeout=60, **kw)
+                      r.raise_for_status()
+                      return r.json()
                   except Exception as e:
-                      print(f"  [{i}/{len(basics)}] {mid} FAIL: {e}", flush=True)
-              out["categories"][name] = cat
+                      wait = 2 ** attempt
+                      print(f"    retry {attempt + 1} in {wait}s: {e}", flush=True)
+                      time.sleep(wait)
+              raise RuntimeError(f"failed: {url}")
 
+          # 1. Every tender with results (the API ignores date filters; filter here).
+          data = call("POST", f"{BASE}/SearchApi/Search", json={"ActiveQuickSearch": False, "ActiveMichraz": False, "hasResults": True})
+          everything = data if isinstance(data, list) else data.get("results", [])
+          print(f"[1] {len(everything)} tenders with results", flush=True)
+
+          def category(t):
+              if t.get("KodYeudMichraz") in (4, 6, 7):
+                  return "malonaut"
+              if t.get("KodSugMichraz") in (2, 3):
+                  return "mechir_lemishtaken"
+              if t.get("KodSugMichraz") == 1:
+                  return "yazamot"
+              return None
+
+          picked = [t for t in everything if category(t) and (t.get("VaadaDate") or "")[:10] >= DATE_FROM]
+          picked.sort(key=lambda t: t.get("VaadaDate") or "", reverse=True)  # newest first, so a capped run keeps the recent ones
+          print(f"[2] {len(picked)} in the three categories since {DATE_FROM}", flush=True)
+
+          # 2. Reuse what the previous file already has.
+          previous = {}
+          try:
+              old = json.load(open("output/rmi_raw.json", encoding="utf-8"))
+              for block in old["categories"].values():
+                  for t in block["tenders"]:
+                      d = t.get("details") or {}
+                      previous[d.get("MichrazID")] = t
+          except Exception as e:
+              print(f"    no previous file to reuse: {e}", flush=True)
+
+          DETAIL_KEYS = ["MichrazID", "MichrazName", "KodMerchav", "KodYeshuv", "YechidotDiur", "Shchuna",
+                         "KodYeudMichraz", "KodSugMichraz", "PirsumDate", "PtichaDate", "SgiraDate", "VaadaDate",
+                         "UpdateDate", "StatusMichraz", "SugTacharut", "MinMishtatfim", "MechirSafMichraz", "SchumArvut"]
+          TIK_KEYS = ["TikID", "MitchamName", "Shetach", "ShetachBniya", "Kibolet", "HotzaotPituach", "MechirSaf",
+                      "mechirShuma", "ShemZoche", "SchumZchiya", "TmuraMufchetet", "MechirMaximum"]
+
+          def slim(det):
+              out = {k: det.get(k) for k in DETAIL_KEYS}
+              out["Tik"] = []
+              for tik in det.get("Tik") or []:
+                  s = {k: tik.get(k) for k in TIK_KEYS}
+                  s["Tochnit"] = sorted({p.get("Tochnit") for p in tik.get("TochnitMigrash") or [] if p.get("Tochnit")})
+                  s["mpHatzaaotMitcham"] = [{"HatzaaSum": b.get("HatzaaSum")} for b in tik.get("mpHatzaaotMitcham") or [] if b.get("HatzaaSum")]
+                  out["Tik"].append(s)
+              return out
+
+          cats = {"yazamot": [], "malonaut": [], "mechir_lemishtaken": []}
+          fetched = reused = failed = 0
+          for i, b in enumerate(picked, 1):
+              mid = b.get("MichrazID")
+              old_t = previous.get(mid)
+              settled = (b.get("VaadaDate") or "")[:10] < (datetime.now() - timedelta(days=60)).strftime("%Y-%m-%d")
+              if old_t and settled and old_t.get("details", {}).get("Tik") is not None:
+                  det = old_t["details"]
+                  if any("TochnitMigrash" in t for t in det["Tik"]):  # an older, full record
+                      det = slim(det)
+                  reused += 1
+              elif MAX_DETAILS and fetched >= MAX_DETAILS:
+                  continue
+              else:
+                  try:
+                      time.sleep(0.3)
+                      det = slim(call("GET", f"{BASE}/MichrazDetailsApi/Get", params={"michrazID": mid}))
+                      fetched += 1
+                  except Exception as e:
+                      failed += 1
+                      print(f"  [{i}/{len(picked)}] {mid} FAIL: {e}", flush=True)
+                      continue
+              cats[category(b)].append({"basic": b, "details": det})
+              if i % 50 == 0:
+                  print(f"  [{i}/{len(picked)}] fetched {fetched}, reused {reused}, failed {failed}", flush=True)
+
+          # 3. Settlement names (CBS list on data.gov.il). Optional: codes are kept either way.
+          names = {}
+          try:
+              url = "https://data.gov.il/api/3/action/datastore_search"
+              res = requests.get(url, params={"resource_id": "5c78e9fa-c2e2-4771-93ff-7f400a12f7ba", "limit": 5000}, timeout=60).json()
+              for rec in res["result"]["records"]:
+                  code, name = rec.get("סמל_ישוב"), (rec.get("שם_ישוב") or "").strip()
+                  if code and name:
+                      names[str(int(code))] = name
+              print(f"[3] {len(names)} settlement names", flush=True)
+          except Exception as e:
+              print(f"[3] settlement names unavailable: {e}", flush=True)
+
+          out = {
+              "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "date_from": DATE_FROM,
+              "total_with_results": len(everything),
+              "total_in_date_range": len(picked),
+              "details": {"fetched": fetched, "reused": reused, "failed": failed},
+              "settlements": names,
+              "categories": {k: {"search_count": len(v), "tenders": v} for k, v in cats.items()},
+          }
           with open("rmi_raw.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, ensure_ascii=False, indent=2)
-          sz = len(open("rmi_raw.json").read())
-          print(f"\nDone! wrote rmi_raw.json ({sz:,} bytes)")
+              json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+          print(f"Done: {sum(len(v) for v in cats.values())} tenders, {os.path.getsize('rmi_raw.json'):,} bytes", flush=True)
           PYEOF
 
       - uses: actions/upload-artifact@v4
