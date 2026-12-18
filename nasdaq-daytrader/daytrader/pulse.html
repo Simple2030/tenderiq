@@ -1189,6 +1189,8 @@
         }
       }
       const why = {
+        halt: "עצירת מסחר מדווחת",
+        halt_stale: "אין אימות עדכני של עצירות בנאסד״ק",
         late: "חלון ההחלטה נסגר",
         history: "חסר אימון עדכני",
         coverage: "כיסוי המחירים חלקי",
@@ -1289,11 +1291,28 @@
               " ימים קודמים",
             e.pass,
           );
+          if (last.shadow)
+            tile(
+              "מחקר זרימות",
+              "נתוני " +
+                last.shadow.source +
+                " · " +
+                last.shadow.pass.length +
+                " כללים עברו סף עלויות. ניסוי מבודד בלבד",
+              last.shadow.pass.length > 0,
+            );
           tile(
             "בקרת סיכון",
             "חשיפה בכניסה עד 18.75% בתיק נפרד · אין מינוף",
             !last.reasons.some((k) =>
-              ["limit", "cooldown", "drawdown", "unpriced"].includes(k),
+              [
+                "limit",
+                "cooldown",
+                "drawdown",
+                "unpriced",
+                "halt",
+                "halt_stale",
+              ].includes(k),
             ),
           );
         }

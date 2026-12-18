@@ -218,7 +218,7 @@ def feed():
     snap["observations"] = pulse_run.observe(state, slots, now)
     if snap["ready"]:
         pulse_run.save(Path("state/panel.json"), snap)
-    entry_live.observe(slots, now)
+    entry_live.observe(slots, now, public=True)
     return old, snap, intel.tape(slots, now, snap["end"])
 
 
@@ -322,6 +322,10 @@ def main():
     server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
     threading.Thread(target=refresh, daemon=True).start()
     threading.Thread(target=articles, daemon=True).start()
+    from . import watchdog
+
+    for worker in (watchdog.cycle, watchdog.update):
+        threading.Thread(target=worker, daemon=True).start()
     server.serve_forever()
 
 

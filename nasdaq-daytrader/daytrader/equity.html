@@ -1173,6 +1173,7 @@
               ><button data-tab="financial">דוחות והון</button
               ><button data-tab="analyst">אנליסטים</button
               ><button data-tab="pairs">תלויות ופערים</button
+              ><button data-tab="flows">זרימות</button
               ><button data-tab="sources">מקורות</button>
             </div>
             <div id="report"></div>
@@ -1639,7 +1640,10 @@
         let markers = new Map();
         if (!daily)
           for (let e of data.events) {
-            if (e.published.slice(0, 10) !== d.day || e.source === "FED")
+            if (
+              e.published.slice(0, 10) !== d.day ||
+              ["FED", "SEC", "BEA"].includes(e.source)
+            )
               continue;
             let m =
               Number(e.published.slice(11, 13)) * 60 +
@@ -1772,6 +1776,8 @@
               ["issuer", "ערוץ החברה"],
               ["news", "חדשות"],
               ["macro", "הפד"],
+              ["SEC", "SEC"],
+              ["BEA", "BEA"],
             ]) {
               let b = add(filters, "button", v, k === filter ? "active" : "");
               b.onclick = () => {
@@ -1783,7 +1789,13 @@
               (e) =>
                 filter === "all" ||
                 e.source ===
-                  { issuer: symbol, news: "Yahoo", macro: "FED" }[filter],
+                  {
+                    issuer: symbol,
+                    news: "Yahoo",
+                    macro: "FED",
+                    SEC: "SEC",
+                    BEA: "BEA",
+                  }[filter],
             );
             add(
               p,
@@ -1791,6 +1803,60 @@
               "הנקודות הזהובות בגרף מסמנות פרסומים בפיד המניה. כותרת עשויה לעסוק גם בחברה אחרת. התזמון אינו מוכיח מה גרם לתנועה.",
             );
           } else {
+            const archive = data.public?.archive;
+            if (archive) {
+              add(p, "h2", "ארכיון תחזיות · " + symbol);
+              add(
+                p,
+                "p",
+                "צילומי קונצנזוס היסטוריים בלבד. אין כאן המלצה עדכנית או דירוג של אנליסט יחיד.",
+                "note",
+              );
+              matrix(
+                p,
+                ["תאריך המקור", "יעד חציוני $", "מחיר אז $"],
+                archive.targets.map(([day, target, v]) => [
+                  dateText(day),
+                  fmt(target),
+                  fmt(v),
+                ]),
+              );
+              const latest = archive.ratings[0];
+              if (latest)
+                add(
+                  p,
+                  "p",
+                  "סיכום מ־" +
+                    dateText(latest[0]) +
+                    " · קנייה " +
+                    (latest[1] + latest[2]) +
+                    " · החזקה " +
+                    latest[3] +
+                    " · מכירה " +
+                    (latest[4] + latest[5]),
+                );
+              matrix(
+                p,
+                ["סוף רבעון", "תחזית רווח למניה", "מטבע", "אנליסטים"],
+                archive.eps.map(([day, v, c, n]) => [
+                  dateText(day),
+                  fmt(v),
+                  c,
+                  n,
+                ]),
+              );
+              link(
+                p,
+                "https://huggingface.co/datasets/speb/financial-data",
+                "speb · דירוגים ויעדי מחיר ↗",
+              );
+              add(p, "span", "  ·  ");
+              link(
+                p,
+                "https://huggingface.co/datasets/Joshua-Xia/yahoo-finance-data",
+                "Joshua Xia · תחזיות רווח ↗",
+              );
+            }
             let selectedMentions = data.mentions.filter((e) =>
               e.basket.includes(symbol),
             );
@@ -1844,7 +1910,9 @@
                 ? "חדשות"
                 : e.source === "FED"
                   ? "הפדרל ריזרב"
-                  : "ערוץ החברה") +
+                  : ["SEC", "BEA"].includes(e.source)
+                    ? e.source
+                    : "ערוץ החברה") +
                 " · " +
                 e.host +
                 (e.analyst ? " · אזכור אנליסטים" : "") +
@@ -1995,6 +2063,87 @@
             "note",
           );
         } else {
+          if (tab === "flows") {
+            const x = data.public;
+            add(p, "h2", "פעילות אופציות ומכירות בחסר");
+            add(
+              p,
+              "p",
+              "דוח יומי אחרון · " +
+                dateText(x.date) +
+                " · " +
+                x.monitored +
+                " מועדים במטמון המקומי",
+            );
+            stats([
+              [
+                "חלק ה־Call בפעילות לקוחות",
+                x.values.calls == null
+                  ? "—"
+                  : pct(100 * x.values.calls).replace("+", ""),
+              ],
+              [
+                "שיעור שורט מדווח",
+                x.values.short == null
+                  ? "—"
+                  : pct(100 * x.values.short).replace("+", ""),
+              ],
+              [
+                "עצירת מסחר",
+                x.halt === "halt" ? "נעצר" : x.halt ? "אין אימות" : "לא דווחה",
+              ],
+            ]);
+            add(
+              p,
+              "p",
+              "OCC כולל פעילות לקוחות בשני צדי עסקאות האופציות. הדוח אינו מראה מי יזם קנייה. FINRA מציג מחזור שורט מדווח מחוץ לבורסה, ולא את יתרת השורט. הנתונים נבחנים בניסוי נפרד.",
+              "note",
+            );
+            link(
+              p,
+              "https://www.theocc.com/market-data/market-data-reports/volume-and-open-interest/volume-query",
+              "OCC ↗",
+            );
+            add(p, "span", " · ");
+            link(
+              p,
+              "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+              "FINRA ↗",
+            );
+            add(p, "p", "בדיקת עצירות Nasdaq Trader · " + stamp(x.haltAt));
+            add(p, "h2", "עומק שוק וזרימת פקודות");
+            add(
+              p,
+              "p",
+              "אין ספר פקודות חי. המערכת מציגה בדיקה טכנית על דגימות מחקר של LOBSTER מאפל, מיקרוסופט ואמזון. הן מופרדות מתוצאות שלושת החודשים.",
+              "note",
+            );
+            if (x.depth) {
+              let a = x.depth;
+              add(
+                p,
+                "p",
+                dateText(a.date) +
+                  " · " +
+                  fmt(a.events, 0) +
+                  " אירועים · חמש רמות בכל צד",
+              );
+              stats([
+                ["עומק קנייה אחרון", fmt(a.last?.bid, 0)],
+                ["עומק מכירה אחרון", fmt(a.last?.ask, 0)],
+                ["מרווח אחרון $", fmt(a.last?.spread, 2)],
+                ["נפח ביזמת קונים", fmt(a.buy, 0)],
+                ["נפח ביזמת מוכרים", fmt(a.sell, 0)],
+                ["חוסר איזון", fmt(a.last?.imbalance, 3)],
+              ]);
+            }
+            link(
+              p,
+              "https://php.lobsterdata.com/info/DataSamples.php",
+              "LOBSTER · נתוני הדגמה ↗",
+            );
+            return;
+          }
           add(p, "h2", "כיסוי ועדכניות");
           for (let [k, v] of Object.entries(data.health)) {
             let b = add(p, "div", "", "item");
@@ -2073,6 +2222,16 @@
             stock = retry;
           }
           watch = panel;
+          if (stock.public?.alert && !$("breakthrough")) {
+            let notice = add(
+              document.querySelector("main"),
+              "div",
+              "נמדד יעד הסימולציה לאורך 63 ימי מעקב מלאים. נדרשת בדיקה עצמאית.",
+              "note",
+            );
+            notice.id = "breakthrough";
+            notice.parentNode.prepend(notice);
+          }
           const last = panel.gate?.log.at(-1);
           put(
             "gateStatus",
@@ -2099,6 +2258,7 @@
             !$("report").children.length ||
             tab === "analyst" ||
             tab === "feed" ||
+            tab === "flows" ||
             tab === "sources"
           )
             report();
