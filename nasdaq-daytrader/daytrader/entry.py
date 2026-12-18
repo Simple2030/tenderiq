@@ -9,13 +9,15 @@ from .models import Bar
 VERSION = 1
 RULES = ("lag", "spread", "flow", "agreement")
 BOOKS = [r + s for r in RULES for s in ("", "_cost")] + ["QQQ"]
-SHORT = {"2026-11-27", "2026-12-24"}
+SHORT = {"2026-11-27", "2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"}
 
 
 def schedule(day, width):
     if width == 60:
         return [] if day in SHORT else [60, 240]
-    return list(range(30, 181 if day in SHORT else 331, 20))
+    # Preserve earlier experiments. Last entry has a five-minute buffer to the close.
+    stop = 331 if day < "2026-12-18" else 371
+    return list(range(30, 181 if day in SHORT else stop, 20))
 
 
 def folded(day):
