@@ -14,6 +14,9 @@ on:
       max_details:
         description: "Most tender details to fetch in this run (0 = all)"
         default: "0"
+      import_run_id:
+        description: "Skip fetching: commit the rmi_raw.json a finished run of this workflow saved (its run id)"
+        default: ""
 
 jobs:
   fetch:
@@ -21,6 +24,7 @@ jobs:
     timeout-minutes: 300
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,7 +32,16 @@ jobs:
           python-version: "3.11"
       - run: pip install requests
 
+      - name: Take the file from an earlier run
+        if: ${{ github.event.inputs.import_run_id != '' && github.event.inputs.import_run_id != null }}
+        uses: actions/download-artifact@v4
+        with:
+          name: rmi-raw-json
+          run-id: ${{ github.event.inputs.import_run_id }}
+          github-token: ${{ github.token }}
+
       - name: Fetch tenders from RMI
+        if: ${{ github.event.inputs.import_run_id == '' || github.event.inputs.import_run_id == null }}
         env:
           DATE_FROM: ${{ github.event.inputs.date_from || '2015-01-01' }}
           MAX_DETAILS: ${{ github.event.inputs.max_details || '0' }}
@@ -161,6 +174,7 @@ jobs:
           PYEOF
 
       - uses: actions/upload-artifact@v4
+        if: ${{ github.event.inputs.import_run_id == '' || github.event.inputs.import_run_id == null }}
         with:
           name: rmi-raw-json
           path: rmi_raw.json
@@ -177,5 +191,10 @@ jobs:
             echo "nothing to commit"
           else
             git commit -m "ci: fetch RMI tenders $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
+            # the branch may have moved during a long fetch: replay this commit on top and push
+            for i in 1 2 3 4; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi
