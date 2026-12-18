@@ -174,6 +174,7 @@ def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
             if row.get("warmup"):
                 continue
             notes.append(f'<p>נתוני Yahoo ליום {fact["date"]} בשעה 10:00 בניו יורק · {fact.get("count","—")} מתוך 9 מעל חציון נפח הפתיחה. פירוש הניסוי — {action}. ביצועים חסרים במצטבר — {book["missing_fills"]}.</p>')
+    discovery=ledger.get("discovery",{})
     experiment=ledger.get("learning",{})
     history=experiment.get("sessions",[])
     last_vote=history[-1]["decision"] if history else {"reason":"waiting","weight":0.}
@@ -220,6 +221,7 @@ ol,ul{{line-height:1.7;font-size:14px}}
 <h2>תוצאות לפי תקופות הבדיקה (סולם לוגריתמי)</h2><div class="card">{_svg_lines(series)}</div>
 
 {committee_note}
+<div class="card">מעבדת הגילוי · {discovery.get("trials",0)} ניסויים בסימולציה נפרדת · <a href="discovery.md">תוצאות כל הנוסחאות</a></div>
 {desk.panel(ledger)}
 <h2>ספרי צל: כל המועמדות, כולל המסחר התוך-יומי</h2>
 <div class="card"><p class="muted" style="margin-top:0">כל אסטרטגיה סוחרת כאן בספר נפרד עם $100,000 מדומים, גם אם היא לא בתיק. ככה מצטברות ראיות כל יום. אסטרטגיה תוך-יומית תוכל להיכנס לתיק רק אחרי שתצבור מספיק ימים ותעבור את אותו מבחן.</p>

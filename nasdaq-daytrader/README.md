@@ -4,6 +4,12 @@
 
 **בדיקה עצמאית מ־18.12.2026** · [מסקנות בעברית](research/codex/AUDIT_HE.md) · [שחזור ועלויות](research/codex/AUDIT.md) · [מרכזי הידע](research/codex/DESK_DESIGN_HE.md)
 
+## מעבדת הגילוי
+
+[יומן הנוסחאות בענן](https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/paper/discovery.md) · [תוצאות השחזור](research/codex/DISCOVERY_HE.md) · [מחקרים וקוד לכל תחום](research/codex/SOURCES.md)
+
+שמונה מומחים מייצרים ובוחנים נוסחאות חדשות לפי תצפיות וטעויות קודמות. הניסויים מתחילים רק אחרי הרישום, בכסף מדומה בלבד. למעבדה אין זכות לשנות את תיק הוועדה.
+
 ## למידה, בקרת סיכון וועדת השקעות
 
 [הדוח היומי של הוועדה](https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/paper/committee.md) · [המודלים, מגבלות הסיכון ותוצאות הניסוי](research/codex/LEARNING_HE.md)

@@ -1,0 +1,421 @@
+[
+  {
+    "key": "EARNINGS",
+    "reported": "2020-04-29",
+    "period": "2020-03-31",
+    "current_m": 35021,
+    "previous_year_m": 30571,
+    "secondary_m": 12975,
+    "secondary_previous_year_m": 10341,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2020-Q3/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2020-07-22",
+    "period": "2020-06-30",
+    "current_m": 38033,
+    "previous_year_m": 33717,
+    "secondary_m": 13407,
+    "secondary_previous_year_m": 12405,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2020-Q4/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2020-10-27",
+    "period": "2020-09-30",
+    "current_m": 37154,
+    "previous_year_m": 33055,
+    "secondary_m": 15876,
+    "secondary_previous_year_m": 12686,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2021-Q1/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2021-01-26",
+    "period": "2020-12-31",
+    "current_m": 43076,
+    "previous_year_m": 36906,
+    "secondary_m": 17897,
+    "secondary_previous_year_m": 13891,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2021-Q2/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2021-04-27",
+    "period": "2021-03-31",
+    "current_m": 41706,
+    "previous_year_m": 35021,
+    "secondary_m": 17048,
+    "secondary_previous_year_m": 12975,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2021-Q3/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2021-07-27",
+    "period": "2021-06-30",
+    "current_m": 46152,
+    "previous_year_m": 38033,
+    "secondary_m": 19095,
+    "secondary_previous_year_m": 13407,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2021-Q4/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2021-10-26",
+    "period": "2021-09-30",
+    "current_m": 45317,
+    "previous_year_m": 37154,
+    "secondary_m": 20238,
+    "secondary_previous_year_m": 15876,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q1/press-release-webcast"
+  },
+  {
+    "key": "INDEX",
+    "reported": "2021-12-10",
+    "period": "2021-12-20",
+    "additions": [
+      "ABNB",
+      "FTNT",
+      "PANW",
+      "LCID",
+      "ZS",
+      "DDOG"
+    ],
+    "source": "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-indexr-2021-12-10-0"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2022-01-25",
+    "period": "2021-12-31",
+    "current_m": 51728,
+    "previous_year_m": 43076,
+    "secondary_m": 22247,
+    "secondary_previous_year_m": 17897,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q2/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2022-04-26",
+    "period": "2022-03-31",
+    "current_m": 49360,
+    "previous_year_m": 41706,
+    "secondary_m": 20364,
+    "secondary_previous_year_m": 17048,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q3/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2022-07-26",
+    "period": "2022-06-30",
+    "current_m": 51865,
+    "previous_year_m": 46152,
+    "secondary_m": 20534,
+    "secondary_previous_year_m": 19095,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q4/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2022-10-25",
+    "period": "2022-09-30",
+    "current_m": 50122,
+    "previous_year_m": 45317,
+    "secondary_m": 21518,
+    "secondary_previous_year_m": 20238,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q1/press-release-webcast"
+  },
+  {
+    "key": "INDEX",
+    "reported": "2022-12-09",
+    "period": "2022-12-19",
+    "additions": [
+      "CSGP",
+      "RIVN",
+      "WBD",
+      "GFS",
+      "BKR",
+      "FANG"
+    ],
+    "source": "https://ir.nasdaq.com/node/105641"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2023-01-24",
+    "period": "2022-12-31",
+    "current_m": 52747,
+    "previous_year_m": 51728,
+    "secondary_m": 20399,
+    "secondary_previous_year_m": 22247,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q2/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2023-04-25",
+    "period": "2023-03-31",
+    "current_m": 52857,
+    "previous_year_m": 49360,
+    "secondary_m": 22352,
+    "secondary_previous_year_m": 20364,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q3/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2023-07-25",
+    "period": "2023-06-30",
+    "current_m": 56189,
+    "previous_year_m": 51865,
+    "secondary_m": 24254,
+    "secondary_previous_year_m": 20534,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q4/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2023-10-24",
+    "period": "2023-09-30",
+    "current_m": 56517,
+    "previous_year_m": 50122,
+    "secondary_m": 26895,
+    "secondary_previous_year_m": 21518,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q1/press-release-webcast"
+  },
+  {
+    "key": "INDEX",
+    "reported": "2023-12-12",
+    "period": "2023-12-18",
+    "additions": [
+      "CDW",
+      "CCEP",
+      "DASH",
+      "MDB",
+      "ROP",
+      "SPLK",
+      "TTWO"
+    ],
+    "source": "https://ir.nasdaq.com/news-releases/news-release-details/update-annual-changes-nasdaq-100r-index",
+    "initial_source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-0"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2024-01-30",
+    "period": "2023-12-31",
+    "current_m": 62020,
+    "previous_year_m": 52747,
+    "secondary_m": 27032,
+    "secondary_previous_year_m": 20399,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q2/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2024-04-25",
+    "period": "2024-03-31",
+    "current_m": 61858,
+    "previous_year_m": 52857,
+    "secondary_m": 27581,
+    "secondary_previous_year_m": 22352,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q3/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2024-07-30",
+    "period": "2024-06-30",
+    "current_m": 64727,
+    "previous_year_m": 56189,
+    "secondary_m": 27925,
+    "secondary_previous_year_m": 24254,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q4/press-release-webcast"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2024-10-30",
+    "period": "2024-09-30",
+    "current_m": 65585,
+    "previous_year_m": 56517,
+    "secondary_m": 30552,
+    "secondary_previous_year_m": 26895,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q1/press-release-webcast"
+  },
+  {
+    "key": "INDEX",
+    "reported": "2024-12-13",
+    "period": "2024-12-23",
+    "additions": [
+      "PLTR",
+      "MSTR",
+      "AXON"
+    ],
+    "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-1"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2025-01-29",
+    "period": "2024-12-31",
+    "current_m": 69632,
+    "previous_year_m": 62020,
+    "secondary_m": 31653,
+    "secondary_previous_year_m": 27032,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q2/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2025-02-06",
+    "period": "2024-12-31",
+    "current_m": -27834,
+    "previous_year_m": -14588,
+    "secondary_m": 187792,
+    "secondary_previous_year_m": 169961,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2025-04-30",
+    "period": "2025-03-31",
+    "current_m": 70066,
+    "previous_year_m": 61858,
+    "secondary_m": 32000,
+    "secondary_previous_year_m": 27581,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q3/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2025-05-01",
+    "period": "2025-03-31",
+    "current_m": -25019,
+    "previous_year_m": -14925,
+    "secondary_m": 155667,
+    "secondary_previous_year_m": 143313,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2025-07-30",
+    "period": "2025-06-30",
+    "current_m": 76441,
+    "previous_year_m": 64727,
+    "secondary_m": 34323,
+    "secondary_previous_year_m": 27925,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2025-07-31",
+    "period": "2025-06-30",
+    "current_m": -32183,
+    "previous_year_m": -17620,
+    "secondary_m": 167702,
+    "secondary_previous_year_m": 147977,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2025-10-29",
+    "period": "2025-09-30",
+    "current_m": 77673,
+    "previous_year_m": 65585,
+    "secondary_m": 37961,
+    "secondary_previous_year_m": 30552,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2025-10-30",
+    "period": "2025-09-30",
+    "current_m": -35095,
+    "previous_year_m": -22620,
+    "secondary_m": 180169,
+    "secondary_previous_year_m": 158877,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "INDEX",
+    "reported": "2025-12-12",
+    "period": "2025-12-22",
+    "additions": [
+      "ALNY",
+      "FER",
+      "INSM",
+      "MPWR",
+      "STX",
+      "WDC"
+    ],
+    "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-2"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2026-01-28",
+    "period": "2025-12-31",
+    "current_m": 81273,
+    "previous_year_m": 69632,
+    "secondary_m": 38275,
+    "secondary_previous_year_m": 31653,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q2/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2026-02-05",
+    "period": "2025-12-31",
+    "current_m": -39522,
+    "previous_year_m": -27834,
+    "secondary_m": 213386,
+    "secondary_previous_year_m": 187792,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2026-04-29",
+    "period": "2026-03-31",
+    "current_m": 82886,
+    "previous_year_m": 70066,
+    "secondary_m": 38398,
+    "secondary_previous_year_m": 32000,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q3/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2026-04-29",
+    "period": "2026-03-31",
+    "current_m": -44203,
+    "previous_year_m": -25019,
+    "secondary_m": 181519,
+    "secondary_previous_year_m": 155667,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2026-07-29",
+    "period": "2026-06-30",
+    "current_m": 90007,
+    "previous_year_m": 76441,
+    "secondary_m": 40603,
+    "secondary_previous_year_m": 34323,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2026-07-30",
+    "period": "2026-06-30",
+    "current_m": -54208,
+    "previous_year_m": -32183,
+    "secondary_m": 200606,
+    "secondary_previous_year_m": 167702,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx"
+  },
+  {
+    "key": "EARNINGS",
+    "reported": "2026-10-28",
+    "period": "2026-09-30",
+    "current_m": 92279,
+    "previous_year_m": 77673,
+    "secondary_m": 45915,
+    "secondary_previous_year_m": 37961,
+    "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+  },
+  {
+    "key": "CAPEX",
+    "reported": "2026-10-29",
+    "period": "2026-09-30",
+    "current_m": -77259,
+    "previous_year_m": -35095,
+    "secondary_m": 201944,
+    "secondary_previous_year_m": 180169,
+    "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+  }
+]
