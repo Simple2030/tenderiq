@@ -2164,5 +2164,339 @@
     }
    ]
   }
+ },
+ "learning": {
+  "version": "qqq-intraday-v1",
+  "models": {
+   "RATES/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "RATES/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "RATES/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "VXN/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "VXN/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "VXN/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "EARNINGS/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "EARNINGS/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "EARNINGS/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "CAPEX/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "CAPEX/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "CAPEX/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "POLICY/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "POLICY/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "POLICY/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "FOMC/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "FOMC/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "FOMC/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "INDEX/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "INDEX/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "INDEX/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "VOLUME9/linear": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "VOLUME9/context": {
+    "coef": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "bins": null,
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   },
+   "VOLUME9/bins": {
+    "coef": [],
+    "n": 0,
+    "bins": {},
+    "gain": [],
+    "resets": 0,
+    "status": "SHADOW",
+    "version": "qqq-intraday-v1"
+   }
+  },
+  "sessions": [],
+  "reviews": {},
+  "trials": 275,
+  "policy": {
+   "min_edge": 0.035,
+   "decay": 0.995,
+   "step": 0.12,
+   "max_coef": 1.5
+  },
+  "risk_policy": {
+   "max_weight": 0.25,
+   "vol_target": 0.08,
+   "tail_budget": 0.005,
+   "shock": 0.08,
+   "shock_budget": 0.015,
+   "stop_drawdown": 0.05,
+   "day_loss": 0.01,
+   "cooldown": 5
+  },
+  "account": {
+   "equity": 100000.0,
+   "peak": 100000.0,
+   "cooldown": 0,
+   "trades": 0
+  }
  }
 }
