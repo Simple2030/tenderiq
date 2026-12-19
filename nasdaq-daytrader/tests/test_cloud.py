@@ -232,3 +232,51 @@ def test_closed_window_only_settles(monkeypatch):
     monkeypatch.setattr(radar, "pack", lambda *_: {DAY: candles(1)})
     assert cloud.check_window(con, True) == "settlement_only"
     assert db.snapshot(con)["forward"] == 0
+
+
+@pytest.mark.parametrize(
+    ("hour", "minute", "expected"),
+    [
+        (8, 12, "training"),
+        (9, 30, "window"),
+        (15, 56, "window"),
+        (16, 9, "window"),
+        (16, 10, "training"),
+        (18, 41, "training"),
+    ],
+)
+def test_real_clock_overrides_delayed_cron(hour, minute, expected):
+    when = NOW.replace(hour=hour, minute=minute)
+    assert cloud.route("auto", when) == expected
+    assert cloud.route("auto", when + timedelta(days=1)) == "training"
+    assert cloud.route("audit", when) == "audit"
+
+
+def test_after_close_recovery(tmp_path, monkeypatch):
+    monkeypatch.setattr(cloud, "ROOT", tmp_path)
+    monkeypatch.setattr(cloud, "clock", lambda: NOW.replace(hour=18, minute=41))
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    monkeypatch.setattr(
+        cloud, "nightly", lambda con, now: db.replay(con, {DAY: candles(5)})
+    )
+    for run in ("101", "102"):
+        monkeypatch.setenv("GITHUB_RUN_ID", run)
+        cloud.run("auto")
+        summary = cloud.pulse_run.read(tmp_path / "summary.json", {})
+        assert summary["mode"] == "training"
+        assert summary["through"] == DAY
+        assert summary["new_scores"] == (6 if run == "101" else 0)
+        assert summary["last_closed_session"]["automatic"] == 0
+        assert len(summary["last_closed_session"]["missing"]) == 18
+        assert not summary["verified"]
+
+
+def test_automatic_coverage_excludes_manual():
+    con = db.connect(":memory:")
+    for t, kind in [(30, "auto_window"), (50, "window")]:
+        con.execute("INSERT INTO runs VALUES(?,?,?,?)", (str(t), DAY, kind, "{}"))
+        db.put(con, DAY, cloud.PRIMARY, {"t": t, "run": str(t), "status": "skip"})
+    coverage = cloud.coverage(con, DAY)
+    assert coverage["automatic"] == 1 and coverage["observed"] == 2
+    assert len(coverage["missing"]) == 16

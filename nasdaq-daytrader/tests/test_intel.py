@@ -131,6 +131,10 @@ def test_snapshot_matches_radar_cutoff():
 
 
 def test_intake_keeps_last_success_and_first_seen(tmp_path, monkeypatch):
+    from daytrader import public_data
+
+    monkeypatch.setattr(public_data, "ROOT", tmp_path / "public")
+
     item = {
         "title": "Citi upgrade",
         "url": "https://example.org/stock",
