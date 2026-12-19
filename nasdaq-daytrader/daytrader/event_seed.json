@@ -1,0 +1,6206 @@
+[
+ {
+  "key": "INDEX",
+  "publication": "2017-12-08",
+  "session": "2017-12-18",
+  "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-6",
+  "x": [
+   1.0,
+   1.1,
+   0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "INDEX",
+  "publication": "2018-12-14",
+  "session": "2018-12-24",
+  "source": "https://www.nasdaq.com/about/press-center/annual-changes-nasdaq-100-index-0",
+  "x": [
+   1.2,
+   1.2,
+   0.9
+  ],
+  "hit": 0
+ },
+ {
+  "key": "INDEX",
+  "publication": "2019-12-13",
+  "session": "2019-12-23",
+  "source": "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-index-2019-12-13",
+  "x": [
+   1.2,
+   1.2,
+   0.9
+  ],
+  "hit": 0
+ },
+ {
+  "key": "INDEX",
+  "publication": "2020-12-11",
+  "session": "2020-12-21",
+  "source": "https://ir.nasdaq.com/node/102851",
+  "x": [
+   1.2,
+   1.2,
+   0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-03-17",
+  "session": "2021-03-18",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210317a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-04-28",
+  "session": "2021-04-29",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-06-16",
+  "session": "2021-06-17",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210616a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-07-28",
+  "session": "2021-07-29",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-09-22",
+  "session": "2021-09-23",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm",
+  "x": [
+   1,
+   1.244444,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-11-03",
+  "session": "2021-11-04",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2021-12-15",
+  "session": "2021-12-16",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "INDEX",
+  "publication": "2021-12-10",
+  "session": "2021-12-20",
+  "source": "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-indexr-2021-12-10",
+  "x": [
+   1.2,
+   1.2,
+   0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2022-01-25",
+  "session": "2022-01-26",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q2/press-release-webcast",
+  "x": [
+   1.004272,
+   -0.094264,
+   0.8652
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-01-26",
+  "session": "2022-01-27",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220126a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-03-16",
+  "session": "2022-03-17",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2022-04-26",
+  "session": "2022-04-27",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q3/press-release-webcast",
+  "x": [
+   0.917614,
+   -0.086658,
+   0.7654
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-05-04",
+  "session": "2022-05-05",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220504a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-06-15",
+  "session": "2022-06-16",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2022-07-26",
+  "session": "2022-07-27",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q4/press-release-webcast",
+  "x": [
+   0.618933,
+   -0.298681,
+   0.5713
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-07-27",
+  "session": "2022-07-28",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220727a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2022-08-24",
+  "session": "2022-08-25",
+  "source": "https://www.federalregister.gov/documents/2022/08/24/2022-18268/additions-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2022-09-16",
+  "session": "2022-09-19",
+  "source": "https://www.federalregister.gov/documents/2022/09/16/2022-19910/implementation-of-additional-sanctions-against-russia-and-belarus-under-the-export-administration",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-09-21",
+  "session": "2022-09-22",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm",
+  "x": [
+   1,
+   1.244444,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2022-10-04",
+  "session": "2022-10-05",
+  "source": "https://www.federalregister.gov/documents/2022/10/04/2022-21520/additions-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2022-10-07",
+  "session": "2022-10-10",
+  "source": "https://www.federalregister.gov/documents/2022/10/07/2022-21713/export-administration-regulations-guidance-on-penalty-determinations-in-the-settlement-of",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2022-10-25",
+  "session": "2022-10-26",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q1/press-release-webcast",
+  "x": [
+   0.530154,
+   -0.088779,
+   0.4805
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-11-02",
+  "session": "2022-11-03",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20221102a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2022-12-07",
+  "session": "2022-12-08",
+  "source": "https://www.federalregister.gov/documents/2022/12/07/2022-26662/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor",
+  "x": [
+   -1.0,
+   1.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2022-12-14",
+  "session": "2022-12-15",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "INDEX",
+  "publication": "2022-12-09",
+  "session": "2022-12-19",
+  "source": "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-index-2022-12-09",
+  "x": [
+   1.2,
+   1.3,
+   0.9
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-01-17",
+  "session": "2023-01-18",
+  "source": "https://www.federalregister.gov/documents/2023/01/17/2023-00397/implementation-of-australia-group-decisions-from-2021-and-2022-virtual-meetings-controls-on-marine",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-01-18",
+  "session": "2023-01-19",
+  "source": "https://www.federalregister.gov/documents/2023/01/18/2023-00888/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor",
+  "x": [
+   -1.0,
+   1.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2023-01-24",
+  "session": "2023-01-25",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q2/press-release-webcast",
+  "x": [
+   0.098496,
+   -0.431658,
+   0.1019
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-02-01",
+  "session": "2023-02-02",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-02-01",
+  "session": "2023-02-02",
+  "source": "https://www.federalregister.gov/documents/2023/02/01/2023-02130/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2023-02-02",
+  "session": "2023-02-03",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Fourth-Quarter-Results/",
+  "x": [
+   -0.412464,
+   -0.545814,
+   -0.2343
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-02-14",
+  "session": "2023-02-15",
+  "source": "https://www.federalregister.gov/documents/2023/02/14/2023-03193/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-03-06",
+  "session": "2023-03-07",
+  "source": "https://www.federalregister.gov/documents/2023/03/06/2023-04558/additions-and-revisions-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-03-22",
+  "session": "2023-03-23",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230322a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-03-30",
+  "session": "2023-03-31",
+  "source": "https://www.federalregister.gov/documents/2023/03/30/2023-06663/additions-to-the-entity-list-amendment-to-confirm-basis-for-adding-certain-entities-to-the-entity",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-04-17",
+  "session": "2023-04-18",
+  "source": "https://www.federalregister.gov/documents/2023/04/17/2023-07840/additions-and-revisions-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2023-04-25",
+  "session": "2023-04-26",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q3/press-release-webcast",
+  "x": [
+   0.354234,
+   0.255738,
+   0.3497
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2023-04-27",
+  "session": "2023-04-28",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-First-Quarter-Results/",
+  "x": [
+   -0.165875,
+   0.246588,
+   -0.0744
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-05-03",
+  "session": "2023-05-04",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230503a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-05-22",
+  "session": "2023-05-23",
+  "source": "https://www.federalregister.gov/documents/2023/05/22/2023-10684/addition-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-05-23",
+  "session": "2023-05-24",
+  "source": "https://www.federalregister.gov/documents/2023/05/23/2023-10774/implementation-of-additional-sanctions-against-russia-and-belarus-under-the-export-administration",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-06-14",
+  "session": "2023-06-15",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230614a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-07-19",
+  "session": "2023-07-20",
+  "source": "https://www.federalregister.gov/documents/2023/07/19/2023-15343/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2023-07-25",
+  "session": "2023-07-26",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q4/press-release-webcast",
+  "x": [
+   0.416851,
+   0.062617,
+   0.4324
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-07-26",
+  "session": "2023-07-27",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-08-14",
+  "session": "2023-08-15",
+  "source": "https://www.federalregister.gov/documents/2023/08/14/2023-17243/expansion-of-nuclear-nonproliferation-controls-on-the-peoples-republic-of-china-and-macau",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-08-18",
+  "session": "2023-08-21",
+  "source": "https://www.federalregister.gov/documents/2023/08/18/2023-16750/commerce-control-list-updates-based-on-the-latest-nuclear-suppliers-group-nsg-plenary-meetings",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-08-21",
+  "session": "2023-08-22",
+  "source": "https://www.federalregister.gov/documents/2023/08/21/2023-18047/expansion-of-nuclear-nonproliferation-controls-on-the-peoples-republic-of-china-and-macau-correction",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-08-29",
+  "session": "2023-08-30",
+  "source": "https://www.federalregister.gov/documents/2023/08/29/C1-2023-18047/expansion-of-nuclear-nonproliferation-controls-on-the-peoples-republic-of-china-and-macau-correction",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-09-18",
+  "session": "2023-09-19",
+  "source": "https://www.federalregister.gov/documents/2023/09/18/2023-20128/export-administration-regulations-ear-transfer-of-access-information-and-release-of-software-source",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-09-20",
+  "session": "2023-09-21",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230920a.htm",
+  "x": [
+   1,
+   1.244444,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-10-11",
+  "session": "2023-10-12",
+  "source": "https://www.federalregister.gov/documents/2023/10/11/2023-22536/addition-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-10-17",
+  "session": "2023-10-18",
+  "source": "https://www.federalregister.gov/documents/2023/10/17/2023-22873/existing-validated-end-user-authorizations-in-the-peoples-republic-of-china-samsung-china",
+  "x": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-10-18",
+  "session": "2023-10-19",
+  "source": "https://www.federalregister.gov/documents/2023/10/18/2023-22299/implementation-of-2022-wassenaar-arrangement-decisions-and-request-for-comments-on-license-exception",
+  "x": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-10-19",
+  "session": "2023-10-20",
+  "source": "https://www.federalregister.gov/documents/2023/10/19/2023-23048/entity-list-additions",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2023-10-24",
+  "session": "2023-10-25",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q1/press-release-webcast",
+  "x": [
+   0.637943,
+   0.221092,
+   0.6395
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-11-01",
+  "session": "2023-11-02",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20231101a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-11-06",
+  "session": "2023-11-07",
+  "source": "https://www.federalregister.gov/documents/2023/11/06/2023-24508/entity-list-additions",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-11-08",
+  "session": "2023-11-09",
+  "source": "https://www.federalregister.gov/documents/2023/11/08/2023-23312/existing-validated-end-user-authorizations-in-the-peoples-republic-of-china-samsung-china",
+  "x": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-11-17",
+  "session": "2023-11-20",
+  "source": "https://www.federalregister.gov/documents/2023/11/17/2023-25557/entity-list-removal",
+  "x": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-11-21",
+  "session": "2023-11-22",
+  "source": "https://www.federalregister.gov/documents/2023/11/21/2023-25684/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-12-07",
+  "session": "2023-12-08",
+  "source": "https://www.federalregister.gov/documents/2023/12/07/2023-26935/addition-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2023-12-13",
+  "session": "2023-12-14",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20231213a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "INDEX",
+  "publication": "2023-12-08",
+  "session": "2023-12-18",
+  "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-0",
+  "x": [
+   1.2,
+   1.2,
+   0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-12-15",
+  "session": "2023-12-18",
+  "source": "https://www.federalregister.gov/documents/2023/12/15/2023-27588/export-controls-on-semiconductor-manufacturing-items-implementation-of-additional-export-controls",
+  "x": [
+   -1.0,
+   1.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-12-19",
+  "session": "2023-12-20",
+  "source": "https://www.federalregister.gov/documents/2023/12/19/2023-27932/removals-from-the-unverified-list",
+  "x": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2023-12-20",
+  "session": "2023-12-21",
+  "source": "https://www.federalregister.gov/documents/2023/12/20/2023-27928/additions-to-the-unverified-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-01-23",
+  "session": "2024-01-24",
+  "source": "https://www.federalregister.gov/documents/2024/01/23/2024-01253/removals-from-the-unverified-list",
+  "x": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-01-25",
+  "session": "2024-01-26",
+  "source": "https://www.federalregister.gov/documents/2024/01/25/2024-01408/implementation-of-additional-sanctions-against-russia-and-belarus-under-the-export-administration",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2024-01-30",
+  "session": "2024-01-31",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q2/press-release-webcast",
+  "x": [
+   0.879007,
+   0.241064,
+   0.9273
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-01-31",
+  "session": "2024-02-01",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240131a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2024-02-01",
+  "session": "2024-02-02",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Fourth-Quarter-Results/",
+  "x": [
+   -0.402604,
+   0.390941,
+   -0.2004
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-02-23",
+  "session": "2024-02-26",
+  "source": "https://www.federalregister.gov/documents/2024/02/23/2024-03661/revision-of-license-requirements-of-certain-cameras-systems-or-related-components",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-03-15",
+  "session": "2024-03-18",
+  "source": "https://www.federalregister.gov/documents/2024/03/15/2024-05696/revisions-to-export-reexport-and-transfer-in-country-controls-for-nicaragua-under-the-export",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-03-20",
+  "session": "2024-03-21",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-03-21",
+  "session": "2024-03-22",
+  "source": "https://www.federalregister.gov/documents/2024/03/21/2024-06067/export-administration-regulations-end-user-controls-imposition-of-restrictions-on-certain-persons",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-04-04",
+  "session": "2024-04-05",
+  "source": "https://www.federalregister.gov/documents/2024/04/04/2024-07004/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and",
+  "x": [
+   -1.0,
+   1.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-04-11",
+  "session": "2024-04-12",
+  "source": "https://www.federalregister.gov/documents/2024/04/11/2024-07760/addition-of-entities-to-and-revision-of-entry-on-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-04-19",
+  "session": "2024-04-22",
+  "source": "https://www.federalregister.gov/documents/2024/04/19/2024-08446/export-control-revisions-for-australia-united-kingdom-united-states-aukus-enhanced-trilateral",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-04-22",
+  "session": "2024-04-23",
+  "source": "https://www.federalregister.gov/documents/2024/04/22/2024-08622/export-control-measures-under-the-export-administration-regulations-ear-to-address-iranian",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2024-04-25",
+  "session": "2024-04-26",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q3/press-release-webcast",
+  "x": [
+   0.851448,
+   -0.027559,
+   0.9001
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-04-29",
+  "session": "2024-04-30",
+  "source": "https://www.federalregister.gov/documents/2024/04/29/2024-09076/amendment-to-existing-controls-on-russia-and-belarus-under-the-export-administration-regulations-ear",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-04-30",
+  "session": "2024-05-01",
+  "source": "https://www.federalregister.gov/documents/2024/04/30/2024-08813/revision-of-firearms-license-requirements",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-05-01",
+  "session": "2024-05-02",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-05-08",
+  "session": "2024-05-09",
+  "source": "https://www.federalregister.gov/documents/2024/05/08/2024-10079/export-control-revisions-for-australia-united-kingdom-united-states-aukus-enhanced-trilateral",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-05-10",
+  "session": "2024-05-13",
+  "source": "https://www.federalregister.gov/documents/2024/05/10/2024-10280/conforming-and-clarifying-changes-to-the-export-administration-regulations-ear",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-05-14",
+  "session": "2024-05-15",
+  "source": "https://www.federalregister.gov/documents/2024/05/14/2024-10485/additions-of-entities-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-06-12",
+  "session": "2024-06-13",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-06-18",
+  "session": "2024-06-20",
+  "source": "https://www.federalregister.gov/documents/2024/06/18/2024-13148/implementation-of-additional-sanctions-against-russia-and-belarus-under-the-export-administration",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-06-24",
+  "session": "2024-06-25",
+  "source": "https://www.federalregister.gov/documents/2024/06/24/2024-13695/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-07-25",
+  "session": "2024-07-26",
+  "source": "https://www.federalregister.gov/documents/2024/07/25/2024-16379/standards-related-activities-and-the-export-administration-regulations-corrections",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2024-07-30",
+  "session": "2024-07-31",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q4/press-release-webcast",
+  "x": [
+   0.759757,
+   -0.091691,
+   0.8538
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-07-31",
+  "session": "2024-08-01",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-09-04",
+  "session": "2024-09-05",
+  "source": "https://www.federalregister.gov/documents/2024/09/04/C1-2024-13148/implementation-of-additional-sanctions-against-russia-and-belarus-under-the-export-administration",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-09-06",
+  "session": "2024-09-09",
+  "source": "https://www.federalregister.gov/documents/2024/09/06/2024-19633/commerce-control-list-additions-and-revisions-implementation-of-controls-on-advanced-technologies",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-09-18",
+  "session": "2024-09-19",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2024-10-30",
+  "session": "2024-10-31",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q1/press-release-webcast",
+  "x": [
+   0.802236,
+   0.042479,
+   0.9068
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2024-10-31",
+  "session": "2024-11-01",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/",
+  "x": [
+   2.0,
+   0.914841,
+   1.0141
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-11-05",
+  "session": "2024-11-06",
+  "source": "https://www.federalregister.gov/documents/2024/11/05/2024-25663/public-briefing-on-revisions-to-space-related-export-controls-under-export-administration",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-11-07",
+  "session": "2024-11-08",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+  "x": [
+   1,
+   1.111111,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-11-19",
+  "session": "2024-11-20",
+  "source": "https://www.federalregister.gov/documents/2024/11/19/2024-26886/export-administration-regulations-revisions-to-space-related-export-controls-extension-of-comment",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-11-26",
+  "session": "2024-11-27",
+  "source": "https://www.federalregister.gov/documents/2024/11/26/2024-27648/implementation-of-additional-controls-on-pakistan",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-11-29",
+  "session": "2024-12-02",
+  "source": "https://www.federalregister.gov/documents/2024/11/29/C1-2024-27648/implementation-of-additional-controls-on-pakistan",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-12-04",
+  "session": "2024-12-05",
+  "source": "https://www.federalregister.gov/documents/2024/12/04/2024-28423/public-briefing-on-changes-to-advanced-computing-and-semiconductor-manufacturing-items",
+  "x": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-12-11",
+  "session": "2024-12-12",
+  "source": "https://www.federalregister.gov/documents/2024/12/11/2024-29136/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2024-12-18",
+  "session": "2024-12-19",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm",
+  "x": [
+   1,
+   0.911111,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "INDEX",
+  "publication": "2024-12-13",
+  "session": "2024-12-23",
+  "source": "https://www.nasdaq.com/articles/nasdaq-announces-annual-reconstitution-nasdaq-100-index-adding-palantir-microstrategy-and",
+  "x": [
+   0.6,
+   0.6,
+   0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2024-12-27",
+  "session": "2024-12-30",
+  "source": "https://www.federalregister.gov/documents/2024/12/27/2024-30723/commerce-control-list-additions-and-revisions-implementation-of-controls-on-advanced-technologies",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2025-01-29",
+  "session": "2025-01-30",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q2/press-release-webcast",
+  "x": [
+   0.613673,
+   -0.188563,
+   0.7612
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-01-29",
+  "session": "2025-01-30",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2025-02-06",
+  "session": "2025-02-07",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/",
+  "x": [
+   2.0,
+   0.317871,
+   1.3246
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2025-02-14",
+  "session": "2025-02-18",
+  "source": "https://www.federalregister.gov/documents/2025/02/14/2025-02655/implementation-of-additional-due-diligence-measures-for-advanced-computing-integrated-circuits",
+  "x": [
+   -1.0,
+   1.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-03-19",
+  "session": "2025-03-20",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2025-04-30",
+  "session": "2025-05-01",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q3/press-release-webcast",
+  "x": [
+   0.663455,
+   0.049782,
+   0.8208
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2025-05-01",
+  "session": "2025-05-02",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/",
+  "x": [
+   2.0,
+   -0.772306,
+   1.0094
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-05-07",
+  "session": "2025-05-08",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-06-18",
+  "session": "2025-06-20",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2025-07-30",
+  "session": "2025-07-31",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast",
+  "x": [
+   0.904877,
+   0.241422,
+   1.1714
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-07-30",
+  "session": "2025-07-31",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2025-07-31",
+  "session": "2025-08-01",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/",
+  "x": [
+   2.0,
+   0.50063,
+   1.4563
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-08-22",
+  "session": "2025-08-25",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250822a.htm",
+  "x": [
+   1,
+   0.511111,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2025-09-16",
+  "session": "2025-09-17",
+  "source": "https://www.federalregister.gov/documents/2025/09/16/2025-17893/additions-and-revisions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-09-17",
+  "session": "2025-09-18",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm",
+  "x": [
+   1,
+   0.577778,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2025-10-09",
+  "session": "2025-10-10",
+  "source": "https://www.federalregister.gov/documents/2025/10/09/2025-19508/additions-to-the-entity-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2025-10-29",
+  "session": "2025-10-30",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast",
+  "x": [
+   0.921552,
+   0.016675,
+   1.2088
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-10-29",
+  "session": "2025-10-30",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2025-10-30",
+  "session": "2025-10-31",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+  "x": [
+   1.838344,
+   -0.91667,
+   1.2475
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2025-12-05",
+  "session": "2025-12-08",
+  "source": "https://www.federalregister.gov/documents/2025/12/05/2025-22137/the-commerce-control-list",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2025-12-10",
+  "session": "2025-12-11",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "INDEX",
+  "publication": "2025-12-12",
+  "session": "2025-12-22",
+  "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-2",
+  "x": [
+   1.2,
+   1.2,
+   0.9
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-02",
+  "session": "2026-01-05",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.646667,
+   0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-02",
+  "session": "2026-01-05",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.048334,
+   0.658333,
+   0.060177
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-05",
+  "session": "2026-01-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.636667,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-05",
+  "session": "2026-01-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.065393,
+   0.667,
+   0.077432
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-06",
+  "session": "2026-01-07",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.636667,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-06",
+  "session": "2026-01-07",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.121402,
+   0.651,
+   -0.115624
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-07",
+  "session": "2026-01-08",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.626667,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-07",
+  "session": "2026-01-08",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.126397,
+   0.667667,
+   0.139617
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-08",
+  "session": "2026-01-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.64,
+   0.4
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-08",
+  "session": "2026-01-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.029866,
+   0.671667,
+   0.041564
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-09",
+  "session": "2026-01-12",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.633333,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-09",
+  "session": "2026-01-12",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.278062,
+   0.635333,
+   -0.266155
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-12",
+  "session": "2026-01-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.633333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-12",
+  "session": "2026-01-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.121799,
+   0.651,
+   0.134904
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-13",
+  "session": "2026-01-14",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.626667,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-13",
+  "session": "2026-01-14",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.131387,
+   0.668333,
+   0.144737
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-14",
+  "session": "2026-01-15",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.62,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-14",
+  "session": "2026-01-15",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.221934,
+   0.698667,
+   0.238542
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-01-15",
+  "session": "2026-01-16",
+  "source": "https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities",
+  "x": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-15",
+  "session": "2026-01-16",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.626667,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-15",
+  "session": "2026-01-16",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.184666,
+   0.673333,
+   -0.176981
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-16",
+  "session": "2026-01-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.636667,
+   0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-16",
+  "session": "2026-01-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.022228,
+   0.676333,
+   0.026594
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-20",
+  "session": "2026-01-21",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.6,
+   0.656667,
+   0.6
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-20",
+  "session": "2026-01-21",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.893504,
+   0.808667,
+   0.971584
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-01-21",
+  "session": "2026-01-22",
+  "source": "https://www.federalregister.gov/documents/2026/01/21/2026-01059/streamlining-export-controls-for-drone-exports",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-21",
+  "session": "2026-01-22",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.5,
+   0.64,
+   -0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-21",
+  "session": "2026-01-22",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.676498,
+   0.706333,
+   -0.63946
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-22",
+  "session": "2026-01-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.65,
+   0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-22",
+  "session": "2026-01-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.269025,
+   0.669333,
+   -0.268647
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-23",
+  "session": "2026-01-26",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.64,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-23",
+  "session": "2026-01-26",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.071695,
+   0.679,
+   0.06548
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-26",
+  "session": "2026-01-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.633333,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-26",
+  "session": "2026-01-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.014706,
+   0.681,
+   -0.00171
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-27",
+  "session": "2026-01-28",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.633333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-27",
+  "session": "2026-01-28",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.029283,
+   0.685,
+   0.016479
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2026-01-28",
+  "session": "2026-01-29",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-28",
+  "session": "2026-01-29",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.633333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-28",
+  "session": "2026-01-29",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.043989,
+   0.679,
+   -0.056685
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-29",
+  "session": "2026-01-30",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.63,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-29",
+  "session": "2026-01-30",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.255976,
+   0.714667,
+   0.249751
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-01-30",
+  "session": "2026-02-02",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.633333,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-01-30",
+  "session": "2026-02-02",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.245727,
+   0.750667,
+   0.238976
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-02",
+  "session": "2026-02-03",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.646667,
+   0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-02",
+  "session": "2026-02-03",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.294943,
+   0.707667,
+   -0.304688
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-03",
+  "session": "2026-02-04",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.64,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-03",
+  "session": "2026-02-04",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.497276,
+   0.781667,
+   0.509955
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-02-04",
+  "session": "2026-02-05",
+  "source": "https://www.federalregister.gov/documents/2026/02/04/2026-02262/conforming-change-to-the-export-administration-regulations-for-cambodia",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-04",
+  "session": "2026-02-05",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.646667,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-04",
+  "session": "2026-02-05",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.518053,
+   0.867,
+   0.527567
+  ],
+  "hit": 0
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2026-02-05",
+  "session": "2026-02-06",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/",
+  "x": [
+   1.399727,
+   -0.438617,
+   1.1688
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-05",
+  "session": "2026-02-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.5,
+   0.63,
+   -0.5
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-05",
+  "session": "2026-02-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.576726,
+   0.973,
+   0.593028
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-06",
+  "session": "2026-02-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.626667,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-06",
+  "session": "2026-02-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.916749,
+   0.81,
+   -0.859666
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-09",
+  "session": "2026-02-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.623333,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-09",
+  "session": "2026-02-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.18443,
+   0.780667,
+   -0.20312
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-10",
+  "session": "2026-02-11",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.613333,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-10",
+  "session": "2026-02-11",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.008532,
+   0.782,
+   -0.013511
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-11",
+  "session": "2026-02-12",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.62,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-11",
+  "session": "2026-02-12",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.042808,
+   0.775333,
+   -0.060901
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-12",
+  "session": "2026-02-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.6,
+   0.6,
+   -0.6
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-12",
+  "session": "2026-02-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.721376,
+   0.895667,
+   0.764377
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-13",
+  "session": "2026-02-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.59,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-13",
+  "session": "2026-02-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.093917,
+   0.879,
+   -0.104674
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-17",
+  "session": "2026-02-18",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.596667,
+   0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-17",
+  "session": "2026-02-18",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.0745,
+   0.866,
+   -0.079422
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-18",
+  "session": "2026-02-19",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.6,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-18",
+  "session": "2026-02-19",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.200262,
+   0.832,
+   -0.176197
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-19",
+  "session": "2026-02-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.596667,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-19",
+  "session": "2026-02-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.134395,
+   0.854667,
+   0.156326
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-20",
+  "session": "2026-02-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.6,
+   0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-20",
+  "session": "2026-02-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.28281,
+   0.807667,
+   -0.254853
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-23",
+  "session": "2026-02-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.59,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-23",
+  "session": "2026-02-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.421281,
+   0.878667,
+   0.459646
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-24",
+  "session": "2026-02-25",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.593333,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-24",
+  "session": "2026-02-25",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.30099,
+   0.827333,
+   -0.297584
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-25",
+  "session": "2026-02-26",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.59,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-25",
+  "session": "2026-02-26",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.393838,
+   0.764667,
+   -0.384202
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-26",
+  "session": "2026-02-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.58,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-26",
+  "session": "2026-02-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.143941,
+   0.787,
+   0.140558
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-02-27",
+  "session": "2026-03-02",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.573333,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-02-27",
+  "session": "2026-03-02",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.189094,
+   0.817333,
+   0.181081
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-02",
+  "session": "2026-03-03",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.586667,
+   0.4
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-02",
+  "session": "2026-03-03",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.1763,
+   0.846667,
+   0.167812
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-03",
+  "session": "2026-03-04",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.59,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-03",
+  "session": "2026-03-04",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.399002,
+   0.917,
+   0.397079
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-04",
+  "session": "2026-03-05",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.6,
+   0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-04",
+  "session": "2026-03-05",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.504437,
+   0.829,
+   -0.501876
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-05",
+  "session": "2026-03-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.606667,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-05",
+  "session": "2026-03-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.222171,
+   0.866667,
+   0.205131
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-06",
+  "session": "2026-03-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.6,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-06",
+  "session": "2026-03-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.949922,
+   1.048,
+   1.020331
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-09",
+  "session": "2026-03-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.593333,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-09",
+  "session": "2026-03-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.635048,
+   0.923,
+   -0.622197
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-10",
+  "session": "2026-03-11",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.606667,
+   0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-10",
+  "session": "2026-03-11",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.065432,
+   0.911,
+   -0.090828
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-11",
+  "session": "2026-03-12",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.616667,
+   0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-11",
+  "session": "2026-03-12",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.094186,
+   0.894,
+   -0.119127
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-12",
+  "session": "2026-03-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.63,
+   0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-12",
+  "session": "2026-03-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.531834,
+   0.994333,
+   0.535325
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-13",
+  "session": "2026-03-16",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.64,
+   0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-13",
+  "session": "2026-03-16",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.0067,
+   0.995667,
+   -0.019118
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-16",
+  "session": "2026-03-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.5,
+   0.623333,
+   -0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-16",
+  "session": "2026-03-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.632628,
+   0.877333,
+   -0.620065
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-17",
+  "session": "2026-03-18",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.4,
+   0.61,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-17",
+  "session": "2026-03-18",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.325733,
+   0.822,
+   -0.341172
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2026-03-18",
+  "session": "2026-03-19",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-18",
+  "session": "2026-03-19",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.62,
+   0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-18",
+  "session": "2026-03-19",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.584858,
+   0.924,
+   0.601936
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-19",
+  "session": "2026-03-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.626667,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-19",
+  "session": "2026-03-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.150139,
+   0.896667,
+   -0.173731
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-20",
+  "session": "2026-03-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   1.3,
+   0.67,
+   1.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-20",
+  "session": "2026-03-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.410212,
+   0.973333,
+   0.401686
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-23",
+  "session": "2026-03-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.67,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-23",
+  "session": "2026-03-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.213394,
+   0.932667,
+   -0.238566
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-24",
+  "session": "2026-03-25",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.686667,
+   0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-24",
+  "session": "2026-03-25",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.134,
+   0.958,
+   0.106149
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-25",
+  "session": "2026-03-26",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.4,
+   0.673333,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-25",
+  "session": "2026-03-26",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.193321,
+   0.921667,
+   -0.228893
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-26",
+  "session": "2026-03-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.6,
+   0.693333,
+   0.6
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-26",
+  "session": "2026-03-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.38447,
+   0.995333,
+   0.369977
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-27",
+  "session": "2026-03-30",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.71,
+   0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-27",
+  "session": "2026-03-30",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.581095,
+   1.118,
+   0.586547
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-30",
+  "session": "2026-03-31",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.9,
+   0.68,
+   -0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-30",
+  "session": "2026-03-31",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.041916,
+   1.108667,
+   -0.071403
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-03-31",
+  "session": "2026-04-01",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.4,
+   0.666667,
+   -0.4
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-03-31",
+  "session": "2026-04-01",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.81808,
+   0.941333,
+   -0.780483
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-01",
+  "session": "2026-04-02",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.673333,
+   0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-01",
+  "session": "2026-04-02",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.12187,
+   0.918667,
+   -0.138899
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-02",
+  "session": "2026-04-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.5,
+   0.656667,
+   -0.5
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-02",
+  "session": "2026-04-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.095241,
+   0.901333,
+   -0.105973
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-06",
+  "session": "2026-04-07",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.66,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-06",
+  "session": "2026-04-07",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.064304,
+   0.913,
+   0.053085
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-07",
+  "session": "2026-04-08",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.653333,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-07",
+  "session": "2026-04-08",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.186335,
+   0.947667,
+   0.178217
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-08",
+  "session": "2026-04-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.653333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-08",
+  "session": "2026-04-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.595074,
+   0.841333,
+   -0.572661
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-09",
+  "session": "2026-04-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.65,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-09",
+  "session": "2026-04-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.357148,
+   0.783333,
+   -0.356325
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-10",
+  "session": "2026-04-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.65,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-10",
+  "session": "2026-04-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.088004,
+   0.769667,
+   -0.094856
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-13",
+  "session": "2026-04-14",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.64,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-13",
+  "session": "2026-04-14",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.198789,
+   0.739667,
+   -0.177371
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-14",
+  "session": "2026-04-15",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.63,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-14",
+  "session": "2026-04-15",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.088659,
+   0.726667,
+   -0.045694
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-15",
+  "session": "2026-04-16",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.633333,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-15",
+  "session": "2026-04-16",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.10216,
+   0.741667,
+   0.145394
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-16",
+  "session": "2026-04-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.643333,
+   0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-16",
+  "session": "2026-04-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.015755,
+   0.739333,
+   0.026453
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-17",
+  "session": "2026-04-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.633333,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-17",
+  "session": "2026-04-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.139438,
+   0.719,
+   -0.095328
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-20",
+  "session": "2026-04-21",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.636667,
+   0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-20",
+  "session": "2026-04-21",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.305713,
+   0.764333,
+   0.357436
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-21",
+  "session": "2026-04-22",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.64,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-21",
+  "session": "2026-04-22",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.186197,
+   0.793333,
+   0.218444
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-22",
+  "session": "2026-04-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.64,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-22",
+  "session": "2026-04-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.046433,
+   0.786,
+   -0.017483
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-23",
+  "session": "2026-04-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.64,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-23",
+  "session": "2026-04-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.055438,
+   0.777333,
+   -0.012948
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-24",
+  "session": "2026-04-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.63,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-24",
+  "session": "2026-04-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.012848,
+   0.779333,
+   0.056075
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-27",
+  "session": "2026-04-28",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.636667,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-27",
+  "session": "2026-04-28",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.064573,
+   0.769333,
+   -0.021974
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-28",
+  "session": "2026-04-29",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.64,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-28",
+  "session": "2026-04-29",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.034542,
+   0.774667,
+   0.079084
+  ],
+  "hit": 1
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2026-04-29",
+  "session": "2026-04-30",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+  "x": [
+   2.0,
+   1.156197,
+   1.9184
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2026-04-29",
+  "session": "2026-04-30",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-29",
+  "session": "2026-04-30",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.653333,
+   0.4
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-29",
+  "session": "2026-04-30",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.110643,
+   0.792,
+   0.156298
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-04-30",
+  "session": "2026-05-01",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.646667,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-04-30",
+  "session": "2026-05-01",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.432762,
+   0.726333,
+   -0.372379
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-01",
+  "session": "2026-05-04",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.636667,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-01",
+  "session": "2026-05-04",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.029742,
+   0.730667,
+   0.074252
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-04",
+  "session": "2026-05-05",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.65,
+   0.4
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-04",
+  "session": "2026-05-05",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.249162,
+   0.768,
+   0.299897
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-05",
+  "session": "2026-05-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.653333,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-05",
+  "session": "2026-05-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.127479,
+   0.748667,
+   -0.081446
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-06",
+  "session": "2026-05-07",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.646667,
+   -0.25
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-06",
+  "session": "2026-05-07",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.243315,
+   0.786,
+   0.293754
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-07",
+  "session": "2026-05-08",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.653333,
+   0.15
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-07",
+  "session": "2026-05-08",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.092021,
+   0.771667,
+   -0.048995
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-08",
+  "session": "2026-05-11",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.643333,
+   -0.35
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-08",
+  "session": "2026-05-11",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.130044,
+   0.792,
+   0.176172
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-11",
+  "session": "2026-05-12",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.65,
+   0.15
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-11",
+  "session": "2026-05-12",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.202089,
+   0.824667,
+   0.250209
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-12",
+  "session": "2026-05-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.663333,
+   0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-12",
+  "session": "2026-05-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.124827,
+   0.804333,
+   -0.079302
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-13",
+  "session": "2026-05-14",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.663333,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-13",
+  "session": "2026-05-14",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.09442,
+   0.819667,
+   0.139297
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-14",
+  "session": "2026-05-15",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.666667,
+   0.05
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-14",
+  "session": "2026-05-15",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.104791,
+   0.802667,
+   -0.074965
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-15",
+  "session": "2026-05-18",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   1.0,
+   0.7,
+   0.9
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-15",
+  "session": "2026-05-18",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.253039,
+   0.844333,
+   0.288287
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-18",
+  "session": "2026-05-19",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.71,
+   0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-18",
+  "session": "2026-05-19",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.226118,
+   0.807,
+   -0.192346
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-19",
+  "session": "2026-05-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.726667,
+   0.4
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-19",
+  "session": "2026-05-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.024845,
+   0.803,
+   0.003953
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-20",
+  "session": "2026-05-21",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.5,
+   0.71,
+   -0.6
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-20",
+  "session": "2026-05-21",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.0795,
+   0.790333,
+   -0.045609
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-21",
+  "session": "2026-05-22",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.726667,
+   0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-21",
+  "session": "2026-05-22",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.208857,
+   0.758,
+   -0.171293
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-22",
+  "session": "2026-05-26",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.72,
+   -0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-22",
+  "session": "2026-05-26",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.017559,
+   0.760667,
+   0.050852
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-26",
+  "session": "2026-05-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.6,
+   0.7,
+   -0.7
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-26",
+  "session": "2026-05-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.231206,
+   0.796667,
+   0.269897
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-27",
+  "session": "2026-05-28",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.696667,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-27",
+  "session": "2026-05-28",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.107849,
+   0.779667,
+   -0.073432
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-28",
+  "session": "2026-05-29",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.686667,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-28",
+  "session": "2026-05-29",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.101493,
+   0.764,
+   -0.05649
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-05-29",
+  "session": "2026-06-01",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.69,
+   0.05
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-05-29",
+  "session": "2026-06-01",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.074727,
+   0.752667,
+   -0.023496
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-01",
+  "session": "2026-06-02",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.69,
+   -0.05
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-01",
+  "session": "2026-06-02",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.131126,
+   0.772667,
+   0.183536
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-02",
+  "session": "2026-06-03",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.69,
+   -0.05
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-02",
+  "session": "2026-06-03",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.019376,
+   0.775667,
+   0.070088
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-03",
+  "session": "2026-06-04",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.703333,
+   0.35
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-03",
+  "session": "2026-06-04",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.120999,
+   0.794667,
+   0.17315
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-04",
+  "session": "2026-06-05",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.703333,
+   -0.05
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-04",
+  "session": "2026-06-05",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.131754,
+   0.774,
+   -0.086054
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-05",
+  "session": "2026-06-08",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.8,
+   0.73,
+   0.8
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-05",
+  "session": "2026-06-08",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   1.358643,
+   1.015667,
+   1.605134
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-08",
+  "session": "2026-06-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.736667,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-08",
+  "session": "2026-06-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.582356,
+   0.904,
+   -0.516459
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-09",
+  "session": "2026-06-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.733333,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-09",
+  "session": "2026-06-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.467828,
+   0.992667,
+   0.534393
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-10",
+  "session": "2026-06-11",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.736667,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-10",
+  "session": "2026-06-11",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.464631,
+   1.089333,
+   0.530884
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-11",
+  "session": "2026-06-12",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.5,
+   0.72,
+   -0.55
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-11",
+  "session": "2026-06-12",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.355029,
+   1.014667,
+   -0.309455
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-12",
+  "session": "2026-06-15",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.723333,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-12",
+  "session": "2026-06-15",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.549852,
+   0.909,
+   -0.487434
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-15",
+  "session": "2026-06-16",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.716667,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-15",
+  "session": "2026-06-16",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.253862,
+   0.864,
+   -0.203545
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-16",
+  "session": "2026-06-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.713333,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-16",
+  "session": "2026-06-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.194842,
+   0.898333,
+   0.242668
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2026-06-17",
+  "session": "2026-06-18",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-17",
+  "session": "2026-06-18",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.9,
+   0.743333,
+   0.9
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-17",
+  "session": "2026-06-18",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.290119,
+   0.952,
+   0.342681
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-18",
+  "session": "2026-06-22",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.736667,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-18",
+  "session": "2026-06-22",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.41029,
+   0.877,
+   -0.360645
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-22",
+  "session": "2026-06-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.7,
+   0.76,
+   0.7
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-22",
+  "session": "2026-06-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.251998,
+   0.922333,
+   0.302437
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-23",
+  "session": "2026-06-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.763333,
+   0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-23",
+  "session": "2026-06-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.784416,
+   1.079,
+   0.882557
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-24",
+  "session": "2026-06-25",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.6,
+   0.743333,
+   -0.6
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-24",
+  "session": "2026-06-25",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.350263,
+   1.006,
+   -0.305014
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-25",
+  "session": "2026-06-26",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.4,
+   0.73,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-25",
+  "session": "2026-06-26",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.119502,
+   1.030333,
+   0.164921
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-26",
+  "session": "2026-06-29",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.726667,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-26",
+  "session": "2026-06-29",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.01458,
+   1.027333,
+   0.020942
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-29",
+  "session": "2026-06-30",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.72,
+   -0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-29",
+  "session": "2026-06-30",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.24095,
+   0.979,
+   -0.21498
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-06-30",
+  "session": "2026-07-01",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.733333,
+   0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-06-30",
+  "session": "2026-07-01",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.400355,
+   0.903667,
+   -0.36449
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-01",
+  "session": "2026-07-02",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.75,
+   0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-01",
+  "session": "2026-07-02",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.105843,
+   0.923,
+   0.127228
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-02",
+  "session": "2026-07-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.753333,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-02",
+  "session": "2026-07-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.052093,
+   0.932667,
+   0.072622
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-06",
+  "session": "2026-07-07",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.746667,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-06",
+  "session": "2026-07-07",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.213575,
+   0.893667,
+   -0.188821
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-07",
+  "session": "2026-07-08",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.6,
+   0.766667,
+   0.6
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-07",
+  "session": "2026-07-08",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.202842,
+   0.930667,
+   0.227269
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-08",
+  "session": "2026-07-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.77,
+   0.05
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-08",
+  "session": "2026-07-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.010757,
+   0.928667,
+   0.004399
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-09",
+  "session": "2026-07-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.77,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-09",
+  "session": "2026-07-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.17347,
+   0.897,
+   -0.157844
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-10",
+  "session": "2026-07-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.773333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-10",
+  "session": "2026-07-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.390159,
+   0.829667,
+   -0.362673
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-13",
+  "session": "2026-07-14",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.786667,
+   0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-13",
+  "session": "2026-07-14",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.462103,
+   0.91,
+   0.496782
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-07-14",
+  "session": "2026-07-15",
+  "source": "https://www.federalregister.gov/documents/2026/07/14/2026-14132/enhanced-favorable-treatment-for-the-united-arab-emirates-under-the-export-administration",
+  "x": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-14",
+  "session": "2026-07-15",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.776667,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-14",
+  "session": "2026-07-15",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.190393,
+   0.876,
+   -0.174161
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-15",
+  "session": "2026-07-16",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.773333,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-15",
+  "session": "2026-07-16",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.121323,
+   0.855,
+   -0.107211
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-16",
+  "session": "2026-07-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.783333,
+   0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-16",
+  "session": "2026-07-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.319036,
+   0.911333,
+   0.342086
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-17",
+  "session": "2026-07-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.4,
+   0.77,
+   -0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-17",
+  "session": "2026-07-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.299895,
+   0.967667,
+   0.321723
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-20",
+  "session": "2026-07-21",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.783333,
+   0.35
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-20",
+  "session": "2026-07-21",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.086868,
+   0.951,
+   -0.073466
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-21",
+  "session": "2026-07-22",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.79,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-21",
+  "session": "2026-07-22",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.338959,
+   0.888667,
+   -0.315074
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-22",
+  "session": "2026-07-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.796667,
+   0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-22",
+  "session": "2026-07-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.014981,
+   0.891333,
+   0.027655
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-07-23",
+  "session": "2026-07-24",
+  "source": "https://www.federalregister.gov/documents/2026/07/23/2026-14942/implementation-of-ear-export-controls-on-silencers-mufflers-and-sound-suppressors-and-other-firearms",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-23",
+  "session": "2026-07-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.4,
+   0.81,
+   0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-23",
+  "session": "2026-07-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.240923,
+   0.935333,
+   0.259473
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-24",
+  "session": "2026-07-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.81,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-24",
+  "session": "2026-07-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.058459,
+   0.946333,
+   0.056673
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-27",
+  "session": "2026-07-28",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.813333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-27",
+  "session": "2026-07-28",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.045582,
+   0.955,
+   0.043661
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-28",
+  "session": "2026-07-29",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.803333,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-28",
+  "session": "2026-07-29",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.006986,
+   0.953667,
+   -0.00911
+  ],
+  "hit": 0
+ },
+ {
+  "key": "EARNINGS",
+  "publication": "2026-07-29",
+  "session": "2026-07-30",
+  "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+  "x": [
+   0.887351,
+   -0.027501,
+   1.3566
+  ],
+  "hit": 1
+ },
+ {
+  "key": "FOMC",
+  "publication": "2026-07-29",
+  "session": "2026-07-30",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+  "x": [
+   1,
+   0.933333,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-29",
+  "session": "2026-07-30",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.803333,
+   -0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-29",
+  "session": "2026-07-30",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.375281,
+   1.028,
+   0.385712
+  ],
+  "hit": 1
+ },
+ {
+  "key": "CAPEX",
+  "publication": "2026-07-30",
+  "session": "2026-07-31",
+  "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/",
+  "x": [
+   2.0,
+   -0.274699,
+   2.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-30",
+  "session": "2026-07-31",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.803333,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-30",
+  "session": "2026-07-31",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.56405,
+   0.918333,
+   -0.53741
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-07-31",
+  "session": "2026-08-03",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.6,
+   0.823333,
+   0.5
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-07-31",
+  "session": "2026-08-03",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.28953,
+   0.866667,
+   -0.272444
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-03",
+  "session": "2026-08-04",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.4,
+   0.81,
+   -0.5
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-03",
+  "session": "2026-08-04",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.242316,
+   0.825667,
+   -0.227676
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-04",
+  "session": "2026-08-05",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.8,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-04",
+  "session": "2026-08-05",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.141303,
+   0.849333,
+   0.15597
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-05",
+  "session": "2026-08-06",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.803333,
+   0.05
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-05",
+  "session": "2026-08-06",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.268047,
+   0.805,
+   -0.252126
+  ],
+  "hit": 1
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-08-06",
+  "session": "2026-08-07",
+  "source": "https://www.federalregister.gov/documents/2026/08/06/2026-16078/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
+  "x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-06",
+  "session": "2026-08-07",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.81,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-06",
+  "session": "2026-08-07",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.04158,
+   0.798333,
+   -0.028756
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-07",
+  "session": "2026-08-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.8,
+   -0.4
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-07",
+  "session": "2026-08-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.241655,
+   0.760667,
+   -0.216237
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-10",
+  "session": "2026-08-11",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.81,
+   0.25
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-10",
+  "session": "2026-08-11",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.047972,
+   0.768,
+   0.067874
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-11",
+  "session": "2026-08-12",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.81,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-11",
+  "session": "2026-08-12",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.145321,
+   0.746,
+   -0.123558
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-12",
+  "session": "2026-08-13",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.1,
+   0.806667,
+   -0.15
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-12",
+  "session": "2026-08-13",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.325374,
+   0.699,
+   -0.295343
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-13",
+  "session": "2026-08-14",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.796667,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-13",
+  "session": "2026-08-14",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.061612,
+   0.707667,
+   0.095089
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-08-14",
+  "session": "2026-08-17",
+  "source": "https://www.federalregister.gov/documents/2026/08/14/2026-16628/streamlining-export-controls-for-drone-exports",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-14",
+  "session": "2026-08-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.803333,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-14",
+  "session": "2026-08-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.121579,
+   0.690667,
+   -0.100442
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-17",
+  "session": "2026-08-18",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.813333,
+   0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-17",
+  "session": "2026-08-18",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.187093,
+   0.717,
+   0.21862
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-18",
+  "session": "2026-08-19",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.803333,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-18",
+  "session": "2026-08-19",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.238302,
+   0.752,
+   0.256724
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-19",
+  "session": "2026-08-20",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.6,
+   0.783333,
+   -0.6
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-19",
+  "session": "2026-08-20",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.116597,
+   0.734667,
+   -0.106385
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-20",
+  "session": "2026-08-21",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.783333,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-20",
+  "session": "2026-08-21",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.269381,
+   0.775333,
+   0.289421
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-21",
+  "session": "2026-08-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.8,
+   0.5
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-21",
+  "session": "2026-08-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.283011,
+   0.732667,
+   -0.262499
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-24",
+  "session": "2026-08-25",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.2,
+   0.793333,
+   -0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-24",
+  "session": "2026-08-25",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.158957,
+   0.756333,
+   0.174162
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-25",
+  "session": "2026-08-26",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.6,
+   0.773333,
+   -0.6
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-25",
+  "session": "2026-08-26",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.202366,
+   0.726333,
+   -0.189462
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-26",
+  "session": "2026-08-27",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.78,
+   0.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-26",
+  "session": "2026-08-27",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.08563,
+   0.714,
+   -0.076038
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-27",
+  "session": "2026-08-28",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.78,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-27",
+  "session": "2026-08-28",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.283321,
+   0.674667,
+   -0.262792
+  ],
+  "hit": 0
+ },
+ {
+  "key": "POLICY",
+  "publication": "2026-08-28",
+  "session": "2026-08-31",
+  "source": "https://www.federalregister.gov/documents/2026/08/28/C1-2026-16628/streamlining-export-controls-for-drone-exports",
+  "x": [
+   -1.0,
+   0.0,
+   1.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-28",
+  "session": "2026-08-31",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.8,
+   0.806667,
+   0.8
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-28",
+  "session": "2026-08-31",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.079683,
+   0.664,
+   -0.051068
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-08-31",
+  "session": "2026-09-01",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.813333,
+   0.2
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-08-31",
+  "session": "2026-09-01",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.064839,
+   0.672667,
+   0.125491
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-01",
+  "session": "2026-09-02",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.813333,
+   -0.05
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-01",
+  "session": "2026-09-02",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.422653,
+   0.732,
+   0.469014
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-02",
+  "session": "2026-09-03",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.816667,
+   0.1
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-02",
+  "session": "2026-09-03",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.206862,
+   0.702333,
+   -0.174658
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-03",
+  "session": "2026-09-04",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.3,
+   0.806667,
+   -0.3
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-03",
+  "session": "2026-09-04",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.220749,
+   0.672,
+   -0.187964
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-04",
+  "session": "2026-09-08",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.81,
+   0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-04",
+  "session": "2026-09-08",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.029851,
+   0.668,
+   0.030468
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-08",
+  "session": "2026-09-09",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.81,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-08",
+  "session": "2026-09-09",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.400214,
+   0.723667,
+   0.476896
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-09",
+  "session": "2026-09-10",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.3,
+   0.82,
+   0.3
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-09",
+  "session": "2026-09-10",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.138551,
+   0.744,
+   0.176073
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-10",
+  "session": "2026-09-11",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.9,
+   0.85,
+   0.9
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-10",
+  "session": "2026-09-11",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.221285,
+   0.777667,
+   0.248415
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-11",
+  "session": "2026-09-14",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.5,
+   0.866667,
+   0.45
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-11",
+  "session": "2026-09-14",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.521329,
+   0.700667,
+   -0.482419
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-14",
+  "session": "2026-09-15",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.0,
+   0.866667,
+   -0.1
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-14",
+  "session": "2026-09-15",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.239191,
+   0.735,
+   0.267165
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-15",
+  "session": "2026-09-16",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.2,
+   0.873333,
+   0.15
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-15",
+  "session": "2026-09-16",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.047394,
+   0.742,
+   0.069779
+  ],
+  "hit": 0
+ },
+ {
+  "key": "FOMC",
+  "publication": "2026-09-16",
+  "session": "2026-09-17",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+  "x": [
+   1,
+   1.088889,
+   0.0
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-16",
+  "session": "2026-09-17",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.6,
+   0.893333,
+   0.5
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-16",
+  "session": "2026-09-17",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.040269,
+   0.748,
+   0.053083
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-17",
+  "session": "2026-09-18",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.7,
+   0.87,
+   -0.8
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-17",
+  "session": "2026-09-18",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.585574,
+   0.665333,
+   -0.539933
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-18",
+  "session": "2026-09-21",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.7,
+   0.893333,
+   0.65
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-18",
+  "session": "2026-09-21",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.170717,
+   0.643,
+   -0.145676
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-21",
+  "session": "2026-09-22",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   -0.6,
+   0.873333,
+   -0.7
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-21",
+  "session": "2026-09-22",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.277289,
+   0.679667,
+   0.307282
+  ],
+  "hit": 1
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-22",
+  "session": "2026-09-23",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   0.1,
+   0.876667,
+   0.0
+  ],
+  "hit": 0
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-22",
+  "session": "2026-09-23",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   -0.051763,
+   0.672667,
+   -0.029336
+  ],
+  "hit": 0
+ },
+ {
+  "key": "RATES",
+  "publication": "2026-09-23",
+  "session": "2026-09-24",
+  "source": "https://fred.stlouisfed.org/series/DFII10",
+  "x": [
+   1.3,
+   0.92,
+   1.2
+  ],
+  "hit": 1
+ },
+ {
+  "key": "VXN",
+  "publication": "2026-09-23",
+  "session": "2026-09-24",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+  "x": [
+   0.14168,
+   0.692,
+   0.179292
+  ],
+  "hit": 1
+ }
+]

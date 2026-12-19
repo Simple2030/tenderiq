@@ -1,0 +1,384 @@
+{
+ "ix": [
+  [
+   2017,
+   8,
+   18,
+   5,
+   6,
+   "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-6"
+  ],
+  [
+   2018,
+   14,
+   24,
+   6,
+   6,
+   "https://www.nasdaq.com/about/press-center/annual-changes-nasdaq-100-index-0"
+  ],
+  [
+   2019,
+   13,
+   23,
+   6,
+   6,
+   "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-index-2019-12-13"
+  ],
+  [
+   2020,
+   11,
+   21,
+   6,
+   6,
+   "https://ir.nasdaq.com/node/102851"
+  ],
+  [
+   2021,
+   10,
+   20,
+   6,
+   6,
+   "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-indexr-2021-12-10"
+  ],
+  [
+   2022,
+   9,
+   19,
+   6,
+   7,
+   "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-index-2022-12-09"
+  ],
+  [
+   2023,
+   8,
+   18,
+   6,
+   6,
+   "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-0"
+  ],
+  [
+   2024,
+   13,
+   23,
+   3,
+   3,
+   "https://www.nasdaq.com/articles/nasdaq-announces-annual-reconstitution-nasdaq-100-index-adding-palantir-microstrategy-and"
+  ],
+  [
+   2025,
+   12,
+   22,
+   6,
+   6,
+   "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-indexr-2"
+  ]
+ ],
+ "issuers": [
+  {
+   "k": "a20223",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2022/Amazon-com-Announces-Third-Quarter-Results/",
+   "nums": [
+    "15,748",
+    "16,378"
+   ],
+   "dt": "October 27, 2022"
+  },
+  {
+   "k": "a20224",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Fourth-Quarter-Results/",
+   "nums": [
+    "18,935",
+    "16,592"
+   ],
+   "dt": "February 02, 2023"
+  },
+  {
+   "k": "a20231",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-First-Quarter-Results/",
+   "nums": [
+    "14,951",
+    "14,207"
+   ],
+   "dt": "April 27, 2023"
+  },
+  {
+   "k": "a20233",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Third-Quarter-Results/",
+   "nums": [
+    "16,378",
+    "12,479"
+   ],
+   "dt": "October 26, 2023"
+  },
+  {
+   "k": "a20234",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Fourth-Quarter-Results/",
+   "nums": [
+    "16,592",
+    "14,588"
+   ],
+   "dt": "February 01, 2024"
+  },
+  {
+   "k": "a20242",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Second-Quarter-Results/",
+   "nums": [
+    "11,455",
+    "17,620"
+   ],
+   "dt": "August 01, 2024"
+  },
+  {
+   "k": "a20243",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/",
+   "nums": [
+    "12,479",
+    "22,620"
+   ],
+   "dt": "October 31, 2024"
+  },
+  {
+   "k": "a20244",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/",
+   "nums": [
+    "14,588",
+    "27,834"
+   ],
+   "dt": "February 06, 2025"
+  },
+  {
+   "k": "a20251",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/",
+   "nums": [
+    "14,925",
+    "25,019"
+   ],
+   "dt": "May 01, 2025"
+  },
+  {
+   "k": "a20252",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/",
+   "nums": [
+    "17,620",
+    "32,183"
+   ],
+   "dt": "July 31, 2025"
+  },
+  {
+   "k": "a20253",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+   "nums": [
+    "22,620",
+    "35,095"
+   ],
+   "dt": "October 30, 2025"
+  },
+  {
+   "k": "a20254",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/",
+   "nums": [
+    "27,834",
+    "39,522"
+   ],
+   "dt": "February 05, 2026"
+  },
+  {
+   "k": "a20261",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+   "nums": [
+    "25,019",
+    "44,203"
+   ],
+   "dt": "April 29, 2026"
+  },
+  {
+   "k": "a20262",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/",
+   "nums": [
+    "32,183",
+    "54,208"
+   ],
+   "dt": "July 30, 2026"
+  },
+  {
+   "k": "a20263",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+   "nums": [
+    "35,095",
+    "77,259"
+   ],
+   "dt": "October 29, 2026"
+  },
+  {
+   "k": "m20221",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q1/press-release-webcast",
+   "nums": [
+    "45,317",
+    "37,154"
+   ],
+   "dt": "October 26, 2021"
+  },
+  {
+   "k": "m20222",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q2/press-release-webcast",
+   "nums": [
+    "51,728",
+    "43,076"
+   ],
+   "dt": "January 25, 2022"
+  },
+  {
+   "k": "m20223",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q3/press-release-webcast",
+   "nums": [
+    "49,360",
+    "41,706"
+   ],
+   "dt": "April 26, 2022"
+  },
+  {
+   "k": "m20224",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2022-Q4/press-release-webcast",
+   "nums": [
+    "51,865",
+    "46,152"
+   ],
+   "dt": "July 26, 2022"
+  },
+  {
+   "k": "m20231",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q1/press-release-webcast",
+   "nums": [
+    "50,122",
+    "45,317"
+   ],
+   "dt": "October 25, 2022"
+  },
+  {
+   "k": "m20232",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q2/press-release-webcast",
+   "nums": [
+    "52,747",
+    "51,728"
+   ],
+   "dt": "January 24, 2023"
+  },
+  {
+   "k": "m20233",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q3/press-release-webcast",
+   "nums": [
+    "52,857",
+    "49,360"
+   ],
+   "dt": "April 25, 2023"
+  },
+  {
+   "k": "m20234",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q4/press-release-webcast",
+   "nums": [
+    "56,189",
+    "51,865"
+   ],
+   "dt": "July 25, 2023"
+  },
+  {
+   "k": "m20241",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q1/press-release-webcast",
+   "nums": [
+    "56,517",
+    "50,122"
+   ],
+   "dt": "October 24, 2023"
+  },
+  {
+   "k": "m20242",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q2/press-release-webcast",
+   "nums": [
+    "62,020",
+    "52,747"
+   ],
+   "dt": "January 30, 2024"
+  },
+  {
+   "k": "m20243",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q3/press-release-webcast",
+   "nums": [
+    "61,858",
+    "52,857"
+   ],
+   "dt": "April 25, 2024"
+  },
+  {
+   "k": "m20244",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q4/press-release-webcast",
+   "nums": [
+    "64,727",
+    "56,189"
+   ],
+   "dt": "July 30, 2024"
+  },
+  {
+   "k": "m20251",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q1/press-release-webcast",
+   "nums": [
+    "65,585",
+    "56,517"
+   ],
+   "dt": "October 30, 2024"
+  },
+  {
+   "k": "m20252",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q2/press-release-webcast",
+   "nums": [
+    "69,632",
+    "62,020"
+   ],
+   "dt": "January 29, 2025"
+  },
+  {
+   "k": "m20253",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q3/press-release-webcast",
+   "nums": [
+    "70,066",
+    "61,858"
+   ],
+   "dt": "April 30, 2025"
+  },
+  {
+   "k": "m20254",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast",
+   "nums": [
+    "76,441",
+    "64,727"
+   ],
+   "dt": "July 30, 2025"
+  },
+  {
+   "k": "m20261",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast",
+   "nums": [
+    "77,673",
+    "65,585"
+   ],
+   "dt": "October 29, 2025"
+  },
+  {
+   "k": "m20263",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q3/press-release-webcast",
+   "nums": [
+    "82,886",
+    "70,066"
+   ],
+   "dt": "April 29, 2026"
+  },
+  {
+   "k": "m20264",
+   "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+   "nums": [
+    "90,007",
+    "76,441"
+   ],
+   "dt": "July 29, 2026"
+  }
+ ]
+}

@@ -15,6 +15,7 @@ from . import (
     entry,
     entry_live,
     execution,
+    fast,
     intel,
     integrity,
     library,
@@ -69,7 +70,11 @@ def nightly(db, now):
     days = radar.pack(data, 5, now)
     if (now.hour, now.minute) < (16, 10):
         days.pop(str(now.date()), None)
-    days = {k: v for k, v in days.items() if "QQQ" in v and len(v) >= 25 and k not in academy.CLOSED}
+    days = {
+        k: v
+        for k, v in days.items()
+        if "QQQ" in v and len(v) >= 25 and k not in academy.CLOSED
+    }
     if not days:
         raise RuntimeError("No complete training data. No synthetic fallback.")
     store.replay(db, days)
@@ -130,8 +135,12 @@ def settle(db, tape, now):
                 settlement_run=os.getenv("GITHUB_RUN_ID", "local"),
             )
         elif d < str(now.date()) or radar.minutes(now) >= t + 21:
-            issue = integrity.interval(tape.get(d, {}).get(row["symbol"], {}), t + 5, t + 15, 1)
-            row.update(status="missing", rejection=issue or "unpriced", source="yahoo_1m")
+            issue = integrity.interval(
+                tape.get(d, {}).get(row["symbol"], {}), t + 5, t + 15, 1
+            )
+            row.update(
+                status="missing", rejection=issue or "unpriced", source="yahoo_1m"
+            )
         else:
             continue
         store.put(db, d, item["book"], row)
@@ -192,6 +201,11 @@ def proposals(db, day, t, stamp):
             if s and (None in votes or votes[0] < 0.5 or votes[1] > 0.5):
                 reasons.append("flow")
             calls[uid + "-flow"] = call | {"reasons": reasons, "source": ctx["day"]}
+    prior = db.execute(
+        "SELECT max(day) FROM sessions WHERE day<?", (stamp,)
+    ).fetchone()[0]
+    if prior and (date.fromisoformat(stamp) - date.fromisoformat(prior)).days <= 5:
+        calls.update(fast.proposals(frame, prior))
     for uid, call in calls.items():
         feedback = store.feedback(db, uid, stamp)
         call["feedback"] = feedback
@@ -204,7 +218,8 @@ def record(db, day, t, now, model, calls):
     stamp = str(now.date())
     if (
         now.weekday() >= 5
-        or stamp in academy.CLOSED or now.year > 2028
+        or stamp in academy.CLOSED
+        or now.year > 2028
         or not t <= radar.minutes(now) < t + 2
         or t not in entry.schedule(stamp, 5)
     ):
@@ -334,9 +349,19 @@ def verify(db, dates, now, *, strict=True):
             if verdict:
                 if strict:
                     # Cover all registered books, including failures and repeated windows.
-                    count = db.execute("SELECT count(DISTINCT book) FROM forward").fetchone()[0]
-                    look = db.execute("SELECT count(DISTINCT day) FROM forward WHERE day<=?", (expected[-1],)).fetchone()[0]-62
-                    audit = chance.compare_book([logs[d] for d in expected], max(1,count)*2, max(1,look))
+                    count = db.execute(
+                        "SELECT count(DISTINCT book) FROM forward"
+                    ).fetchone()[0]
+                    look = (
+                        db.execute(
+                            "SELECT count(DISTINCT day) FROM forward WHERE day<=?",
+                            (expected[-1],),
+                        ).fetchone()[0]
+                        - 62
+                    )
+                    audit = chance.compare_book(
+                        [logs[d] for d in expected], max(1, count) * 2, max(1, look)
+                    )
                     if audit["status"] != "review":
                         continue
                     verdict["chance"] = audit
@@ -350,7 +375,11 @@ def route(mode, now):
         return mode
     stamp = str(now.date())
     stop = 220 if stamp in entry.SHORT else 400
-    if now.weekday() < 5 and stamp not in academy.CLOSED and 0 <= radar.minutes(now) < stop:
+    if (
+        now.weekday() < 5
+        and stamp not in academy.CLOSED
+        and 0 <= radar.minutes(now) < stop
+    ):
         return "window"
     return "training"
 
@@ -373,6 +402,7 @@ def coverage(db, stamp):
         "observed": len(seen.intersection(slots)),
         "automatic": len(automatic.intersection(slots)),
         "missing": [t for t in slots if t not in seen],
+        "automatic_slots": sorted(set(slots) & automatic),
         "full_automatic": bool(slots) and set(slots) <= automatic,
     }
 
@@ -384,6 +414,12 @@ def run(mode):
         "schedule",
         "workflow_run",
     )
+    if (
+        mode == "window"
+        and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+        and os.getenv("GITHUB_ACTOR") == "github-actions[bot]"
+    ):
+        automatic = True
     mode = route(mode, now)
     db = store.connect(ROOT / "prism.sqlite")
     run_id = os.getenv("GITHUB_RUN_ID", now.isoformat())
@@ -397,8 +433,11 @@ def run(mode):
                 complete = nightly(db, clock())
                 if complete:
                     academy.nightly(db, complete, clock(), run_id)
-                    if os.getenv("GITHUB_ACTIONS")=="true":
-                        pulse_run.save(ROOT / "audit_input.json", research_audit.price_panel(complete))
+                    if os.getenv("GITHUB_ACTIONS") == "true":
+                        pulse_run.save(
+                            ROOT / "audit_input.json",
+                            research_audit.price_panel(complete),
+                        )
                     if mode == "training" and os.getenv("GITHUB_ACTIONS") == "true":
                         library.update(db, clock())
             if mode == "training":
@@ -407,7 +446,9 @@ def run(mode):
                 ).fetchone():
                     settle(db, radar.pack(radar.download("1m", "5d"), 1, now), now)
                 result = (
-                    verify(db, sessions(now), now, strict=True) if before["sessions"] >= 63 else None
+                    verify(db, sessions(now), now, strict=True)
+                    if before["sessions"] >= 63
+                    else None
                 )
                 if result:
                     db.execute(
@@ -431,6 +472,7 @@ def run(mode):
             )
             stats = store.snapshot(db)
             stats["updated"] = clock().isoformat()
+            stats["window_coverage"] = coverage(db, str(now.date()))
             stats["trigger"] = os.getenv("GITHUB_EVENT_NAME", "local")
             stats["new_scores"] = stats["scores"] - before["scores"]
             stats["new_observations"] = stats["forward"] - before["forward"]
@@ -450,6 +492,29 @@ def run(mode):
             ).fetchone()[0]
             # Keep the complete history in SQLite and publish a bounded read-only view.
             stats["academy"] = academy.report(db)
+            if mode in ("training", "audit") and complete:
+                selected = sorted(complete)[-21:]
+                replay = fast.replay(complete, selected[0])
+                report = {
+                    "from": selected[0],
+                    "through": selected[-1],
+                    "books": {k: fast.month(v) for k, v in replay.items()},
+                }
+                db.execute(
+                    "CREATE TABLE IF NOT EXISTS fast_replay(day TEXT PRIMARY KEY,payload TEXT)"
+                )
+                db.execute(
+                    "INSERT OR IGNORE INTO fast_replay VALUES(?,?)",
+                    (selected[-1], store.encode(report)),
+                )
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='fast_replay'"
+            ).fetchone():
+                stats["fast_replay"] = json.loads(
+                    db.execute(
+                        "SELECT payload FROM fast_replay ORDER BY day DESC LIMIT 1"
+                    ).fetchone()[0]
+                )
             stats["validation"] = validation_desk.review(db)
             stats["journal"] = []
             for book, payload in db.execute(
@@ -483,7 +548,9 @@ def run(mode):
                     }
                 )
             stats["verified"] = bool(
-                db.execute("SELECT 1 FROM alerts WHERE id='milestone' AND json_extract(evidence,'$.chance.status')='review'").fetchone()
+                db.execute(
+                    "SELECT 1 FROM alerts WHERE id='milestone' AND json_extract(evidence,'$.chance.status')='review'"
+                ).fetchone()
             )
         print(
             store.encode(

@@ -26,37 +26,8 @@ KEYS = (*specialists.SPECS, *cloud_skills.AGENTS, "execution", "validation")
 MODELS = ("prior", "direction", "interaction", "context")
 VERSION = "stocky-forward-1"
 # https://www.nyse.com/markets/hours-calendars
-CLOSED = {
-    "2026-01-01",
-    "2026-01-19",
-    "2026-02-16",
-    "2026-04-03",
-    "2026-05-25",
-    "2026-06-19",
-    "2026-07-03",
-    "2026-09-07",
-    "2026-11-26",
-    "2026-12-25",
-    "2027-01-01",
-    "2027-01-18",
-    "2027-02-15",
-    "2027-03-26",
-    "2027-05-31",
-    "2027-06-18",
-    "2027-07-05",
-    "2027-09-06",
-    "2027-11-25",
-    "2027-12-24",
-    "2028-01-17",
-    "2028-02-21",
-    "2028-04-14",
-    "2028-05-29",
-    "2028-06-19",
-    "2028-07-04",
-    "2028-09-04",
-    "2028-11-23",
-    "2028-12-25",
-}
+from .market_calendar import CLOSED
+
 ZERO = [0.0, 0.0, 0.0]
 
 
@@ -261,6 +232,74 @@ def load(db, table):
     }
 
 
+def guarded_forecast(obs, model, review):
+    """Shrink weak evidence toward a coin flip and abstain during deterioration."""
+    call = forecast(obs, model)
+    raw = call["p"][call["winner"]]
+    confidence = model["n"] / (model["n"] + 20)
+    calibrated = 0.5 + (raw - 0.5) * confidence
+    call["adjusted_probability"] = calibrated
+    call["gate"] = review["state"]
+    if review["state"] != "ahead_in_training" or calibrated <= 0.55:
+        call["action"] = "CASH"
+    return call
+
+
+def train_panel(history, plans, settled, now):
+    """Event reconstruction is a prior only. Never relabel a frozen forward plan."""
+    models = learner()
+    priors = {k: 0 for k in KEYS}
+    checks = {k: [] for k in KEYS}
+
+    def update(key, call, hit):
+        p = call["p"][call["winner"]]
+        checks[key].append(((p - hit) ** 2, (call["p"][0] - hit) ** 2))
+        learn(models[key], call, hit)
+
+    if now.date() >= date(2026, 12, 19):
+        seen = set()
+        for event in json.loads(
+            Path(__file__).with_name("event_seed.json").read_text()
+        ):
+            k = event["key"]
+            d = event["session"]
+            if not event["publication"] < d < "2026-09-25" or (d, k) in seen:
+                raise ValueError("invalid historical prior")
+            seen.add((d, k))
+            if k in history.get(d, {}) or d in plans:
+                continue
+            call = forecast({"symbol": "QQQ", "x": event["x"]}, models[k])
+            update(k, call, event["hit"])
+            priors[k] += 1
+    for stamp in sorted(history):
+        if stamp >= str(now.date()) and now.hour < 16 or stamp > str(now.date()):
+            continue
+        for k, row in history[stamp].items():
+            update(k, forecast(row["obs"], models[k]), row["hit"])
+    for stamp in sorted(settled):
+        if datetime.fromisoformat(settled[stamp]["at"]) > now:
+            continue
+        for k, call in plans[stamp]["calls"].items():
+            hit = settled[stamp]["experts"][k]["hit"]
+            if hit is not None:
+                update(k, call, hit)
+    diagnostics = {}
+    for k, pairs in checks.items():
+        recent = pairs[-20:]
+        improvement = fmean(b - a for a, b in recent) if pairs else None
+        diagnostics[k] = {
+            "prior": priors[k],
+            "n": len(pairs),
+            "recent": len(recent),
+            "brier": fmean(a for a, b in recent) if recent else None,
+            "improvement": improvement,
+            "state": "small_sample"
+            if len(pairs) < 20
+            else ("under_baseline" if improvement <= 0 else "ahead_in_training"),
+        }
+    return models, priors, diagnostics
+
+
 def advance(db, days, ledger, now, run, submission=None):
     setup(db)
     closed = sorted(
@@ -311,6 +350,14 @@ def advance(db, days, ledger, now, run, submission=None):
             db.execute(
                 "INSERT INTO academy_results VALUES(?,?)", (stamp, encode(result))
             )
+    model, priors, diagnostics = train_panel(history, plans, settled, now)
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS academy_training(id INTEGER PRIMARY KEY,payload TEXT)"
+    )
+    db.execute(
+        "INSERT OR REPLACE INTO academy_training VALUES(1,?)",
+        (encode({"at": now.isoformat(), "models": model, "review": diagnostics}),),
+    )
     previous = date.fromisoformat(closed[-1])
     target = next_day(previous)
     if (
@@ -322,23 +369,16 @@ def advance(db, days, ledger, now, run, submission=None):
     # Wait for the daily source ledger. Do not lock a partial panel before it arrives.
     if ledger.get("last_date") != str(previous):
         return
-    model = learner()
-    for stamp in sorted(history):
-        for k, row in history[stamp].items():
-            call = forecast(row["obs"], model[k])
-            learn(model[k], call, row["hit"])
-    for stamp in sorted(settled):
-        for k, call in plans[stamp]["calls"].items():
-            hit = settled[stamp]["experts"][k]["hit"]
-            if hit is not None:
-                learn(model[k], call, hit)
     obs = inputs(previous, target, days[str(previous)], ledger, now)
     plan = {
+        "prior_counts": priors,
         "version": VERSION,
         "at": now.isoformat(),
         "run": run,
         "previous": str(previous),
-        "calls": {k: forecast(v, model[k]) for k, v in obs.items()},
+        "calls": {
+            k: guarded_forecast(v, model[k], diagnostics[k]) for k, v in obs.items()
+        },
         "models": model,
         "humans": human_panel(submission, target, now),
     }
@@ -423,9 +463,14 @@ def composite(plans, results, gaps):
         if start < len(days)
         else "no_panel"
     )
-    out["chance"] = chance.matched(plans, results, KEYS, len(KEYS)*len(MODELS)+1, gaps)
+    out["chance"] = chance.matched(
+        plans, results, KEYS, len(KEYS) * len(MODELS) + 1, gaps
+    )
     for key in ("test", "market_test"):
-        if out[key] == "independent_review_required" and out["chance"]["status"] != "review":
+        if (
+            out[key] == "independent_review_required"
+            and out["chance"]["status"] != "review"
+        ):
             out[key] = "unconfirmed"
     return out
 
@@ -450,6 +495,15 @@ def report(db):
     humans = [results[d]["human"] for d in dates]
     start = enrollment(plans, dates)
     experts = {}
+    review = {}
+    if db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='academy_training'"
+    ).fetchone():
+        trained = db.execute(
+            "SELECT payload FROM academy_training WHERE id=1"
+        ).fetchone()
+        if trained:
+            review = json.loads(trained[0])["review"]
     for k in KEYS:
         model = plan["models"][k]
         rows = [results[d]["experts"][k]["r"] for d in dates]
@@ -463,13 +517,20 @@ def report(db):
             and results[d]["experts"][k]["r"] is not None
             for d in dates
         )
-        control = [results[d]["market"] if plans[d]["calls"].get(k,{}).get("action","CASH") != "CASH"
-                   else ZERO for d in dates]
+        control = [
+            results[d]["market"]
+            if plans[d]["calls"].get(k, {}).get("action", "CASH") != "CASH"
+            else ZERO
+            for d in dates
+        ]
         experts[k] = {
-            "chance": chance.screen(rows,control,len(KEYS)*len(MODELS)+1,252)
-                      if not gaps else {"status":"incomplete"},
+            "chance": chance.screen(rows, control, len(KEYS) * len(MODELS) + 1, 252)
+            if not gaps
+            else {"status": "incomplete"},
+            "training": review.get(k),
             "reading": library.latest(db, k),
-            "n": model["n"],
+            "n": model["n"] - plan.get("prior_counts", {}).get(k, 0),
+            "total_at_lock": model["n"],
             "loss": [x / model["n"] for x in model["loss"]] if model["n"] else [],
             "call": plan["calls"].get(k),
             "trades": trades,
