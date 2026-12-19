@@ -228,12 +228,12 @@ def check_window(db, scheduled):
     if now.weekday() >= 5:
         return "weekend"
     # Bounded wait for closed bars. Late runners never re-create historical signals.
-    targets = [v for v in targets if -1 <= v - radar.minutes(now) <= 4]
+    targets = [v for v in targets if -1 <= v - radar.minutes(now) <= 8]
     if targets and scheduled:
         target = now.replace(hour=9, minute=30, second=8, microsecond=0) + timedelta(
             minutes=targets[0]
         )
-        time.sleep(min(248, max(0, (target - now).total_seconds())))
+        time.sleep(min(488, max(0, (target - now).total_seconds())))
     tape = radar.pack(radar.download("1m", "5d"), 1, clock())
     if not tape:
         raise RuntimeError("No minute bars available")
@@ -304,13 +304,49 @@ def verify(db, dates, now):
     return None
 
 
+def route(mode, now):
+    # A runner can arrive hours late. Never use the requested cron time as a price timestamp.
+    if mode != "auto":
+        return mode
+    if now.weekday() < 5 and 0 <= radar.minutes(now) < 400:
+        return "window"
+    return "training"
+
+
+def coverage(db, stamp):
+    slots = entry.schedule(stamp, 5)
+    rows = list(
+        db.execute(
+            """SELECT DISTINCT f.slot,r.kind FROM forward f
+        LEFT JOIN runs r ON json_extract(f.payload,'$.run')=r.id
+        WHERE f.day=? AND f.book=?""",
+            (stamp, PRIMARY),
+        )
+    )
+    seen = {r[0] for r in rows}
+    automatic = {r[0] for r in rows if r[1] == "auto_window"}
+    return {
+        "date": stamp,
+        "expected": len(slots),
+        "observed": len(seen.intersection(slots)),
+        "automatic": len(automatic.intersection(slots)),
+        "missing": [t for t in slots if t not in seen],
+    }
+
+
 def run(mode):
     ROOT.mkdir(parents=True, exist_ok=True)
     now = clock()
+    automatic = mode == "auto" and os.getenv("GITHUB_EVENT_NAME") in (
+        "schedule",
+        "workflow_run",
+    )
+    mode = route(mode, now)
     db = store.connect(ROOT / "prism.sqlite")
     run_id = os.getenv("GITHUB_RUN_ID", now.isoformat())
     try:
         with db:
+            before = store.snapshot(db)
             outcome = "training"
             if mode in ("window", "audit"):
                 outcome = check_window(db, True)
@@ -321,7 +357,9 @@ def run(mode):
                     "SELECT 1 FROM forward WHERE json_extract(payload,'$.status')='pending'"
                 ).fetchone():
                     settle(db, radar.pack(radar.download("1m", "5d"), 1, now), now)
-                result = verify(db, sessions(now), now)
+                result = (
+                    verify(db, sessions(now), now) if before["sessions"] >= 63 else None
+                )
                 if result:
                     db.execute(
                         "INSERT OR IGNORE INTO alerts VALUES('milestone',?)",
@@ -329,10 +367,26 @@ def run(mode):
                     )
             db.execute(
                 "INSERT OR IGNORE INTO runs VALUES(?,?,?,?)",
-                (run_id, now.isoformat(), mode, store.encode(store.snapshot(db))),
+                (
+                    run_id,
+                    now.isoformat(),
+                    ("auto_" if automatic else "") + mode,
+                    store.encode(
+                        store.snapshot(db)
+                        | {
+                            "outcome": outcome,
+                            "trigger": os.getenv("GITHUB_EVENT_NAME", "local"),
+                        }
+                    ),
+                ),
             )
             stats = store.snapshot(db)
-            stats["updated"] = now.isoformat()
+            stats["updated"] = clock().isoformat()
+            stats["trigger"] = os.getenv("GITHUB_EVENT_NAME", "local")
+            stats["new_scores"] = stats["scores"] - before["scores"]
+            stats["new_observations"] = stats["forward"] - before["forward"]
+            if stats["through"]:
+                stats["last_closed_session"] = coverage(db, stats["through"])
             stats["mode"] = mode
             stats["outcome"] = outcome
             stats["last_observation"] = db.execute(

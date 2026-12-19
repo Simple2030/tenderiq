@@ -7,6 +7,10 @@ on:
     - cron: "30 21 * * 1-5"
   workflow_dispatch:
     inputs:
+      check_only:
+        description: "Run tests and trigger independent PRISM reconciliation without writing daily results"
+        type: boolean
+        default: false
       force_lab:
         description: "Re-run the 16-year research lab now"
         type: boolean
@@ -26,16 +30,18 @@ jobs:
       run:
         working-directory: nasdaq-daytrader
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install requests pytest
       - name: Unit tests
         run: python -m pytest -q tests
       - name: Daily machine
+        if: inputs.check_only != true
         run: python -m daytrader daily ${{ inputs.force_lab && '--force-lab' || '' }}
       - name: Commit results
+        if: inputs.check_only != true
         run: |
           git config user.name "daytrader-bot"
           git config user.email "daytrader-bot@users.noreply.github.com"
