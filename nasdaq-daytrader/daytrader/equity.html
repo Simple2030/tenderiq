@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html data-theme="day" lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -1057,62 +1057,17 @@
         }
       }
     </style>
+<link rel="stylesheet" href="/prism.css" />
   </head>
   <body>
-    <header class="barTop">
-      <div class="mast">
-        <a id="logo" dir="ltr" href="/"
-          ><svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true">
-            <path d="M18 1 1 31l16-7Z" fill="var(--mint)" />
-            <path d="M18 1 35 31l-16-7Z" fill="var(--ice)" />
-            <path d="M4 32 18 26 32 32Z" fill="currentColor" /></svg
-          >PRISM</a
-        >
-        <nav>
-          <a href="/" class="here">סקירת מניה</a><a href="/radar">רדאר שוק</a
-          ><a href="/radar#research">מעבדת שיטות</a
-          ><a href="/radar#record">מבחן קדימה</a
-          ><a href="/radar#agents">מרכזי ידע</a><a href="/classic">שחזור QQQ</a>
-        </nav>
-        <div class="tools">
-          <select id="pick" aria-label="בחירת מניה"></select
-          ><time id="clock"></time
-          ><span class="paper"
-            ><svg
-              viewBox="0 0 20 22"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-            >
-              <path d="M10 2L18 5V11Q17 17 10 20Q3 17 2 11V5Z" />
-              <path d="M6 11L9 14L14 8" /></svg
-            >סימולציה בלבד</span
-          ><button id="theme" aria-label="החלפת גוון">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              class="sun"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"
-              /></svg
-            ><svg
-              class="moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-            >
-              <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
+    <header class="prism-head">
+<a class="prism-logo" href="/" dir="ltr" aria-label="PRISM">
+<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M1 33 19 2H26L8 33Z" fill="var(--accent)"/><path d="M12 33 24 12 29 20 21 33Z" fill="var(--cyan)"/><path d="M25 33 31 23 37 33Z" fill="var(--buy)"/></svg>PRISM</a>
+<div class="prism-tools"><time id="clock"></time><select id="pick" aria-label="בחירת מניה"></select><span class="sim">כסף מדומה</span>
+<button id="theme" title="החלפת תצוגה בהירה וכהה" aria-label="החלפת תצוגה בהירה וכהה">
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
+</button></div><nav aria-label="מסכי המערכת"><a href="/">מסוף מסחר</a><a href="/equity" class="active">מודיעין מניות</a><a href="/radar">רדאר שוק</a><a href="/radar#research">מעבדת שיטות</a><a href="/radar#record">מבחן קדימה</a><a href="/radar#agents">מרכזי ידע</a><a href="/classic">שחזור QQQ</a></nav></header>
     <div class="tape" id="tape"></div>
     <main>
       <div class="work">
@@ -1273,7 +1228,7 @@
         ASML: "ASML",
       };
       const root = document.documentElement,
-        pref = "pulse-appearance";
+        pref = "prism-surface-v2";
       root.dataset.theme =
         localStorage.getItem(pref) === "night" ? "night" : "day";
       $("theme").onclick = () => {
@@ -1555,7 +1510,7 @@
             "stop-color": "#3aeaba",
             "stop-opacity": alpha,
           });
-        let txt = (x, y, v, align = "middle", color = "#9fb7c1") =>
+        let txt = (x, y, v, align = "middle", color = "var(--soft)") =>
           svg(
             el,
             "text",
@@ -1574,7 +1529,7 @@
             y = Y(v);
           svg(el, "path", {
             d: "M" + L + " " + y + "H" + R,
-            stroke: "#27404a",
+            stroke: "var(--grid)",
             "stroke-dasharray": "3 4",
           });
           if (Math.abs(y - Y(last[1])) > 19) txt(R + 8, y + 4, fmt(v), "start");
@@ -1607,7 +1562,7 @@
                 });
               svg(el, "path", {
                 d: path,
-                stroke: k ? "#bba7fe" : "#58f2be",
+                stroke: k ? "var(--violet)" : "var(--buy)",
                 "stroke-width": k ? 1.7 : 2.6,
                 "stroke-linejoin": "round",
                 "stroke-linecap": "round",
@@ -1624,19 +1579,19 @@
           cx: x,
           cy: y,
           r: 8,
-          fill: "#60f2c1",
+          fill: "var(--buy)",
           opacity: 0.16,
         });
-        svg(el, "circle", { cx: x, cy: y, r: 3.6, fill: "#65fccb" });
+        svg(el, "circle", { cx: x, cy: y, r: 3.6, fill: "var(--buy)" });
         svg(el, "rect", {
           x: R + 4,
           y: y - 10,
           width: 53,
           height: 20,
           rx: 5,
-          fill: "#6aefbf",
+          fill: "var(--buy)",
         });
-        txt(R + 30, y + 4, fmt(last[1]), "middle", "#103b38");
+        txt(R + 30, y + 4, fmt(last[1]), "middle", "var(--card)");
         let markers = new Map();
         if (!daily)
           for (let e of data.events) {
@@ -1656,15 +1611,15 @@
               cx: X(index),
               cy: Y(series[index][0]),
               r: 4.5,
-              fill: "#f4c57f",
-              stroke: "#172f34",
+              fill: "var(--ma)",
+              stroke: "var(--card)",
               "stroke-width": 2,
             });
           }
         let cross = svg(el, "line", {
           y1: T,
           y2: B,
-          stroke: "#95b5bb",
+          stroke: "var(--soft)",
           "stroke-dasharray": "3 3",
           opacity: 0,
         });

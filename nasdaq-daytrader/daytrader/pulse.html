@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html data-theme="day" lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -479,74 +479,24 @@
         }
       }
     </style>
+
     <link rel="stylesheet" href="/studio.css" />
+  <link rel="stylesheet" href="/prism.css" />
     <script>
       const root = document.documentElement;
       root.dataset.theme =
-        localStorage.getItem("pulse-appearance") === "day" ? "day" : "night";
+        localStorage.getItem("prism-surface-v2") === "night" ? "night" : "day";
     </script>
   </head>
   <body>
-    <header>
-      <div>
-        <a href="/" class="brand" dir="ltr" aria-label="PRISM"
-          ><svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true">
-            <path d="M18 1 1 31l16-7Z" fill="var(--mint)" />
-            <path d="M18 1 35 31l-16-7Z" fill="var(--ice)" />
-            <path d="M4 32 18 26 32 32Z" fill="currentColor" /></svg
-          >PRISM</a
-        >
-        <nav>
-          <a href="/">סקירת מניה</a>
-          <button data-page="market" class="active">רדאר שוק</button
-          ><button data-page="research">מעבדת שיטות</button
-          ><button data-page="record">מבחן קדימה</button
-          ><button data-page="agents">מרכזי ידע</button
-          ><a href="/classic">שחזור QQQ ↗</a>
-        </nav>
-        <div class="tools">
-          <time id="clock"></time
-          ><span class="paper"
-            ><svg
-              viewBox="0 0 20 22"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              aria-hidden="true"
-            >
-              <path d="M10 2L18 5V11Q17 17 10 20Q3 17 2 11V5Z" />
-              <path d="M6 11L9 14L14 8" /></svg
-            >כסף מדומה בלבד</span
-          ><button
-            id="theme"
-            aria-label="החלפה בין תצוגה בהירה וכהה"
-            title="החלפת גוון המסך"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              class="sun"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"
-              /></svg
-            ><svg
-              class="moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-            >
-              <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
+    <header class="prism-head">
+<a class="prism-logo" href="/" dir="ltr" aria-label="PRISM">
+<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M1 33 19 2H26L8 33Z" fill="var(--accent)"/><path d="M12 33 24 12 29 20 21 33Z" fill="var(--cyan)"/><path d="M25 33 31 23 37 33Z" fill="var(--buy)"/></svg>PRISM</a>
+<div class="prism-tools"><time id="clock"></time><span class="sim">כסף מדומה</span>
+<button id="theme" title="החלפת תצוגה בהירה וכהה" aria-label="החלפת תצוגה בהירה וכהה">
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
+</button></div><nav aria-label="מסכי המערכת"><a href="/">מסוף מסחר</a><a href="/equity">מודיעין מניות</a><button data-page="market" class="active">רדאר שוק</button><button data-page="research">מעבדת שיטות</button><button data-page="record">מבחן קדימה</button><button data-page="agents">מרכזי ידע</button><a href="/classic">שחזור QQQ</a></nav></header>
     <main>
       <div id="warning" class="notice" hidden></div>
       <div class="top flex">
@@ -740,6 +690,7 @@
       for (let btn of document.querySelectorAll("[data-page]"))
         btn.onclick = () => {
           page = btn.dataset.page;
+          history.replaceState(null,"","/radar"+(page==="market"?"":"#"+page));
           for (let id in pages) $(id).hidden = id !== page;
           for (let b of document.querySelectorAll("[data-page]"))
             b.classList.toggle("active", btn === b);
@@ -1510,7 +1461,7 @@
         };
       document.getElementById("theme").onclick = () => {
         root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
-        localStorage.setItem("pulse-appearance", root.dataset.theme);
+        localStorage.setItem("prism-surface-v2", root.dataset.theme);
         if (typeof draw === "function") draw();
       };
       const hashButton = Array.from(

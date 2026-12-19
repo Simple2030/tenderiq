@@ -227,6 +227,9 @@ def feed():
 
 
 ASSETS = {
+    "/prism.css": ("prism.css", "text/css"),
+    "/inter.woff2": ("type/inter.woff2", "font/woff2"),
+    "/noto.woff2": ("type/noto.woff2", "font/woff2"),
     "/studio.css": ("studio.css", "text/css"),
     "/heebo.woff2": ("type/heebo.woff2", "font/woff2"),
     "/manrope.woff2": ("type/manrope.woff2", "font/woff2"),

@@ -20,16 +20,25 @@ class Inventory(HTMLParser):
 
 def test_local_assets_and_both_layouts():
     root = Path(__file__).resolve().parents[1] / "daytrader"
-    assert set(ASSETS) == {"/studio.css", "/heebo.woff2", "/manrope.woff2"}
+    assert set(ASSETS) == {
+        "/prism.css",
+        "/inter.woff2",
+        "/noto.woff2",
+        "/studio.css",
+        "/heebo.woff2",
+        "/manrope.woff2",
+    }
     for uri, (name, mime) in ASSETS.items():
         file = root / name
         assert file.is_file()
         if mime == "font/woff2":
             assert file.read_bytes().startswith(b"wOF2")
             assert (root / "type" / f"LICENSE-{file.stem}.txt").exists()
-            assert uri in (root / "studio.css").read_text()
-    for name in ("pulse.html", "console.html"):
+            assert any(
+                uri in (root / css).read_text() for css in ("studio.css", "prism.css")
+            )
+    for name in ("pulse.html", "equity.html", "console.html", "terminal.html"):
         page = Inventory()
         page.feed((root / name).read_text())
-        assert "/studio.css" in page.styles
+        assert "/prism.css" in page.styles
         assert "theme" in page.ids and len(page.ids) == len(set(page.ids))

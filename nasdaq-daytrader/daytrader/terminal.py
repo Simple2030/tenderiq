@@ -5,7 +5,7 @@ from pathlib import Path
 
 import requests
 
-from . import cloud_skills, entry, entry_live, pulse, pulse_run, radar
+from . import cloud_skills, entry, entry_live, execution, pulse, pulse_run, radar
 from .feeds import ET
 
 CACHE = Path("state/terminal")
@@ -84,6 +84,13 @@ def journal(rows):
             "status": r["status"],
             "symbol": (r.get("candidate") or {}).get("s"),
             "reasons": r.get("reasons", []),
+            "signal": r.get("signal") or execution.signal(r.get("candidate") or {}),
+            "benchmark": r.get("benchmark"),
+            "plan": r.get("plan"),
+            "fills": r.get("fills"),
+            "revision": r.get("revision"),
+            "settled": r.get("settled"),
+            "r": r.get("r"),
             "net": r.get("r", [None, None])[1] if r["status"] == "done" else None,
         }
         for r in rows

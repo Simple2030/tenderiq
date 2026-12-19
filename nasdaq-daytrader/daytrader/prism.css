@@ -1,0 +1,620 @@
+@font-face {
+  font-family: Inter;
+  src: url("/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: NotoIL;
+  src: url("/noto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --display: Inter, NotoIL, Arial, sans-serif;
+  --accent: #225cc4;
+  --violet: #7252bb;
+  --cyan: #02768a;
+  --grid: #e7edf4;
+  --buy: #008868;
+  --sell: #d54459;
+  --ma: #b66b09;
+  --tag: #1f56a8;
+  --tagbg: #eaf2ff;
+  --hover: #f1f6fc;
+  --rail: #ecf1f7;
+  --wash: #e2f6f1;
+  --neutral: #667792;
+  --sheet: #fff;
+  --chip: #fdf3df;
+  --label: #364961;
+  --weak: #c5d0df;
+  --shadow: 0 2px 4px #122f5710, 0 8px 18px #29436704;
+}
+:root[data-theme="day"],
+:root[data-theme="day"] body {
+  --bg: #f1f4f8;
+  --ink: #132842;
+  --soft: #546983;
+  --card: #fff;
+  --line: #dce4ee;
+  --light: #f2f5fa;
+  --tint: #eaf1fb;
+  --darker: #f7f9fc;
+  --paper: #e2f5ef;
+  --mint: #00785f;
+  --a: #00785f;
+  --teal: #00785f;
+  --ice: #215abc;
+  --blue: #225cc4;
+  --rose: #bf2f48;
+  --red: #bf2f48;
+  --amber: #925705;
+  --gold: #925705;
+  --pink: #fff0f2;
+  --green: #dff5ec;
+  --gray: #546983;
+  color-scheme: light;
+}
+:root[data-theme="night"] {
+  --accent: #8abaff;
+  --violet: #b69aff;
+  --cyan: #64cbe6;
+  --grid: #28394b;
+  --buy: #49dcbc;
+  --sell: #ff7587;
+  --ma: #efb65e;
+  --tag: #c8ddff;
+  --tagbg: #192b3e;
+  --hover: #192737;
+  --rail: #182535;
+  --wash: #153132;
+  --neutral: #9aafc5;
+  --sheet: #172536;
+  --chip: #362e23;
+  --label: #c6d4e7;
+  --weak: #374862;
+}
+html body,
+html button,
+html input,
+html select,
+html a,
+html bdi,
+html .num,
+html time,
+html .mono,
+html .ticker,
+html table,
+html .big,
+html .cards strong,
+html .strip div,
+html .legend,
+html .price,
+html td,
+html th,
+html .token,
+html .chartfoot,
+html .metric strong,
+html .symbol strong,
+html .quote b,
+html .tabs button,
+html .change,
+html .tip,
+html .stock b,
+html .stock small,
+html svg text,
+html .logrow,
+html h1,
+html h2,
+html h3 {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+html body {
+  letter-spacing: 0;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+}
+html h1 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.035em;
+  font-weight: 710;
+}
+html h2 {
+  letter-spacing: -0.018em;
+  font-weight: 670;
+}
+html h3 {
+  letter-spacing: -0.01em;
+}
+html button:focus-visible,
+html a:focus-visible,
+html select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+html header.prism-head {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: ltr;
+  flex-wrap: nowrap;
+  gap: 18px;
+  padding: 0 2%;
+  height: auto;
+  min-height: 62px;
+  width: 100%;
+  background: var(--card);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 6px #15294a06;
+  color: var(--ink);
+  z-index: 5;
+}
+.prism-head .prism-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: 0.14em;
+  font:
+    800 20px Inter,
+    sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.prism-head .prism-logo svg {
+  width: 30px;
+  height: 28px;
+  flex-shrink: 0;
+}
+html header.prism-head nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  direction: rtl;
+  overflow: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  margin: 0;
+  min-width: 0;
+  height: auto;
+  flex-wrap: nowrap;
+  padding: 6px 0;
+}
+html header.prism-head nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex: none;
+  margin: 0;
+  border-radius: 7px;
+  color: var(--soft);
+  font: 560 14px/1.5 var(--display);
+  padding: 8px 12px;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  grid-column: auto;
+}
+html header.prism-head nav :is(a, button):hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+html header.prism-head nav .active {
+  background: var(--tagbg);
+  font-weight: 680;
+  color: var(--tag);
+}
+header.prism-head .prism-tools {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  white-space: nowrap;
+}
+.prism-tools .sim {
+  font: 600 12px var(--display);
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: var(--mint, var(--a));
+  background: var(--wash);
+}
+.prism-tools time {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--soft);
+  white-space: nowrap;
+  direction: ltr;
+}
+.prism-head #theme {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--line);
+  color: var(--soft);
+  background: var(--card);
+  padding: 6px;
+}
+.prism-head #theme svg {
+  width: 16px;
+  height: 16px;
+}
+[data-theme="day"] .prism-head .sun,
+[data-theme="night"] .prism-head .moon {
+  display: none;
+}
+.prism-head #pick {
+  border-radius: 7px;
+  font: 600 13px var(--display);
+  max-width: 100px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 6px;
+  color: var(--ink);
+}
+html .box,
+html .grid section,
+html .band,
+html .experts article,
+html .cards,
+html .card,
+html .block,
+html aside,
+html .hero {
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+main .top {
+  margin: 20px 0 18px;
+}
+body:not(.terminal) main,
+body .tape {
+  width: 96%;
+  max-width: 1650px;
+  margin-inline: auto;
+}
+html .cards strong,
+html .big {
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+html .stockgrid .stock {
+  padding: 11px;
+  border-radius: 9px;
+}
+html .stockgrid .stock b,
+html .stockgrid .stock bdi {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+html .stockgrid .stock.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--tagbg);
+}
+html .notice {
+  background: var(--chip);
+  color: var(--gold, var(--amber));
+}
+html .hero {
+  color: var(--ink);
+}
+html .hero:before {
+  background: none;
+}
+.hero #price {
+  color: var(--ink);
+  font-size: clamp(34px, 3vw, 49px);
+  font-family: var(--display);
+  letter-spacing: -0.04em;
+}
+html .hero :is(small, #delta, .legend, .status time, #key, #nothing) {
+  color: var(--soft);
+}
+html .hero .state {
+  color: var(--amber);
+}
+html .hero :is(.state.live, .up) {
+  color: var(--mint);
+}
+html .hero .down {
+  color: var(--rose);
+}
+html .hero :is(.stampLogo, .ranges button.active) {
+  background: var(--tagbg);
+  color: var(--tag);
+}
+html .hero .ranges {
+  background: var(--darker);
+  border: 1px solid var(--line);
+}
+html .hero .ranges button {
+  color: var(--soft);
+}
+html .hero .legend button:hover {
+  color: var(--accent);
+}
+html .hero .legend i {
+  background: var(--buy);
+}
+html .hero .legend button i {
+  background: none;
+  border-color: var(--violet);
+}
+.hero #ribbon,
+.hero #ribbon > div {
+  border-color: var(--line);
+}
+.hero #ribbon {
+  background: var(--darker);
+}
+.terminal .intro .action {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 560;
+  background: var(--card);
+  color: var(--tag);
+}
+.terminal .metric label {
+  font-size: 13px;
+  font-weight: 530;
+}
+.terminal .metric strong {
+  letter-spacing: -0.04em;
+  font-weight: 660;
+}
+.terminal .tabs .active {
+  background: var(--sheet);
+  color: var(--tag);
+  box-shadow: 0 1px 4px #18365c1a;
+}
+.terminal .metric small,
+.terminal small {
+  font-weight: 450;
+}
+.terminal .watch .stock.active {
+  box-shadow: inset 3px 0 var(--accent);
+  background: var(--tagbg);
+}
+.terminal .watch .stock .num {
+  line-height: 1.6;
+}
+.terminal .watch .stock .num small {
+  font-size: 12px;
+  font-weight: 550;
+}
+.terminal .agent .copy b {
+  font-size: 14px;
+  font-weight: 620;
+}
+.terminal .token {
+  border: 1px solid var(--line);
+  font-weight: 640;
+}
+.terminal .monogram {
+  color: #fff;
+  background: linear-gradient(140deg, #1148ab, #5983e6);
+}
+.terminal .logrow {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+}
+.terminal .logrow.top {
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+.terminal button.logrow:hover {
+  color: var(--tag);
+}
+.terminal .journal .head {
+  flex-wrap: wrap;
+}
+.terminal .tabs button {
+  line-height: 1.5;
+}
+.terminal .window {
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  background: var(--rail);
+  border-radius: 9px;
+  margin: 10px 0;
+}
+.terminal .window p {
+  margin: 6px 0;
+}
+.terminal #details .row {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.terminal #details .row bdi {
+  font-weight: 610;
+}
+.terminal #details a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.terminal #details input {
+  width: 100px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--weak);
+  border-radius: 6px;
+  padding: 6px;
+  direction: ltr;
+}
+@media (max-width: 1360px) {
+  header.prism-head .prism-tools time {
+    display: none;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1199px) {
+  html header.prism-head {
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .prism-head .prism-tools {
+    gap: 7px;
+  }
+  .prism-tools .sim {
+    font-size: 11px;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 8px 6px;
+  }
+  html header.prism-head nav {
+    gap: 2px;
+  }
+  .prism-head .prism-logo {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .terminal .intro .action {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1070px) {
+  html header.prism-head {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    gap: 4px;
+  }
+  html header.prism-head nav {
+    width: 100%;
+    order: 3;
+    justify-content: safe space-between;
+  }
+  header.prism-head .prism-tools time {
+    display: block;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 760px) {
+  header.prism-head .prism-tools time {
+    display: none;
+  }
+  .terminal .intro .flex {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .terminal .intro {
+    gap: 7px;
+  }
+  .terminal .intro .action {
+    padding: 5px 7px;
+  }
+  .terminal .intro #asof {
+    display: none;
+  }
+  .prism-tools .sim {
+    font-size: 10px;
+  }
+  .terminal .pill {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 7px 9px;
+  }
+  body:not(.terminal) main {
+    width: 94%;
+  }
+  .terminal .metric label {
+    font-size: 12px;
+  }
+  .terminal .agent .copy b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 450px) {
+  .prism-head .prism-logo {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .prism-head .prism-logo svg {
+    width: 22px;
+  }
+  .prism-head #pick {
+    max-width: 80px;
+  }
+  .terminal .intro h1 {
+    font-size: 18px;
+  }
+  .terminal .intro .action {
+    font-size: 11px;
+  }
+  .terminal .intro .flex {
+    gap: 4px;
+  }
+  .terminal .prism-tools .sim {
+    padding: 4px 6px;
+  }
+  .terminal .metric strong {
+    font-size: 19px;
+  }
+}
+
+#models details p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 150px;
+  max-width: 290px;
+}
+#models th,
+#models td {
+  font-size: 13px;
+  padding-inline: 8px;
+}
+.prism-head .prism-tools {
+  min-height: 0;
+}
+.prism-head nav button {
+  cursor: pointer;
+}
+.terminal .journal .logrow {
+  grid-template-columns: 1fr 0.75fr 0.85fr 1.6fr;
+}
+.terminal .journal .logrow bdi {
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .terminal .journal .logrow bdi {
+    font-size: 11px;
+  }
+  .terminal .journal .logrow {
+    font-size: 12px;
+    grid-template-columns: 1fr 0.8fr 0.9fr 1.4fr;
+  }
+}
+#models td,#models th{white-space:normal;min-width:72px}
+#models td:nth-child(3){min-width:140px}
+#models td:first-child,#models th:first-child{min-width:40px}
+#models td:nth-child(n+7){white-space:nowrap}
