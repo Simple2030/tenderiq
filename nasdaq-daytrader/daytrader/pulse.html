@@ -491,12 +491,19 @@
   </head>
   <body>
     <header class="prism-head">
-<a class="prism-logo" href="/" dir="ltr" aria-label="STOCKY"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c3640"/><path d="M31 9H16L7 18l5 5h12l-3 3H9v5h14l10-10-4-4H16l3-3h12Z" fill="#76edc2"/></svg>Stocky</a>
+<a class="prism-logo" href="/" dir="ltr" aria-label="STOCKY"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" aria-hidden="true"><path fill="#00bcd8" d="M0 31 7 16h8L8 31Z"/><path fill="#008cce" d="M11 31 21 9h8L19 31Z"/><path fill="#004aff" d="M22 31 35 2h5v7L30 31Z"/></svg>STOCKY</a>
 <div class="prism-tools"><time id="clock"></time><span class="sim">כסף מדומה</span>
 <button id="theme" title="החלפת תצוגה בהירה וכהה" aria-label="החלפת תצוגה בהירה וכהה">
 <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/></svg>
 <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
-</button></div><nav aria-label="מסכי המערכת"><a href="/">חדר מסחר</a><a href="/equity">מודיעין מניות</a><button data-page="market" class="active">רדאר שוק</button><button data-page="research">מעבדת שיטות</button><button data-page="record">מבחן קדימה</button><button data-page="agents">מומחים</button><a href="/classic">עלויות ושחזור</a></nav></header>
+</button></div><nav id="desk-rail" aria-label="מסכי המערכת">
+<a href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z"/></svg><span>חדר מסחר</span></a>
+<a href="/equity"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v4m0 9v5M3 7h4v9H3zm9-4v2m0 8v6M10 5h4v8h-4zm9 3v2m0 8v3m-2-11h4v8h-4z"/></svg><span>מודיעין מניות</span></a>
+<button data-page="market" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9"/></svg><span>רדאר שוק</span></button>
+<button data-page="research"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg><span>מעבדת שיטות</span></button>
+<button data-page="record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8m-5 0h5v5"/></svg><span>מבחן קדימה</span></button>
+<button data-page="agents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4a4 4 0 1 0 .01 0M1 21q0-6 7-6t7 6m0-17a4 4 0 0 1 0 8m2 3q5 0 5 6"/></svg><span>מומחים</span></button>
+<a href="/classic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m5 0h1m-7 5h1m5 0h1"/></svg><span>עלויות ושחזור</span></a></nav></header>
     <main>
       <div id="warning" class="notice" hidden></div>
       <div class="top flex">
@@ -896,12 +903,12 @@
             cross = node(plot, "span", "", "cross");
           const times = node(plot, "div", "", "times");
           function at(i) {
-            return time((a.stamp - 60 * (r.path.length - 1 - i)) * 1000).slice(
+            return time((a.stamp - 60 * (a.width || 1) * (r.path.length - 1 - i)) * 1000).slice(
               0,
               5,
             );
           }
-          for (let i of [0, 10, 20, 29]) node(times, "bdi", at(i));
+          for (let i of (a.width === 5 ? [0, 2, 4, 5] : [0, 10, 20, 29])) node(times, "bdi", at(i));
           function point(i) {
             const x = ((2 + (316 * i) / (r.path.length - 1)) / 320) * 100;
             tip.textContent = at(i) + "  ·  $" + num(r.path[i]);

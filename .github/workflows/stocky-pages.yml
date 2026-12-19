@@ -1,0 +1,46 @@
+name: STOCKY public paper desk
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nasdaq-daytrader/daytrader/**', '.github/workflows/stocky-pages.yml']
+  workflow_run:
+    workflows: ["STOCKY paper research CI"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: stocky-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'Simple2030/tenderiq' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests pytest
+      - run: python -m pytest -q tests && python -m daytrader.pages
+        working-directory: nasdaq-daytrader
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: nasdaq-daytrader/site
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - id: release
+        uses: actions/deploy-pages@v4
