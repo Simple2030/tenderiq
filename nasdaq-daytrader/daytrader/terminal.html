@@ -1026,28 +1026,7 @@
     </script>
     <header class="prism-head">
       <a class="prism-logo" href="/" dir="ltr" aria-label="STOCKY"
-        ><svg viewBox="0 0 48 44" aria-hidden="true">
-          <path
-            d="M2 3Q2 17 17 16L21 8L24 12L28 8L32 16Q46 17 46 3Q52 20 38 23L34 34L29 41H19L14 34L10 23Q-4 20 2 3"
-            fill="#1e5dee"
-          />
-          <path
-            d="M2 3Q5 13 18 12L15 19Q3 19 2 3M46 3Q43 13 30 12L33 19Q45 19 46 3"
-            fill="#17bfbe"
-          />
-          <path
-            d="M12 21L21 24L20 27L15 26ZM36 21L27 24L28 27L33 26Z"
-            fill="white"
-          />
-          <path d="M17 37L20 31H28L31 37L28 40H20Z" fill="#0a318d" />
-          <path
-            d="M21 35V36M27 35V36"
-            stroke="white"
-            stroke-width="2.4"
-            stroke-linecap="round"
-          /></svg
-        >STOCKY</a
-      >
+        ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c3640"/><path d="M31 9H16L7 18l5 5h12l-3 3H9v5h14l10-10-4-4H16l3-3h12Z" fill="#76edc2"/></svg>Stocky</a>
       <div class="prism-tools">
         <span class="pill off" id="market">טוען נתונים</span
         ><time id="ny"></time><span class="sim">כסף מדומה</span>
@@ -1080,22 +1059,22 @@
         </button>
       </div>
       <nav aria-label="מסכי המערכת">
-        <a href="/" class="active">מסוף מסחר</a
+        <a href="/" class="active">חדר מסחר</a
         ><a href="/equity">מודיעין מניות</a><a href="/radar">רדאר שוק</a
         ><a href="/radar#research">מעבדת שיטות</a
         ><a href="/radar#record">מבחן קדימה</a
-        ><a href="/radar#agents">מרכזי ידע</a><a href="/classic">שחזור QQQ</a>
+        ><a href="/radar#agents">מומחים</a><a href="/classic">עלויות ושחזור</a>
       </nav>
     </header>
     <main class="wrap">
       <div class="row intro">
         <div class="flex">
-          <h1>סקירת המסחר</h1>
+          <h1>שולחן המסחר</h1>
           <small id="date"></small>
         </div>
         <div class="flex">
           <button class="action" id="school">נבחרת ה־16</button
-          ><button class="action" id="lab">מחקר וביצועים</button>
+          ><a class="action" href="/classic" style="text-decoration:none;color:var(--accent)">ניתוח עלויות</a><button class="action" id="lab">מחקר וביצועים</button>
           <button class="action" id="fees">עמלות</button
           ><button class="action" id="risk">בקרת סיכון</button>
           <span id="asof" class="num"></span
@@ -1199,7 +1178,7 @@
           השעות לפי ניו יורק</span
         >
         <div class="flex">
-          <a href="/classic">שחזור QQQ</a> ·
+          <a href="/classic">עלויות ושחזור</a> ·
           <a
             href="https://github.com/Simple2030/tenderiq/actions/workflows/prism-cloud.yml"
             >הרצות בענן ↗</a

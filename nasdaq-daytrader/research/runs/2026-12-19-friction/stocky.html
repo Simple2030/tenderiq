@@ -1,0 +1,982 @@
+<!doctype html><html data-theme="day" dir="rtl" lang="he"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stocky • עלויות וסקטור</title><style>*{box-sizing:border-box}body{margin:0}
+
+:root {
+  --display: Inter, NotoIL, Arial, sans-serif;
+  --accent: #225cc4;
+  --violet: #7252bb;
+  --cyan: #02768a;
+  --grid: #e7edf4;
+  --buy: #008868;
+  --sell: #d54459;
+  --ma: #b66b09;
+  --tag: #1f56a8;
+  --tagbg: #eaf2ff;
+  --hover: #f1f6fc;
+  --rail: #ecf1f7;
+  --wash: #e2f6f1;
+  --neutral: #667792;
+  --sheet: #fff;
+  --chip: #fdf3df;
+  --label: #364961;
+  --weak: #c5d0df;
+  --shadow: 0 2px 4px #122f5710, 0 8px 18px #29436704;
+}
+:root[data-theme="day"],
+:root[data-theme="day"] body {
+  --bg: #f1f4f8;
+  --ink: #132842;
+  --soft: #546983;
+  --card: #fff;
+  --line: #dce4ee;
+  --light: #f2f5fa;
+  --tint: #eaf1fb;
+  --darker: #f7f9fc;
+  --paper: #e2f5ef;
+  --mint: #00785f;
+  --a: #00785f;
+  --teal: #00785f;
+  --ice: #215abc;
+  --blue: #225cc4;
+  --rose: #bf2f48;
+  --red: #bf2f48;
+  --amber: #925705;
+  --gold: #925705;
+  --pink: #fff0f2;
+  --green: #dff5ec;
+  --gray: #546983;
+  color-scheme: light;
+}
+:root[data-theme="night"] {
+  --accent: #8abaff;
+  --violet: #b69aff;
+  --cyan: #64cbe6;
+  --grid: #28394b;
+  --buy: #49dcbc;
+  --sell: #ff7587;
+  --ma: #efb65e;
+  --tag: #c8ddff;
+  --tagbg: #192b3e;
+  --hover: #192737;
+  --rail: #182535;
+  --wash: #153132;
+  --neutral: #9aafc5;
+  --sheet: #172536;
+  --chip: #362e23;
+  --label: #c6d4e7;
+  --weak: #374862;
+}
+html body,
+html button,
+html input,
+html select,
+html a,
+html bdi,
+html .num,
+html time,
+html .mono,
+html .ticker,
+html table,
+html .big,
+html .cards strong,
+html .strip div,
+html .legend,
+html .price,
+html td,
+html th,
+html .token,
+html .chartfoot,
+html .metric strong,
+html .symbol strong,
+html .quote b,
+html .tabs button,
+html .change,
+html .tip,
+html .stock b,
+html .stock small,
+html svg text,
+html .logrow,
+html h1,
+html h2,
+html h3 {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+html body {
+  letter-spacing: 0;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+}
+html h1 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.035em;
+  font-weight: 710;
+}
+html h2 {
+  letter-spacing: -0.018em;
+  font-weight: 670;
+}
+html h3 {
+  letter-spacing: -0.01em;
+}
+html button:focus-visible,
+html a:focus-visible,
+html select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+html header.prism-head {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: ltr;
+  flex-wrap: nowrap;
+  gap: 18px;
+  padding: 0 2%;
+  height: auto;
+  min-height: 62px;
+  width: 100%;
+  background: var(--card);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 6px #15294a06;
+  color: var(--ink);
+  z-index: 5;
+}
+.prism-head .prism-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: 0.14em;
+  font:
+    800 20px Inter,
+    sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.prism-head .prism-logo svg {
+  width: 30px;
+  height: 28px;
+  flex-shrink: 0;
+}
+html header.prism-head nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  direction: rtl;
+  overflow: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  margin: 0;
+  min-width: 0;
+  height: auto;
+  flex-wrap: nowrap;
+  padding: 6px 0;
+}
+html header.prism-head nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex: none;
+  margin: 0;
+  border-radius: 7px;
+  color: var(--soft);
+  font: 560 14px/1.5 var(--display);
+  padding: 8px 12px;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  grid-column: auto;
+}
+html header.prism-head nav :is(a, button):hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+html header.prism-head nav .active {
+  background: var(--tagbg);
+  font-weight: 680;
+  color: var(--tag);
+}
+header.prism-head .prism-tools {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  white-space: nowrap;
+}
+.prism-tools .sim {
+  font: 600 12px var(--display);
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: var(--mint, var(--a));
+  background: var(--wash);
+}
+.prism-tools time {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--soft);
+  white-space: nowrap;
+  direction: ltr;
+}
+.prism-head #theme {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--line);
+  color: var(--soft);
+  background: var(--card);
+  padding: 6px;
+}
+.prism-head #theme svg {
+  width: 16px;
+  height: 16px;
+}
+[data-theme="day"] .prism-head .sun,
+[data-theme="night"] .prism-head .moon {
+  display: none;
+}
+.prism-head #pick {
+  border-radius: 7px;
+  font: 600 13px var(--display);
+  max-width: 100px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 6px;
+  color: var(--ink);
+}
+html .box,
+html .grid section,
+html .band,
+html .experts article,
+html .cards,
+html .card,
+html .block,
+html aside,
+html .hero {
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+main .top {
+  margin: 20px 0 18px;
+}
+body:not(.terminal) main,
+body .tape {
+  width: 96%;
+  max-width: 1650px;
+  margin-inline: auto;
+}
+html .cards strong,
+html .big {
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+html .stockgrid .stock {
+  padding: 11px;
+  border-radius: 9px;
+}
+html .stockgrid .stock b,
+html .stockgrid .stock bdi {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+html .stockgrid .stock.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--tagbg);
+}
+html .notice {
+  background: var(--chip);
+  color: var(--gold, var(--amber));
+}
+html .hero {
+  color: var(--ink);
+}
+html .hero:before {
+  background: none;
+}
+.hero #price {
+  color: var(--ink);
+  font-size: clamp(34px, 3vw, 49px);
+  font-family: var(--display);
+  letter-spacing: -0.04em;
+}
+html .hero :is(small, #delta, .legend, .status time, #key, #nothing) {
+  color: var(--soft);
+}
+html .hero .state {
+  color: var(--amber);
+}
+html .hero :is(.state.live, .up) {
+  color: var(--mint);
+}
+html .hero .down {
+  color: var(--rose);
+}
+html .hero :is(.stampLogo, .ranges button.active) {
+  background: var(--tagbg);
+  color: var(--tag);
+}
+html .hero .ranges {
+  background: var(--darker);
+  border: 1px solid var(--line);
+}
+html .hero .ranges button {
+  color: var(--soft);
+}
+html .hero .legend button:hover {
+  color: var(--accent);
+}
+html .hero .legend i {
+  background: var(--buy);
+}
+html .hero .legend button i {
+  background: none;
+  border-color: var(--violet);
+}
+.hero #ribbon,
+.hero #ribbon > div {
+  border-color: var(--line);
+}
+.hero #ribbon {
+  background: var(--darker);
+}
+.terminal .intro .action {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 560;
+  background: var(--card);
+  color: var(--tag);
+}
+.terminal .metric label {
+  font-size: 13px;
+  font-weight: 530;
+}
+.terminal .metric strong {
+  letter-spacing: -0.04em;
+  font-weight: 660;
+}
+.terminal .tabs .active {
+  background: var(--sheet);
+  color: var(--tag);
+  box-shadow: 0 1px 4px #18365c1a;
+}
+.terminal .metric small,
+.terminal small {
+  font-weight: 450;
+}
+.terminal .watch .stock.active {
+  box-shadow: inset 3px 0 var(--accent);
+  background: var(--tagbg);
+}
+.terminal .watch .stock .num {
+  line-height: 1.6;
+}
+.terminal .watch .stock .num small {
+  font-size: 12px;
+  font-weight: 550;
+}
+.terminal .agent .copy b {
+  font-size: 14px;
+  font-weight: 620;
+}
+.terminal .token {
+  border: 1px solid var(--line);
+  font-weight: 640;
+}
+.terminal .monogram {
+  color: #fff;
+  background: linear-gradient(140deg, #1148ab, #5983e6);
+}
+.terminal .logrow {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+}
+.terminal .logrow.top {
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+.terminal button.logrow:hover {
+  color: var(--tag);
+}
+.terminal .journal .head {
+  flex-wrap: wrap;
+}
+.terminal .tabs button {
+  line-height: 1.5;
+}
+.terminal .window {
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  background: var(--rail);
+  border-radius: 9px;
+  margin: 10px 0;
+}
+.terminal .window p {
+  margin: 6px 0;
+}
+.terminal #details .row {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.terminal #details .row bdi {
+  font-weight: 610;
+}
+.terminal #details a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.terminal #details input {
+  width: 100px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--weak);
+  border-radius: 6px;
+  padding: 6px;
+  direction: ltr;
+}
+@media (max-width: 1360px) {
+  header.prism-head .prism-tools time {
+    display: none;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1199px) {
+  html header.prism-head {
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .prism-head .prism-tools {
+    gap: 7px;
+  }
+  .prism-tools .sim {
+    font-size: 11px;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 8px 6px;
+  }
+  html header.prism-head nav {
+    gap: 2px;
+  }
+  .prism-head .prism-logo {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .terminal .intro .action {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1070px) {
+  html header.prism-head {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    gap: 4px;
+  }
+  html header.prism-head nav {
+    width: 100%;
+    order: 3;
+    justify-content: safe space-between;
+  }
+  header.prism-head .prism-tools time {
+    display: block;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 760px) {
+  header.prism-head .prism-tools time {
+    display: none;
+  }
+  .terminal .intro .flex {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .terminal .intro {
+    gap: 7px;
+  }
+  .terminal .intro .action {
+    padding: 5px 7px;
+  }
+  .terminal .intro #asof {
+    display: none;
+  }
+  .prism-tools .sim {
+    font-size: 10px;
+  }
+  .terminal .pill {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  html header.prism-head nav :is(a, button) {
+    padding: 7px 9px;
+  }
+  body:not(.terminal) main {
+    width: 94%;
+  }
+  .terminal .metric label {
+    font-size: 12px;
+  }
+  .terminal .agent .copy b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 450px) {
+  .prism-head .prism-logo {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .prism-head .prism-logo svg {
+    width: 22px;
+  }
+  .prism-head #pick {
+    max-width: 80px;
+  }
+  .terminal .intro h1 {
+    font-size: 18px;
+  }
+  .terminal .intro .action {
+    font-size: 11px;
+  }
+  .terminal .intro .flex {
+    gap: 4px;
+  }
+  .terminal .prism-tools .sim {
+    padding: 4px 6px;
+  }
+  .terminal .metric strong {
+    font-size: 19px;
+  }
+}
+
+#models details p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 150px;
+  max-width: 290px;
+}
+#models th,
+#models td {
+  font-size: 13px;
+  padding-inline: 8px;
+}
+.prism-head .prism-tools {
+  min-height: 0;
+}
+.prism-head nav button {
+  cursor: pointer;
+}
+.terminal .journal .logrow {
+  grid-template-columns: 1fr 0.75fr 0.85fr 1.6fr;
+}
+.terminal .journal .logrow bdi {
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .terminal .journal .logrow bdi {
+    font-size: 11px;
+  }
+  .terminal .journal .logrow {
+    font-size: 12px;
+    grid-template-columns: 1fr 0.8fr 0.9fr 1.4fr;
+  }
+}
+#models td,
+#models th {
+  white-space: normal;
+  min-width: 72px;
+}
+#models td:nth-child(3) {
+  min-width: 140px;
+}
+#models td:first-child,
+#models th:first-child {
+  min-width: 40px;
+}
+#models td:nth-child(n + 7) {
+  white-space: nowrap;
+}
+:root[data-theme="day"],
+:root[data-theme="day"] body {
+  --bg: #edf3fc;
+  --accent: #154ce4;
+  --tag: #174cc9;
+  --tagbg: #e7efff;
+  --ink: #10264c;
+  --line: #d7e2f3;
+  --blue: #235de4;
+  --soft: #52688b;
+}
+html header.prism-head {
+  border-top: 3px solid #2363f2;
+}
+.prism-head .prism-logo {
+  letter-spacing: -0.035em;
+  font-size: 22px;
+  font-weight: 850;
+  color: var(--accent);
+}
+.prism-head .prism-logo svg {
+  width: 36px;
+  height: 36px;
+}
+.terminal .intro #school {
+  background: #215cea;
+  color: white;
+  border-color: #215cea;
+  box-shadow: 0 3px 8px #205fd02e;
+  font-weight: 630;
+}
+.terminal .intro #school:hover {
+  background: #1542b3;
+}
+.terminal .intro .action {
+  white-space: nowrap;
+}
+.terminal .metric:first-child {
+  background: linear-gradient(112deg, #123fa7, #2365ec 90%);
+  color: #fff;
+  border-color: #245bd7;
+}
+.terminal .metric:first-child :is(label, small) {
+  color: #e2ecff;
+}
+.terminal .metric:first-child .up,
+.terminal .metric:first-child .spark {
+  --a: #85ffda;
+  color: #85ffda;
+}
+.terminal .metric:first-child .down {
+  color: #ffd1d6;
+}
+.prism-head .sim {
+  border-radius: 8px;
+}
+.terminal .agent:hover,
+.stockgrid .stock:hover {
+  transform: translateY(-1px);
+  transition: transform 0.14s ease;
+}
+.terminal .monogram {
+  background: linear-gradient(145deg, #276afa, #153bba);
+}
+.terminal .watch .stock.active {
+  background: var(--tagbg);
+}
+.terminal dialog.academy {
+  width: min(890px, 95vw);
+  max-height: 91vh;
+}
+.academy .school-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(105deg, #113aa4, #2063ea);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.terminal #details .school-top p,
+.school-top small {
+  color: #e4efff;
+  margin: 0;
+}
+.school-top strong {
+  font-size: 20px;
+}
+.school-top bdi {
+  font-size: 16px;
+  color: white;
+  white-space: nowrap;
+}
+.school-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+  margin: 18px 0;
+}
+.roster {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+.roster button {
+  padding: 9px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 580;
+  font-size: 13px;
+}
+.roster button bdi {
+  color: var(--soft);
+  margin-left: 5px;
+  font-size: 11px;
+}
+.roster button.selected,
+.roster button:hover {
+  background: var(--tagbg);
+  color: var(--tag);
+  border-color: var(--line);
+}
+.roster button small {
+  font-size: 11px;
+}
+.sheet {
+  min-width: 0;
+}
+.sheet h3 {
+  color: var(--accent);
+  margin-top: 14px;
+}
+.sheet summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+}
+.terminal #details .sheet p {
+  margin-bottom: 4px;
+}
+.terminal #details .sheet small {
+  line-height: 1.65;
+}
+@media (max-width: 780px) {
+  .school-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .roster {
+    grid-template-columns: 1fr 1fr;
+    max-height: 170px;
+    overflow: auto;
+  }
+  .roster button {
+    display: block;
+    padding: 4px;
+    text-align: center;
+  }
+  .roster button bdi {
+    display: none;
+  }
+  .school-top {
+    flex-wrap: wrap;
+  }
+  .terminal .intro #school {
+    padding-inline: 9px;
+  }
+  .terminal #details {
+    padding: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .prism-head .prism-logo {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .prism-head .prism-logo svg {
+    width: 26px;
+    height: 26px;
+  }
+  .terminal .intro {
+    justify-content: space-between;
+  }
+  .terminal .intro .flex:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .terminal .intro .action {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+}
+/* STOCKY · financial workspace */
+:root{--display:Inter,NotoIL,Arial,sans-serif;--sea:#047862;--chartink:#2c56bd;--brand:#072f36}
+html[data-theme="day"],html[data-theme="day"] body{--bg:#eff3f4;--card:#fff;--sheet:#fff;--ink:#102b35;--soft:#506772;--accent:#006957;--blue:#075f68;--ice:#1f5f70;--tagbg:#daf3ec;--tag:#006453;--line:#dbe4e6;--teal:#027564;--a:#007766;--wash:#e2f6ef;--darker:#f5f9fa;--buy:#00826d;--rose:#bd3d43;--shadow:0 3px 10px #18393e06}
+html[data-theme="night"]{--sea:#5ad9ba;--chartink:#91bafa;--accent:#63dbbe}
+html header.prism-head{background:#0b2530;border:0;min-height:72px;padding:0 3.2%;gap:20px;color:white;box-shadow:none}
+html header.prism-head .prism-logo{font:750 24px Inter,Arial;letter-spacing:-1.15px;color:white;gap:9px}
+html header.prism-head .prism-logo svg{width:34px;height:36px}
+html header.prism-head nav :is(a,button){color:#bed0d6;font-weight:510;background:none;min-height:44px;border-radius:9px}
+html header.prism-head nav :is(a,button):is(.active,:hover){background:#20424b;color:white}
+html header.prism-head nav :is(a,button).active:before{content:"";width:6px;height:6px;background:#69e3b8;border-radius:50%;margin-left:7px}
+html .prism-head .sim{border:1px solid #35505a;background:none;color:#a6ebd4;border-radius:6px}
+html .prism-head .prism-tools time{color:#c8dadd}
+html .prism-head #theme{color:#e7f4f6;background:#173844;border:1px solid #34515b;width:38px;height:38px}
+html .terminal .intro #school,html .terminal .monogram,html .academy .school-top,html .terminal .metric:first-child{background:#103942;border-color:#103942;box-shadow:none}
+html .terminal .intro #school:hover{background:#006957}
+html .terminal .card,html .terminal .metric,html body .grid section,html body .band{border-radius:16px;box-shadow:0 3px 8px #0d303605}
+html .terminal .intro{padding-block:12px}
+html .terminal .intro h1,html .top h1{font-weight:720;letter-spacing:-1px}
+html .terminal .metric:not(:first-child){background:var(--card)}
+html .terminal .metric{padding:19px}
+html .terminal .desk{gap:16px}
+html .terminal .watch .stock.active{background:var(--wash);box-shadow:inset -3px 0 var(--sea)}
+html .terminal .intro .action{border-radius:10px;padding:9px 14px}
+html .terminal .card .head{padding:16px}
+html .terminal .card h2{font-size:17px}
+html .terminal .tabs button.active{background:var(--tagbg);color:var(--tag)}
+html .terminal .metrics{gap:16px}
+html main.costdesk{max-width:1540px;width:94%;margin:0 auto;padding:0 0 52px}
+#costLab{position:relative;color:var(--ink);font-family:var(--display);margin-bottom:34px}
+#costLab h1{font-size:clamp(25px,2.25vw,36px);font-weight:720;letter-spacing:-1.2px;margin:0;line-height:1.3}
+#costLab h2{color:var(--ink);font-size:18px;letter-spacing:-.45px;margin:0}
+#costLab small{font-size:13px;line-height:1.6;color:var(--soft)}
+#costLab .cl-row{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+#costLab .cl-title{padding:26px 0 20px}
+#costLab .cl-tabs{background:var(--line);border-radius:12px;padding:4px;display:flex}
+#costLab .cl-tabs button{font:560 14px var(--display);background:none;color:var(--soft);padding:0 16px;min-height:41px;cursor:pointer;border:none;box-shadow:none;border-radius:9px;white-space:nowrap}
+#costLab .cl-tabs [aria-pressed=true]{color:var(--ink);background:var(--card);box-shadow:0 2px 5px #24395215}
+#costLab .cl-market{display:flex;align-items:stretch;overflow:auto;scrollbar-width:thin;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+#costLab .cl-asset{flex:1;padding:13px 19px;border-left:1px solid var(--line);min-width:116px;direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+#costLab .cl-asset b{font-weight:680}
+#costLab .cl-asset span{font-size:13px;font-weight:590}
+#costLab .cl-matrix{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(315px,1fr);gap:18px}
+#costLab .cl-box{padding:22px 25px;background:var(--card);border-radius:18px;border:1px solid var(--line);min-width:0}
+#costLab .cl-value{font:650 clamp(30px,3vw,45px) Inter,sans-serif;letter-spacing:-1.8px;display:block;margin-top:8px}
+#costLab .cl-big{display:flex;justify-content:space-between;align-items:end;gap:10px;padding-top:6px}
+#costLab .cl-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft);margin-top:10px}
+#costLab .cl-legend span:before{content:"";background:var(--stroke);display:inline-block;width:16px;height:3px;vertical-align:middle;border-radius:2px;margin-left:6px}
+#costLab .cl-bars{height:15px;display:flex;gap:3px;overflow:hidden;border-radius:5px;margin:16px 0}
+#costLab .cl-list>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;gap:7px}
+#costLab .cl-list i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:8px}
+#costLab .cl-sum{font:660 31px Inter,sans-serif;letter-spacing:-1px}
+#costLab .cl-foot{padding:13px 0 0;font-size:13px;color:var(--soft);line-height:1.7}
+#costLab .cl-mode{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:640;cursor:pointer}
+#costLab .cl-mode input{accent-color:var(--sea);width:18px;height:18px;margin:0}
+#costLab .cl-pill{font-weight:580;padding:5px 10px;border-radius:7px;background:var(--chip);color:var(--gold,var(--amber));font-size:12px}
+#costLab .cl-plot{display:block;width:100%;height:236px;margin-top:7px;cursor:crosshair;touch-action:pan-y}
+#costLab .cl-detail{text-align:right;min-height:24px;color:var(--soft);font-size:13px}
+#costLab .cl-footer{margin-top:17px;padding:17px 24px;border-radius:16px;color:#e5f4f3;background:#103942;display:flex;align-items:center;gap:25px;justify-content:space-between}
+#costLab .cl-footer a{color:#abf5da;font-weight:620;text-decoration:none;font-size:14px;white-space:nowrap}
+#costLab .cl-footer span{line-height:1.7;font-size:14px}
+#costLab .cl-chartnums{display:flex;gap:30px}
+#costLab .cl-chartnums bdi{display:block;font-size:19px;font-weight:620}
+#costLab .cl-scroll{overflow:auto}
+#costLab table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
+#costLab td,#costLab th{font-size:14px;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 11px;color:var(--ink)}
+#costLab th{font-size:13px;color:var(--soft);font-weight:530}
+#costLab details{margin-top:17px}
+#costLab summary{cursor:pointer;font-weight:640}
+#costLab .cl-down{color:var(--rose)}#costLab .cl-up{color:var(--sea)}
+@media(max-width:1150px){html header.prism-head{flex-wrap:wrap;gap:6px;padding:12px 3% 0}html header.prism-head nav{width:100%;order:3}#costLab .cl-matrix{grid-template-columns:1fr 345px}#costLab .cl-box{padding:18px}}
+@media(max-width:910px){#costLab .cl-matrix{grid-template-columns:1fr}#costLab .cl-footer{align-items:start;flex-direction:column;gap:9px}#costLab .cl-tabs{max-width:100%;overflow:auto}#costLab .cl-plot{height:200px}}
+@media(max-width:620px){html header.prism-head .prism-logo{font-size:20px}html .terminal .metrics,html .terminal .desk{gap:9px}html .terminal .metric{padding:12px}#costLab .cl-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#costLab .cl-title{padding:20px 0 12px}#costLab .cl-box{padding:16px}#costLab .cl-chartnums{gap:13px}#costLab .cl-big{flex-wrap:wrap}#costLab .cl-asset{padding:13px}#costLab .cl-legend{gap:9px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#costLab,.terminal .desk{animation:clshow .35s ease-out}html button,html .prism-head a{transition:background-color .18s,transform .18s}html button:hover,html .prism-head a:hover{transform:translateY(-1px)}html button:active{transform:translateY(1px)}@keyframes clshow{from{opacity:.15;transform:translateY(5px)}}}
+@media(max-width:620px){
+ html header.prism-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:7px 0 10px}
+ html header.prism-head nav :is(a,button){min-width:0;min-height:40px;justify-content:center;padding:0 2px;font-size:12px}
+ #costLab .cl-market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #costLab .cl-asset{min-width:0;gap:3px;font-size:12px;border-bottom:1px solid var(--line);padding:10px 7px;justify-content:space-evenly;flex-wrap:wrap}
+ #costLab .cl-asset span{font-size:11px}
+ #costLab .cl-detail{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+ #cl-period{unicode-bidi:plaintext}
+}
+ :root{--display:Arial,sans-serif}body{font:16px Arial} .prism-logo{display:flex;align-items:center}</style><header class="prism-head"><a class="prism-logo" dir="ltr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c3640"/><path d="M31 9H16L7 18l5 5h12l-3 3H9v5h14l10-10-4-4H16l3-3h12Z" fill="#76edc2"/></svg>Stocky</a><span>מעבדת ביצוע · מסחר מדומה בלבד</span></header><main class="costdesk"><div id="costLab" dir="rtl">
+<div class="cl-row cl-title"><div><h1>ביצועי המסחר המהיר</h1><small id="cl-period"></small></div><div class="cl-tabs" id="cl-books" role="group" aria-label="בחירת שיטה"></div></div>
+<div class="cl-row" style="margin-bottom:7px"><small id="cl-market-title">תנועת הסקטור</small><small id="cl-wire"></small></div>
+<div id="cl-market" class="cl-market"></div>
+<div class="cl-matrix">
+<div class="cl-box">
+<div class="cl-row"><h2>תשואה מצטברת</h2><label class="cl-mode"><input type="checkbox" id="cl-filter">הפעלת מסנן עלויות</label></div>
+<div class="cl-big"><div><bdi class="cl-value" id="cl-net"></bdi><small id="cl-label"></small></div><div class="cl-chartnums" id="cl-stats"></div></div>
+<div class="cl-legend"><span style="--stroke:var(--sea)">נטו</span><span style="--stroke:var(--chartink)">ברוטו</span><span style="--stroke:var(--soft)">עלות כפולה</span></div>
+<svg id="cl-plot" class="cl-plot" role="img" tabindex="0" aria-label="תשואה מצטברת לפי יום. למעבר בין תאריכים השתמשו בחצים"></svg>
+<div id="cl-detail" class="cl-detail"></div>
+</div>
+<div class="cl-box"><div class="cl-row"><h2>עלות ביצוע מצטברת</h2><span class="cl-pill">אומדן בדולרים</span></div>
+<div style="margin-top:17px" class="cl-row"><bdi class="cl-sum" id="cl-sum"></bdi><small id="cl-per"></small></div>
+<div id="cl-bars" class="cl-bars"></div><div id="cl-list" class="cl-list"></div>
+<div id="cl-note" class="cl-foot"></div></div>
+</div>
+<div class="cl-footer"><span id="cl-explain"></span><a href="#cl-inspect">השוואה בין השיטות ↓</a></div>
+<details id="cl-inspect" class="cl-box"><summary>השוואת שיטות וספי עלות</summary><div class="cl-scroll" id="cl-table"></div><div class="cl-foot">כל שורה חשבון מדומה נפרד. ירידה בעלויות יכולה לנבוע גם מוויתור על עסקאות רווחיות. מסנן סגור אינו הוכחת הצלחה. רף המשתמש מתחיל ב־6% נטו בחודש.</div></details>
+<details class="cl-box"><summary>מניות הבינה המלאכותית והסקטור</summary><div id="cl-facts" class="cl-scroll"></div><div class="cl-foot" id="cl-fnote"></div></details>
+</div>
+<script>
+(()=>{
+const seed={"friction":{"version":"cost-v1","dates":["2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"books":{"rebound-v1":{"raw":{"trades":141,"blocked":0,"components":[119.88200000000015,87.53641927000005,53.978160324761184,1572.5693364646854],"dd":0.016548454899731335,"t":-1.2429506762865168,"totals":[0.0026667330456469074,-0.015568776910152016,-0.03348983671317718],"daily":[[0.0017705780029296874,0.0009961629471834884,0.00022174789143728928],[-0.005695910415649414,-0.007288900008891901,-0.008881889602134388],[0.0026397497558593754,0.0021391479012582803,0.0016385460466571851],[-0.000640778045654297,-0.0014149395789118942,-0.0021891011121694917],[0.0017388165283203126,0.001088853683912031,0.000438890839503749],[-3.375026702880858e-05,-0.0007093367796111541,-0.0013849232921935],[-0.00016445877075195312,-0.0009543377099795992,-0.0017442166492072453],[0.00339618293762207,0.002475911576757909,0.0015556402158937478],[0.0014021239471435545,0.000631653860534576,-0.00013881622607440339],[-0.00151612548828125,-0.0021493946177848773,-0.002782663747288503],[0.0013737836456298828,0.0007025982227179379,3.141279980599295e-05],[0.0011594152832031252,0.00036465849789102227,-0.0004300982874210806],[-0.0009161293792724608,-0.00184604874725718,-0.002775968115241899],[0.0008387438964843751,5.677236277252704e-05,-0.0007251991709393211],[-0.004443136901855469,-0.0053286690225345336,-0.0062142011432136],[0.004933762817382812,0.004036400204594143,0.003139037591805473],[-0.0035424496841430664,-0.004592207582507114,-0.005641965480871161],[-0.0013212533569335935,-0.002992643613272782,-0.004664033869611971],[0.0021780972290039065,0.0014077272688744237,0.0006373573087449411],[0.0009719261932373048,0.00031977116043727745,-0.00033238387236274997],[-0.001399660034179688,-0.002553311293710649,-0.003706962553241611]]},"filtered":{"trades":0,"blocked":141,"components":[0.0,0.0,0.0,0.0],"dd":0.0,"t":null,"totals":[0.0,0.0,0.0],"daily":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0]]},"gaps":2},"breakout-v1":{"raw":{"trades":116,"blocked":0,"components":[93.0300000000001,65.82596705000003,44.40709105485547,1293.8339290397835],"dd":0.016040242103229185,"t":-2.972282302501149,"totals":[-0.0011945855363451052,-0.016040242103229185,-0.030676875046237617],"daily":[[-0.002869156494140625,-0.00325718951229459,-0.0036452225304485562],[-0.0011543632507324219,-0.0018169030831236585,-0.002479442915514895],[0.00021488464355468755,-0.00043860035784875565,-0.0010920853592521992],[0.00086444580078125,0.0004913588984508503,0.00011827199612045092],[0.0006710578918457028,2.538243340292532e-05,-0.0006202930250398535],[0.0012668183898925781,0.000499244775947553,-0.0002683288379974722],[0.0008367547607421874,-0.0003398727907176296,-0.001516500342177447],[0.001522357406616211,0.00037202360715987703,-0.0007783101922964567],[-0.0005529396057128904,-0.001586222380948381,-0.0026195051561838704],[-0.000545480804443359,-0.0013305294820250058,-0.0021155781596066533],[0.0015233862304687503,0.0004862984210681403,-0.000550789388332469],[0.0007483337402343749,0.0003348897062101176,-7.85543278141397e-05],[-0.001184178466796875,-0.001961113894680415,-0.0027380493225639545],[-0.0011752142333984375,-0.0018194246236722836,-0.0024636350139461295],[0.0016930239868164062,0.0011809461358896131,0.00066886828496282],[0.0001555828857421875,-0.0006116337757418326,-0.001378850437225853],[-0.0016116018676757813,-0.0018667864868720696,-0.0021219711060683575],[-0.0014407427978515627,-0.0020877504978343113,-0.0027347581978170595],[-0.0014157322692871094,-0.0019202020493447698,-0.0024246718294024298],[0.0011272431945800782,0.00023367405326872847,-0.0006598950880426211],[0.00014650756835937496,-0.0007375722581457663,-0.0016216520846509073]]},"filtered":{"trades":0,"blocked":116,"components":[0.0,0.0,0.0,0.0],"dd":0.0,"t":null,"totals":[0.0,0.0,0.0],"daily":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0]]},"gaps":2},"reclaim-v1":{"raw":{"trades":250,"blocked":0,"components":[210.21699999999953,144.974951495,95.53471657664402,2783.504289324184],"dd":0.03561585404869372,"t":-4.013678059661922,"totals":[-0.0035232469713010195,-0.03526450620417576,-0.0660431826513902],"daily":[[-0.0054879928588867175,-0.006635340575798609,-0.007782688292710497],[0.0007228341674804687,-0.0007104147781648267,-0.0021436637238101217],[-0.0002640727233886716,-0.0016753300731690082,-0.0030865874229493457],[-0.0015361851501464842,-0.00298064908426092,-0.004425113018375355],[3.059371948242208e-05,-0.0012437485315335182,-0.002518090782549459],[-0.00023347717285156244,-0.0010145175901648497,-0.0017955580074781369],[0.0023221095275878906,0.0007607942775595831,-0.0008005209724687245],[-0.001644412460327148,-0.003434595883232176,-0.005224779306137202],[0.0004096263122558594,-0.0015234850160145109,-0.003456596344284882],[-0.00026934375762939446,-0.0018341389813545396,-0.0033989342050796847],[3.3846588134765635e-05,-0.0016287386113865616,-0.0032913238109078882],[0.0004183711624145505,-0.0014083314013789258,-0.0032350339651724047],[-0.0007778399658203127,-0.00271686066736112,-0.004655881368901929],[-0.0032277682113647462,-0.004914576491192835,-0.006601384771020924],[0.0007600048828125,-0.00038666250078907863,-0.001533329884390657],[0.0006040328979492185,-0.0013019359010761438,-0.0032079047001015064],[-0.0005425175857543945,-0.0018655024867195286,-0.0031884873876846624],[-0.00015294143676757835,-0.0016907515609947397,-0.0032285616852219005],[0.002028307342529297,0.0007452753832445228,-0.0005377565760402513],[0.004372431030273438,0.002571167315684465,0.0007699036010954917],[-0.0010559051513671872,-0.0029442652592387335,-0.004832625367110281]]},"filtered":{"trades":0,"blocked":250,"components":[0.0,0.0,0.0,0.0],"dd":0.0,"t":null,"totals":[0.0,0.0,0.0],"daily":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0]]},"gaps":2},"ridge-v1":{"raw":{"trades":322,"blocked":0,"components":[248.28999999999903,157.6932211499999,122.97449674083737,3583.095222033708],"dd":0.048073240647470206,"t":-3.02992586636616,"totals":[-0.008063314589255799,-0.048073240647470206,-0.08654461789925283],"daily":[[-0.008858622207641602,-0.01016232739831367,-0.01146603258898574],[-0.0012556049346923827,-0.0032548705260978064,-0.005254136117503232],[0.0006598655700683596,-0.001394755893736692,-0.0034493773575417458],[0.0005959419250488282,-0.0014406296409034385,-0.0034772012068557054],[0.00615690200805664,0.004109987725512168,0.002063073442967699],[-0.00047047393798828135,-0.001510553920846956,-0.0025506339037056304],[0.0034060798645019533,0.001308395473043166,-0.0007892889184156218],[0.0019456587982177736,-8.209655816366018e-05,-0.002109851914545093],[0.0004715351867675779,-0.001582494967278443,-0.003636525121324464],[0.0005068104553222657,-0.0015408166456405753,-0.003588443746603416],[-0.0005880877685546876,-0.002608840820871446,-0.004629593873188205],[-0.0019229766082763675,-0.003960738569889999,-0.005998500531503631],[-0.002153164978027344,-0.004204892446534834,-0.006256619915042326],[-0.003923588027954101,-0.005960840626116503,-0.007998093224278904],[-0.0031808154296875,-0.00518696795581515,-0.007193120481942799],[0.005358028564453124,0.003326541935060801,0.0012950553056684784],[-0.005422003631591796,-0.007461102529048644,-0.009500201426505492],[-0.00509345932006836,-0.007153850932256421,-0.009214242544444484],[0.00203701042175293,0.0002109677159630385,-0.0016150749898268526],[0.0021372879028320312,0.00011592283489067522,-0.0019054422330506814],[0.0016301205444335938,-0.0006501212552284108,-0.002930363054890415]]},"filtered":{"trades":35,"blocked":293,"components":[27.516999999999996,18.981984995,13.37101240274422,389.84241784286627],"dd":0.013721693971795346,"t":-1.7737489669688788,"totals":[-0.009273407374550957,-0.013721693971795346,-0.018151288457059045],"daily":[[-0.006701912689208984,-0.006957456222841243,-0.007212999756473499],[-0.000312197265625,-0.00043186684047894674,-0.0005515364153328936],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0007755914306640625,0.0005122901053808417,0.0002489887800976205],[0.00021340911865234372,-0.00017797065740782816,-0.0005693504334680003],[0.0,0.0,0.0],[0.0006199951171875,0.0004964714735790205,0.0003729478299705409],[-0.0015601416015625,-0.0016921774115771174,-0.0018242132215917349],[0.0015109222412109376,0.0012523491538071266,0.0009937760664033156],[-0.001206136169433594,-0.0015848228482921347,-0.001963509527150676],[-8.470054626464859e-05,-0.0003495537758306823,-0.0006144070053967161],[-0.00013049514770507813,-0.0003996953334477315,-0.0006688955191903848],[-0.0005921690368652344,-0.0008478384202978551,-0.001103507803730476],[2.744567871093746e-05,-0.00022743236609673134,-0.00048231041090440036],[0.0014760565185546874,0.0011039255555241887,0.0007317945924936898],[-0.0023529910278320314,-0.002610566317555885,-0.0028681416072797385],[-0.00027420684814453126,-0.0005357706074532267,-0.0007973343667619222],[-0.0006174494934082031,-0.0009956415917039695,-0.0013738336899997352],[-7.72038269042969e-05,-0.000337551595687565,-0.0005978993644708331],[0.0,0.0,0.0]]},"gaps":2}}},"sector":{"observed":"2026-12-19T13:12:42.544452-05:00","stocks":{"QQQ":{"through":"2026-12-18","change":0.05094265085275973,"volatility":0.4430979789818349},"SMH":{"through":"2026-12-18","change":0.051689402425488584,"volatility":0.9284341691266794},"NVDA":{"through":"2026-12-18","change":-0.031061031259530414,"volatility":1.4409526276073479,"quarter":"2026-07-31","growth":105.85114348672526,"margin":66.23710000935347},"ANT":{"through":"2026-12-18","change":0.5958630261019988,"volatility":1.0114867594646428,"quarter":"2026-09-30","growth":1126.917510853835,"margin":-3.343949044585987},"MSFT":{"through":"2026-12-18","change":-0.09261488064827839,"volatility":0.39076484523109084,"quarter":"2026-09-30","growth":18.804475171552525,"margin":49.75671604590427,"pe_proxy":23.54409633718609},"GOOGL":{"through":"2026-12-18","change":0.03685141284882132,"volatility":0.478295529899023,"quarter":"2026-09-30","growth":24.652648857796102,"margin":31.80510593602295,"pe_proxy":14.734918750334783},"AVGO":{"through":"2026-12-18","change":0.12808306556538684,"volatility":0.7669966616961966,"quarter":"2026-07-31","growth":85.50025075225678,"margin":54.26649994930891},"AMD":{"through":"2026-12-18","change":0.04834527340303785,"volatility":1.0619903717879136,"quarter":"2026-09-30","growth":44.67878001297858,"margin":21.170666068625252,"pe_proxy":110.38950571505036},"AMZN":{"through":"2026-12-18","change":0.027237090176083445,"volatility":0.3577871423809806,"quarter":"2026-09-30","growth":12.085874928539319,"margin":13.902864160361288}},"topics":{"policy":0,"macro":2,"compute":27},"headlines":121,"missing":[]}},el=id=>document.getElementById('cl-'+id), pct=x=>Number.isFinite(x)?(x>0?'+':'')+(100*x).toFixed(2)+'%':'—',usd=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),num=x=>'<bdi>'+x+'</bdi>',name={'ridge-v1':'דירוג כמותי','rebound-v1':'התאוששות','breakout-v1':'פריצה בנפח','reclaim-v1':'חזרה לממוצע'}
+let data=seed.friction,sector=seed.sector,key='ridge-v1',index=-1,points=[],drawAt,source='מדגם מקומי'
+const explain={'ridge-v1':'המודל לומד בכל ערב מהימים הקודמים ומדרג מניות לפי תחזית התנועה בניכוי עלות הסבב.','rebound-v1':'חיפוש התאוששות אחרי ירידה כשהמחיר עדיין מתחת לממוצע משוקלל בנפח.','breakout-v1':'חיפוש פריצה מעל שיא מקומי עם נפח גבוה ותנועה חזקה מהמדד.','reclaim-v1':'חיפוש חזרה מעל ממוצע מחיר משוקלל בנפח בחצי השעה האחרונה.'}
+function grid(cols,rows){return '<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function tape(){
+const items=Object.entries(sector.stocks).filter(([s,v])=>/^[A-Z]{1,6}$/.test(s)).sort(([a],[b])=>['QQQ','SMH','NVDA','ANT','MSFT','AMZN','AMD','AVGO','GOOGL'].indexOf(a)-['QQQ','SMH','NVDA','ANT','MSFT','AMZN','AMD','AVGO','GOOGL'].indexOf(b))
+el('market-title').textContent='שינוי ב־20 ימי מסחר  ·  '+(sector.stocks.QQQ?.through||'ללא תאריך')
+el('wire').textContent='כותרות ב־72 שעות  ·  '+sector.headlines+'  /  מחשוב '+sector.topics.compute+'  /  מאקרו '+sector.topics.macro+'  /  מדיניות '+sector.topics.policy
+el('market').innerHTML=items.map(([s,v])=>'<div class="cl-asset"><b>'+s+'</b><span class="'+(v.change<0?'cl-down':'cl-up')+'">'+pct(v.change)+'</span></div>').join('')
+el('facts').innerHTML=grid(['נייר','שינוי','תנודתיות שנתית','רבעון אחרון בספק','צמיחת הכנסות','מרווח תפעולי','מכפיל משוער'],items.map(([s,v])=>[s,pct(v.change),pct(v.volatility),/^\d{4}-\d\d-\d\d$/.test(v.quarter)?v.quarter:'—',pct(v.growth==null?NaN:v.growth/100),pct(v.margin==null?NaN:v.margin/100),v.pe_proxy?.toFixed(1)??'—']))
+el('fnote').textContent='Yahoo Finance ומקורות ישירים · '+sector.observed.slice(0,16).replace('T',' ')+' שעון ניו יורק · '+sector.missing.length+' מקורות ללא מענה. ספירת מילות מפתח בלבד. המכפיל הוא קירוב לפי מניות בסוף הרבעון ורווח ארבעה רבעונים. תאריך הדוח בספק עשוי לפגר אחרי פרסום החברה.'
+}
+function render(){
+const filtered=el('filter').checked,book=data.books[key],v=filtered?book.filtered:book.raw
+el('period').textContent=source+' · שחזור בכסף מדומה · '+data.dates[0]+' עד '+data.dates.at(-1)+' · '+book.gaps+' חלונות חסרים'
+for(const b of el('books').children)b.setAttribute('aria-pressed',String(b.dataset.name===key))
+el('net').textContent=pct(v.totals[1]); el('net').className='cl-value '+(v.totals[1]<0?'cl-down':'cl-up')
+el('label').textContent=v.trades?'נטו לאחר עלויות':'אין עסקאות שעברו את הסף'
+el('stats').innerHTML=[['סבבים',v.trades],['פקודות',2*v.trades],['ירידה משיא',pct(-v.dd)]].map(([n,x])=>'<div><small>'+n+'</small>'+num(x)+'</div>').join('')
+let sum=v.components.reduce((a,b)=>a+b,0)
+el('sum').textContent=usd(sum);el('per').textContent=v.trades?usd(sum/v.trades)+' לסבב':'אין עלות'
+const colors=['#4477c4','#e7a956','#98aaba','#00947b']
+el('bars').innerHTML=v.components.map((x,i)=>'<span style="background:'+colors[i]+';flex:'+x+'"></span>').join('')
+el('list').innerHTML=v.components.map((x,i)=>'<div><span><i style="background:'+colors[i]+'"></i>'+['עמלות ברוקר','זירת מסחר וסליקה','היטלים','מרווח והחלקה'][i]+'</span>'+num(usd(x))+'</div>').join('')
+el('note').textContent=(sum?'מרווח והחלקה הם '+(100*v.components[3]/sum).toFixed(1)+'% מהעלות במודל. ':'')+'הנחה של 3 נקודות בסיס לכל צד למרווח והחלקה. אין מדידת ביצוע מברוקר.'
+el('explain').textContent=explain[key]+' '+book.filtered.trades+' מתוך '+book.raw.trades+' סבבים נותרו אחרי סינון.'
+el('table').innerHTML=grid(['טקטיקה','סבבים','לפני עלויות','נטו','מסוננים שבוצעו','נטו מסונן','עלות כפולה מסונן','t מסונן'],Object.keys(name).map(k=>{let b=data.books[k];return [name[k],b.raw.trades,pct(b.raw.totals[0]),pct(b.raw.totals[1]),b.filtered.trades,pct(b.filtered.totals[1]),pct(b.filtered.totals[2]),b.filtered.t?.toFixed(2)??'—']}))
+points=[0,1,2].map(k=>{let z=1;return v.daily.map(d=>(z*=1+d[k])-1)})
+index=data.dates.length-1;plot()
+}
+function plot(){
+const svg=el('plot'),w=svg.clientWidth,h=svg.clientHeight,n=data.dates.length
+if(w<50)return
+const low=Math.min(-.0001,...points.flat()),high=Math.max(.0001,...points.flat()),x=i=>55+(w-69)*i/(n-1),y=v=>12+(h-44)*(high-v)/(high-low)
+let m='<defs><linearGradient id="cl-gradient" x2="0" y2="1"><stop stop-color="#008974" stop-opacity=".2"/><stop offset="100%" stop-color="#008974" stop-opacity="0"/></linearGradient></defs>'
+for(let i=0;i<=4;i++){let v=low+(high-low)*i/4;m+='<path d="M53 '+y(v)+'H'+w+'" stroke="var(--line)" stroke-dasharray="4 4"/><text direction="ltr" x="0" y="'+(y(v)+4)+'" fill="var(--soft)" font-size="11">'+(v*100).toFixed(2)+'%</text>'}
+for(let i=0;i<n;i+=w>490?4:5)m+='<text direction="ltr" x="'+x(i)+'" text-anchor="middle" y="'+(h-4)+'" fill="var(--soft)" font-size="11">'+data.dates[i].slice(5).replace('-','/')+'</text>'
+for(let k of [2,0,1]){
+let path=points[k].map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')
+if(k===1)m+='<path fill="url(#cl-gradient)" d="'+path+' V'+(h-28)+' H55Z"/>'
+m+='<path fill="none" stroke="'+['var(--chartink)','var(--sea)','var(--soft)'][k]+'" stroke-width="'+(k===1?3:1.7)+'" stroke-linejoin="round" stroke-dasharray="'+(k===2?'4 5':'none')+'" d="'+path+'"/>'}
+svg.innerHTML=m+'<g id="cl-marker"></g>'
+drawAt=i=>{index=Math.min(n-1,Math.max(0,i));let px=x(index)
+el('marker').innerHTML='<path stroke="var(--soft)" opacity=".5" d="M'+px+' 5V'+(h-27)+'"/><circle cx="'+px+'" cy="'+y(points[1][index])+'" r="5" fill="var(--sea)" stroke="var(--card)" stroke-width="2"/>'
+el('detail').innerHTML=num(data.dates[index])+'　נטו '+num(pct(points[1][index]))+'　ברוטו '+num(pct(points[0][index]))+'　כפל '+num(pct(points[2][index]))}
+drawAt(index);svg.onpointermove=e=>drawAt(Math.round((e.clientX-svg.getBoundingClientRect().left-55)/(w-69)*(n-1)))
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();drawAt(index+(e.key==='ArrowRight'?1:-1))}}
+}
+for(const [k,n] of Object.entries(name)){let b=document.createElement('button');b.textContent=n;b.dataset.name=k;b.onclick=()=>{key=k;render()};el('books').append(b)}
+el('filter').onchange=render
+document.querySelector('a[href="#cl-inspect"]').onclick=()=>el('inspect').open=true
+window.addEventListener('resize',plot)
+render();tape();
+if(location.protocol!=='file:')fetch('/terminal-data',{cache:'no-store'}).then(x=>x.json()).then(({cloud:c})=>{
+if(c?.sector?.observed>=sector.observed){sector=c.sector;tape()}
+if(c?.friction?.dates?.length>=2&&c.friction.dates.at(-1)>=seed.friction.dates.at(-1)&&Object.keys(name).every(k=>c.friction.books[k])){data=c.friction;source='מדגם ענן';render()}
+}).catch(()=>{})
+})()
+</script>
+</main></html>

@@ -16,6 +16,7 @@ from . import (
     entry_live,
     execution,
     fast,
+    friction,
     intel,
     integrity,
     library,
@@ -24,6 +25,7 @@ from . import (
     pulse_run,
     radar,
     research_audit,
+    sector_watch,
     validation_desk,
     watchdog,
 )
@@ -206,6 +208,15 @@ def proposals(db, day, t, stamp):
     ).fetchone()[0]
     if prior and (date.fromisoformat(stamp) - date.fromisoformat(prior)).days <= 5:
         calls.update(fast.proposals(frame, prior))
+        if db.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='friction_runs'"
+        ).fetchone():
+            previous = db.execute(
+                "SELECT payload FROM friction_runs WHERE day=? AND version=?",
+                (prior, friction.VERSION),
+            ).fetchone()
+            if previous:
+                calls.update(friction.proposals(frame, json.loads(previous[0]), stamp))
     for uid, call in calls.items():
         feedback = store.feedback(db, uid, stamp)
         call["feedback"] = feedback
@@ -440,6 +451,14 @@ def run(mode):
                         )
                     if mode == "training" and os.getenv("GITHUB_ACTIONS") == "true":
                         library.update(db, clock())
+                        db.execute(
+                            "CREATE TABLE IF NOT EXISTS sector_snapshots(at TEXT PRIMARY KEY,payload TEXT)"
+                        )
+                        sector = sector_watch.collect(clock())
+                        db.execute(
+                            "INSERT OR IGNORE INTO sector_snapshots VALUES(?,?)",
+                            (sector["observed"], store.encode(sector)),
+                        )
             if mode == "training":
                 if db.execute(
                     "SELECT 1 FROM forward WHERE json_extract(payload,'$.status')='pending'"
@@ -495,6 +514,14 @@ def run(mode):
             if mode in ("training", "audit") and complete:
                 selected = sorted(complete)[-21:]
                 replay = fast.replay(complete, selected[0])
+                audit = friction.report(complete, selected[0])
+                db.execute(
+                    "CREATE TABLE IF NOT EXISTS friction_runs(day TEXT,version TEXT,payload TEXT,PRIMARY KEY(day,version))"
+                )
+                db.execute(
+                    "INSERT OR IGNORE INTO friction_runs VALUES(?,?,?)",
+                    (selected[-1], friction.VERSION, store.encode(audit)),
+                )
                 report = {
                     "from": selected[0],
                     "through": selected[-1],
@@ -515,6 +542,25 @@ def run(mode):
                         "SELECT payload FROM fast_replay ORDER BY day DESC LIMIT 1"
                     ).fetchone()[0]
                 )
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='friction_runs'"
+            ).fetchone():
+                saved = db.execute(
+                    "SELECT payload FROM friction_runs WHERE version=? ORDER BY day DESC LIMIT 1",
+                    (friction.VERSION,),
+                ).fetchone()
+                if saved:
+                    experiment = json.loads(saved[0])
+                    experiment.pop("history")
+                    stats["friction"] = experiment
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='sector_snapshots'"
+            ).fetchone():
+                latest = db.execute(
+                    "SELECT payload FROM sector_snapshots ORDER BY at DESC LIMIT 1"
+                ).fetchone()
+                if latest:
+                    stats["sector"] = json.loads(latest[0])
             stats["validation"] = validation_desk.review(db)
             stats["journal"] = []
             for book, payload in db.execute(
@@ -554,7 +600,11 @@ def run(mode):
             )
         print(
             store.encode(
-                {k: v for k, v in stats.items() if k not in ("journal", "academy")}
+                {
+                    k: v
+                    for k, v in stats.items()
+                    if k not in ("journal", "academy", "friction")
+                }
             )
         )
         pulse_run.save(ROOT / "summary.json", stats)
