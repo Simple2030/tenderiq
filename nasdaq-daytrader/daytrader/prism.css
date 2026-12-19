@@ -907,3 +907,594 @@ html main.costdesk{max-width:1540px;width:94%;margin:0 auto;padding:0 0 52px}
  #costLab .cl-detail{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
  #cl-period{unicode-bidi:plaintext}
 }
+/* Exchange workspace */
+html[data-theme="day"],
+html[data-theme="day"] body {
+  --bg: #edf1f6;
+  --card: #fff;
+  --sheet: white;
+  --line: #dbe2ec;
+  --ink: #0a2342;
+  --soft: #566b82;
+  --label: #455b76;
+  --accent: #075ec2;
+  --blue: #0865de;
+  --sea: var(--accent);
+  --chartink: #145fec;
+  --rail: #f4f7fb;
+  --a: #007c5d;
+  --red: #c33350;
+  --wash: #ebf4ff;
+  --tagbg: #e4efff;
+  --tag: #0751ad;
+  --hover: #f1f7ff;
+}
+html[data-theme="night"],
+html[data-theme="night"] body {
+  --blue: #61b4ff;
+  --accent: #70c2ff;
+  --sea: var(--accent);
+  --wash: #153656;
+  --tagbg: #143754;
+  --tag: #85ceff;
+}
+html body {
+  padding-right: 86px;
+  margin: 0;
+}
+html body header.prism-head {
+  min-height: 57px;
+  padding: 0 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+html header.prism-head a.prism-logo {
+  color: var(--ink);
+  font:
+    820 22px Inter,
+    Arial;
+  letter-spacing: -0.8px;
+  gap: 7px;
+}
+html header.prism-head a.prism-logo svg {
+  width: 33px;
+  height: 34px;
+}
+html .prism-logo:after {
+  content: "MARKET INTELLIGENCE";
+  font:
+    600 10px Inter,
+    sans-serif;
+  letter-spacing: 1.55px;
+  padding: 4px 14px;
+  border-left: 1px solid var(--line);
+  margin-left: 9px;
+  color: var(--soft);
+}
+html header.prism-head .prism-tools :is(time, .pill.off) {
+  color: var(--soft);
+}
+html header.prism-head .prism-tools .sim {
+  background: var(--wash);
+  color: var(--accent);
+  border: 0;
+  border-radius: 3px;
+  padding: 4px 9px;
+  font-weight: 650;
+}
+html header.prism-head .prism-tools #theme {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  width: 31px;
+  height: 32px;
+}
+html header.prism-head #desk-rail {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: start;
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 86px;
+  height: 100dvh;
+  padding: 12px 0;
+  margin: 0;
+  gap: 3px;
+  overflow: auto;
+  background: #081e39;
+  border: 0;
+  scrollbar-width: none;
+}
+html header.prism-head #desk-rail :is(a, button) {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  color: #bed1e6;
+  border: 0;
+  border-radius: 0;
+  min-height: 76px;
+  gap: 7px;
+  padding: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  font-weight: 540;
+}
+#desk-rail svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html header.prism-head #desk-rail :is(a, button):is(:hover, .active) {
+  background: #12375d;
+  color: white;
+  box-shadow: inset -3px 0 #1cc9f3;
+}
+#desk-rail .active svg {
+  color: #43dbff;
+}
+html header.prism-head #desk-rail .active:before {
+  display: none;
+}
+#ribbon {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: none;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+#ribbon button {
+  flex: 1 0 auto;
+  padding: 11px 14px;
+  border-right: 1px solid var(--line);
+  font:
+    500 12px Inter,
+    Arial;
+  word-spacing: 4px;
+  white-space: nowrap;
+}
+#ribbon button:is(:hover, [aria-pressed="true"]) {
+  background: var(--wash);
+  box-shadow: inset 0 -2px var(--blue);
+}
+#ribbon b {
+  font-weight: 730;
+}
+html body.terminal main.wrap {
+  width: 100%;
+  padding: 0 18px 18px;
+  max-width: 1920px;
+  margin: auto;
+}
+html body.terminal .intro {
+  padding: 14px 0;
+}
+html body.terminal .intro h1,
+html body .top h1,
+html body #costLab h1 {
+  font-size: 25px;
+  letter-spacing: -0.65px;
+}
+html body.terminal .intro .action,
+html body.terminal .intro #refresh {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+html body.terminal .intro #refresh {
+  padding: 6px;
+}
+html body.terminal .intro :is(#school, .action:hover) {
+  color: white;
+  background: #085fcb;
+  border-color: #085fcb;
+}
+html body.terminal .metrics {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--card);
+  margin-bottom: 12px;
+}
+html body.terminal .metrics .metric {
+  box-shadow: none;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--card);
+  padding: 12px 16px;
+  min-height: 0;
+  color: var(--ink);
+}
+html body.terminal .metrics .metric :is(label, small) {
+  color: var(--soft);
+}
+html body.terminal .metrics .metric strong {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 3px 0;
+  font-weight: 660;
+}
+html body.terminal .metrics .metric .spark {
+  filter: none;
+  top: 29%;
+  height: 35%;
+  width: 27%;
+}
+html body.terminal .metrics .metric .up {
+  color: var(--a);
+}
+html body.terminal .metrics .metric .down {
+  color: var(--red);
+}
+html body.terminal .desk {
+  display: grid;
+  grid-template-columns: clamp(246px, 19vw, 340px) minmax(0, 1fr) clamp(298px, 22vw, 395px);
+  grid-template-areas: "watch chart sectors" "watch journal agents";
+  gap: 12px;
+}
+html body.terminal .desk .card,
+html body main :is(section, .band, .hero, .cl-box, .cl-market, .cl-footer),
+html body #costLab :is(.cl-box, .cl-market, .cl-tabs, .cl-tabs button, .cl-footer) {
+  border-radius: 5px;
+  box-shadow: none;
+}
+body.terminal .desk .watch {
+  grid-area: watch;
+  position: relative;
+}
+body.terminal .desk .chart {
+  grid-area: chart;
+}
+body.terminal .desk .agents {
+  grid-area: agents;
+}
+body.terminal .desk .sectors {
+  grid-area: sectors;
+}
+body.terminal .desk .journal {
+  grid-area: journal;
+}
+html body.terminal .desk .card .head {
+  padding: 12px 14px;
+}
+html body.terminal .card h2,
+html body #costLab h2 {
+  font-size: 16px;
+  font-weight: 680;
+}
+html body.terminal .watch .stock {
+  padding: 8px 14px;
+  min-height: 55px;
+}
+html body.terminal .watch .stock.active {
+  box-shadow: inset 3px 0 var(--blue);
+}
+html body.terminal :is(.tabs, .tabs button, .token, #search, .change) {
+  border-radius: 4px;
+}
+html body.terminal .tabs button.active {
+  background: var(--tagbg);
+  color: var(--tag);
+}
+html body.terminal .chart .monogram {
+  display: none;
+}
+html body.terminal .chart :is(.symbol strong, .quote b) {
+  font:
+    690 26px Inter,
+    Arial;
+  letter-spacing: -1px;
+}
+html body.terminal .chart .chartnav {
+  justify-content: flex-start;
+  gap: 10px;
+  direction: ltr;
+  flex-wrap: wrap;
+}
+#expand {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  height: 29px;
+  width: 30px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+html body.chart-focus {
+  overflow: hidden;
+}
+html body.chart-focus .desk .chart {
+  position: fixed;
+  inset: 1.5%;
+  z-index: 20;
+  box-shadow: 0 0 0 100vmax #061930bf;
+  overflow: auto;
+}
+html body.terminal .plot {
+  min-height: clamp(270px, 32vh, 450px);
+}
+#heat {
+  padding: 12px 12px 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+#heat button {
+  background: var(--rail);
+  font:
+    640 11px Inter,
+    Arial;
+  height: clamp(34px, 4vh, 56px);
+  border-radius: 2px;
+  letter-spacing: -0.25px;
+}
+#heat button.gain {
+  background: #d3f1e7;
+  color: #045644;
+}
+#heat button.loss {
+  background: #ffe2e5;
+  color: #942037;
+}
+#heat .gain[data-level="1"] {
+  background: #88d6bb;
+}
+#heat .loss[data-level="1"] {
+  background: #ffa6af;
+  color: #751329;
+}
+#heat .gain[data-level="2"] {
+  background: #098362;
+  color: white;
+}
+#heat .loss[data-level="2"] {
+  background: #ce384f;
+  color: white;
+}
+#heat .gain[data-level="3"] {
+  background: #005842;
+  color: white;
+}
+#heat .loss[data-level="3"] {
+  background: #941737;
+  color: white;
+}
+#heat button:is(:hover, [aria-pressed="true"]) {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+  z-index: 1;
+}
+.heatkey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  gap: 7px;
+  font: 500 10px Inter;
+  color: var(--soft);
+}
+.heatkey i {
+  width: 25%;
+  height: 5px;
+  background: linear-gradient(90deg, #941737, #ffa6af, #ffe2e5);
+}
+.heatkey i + i {
+  background: linear-gradient(90deg, #d3f1e7, #88d6bb, #005842);
+}
+.breakdown {
+  border-top: 1px solid var(--line);
+  padding: 10px 14px 4px;
+}
+html body.terminal .sector {
+  padding: 4px 14px;
+}
+html body.terminal .sector .track {
+  height: 3px;
+  margin-top: 3px;
+}
+html body.terminal .agent {
+  padding: 9px 13px;
+}
+html body #costLab .cl-tabs [aria-pressed="true"] {
+  background: #075fc6;
+  color: white;
+}
+html body #costLab .cl-box {
+  padding: 18px 20px;
+}
+html body #costLab .cl-matrix {
+  gap: 12px;
+}
+html body #costLab .cl-title {
+  padding: 17px 0;
+}
+html body #costLab .cl-market {
+  margin-bottom: 12px;
+}
+@media (max-width: 1210px) {
+  html body.terminal .desk {
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-areas: "watch chart" "watch journal" "sectors agents";
+  }
+  html body.terminal .metrics .metric .spark {
+    display: none !important;
+  }
+  html body.terminal .intro {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  html body.terminal .intro .flex {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 930px) {
+  html body {
+    padding: 0 0 calc(70px + env(safe-area-inset-bottom));
+  }
+  html body header.prism-head {
+    padding: 0 12px;
+    min-height: 52px;
+  }
+  html .prism-logo:after {
+    display: none;
+  }
+  html header.prism-head #desk-rail {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    direction: rtl;
+    padding: 0 0 env(safe-area-inset-bottom);
+    gap: 0;
+  }
+  html header.prism-head #desk-rail :is(a, button) {
+    min-width: 76px;
+    flex: 1 0 auto;
+    min-height: 64px;
+    font-size: 11px;
+  }
+  html header.prism-head #desk-rail :is(a, button):is(:hover, .active) {
+    box-shadow: inset 0 3px #1cc9f3;
+  }
+  html body.terminal main.wrap {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 800px) {
+  html body.terminal .desk {
+    grid-template-columns: 100%;
+    grid-template-areas: "chart" "watch" "sectors" "journal" "agents";
+  }
+  html body.terminal .desk .watch {
+    height: 410px;
+  }
+  html body.terminal .desk .watchbody {
+    position: absolute;
+    inset: 0;
+  }
+  html body.terminal .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body.terminal .metrics .metric {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  html body.terminal .metrics .metric strong {
+    font-size: 20px;
+  }
+  html body.terminal .intro .flex:last-child {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  html body.terminal .intro .action {
+    font-size: 12px;
+    padding: 6px 9px;
+    flex: none;
+  }
+  html body.terminal .intro #asof {
+    display: none;
+  }
+  html body.terminal .chart .chartnav {
+    gap: 5px;
+    padding: 4px 9px;
+  }
+  html body.terminal .chart :is(.symbol strong, .quote b) {
+    font-size: 21px;
+  }
+  html body.terminal .chart .plot {
+    min-height: 250px;
+  }
+  html body.terminal .journal .head {
+    flex-wrap: wrap;
+  }
+  html header.prism-head a.prism-logo {
+    font-size: 18px;
+    gap: 4px;
+  }
+  html header.prism-head a.prism-logo svg {
+    width: 26px;
+  }
+  html body header.prism-head .prism-tools {
+    gap: 5px;
+  }
+  html body header.prism-head .prism-tools time {
+    display: none;
+  }
+  #issuer {
+    font-size: 11px;
+  }
+}
+html header.prism-head #desk-rail :is(a, button) {
+  height: auto;
+  font-size: 11px;
+}
+html body.terminal .metrics .metric:first-child :is(.up, .spark) {
+  --a: #008362;
+}
+html[data-theme="night"] body.terminal .metrics .metric:first-child :is(.up, .spark) {
+  --a: #53ddbd;
+}
+html body.terminal #ma[aria-pressed="false"] {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--soft);
+}
+html body .grid section,
+html body main .band,
+html body main .stockgrid .stock,
+html body main .work section {
+  border-radius: 5px;
+  box-shadow: none;
+}
+html body.terminal #heatMode,
+html body.terminal #issuer,
+html body.terminal #more {
+  color: var(--accent);
+}
+#heat:has(button) button {
+  font-size: clamp(10px, 0.78vw, 13px);
+}
+@media (max-width: 800px) {
+  html body.terminal .intro .flex:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    overflow: visible;
+  }
+  html body.terminal .intro .flex:last-child :is(.action, #refresh) {
+    width: 100%;
+    padding: 6px 2px;
+    justify-content: center;
+    text-align: center;
+    min-height: 34px;
+  }
+  html body.terminal .intro .flex:first-child #date {
+    display: block;
+    font-size: 12px;
+  }
+  html body.terminal .intro h1 {
+    font-size: 21px;
+  }
+  html body.terminal .intro {
+    padding: 9px 0;
+  }
+}

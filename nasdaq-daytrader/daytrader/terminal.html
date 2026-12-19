@@ -1025,9 +1025,8 @@
         localStorage.getItem("prism-surface-v2") === "night" ? "night" : "day";
     </script>
     <header class="prism-head">
-      <a class="prism-logo" href="/" dir="ltr" aria-label="STOCKY"
-        ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c3640"/><path d="M31 9H16L7 18l5 5h12l-3 3H9v5h14l10-10-4-4H16l3-3h12Z" fill="#76edc2"/></svg>Stocky</a>
-      <div class="prism-tools">
+      <a class="prism-logo" href="/" dir="ltr" aria-label="STOCKY"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" aria-hidden="true"><path fill="#00bcd8" d="M0 31 7 16h8L8 31Z"/><path fill="#008cce" d="M11 31 21 9h8L19 31Z"/><path fill="#1462df" d="M22 31 35 2h5v7L30 31Z"/></svg>STOCKY</a>
+<div class="prism-tools">
         <span class="pill off" id="market">טוען נתונים</span
         ><time id="ny"></time><span class="sim">כסף מדומה</span>
         <button
@@ -1058,22 +1057,24 @@
           </svg>
         </button>
       </div>
-      <nav aria-label="מסכי המערכת">
-        <a href="/" class="active">חדר מסחר</a
-        ><a href="/equity">מודיעין מניות</a><a href="/radar">רדאר שוק</a
-        ><a href="/radar#research">מעבדת שיטות</a
-        ><a href="/radar#record">מבחן קדימה</a
-        ><a href="/radar#agents">מומחים</a><a href="/classic">עלויות ושחזור</a>
-      </nav>
+      <nav id="desk-rail" aria-label="מסכי המערכת">
+<a href="/" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z"/></svg><span>חדר מסחר</span></a>
+<a href="/equity"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v4m0 9v5M3 7h4v9H3zm9-4v2m0 8v6M10 5h4v8h-4zm9 3v2m0 8v3m-2-11h4v8h-4z"/></svg><span>מודיעין מניות</span></a>
+<a href="/radar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9"/></svg><span>רדאר שוק</span></a>
+<a href="/radar#research"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg><span>מעבדת שיטות</span></a>
+<a href="/radar#record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8m-5 0h5v5"/></svg><span>מבחן קדימה</span></a>
+<a href="/radar#agents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4a4 4 0 1 0 .01 0M1 21q0-6 7-6t7 6m0-17a4 4 0 0 1 0 8m2 3q5 0 5 6"/></svg><span>מומחים</span></a>
+<a href="/classic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m5 0h1m-7 5h1m5 0h1"/></svg><span>עלויות ושחזור</span></a></nav>
     </header>
+    <div id="ribbon" dir="ltr" aria-label="שינוי מהסגירה האחרונה"></div>
     <main class="wrap">
       <div class="row intro">
         <div class="flex">
-          <h1>שולחן המסחר</h1>
+          <h1>סקירת מסחר</h1>
           <small id="date"></small>
         </div>
         <div class="flex">
-          <button class="action" id="school">נבחרת ה־16</button
+          <button class="action" id="school">צוות המחקר</button
           ><a class="action" href="/classic" style="text-decoration:none;color:var(--accent)">ניתוח עלויות</a><button class="action" id="lab">מחקר וביצועים</button>
           <button class="action" id="fees">עמלות</button
           ><button class="action" id="risk">בקרת סיכון</button>
@@ -1123,10 +1124,12 @@
               ><button data-k="60">3M</button>
             </div>
             <div class="tabs rt" id="type">
-              <button class="active" data-k="candles">נרות</button
-              ><button data-k="line">קו</button>
+              <button data-k="candles">נרות</button
+              ><button class="active" data-k="line">קו</button>
             </div>
-            <button class="token" id="ma" aria-pressed="true">MA 9</button>
+            <button class="token" id="ma" aria-pressed="false">MA 9</button>
+            <a id="issuer" class="link">פרופיל מניה</a>
+            <button id="expand" aria-pressed="false" aria-label="הגדלת הגרף" title="הגדלת הגרף"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8V2H8M12 2h6v6M18 12v6h-6M8 18H2v-6"/></svg></button>
           </div>
           <div id="legend" class="legend"></div>
           <div id="plot" class="plot">
@@ -1165,8 +1168,12 @@
         </section>
         <section class="card sectors">
           <div class="head row">
-            <h2>מגמות לפי ענף</h2>
-            <small>שינוי יומי</small>
+            <h2>מפת השוק</h2>
+            <button id="heatMode" class="link" aria-pressed="false">הצגת אחוזים</button>
+          </div>
+          <div id="heat" dir="ltr"></div>
+          <div class="heatkey" dir="ltr"><span>−3%</span><i></i>0<i></i><span>+3%</span></div>
+          <div class="row breakdown"><b>תשואה לפי ענף</b><small>שינוי יומי</small>
           </div>
           <div id="sectors"></div>
           <div class="footnote">ממוצע פשוט של המניות עם נתון השוואה</div>
@@ -1241,8 +1248,8 @@
         stocks = [],
         symbol = "QQQ",
         period = 1,
-        chartType = "candles",
-        ma = true,
+        chartType = "line",
+        ma = false,
         sort = "all",
         book = "local",
         hover,
@@ -1280,7 +1287,7 @@
       $("ma").onclick = () => {
         ma = !ma;
         $("ma").setAttribute("aria-pressed", ma);
-        $("ma").style.opacity = ma ? 1 : 0.45;
+        $("ma").style.opacity = 1;
         chart();
       };
       function spark(raw, color) {
@@ -1378,7 +1385,7 @@
                   0,
                   (85 * n) / Math.max(1, ...tradesByDay.map((v) => v[1])),
                 ) +
-                '%;background:#738cff"></i>',
+                '%;background:var(--blue)"></i>',
             )
             .join("") +
           "</div>";
@@ -1447,8 +1454,60 @@
         $("listinfo").textContent =
           a.length + " ניירות · שינוי מהסגירה האחרונה";
       }
+      function overview() {
+        $("issuer").hidden = symbol === "QQQ";
+        $("issuer").href = "/equity#" + encodeURIComponent(symbol);
+        $("ribbon").replaceChildren();
+        $("heat").replaceChildren();
+        const numbers = $("heatMode").getAttribute("aria-pressed") === "true";
+        for (const [i, x] of stocks.entries()) {
+          const label = x.s + " · " + fmt(x.p) + " · " + pct(x.chg);
+          function tile(container) {
+            const el = document.createElement("button");
+            el.title = label;
+            el.setAttribute("aria-label", label);
+            el.setAttribute("aria-pressed", String(symbol === x.s));
+            el.onclick = () => selectStock(x.s);
+            $(container).append(el);
+            return el;
+          }
+          if (i < 9) {
+            const el = tile("ribbon");
+            el.innerHTML = "<b>" + esc(x.s) + "</b> " + fmt(x.p) + " " + num(pct(x.chg), tone(x.chg));
+          }
+          if (!i) continue;
+          const el = tile("heat");
+          el.textContent = numbers ? pct(x.chg) : x.s;
+          if (Number.isFinite(x.chg) && x.chg !== 0) {
+            el.className = x.chg > 0 ? "gain" : "loss";
+            el.dataset.level = [0.5, 1.5, 3].filter(t => Math.abs(x.chg) >= t).length;
+          }
+        }
+      }
+      $("heatMode").onclick = function () {
+        const show = this.getAttribute("aria-pressed") !== "true";
+        this.setAttribute("aria-pressed", String(show));
+        this.textContent = show ? "הצגת סימולים" : "הצגת אחוזים";
+        if (stocks?.length) overview();
+      };
+      $("expand").onclick = function () {
+        const on = document.body.classList.toggle("chart-focus");
+        this.setAttribute("aria-pressed", String(on));
+        this.title = on ? "חזרה לסקירה" : "הגדלת הגרף";
+        this.setAttribute("aria-label", this.title);
+        chart();
+      };
+      document.addEventListener("keydown", e => {
+        if (document.querySelector("dialog[open]")) return;
+        if (e.key === "Escape" && document.body.classList.contains("chart-focus")) $("expand").click();
+        if (e.key === "/" && !e.target.matches("input,textarea,select") && !document.body.classList.contains("chart-focus")) {
+          e.preventDefault();
+          $("search").focus();
+        }
+      });
       function selectStock(s) {
         symbol = s;
+        overview();
         list();
         chart();
         if (innerWidth <= 800)
@@ -1461,6 +1520,7 @@
         if (s) selectStock(s);
       };
       function research() {
+        overview();
         let match = data.panelDate === day;
         $("agentstamp").textContent = match
           ? "סריקה · " + hour(data.end) + " ET"
