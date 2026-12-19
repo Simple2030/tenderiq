@@ -118,9 +118,10 @@ def test_alert():
         if len(dates) == 63:
             break
     assert not cloud.verify(con, dates[:-1], NOW)
-    assert cloud.verify(con, dates, NOW)["book"] == "a"
+    assert not cloud.verify(con, dates, NOW)  # no matched benchmark
+    assert cloud.verify(con, dates, NOW, strict=False)["book"] == "a"
     con.execute("DELETE FROM forward WHERE day=? AND slot=30", (dates[0],))
-    assert not cloud.verify(con, dates, NOW)
+    assert not cloud.verify(con, dates, NOW, strict=False)
 
 
 def test_registered_plan_cannot_be_rewritten():
@@ -197,11 +198,12 @@ def test_preregistered_evidence():
         con.execute("INSERT INTO trials VALUES(?,?,?,?)", (d, "a", p, db.encode(rec)))
         if len(dates) == 63:
             break
-    assert daily.evidence(con, sorted(dates))["trades"] == 126
+    assert not daily.evidence(con, sorted(dates))  # no matched benchmark
+    assert daily.evidence(con, sorted(dates), strict=False)["trades"] == 126
     con.execute(
         "UPDATE trials SET record=? WHERE day=?", (db.encode(rec | {"log": []}), d)
     )
-    assert not daily.evidence(con, sorted(dates))
+    assert not daily.evidence(con, sorted(dates), strict=False)
 
 
 def test_diverse_search(monkeypatch):

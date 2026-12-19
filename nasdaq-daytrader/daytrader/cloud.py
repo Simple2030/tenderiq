@@ -11,15 +11,18 @@ from tempfile import TemporaryDirectory
 
 from . import (
     academy,
+    chance,
     entry,
     entry_live,
     execution,
     intel,
+    integrity,
     library,
     public_data,
     pulse,
     pulse_run,
     radar,
+    research_audit,
     validation_desk,
     watchdog,
 )
@@ -66,7 +69,7 @@ def nightly(db, now):
     days = radar.pack(data, 5, now)
     if (now.hour, now.minute) < (16, 10):
         days.pop(str(now.date()), None)
-    days = {k: v for k, v in days.items() if "QQQ" in v and len(v) >= 25}
+    days = {k: v for k, v in days.items() if "QQQ" in v and len(v) >= 25 and k not in academy.CLOSED}
     if not days:
         raise RuntimeError("No complete training data. No synthetic fallback.")
     store.replay(db, days)
@@ -127,7 +130,8 @@ def settle(db, tape, now):
                 settlement_run=os.getenv("GITHUB_RUN_ID", "local"),
             )
         elif d < str(now.date()) or radar.minutes(now) >= t + 21:
-            row.update(status="missing")
+            issue = integrity.interval(tape.get(d, {}).get(row["symbol"], {}), t + 5, t + 15, 1)
+            row.update(status="missing", rejection=issue or "unpriced", source="yahoo_1m")
         else:
             continue
         store.put(db, d, item["book"], row)
@@ -200,6 +204,7 @@ def record(db, day, t, now, model, calls):
     stamp = str(now.date())
     if (
         now.weekday() >= 5
+        or stamp in academy.CLOSED or now.year > 2028
         or not t <= radar.minutes(now) < t + 2
         or t not in entry.schedule(stamp, 5)
     ):
@@ -252,6 +257,8 @@ def check_window(db, scheduled):
     targets = entry.schedule(str(now.date()), 5)
     if now.weekday() >= 5:
         return "weekend"
+    if str(now.date()) in academy.CLOSED or now.year > 2028:
+        return "calendar_closed"
     # Bounded wait for closed bars. Late runners never re-create historical signals.
     targets = [v for v in targets if -1 <= v - radar.minutes(now) <= 8]
     if targets and scheduled:
@@ -289,7 +296,7 @@ def check_window(db, scheduled):
     return f"recorded:{n}" if n else "missed_or_duplicate"
 
 
-def verify(db, dates, now):
+def verify(db, dates, now, *, strict=True):
     if (
         len(set(dates)) < 63
         or len(set(dates)) != len(dates)
@@ -325,6 +332,14 @@ def verify(db, dates, now):
                 pulse_run.save(Path(folder) / (day + ".json"), items)
             verdict = watchdog.validation(expected, Path(folder))
             if verdict:
+                if strict:
+                    # Cover all registered books, including failures and repeated windows.
+                    count = db.execute("SELECT count(DISTINCT book) FROM forward").fetchone()[0]
+                    look = db.execute("SELECT count(DISTINCT day) FROM forward WHERE day<=?", (expected[-1],)).fetchone()[0]-62
+                    audit = chance.compare_book([logs[d] for d in expected], max(1,count)*2, max(1,look))
+                    if audit["status"] != "review":
+                        continue
+                    verdict["chance"] = audit
                 return verdict | {"book": uid}
     return None
 
@@ -333,7 +348,9 @@ def route(mode, now):
     # A runner can arrive hours late. Never use the requested cron time as a price timestamp.
     if mode != "auto":
         return mode
-    if now.weekday() < 5 and 0 <= radar.minutes(now) < 400:
+    stamp = str(now.date())
+    stop = 220 if stamp in entry.SHORT else 400
+    if now.weekday() < 5 and stamp not in academy.CLOSED and 0 <= radar.minutes(now) < stop:
         return "window"
     return "training"
 
@@ -356,6 +373,7 @@ def coverage(db, stamp):
         "observed": len(seen.intersection(slots)),
         "automatic": len(automatic.intersection(slots)),
         "missing": [t for t in slots if t not in seen],
+        "full_automatic": bool(slots) and set(slots) <= automatic,
     }
 
 
@@ -379,6 +397,8 @@ def run(mode):
                 complete = nightly(db, clock())
                 if complete:
                     academy.nightly(db, complete, clock(), run_id)
+                    if os.getenv("GITHUB_ACTIONS")=="true":
+                        pulse_run.save(ROOT / "audit_input.json", research_audit.price_panel(complete))
                     if mode == "training" and os.getenv("GITHUB_ACTIONS") == "true":
                         library.update(db, clock())
             if mode == "training":
@@ -387,7 +407,7 @@ def run(mode):
                 ).fetchone():
                     settle(db, radar.pack(radar.download("1m", "5d"), 1, now), now)
                 result = (
-                    verify(db, sessions(now), now) if before["sessions"] >= 63 else None
+                    verify(db, sessions(now), now, strict=True) if before["sessions"] >= 63 else None
                 )
                 if result:
                     db.execute(
@@ -455,13 +475,15 @@ def run(mode):
                                 "fills",
                                 "r",
                                 "settled",
+                                "rejection",
+                                "source",
                                 "revision",
                             )
                         },
                     }
                 )
             stats["verified"] = bool(
-                db.execute("SELECT 1 FROM alerts WHERE id='milestone'").fetchone()
+                db.execute("SELECT 1 FROM alerts WHERE id='milestone' AND json_extract(evidence,'$.chance.status')='review'").fetchone()
             )
         print(
             store.encode(

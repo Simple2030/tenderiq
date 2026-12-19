@@ -3,6 +3,7 @@
 from math import sqrt
 from statistics import correlation, fmean, median, stdev
 
+from . import integrity
 from . import pulse, radar
 from .models import Bar
 
@@ -76,7 +77,7 @@ def label(day, end, w, s):
     entry = end + w
     exit_at = entry + (60 if w == 60 else 10)
     slots = day.get(s, {})
-    if not all(slots.get(t) for t in range(entry, exit_at + 1, w)):
+    if integrity.interval(slots, entry, exit_at, w):
         return None
     a, b = slots[entry].open, slots[exit_at].open
     if a > pulse.CASH * pulse.WEIGHT:

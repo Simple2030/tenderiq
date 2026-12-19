@@ -7,7 +7,9 @@ from math import exp, isfinite, sqrt
 from pathlib import Path
 from statistics import NormalDist, fmean
 
+from . import integrity
 from . import (
+    chance,
     cloud_skills,
     entry,
     execution,
@@ -198,11 +200,9 @@ def returns(bars, stamp, s):
         return ZERO
     tape = bars.get(s, {})
     stop = 205 if stamp in entry.SHORT else 385
-    if not tape.get(5) or not tape.get(stop):
+    if integrity.interval(tape, 5, stop, 5):
         return None
     a, b = tape[5].open, tape[stop].open
-    if min(a, b) <= 0 or not all(map(isfinite, (a, b))):
-        return None
     qty = int(pulse.CASH * pulse.WEIGHT / a)
     if not qty:
         return None
@@ -423,6 +423,10 @@ def composite(plans, results, gaps):
         if start < len(days)
         else "no_panel"
     )
+    out["chance"] = chance.matched(plans, results, KEYS, len(KEYS)*len(MODELS)+1, gaps)
+    for key in ("test", "market_test"):
+        if out[key] == "independent_review_required" and out["chance"]["status"] != "review":
+            out[key] = "unconfirmed"
     return out
 
 
@@ -459,7 +463,11 @@ def report(db):
             and results[d]["experts"][k]["r"] is not None
             for d in dates
         )
+        control = [results[d]["market"] if plans[d]["calls"].get(k,{}).get("action","CASH") != "CASH"
+                   else ZERO for d in dates]
         experts[k] = {
+            "chance": chance.screen(rows,control,len(KEYS)*len(MODELS)+1,252)
+                      if not gaps else {"status":"incomplete"},
             "reading": library.latest(db, k),
             "n": model["n"],
             "loss": [x / model["n"] for x in model["loss"]] if model["n"] else [],

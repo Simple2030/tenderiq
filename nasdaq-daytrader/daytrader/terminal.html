@@ -2185,6 +2185,12 @@
           "שילוב גורמים",
           "תלות במצב השוק",
         ];
+        const chanceLabel = (x) => {
+          if (!x || x.status === "waiting") return "ממתין לסיום מדגם קבוע";
+          if (!Number.isFinite(x.adjusted)) return "חסרים נתונים";
+          return (x.status === "review" ? "נדרשת ביקורת" : "יתרון לא אומת") +
+            " · p מתוקן " + score(x.adjusted, 4) + " · " + score(x.excess_bp,2) + " bp";
+        };
         const comparison = (x) =>
           x
             ? score(x.net_bp, 2) + " bp  •  t " + score(x.t, 2)
@@ -2274,6 +2280,7 @@
               ? v.returns_bp.map((x) => score(x, 2)).join(" / ") + " bp"
               : "—",
           ) +
+          stat("מבחן מקריות מול QQQ באותה חשיפה", chanceLabel(v?.chance)) +
           stat("פער מול QQQ", comparison(v?.market)) +
           stat("פער מול קבוצת בני אדם", comparison(v?.human)) +
           "<small>נתונים בנקודות בסיס ליום על ההון המדומה. קנייה ב־09:35 ומכירה חמש דקות לפני הסגירה, או מזומן.</small></div></div>" +
@@ -2282,9 +2289,11 @@
           stat("פער ממוצע מול QQQ", comparison(a?.composite?.market)) +
           stat("ימי השוואה לבני אדם", a?.human_days ?? 0) +
           stat("פער מול בני אדם", comparison(a?.composite?.human)) +
+          stat("מבחן מקריות לנבחרת", chanceLabel(a?.composite?.chance)) +
           stat("חוסרים ברצף", a?.gaps ?? 0) +
           "<p>" +
           ({
+            unconfirmed: "היתרון לא עבר מבחן מקריות",
             no_panel:"טרם הצטרפה קבוצת השוואה אנושית",
             waiting: "המבחן עדיין פתוח",
             incomplete: "אין כיסוי מלא",
