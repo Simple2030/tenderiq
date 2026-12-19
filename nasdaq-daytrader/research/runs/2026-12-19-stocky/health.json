@@ -1,0 +1,1147 @@
+[
+ {
+  "nameWithOwner": "ranaroussi/quantstats",
+  "url": "https://github.com/ranaroussi/quantstats",
+  "createdAt": "2019-05-01T13:29:29Z",
+  "pushedAt": "2026-11-02T14:00:34Z",
+  "isArchived": false,
+  "stargazerCount": 8066,
+  "forkCount": 1348,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 18
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "d1a214fb906e76f974f45cdccf923b601c67a756",
+    "committedDate": "2026-11-02T14:00:34Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2788,
+  "idle": 46,
+  "commits": 10,
+  "authors": 1,
+  "readme": "https://github.com/ranaroussi/quantstats/blob/d1a214fb906e76f974f45cdccf923b601c67a756/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/ranaroussi/quantstats/blob/d1a214fb906e76f974f45cdccf923b601c67a756/LICENSE.txt",
+  "found": [
+   2
+  ],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "pmorissette/ffn",
+  "url": "https://github.com/pmorissette/ffn",
+  "createdAt": "2014-06-19T15:54:09Z",
+  "pushedAt": "2026-12-17T16:36:19Z",
+  "isArchived": false,
+  "stargazerCount": 2705,
+  "forkCount": 404,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 7
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "3f2fff14f54281ad594e3e1f5e721540deccecf1",
+    "committedDate": "2026-12-17T16:29:49Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 4565,
+  "idle": 1,
+  "commits": 367,
+  "authors": 24,
+  "readme": "https://github.com/pmorissette/ffn/blob/3f2fff14f54281ad594e3e1f5e721540deccecf1/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/pmorissette/ffn/blob/3f2fff14f54281ad594e3e1f5e721540deccecf1/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 367,
+  "full": true
+ },
+ {
+  "nameWithOwner": "stefan-jansen/empyrical-reloaded",
+  "url": "https://github.com/stefan-jansen/empyrical-reloaded",
+  "createdAt": "2021-02-23T19:12:16Z",
+  "pushedAt": "2026-12-14T14:01:52Z",
+  "isArchived": false,
+  "stargazerCount": 140,
+  "forkCount": 57,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "b057c73e61a2f782786dd49fedfbe84c68a7a80d",
+    "committedDate": "2026-12-14T14:01:49Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2124,
+  "idle": 4,
+  "commits": 179,
+  "authors": 8,
+  "readme": "https://github.com/stefan-jansen/empyrical-reloaded/blob/b057c73e61a2f782786dd49fedfbe84c68a7a80d/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/stefan-jansen/empyrical-reloaded/blob/b057c73e61a2f782786dd49fedfbe84c68a7a80d/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 179,
+  "full": true
+ },
+ {
+  "nameWithOwner": "PyPortfolio/PyPortfolioOpt",
+  "url": "https://github.com/PyPortfolio/PyPortfolioOpt",
+  "createdAt": "2018-05-29T13:30:30Z",
+  "pushedAt": "2026-07-07T21:18:14Z",
+  "isArchived": false,
+  "stargazerCount": 6243,
+  "forkCount": 1214,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 92
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "a6638d2e06dae6f444fd022cfd4b3c528902a85b",
+    "committedDate": "2026-07-07T21:13:11Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3125,
+  "idle": 164,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/PyPortfolio/PyPortfolioOpt/blob/a6638d2e06dae6f444fd022cfd4b3c528902a85b/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/PyPortfolio/PyPortfolioOpt/blob/a6638d2e06dae6f444fd022cfd4b3c528902a85b/LICENSE",
+  "found": [
+   5
+  ],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "TA-Lib/ta-lib-python",
+  "url": "https://github.com/TA-Lib/ta-lib-python",
+  "createdAt": "2012-03-23T17:14:15Z",
+  "pushedAt": "2026-12-18T15:10:08Z",
+  "isArchived": false,
+  "stargazerCount": 12548,
+  "forkCount": 2026,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 81
+  },
+  "licenseInfo": {
+   "spdxId": "BSD-2-Clause"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "47f855c53b4174350a369e3bc4722f15a888ed29",
+    "committedDate": "2026-12-05T00:08:01Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 5383,
+  "idle": 14,
+  "commits": 62,
+  "authors": 3,
+  "readme": "https://github.com/TA-Lib/ta-lib-python/blob/47f855c53b4174350a369e3bc4722f15a888ed29/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/TA-Lib/ta-lib-python/blob/47f855c53b4174350a369e3bc4722f15a888ed29/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "skfolio/skfolio",
+  "url": "https://github.com/skfolio/skfolio",
+  "createdAt": "2023-12-14T22:24:42Z",
+  "pushedAt": "2026-12-18T15:22:09Z",
+  "isArchived": false,
+  "stargazerCount": 2792,
+  "forkCount": 346,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 25
+  },
+  "licenseInfo": {
+   "spdxId": "BSD-3-Clause"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "fbd426f8b428ed7323be4921a704efdc071473be",
+    "committedDate": "2026-12-18T08:46:04Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 1100,
+  "idle": 0,
+  "commits": 292,
+  "authors": 43,
+  "readme": "https://github.com/skfolio/skfolio/blob/fbd426f8b428ed7323be4921a704efdc071473be/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/skfolio/skfolio/blob/fbd426f8b428ed7323be4921a704efdc071473be/LICENSE",
+  "found": [
+   5
+  ],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 292,
+  "full": true
+ },
+ {
+  "nameWithOwner": "stefan-jansen/pyfolio-reloaded",
+  "url": "https://github.com/stefan-jansen/pyfolio-reloaded",
+  "createdAt": "2021-02-22T22:53:50Z",
+  "pushedAt": "2026-12-13T15:38:29Z",
+  "isArchived": false,
+  "stargazerCount": 635,
+  "forkCount": 183,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "fa1fee0112ac3e55272cc40e5346eb540ea574f6",
+    "committedDate": "2026-12-13T15:38:28Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2125,
+  "idle": 5,
+  "commits": 41,
+  "authors": 7,
+  "readme": "https://github.com/stefan-jansen/pyfolio-reloaded/blob/fa1fee0112ac3e55272cc40e5346eb540ea574f6/README.md",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/stefan-jansen/pyfolio-reloaded/blob/fa1fee0112ac3e55272cc40e5346eb540ea574f6/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "quantopian/pyfolio",
+  "url": "https://github.com/quantopian/pyfolio",
+  "createdAt": "2015-06-01T15:31:39Z",
+  "pushedAt": "2023-12-23T06:14:58Z",
+  "isArchived": false,
+  "stargazerCount": 6453,
+  "forkCount": 1896,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 153
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa",
+    "committedDate": "2020-07-15T13:46:58Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 4218,
+  "idle": 2347,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/quantopian/pyfolio/blob/4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa/README.md",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/quantopian/pyfolio/blob/4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa/LICENSE",
+  "found": [
+   2
+  ],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "ArturSepp/QuantInvestStrats",
+  "url": "https://github.com/ArturSepp/QuantInvestStrats",
+  "createdAt": "2022-12-30T16:57:52Z",
+  "pushedAt": "2026-12-17T21:59:47Z",
+  "isArchived": false,
+  "stargazerCount": 677,
+  "forkCount": 83,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "796882fb4108e366f102adfb8bd0d0866cbe49e0",
+    "committedDate": "2026-12-17T18:34:14Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 1449,
+  "idle": 1,
+  "commits": 511,
+  "authors": 8,
+  "readme": "https://github.com/ArturSepp/QuantInvestStrats/blob/796882fb4108e366f102adfb8bd0d0866cbe49e0/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/ArturSepp/QuantInvestStrats/blob/796882fb4108e366f102adfb8bd0d0866cbe49e0/LICENSE.txt",
+  "found": [
+   2
+  ],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 511,
+  "full": true
+ },
+ {
+  "nameWithOwner": "kernc/backtesting.py",
+  "url": "https://github.com/kernc/backtesting.py",
+  "createdAt": "2019-01-02T03:11:32Z",
+  "pushedAt": "2026-08-05T12:39:16Z",
+  "isArchived": false,
+  "stargazerCount": 9426,
+  "forkCount": 1620,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 52
+  },
+  "licenseInfo": {
+   "spdxId": "AGPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "ca2e2611621e472542ba90f7243a1fa06a7d7108",
+    "committedDate": "2026-08-05T12:39:16Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2908,
+  "idle": 135,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/kernc/backtesting.py/blob/ca2e2611621e472542ba90f7243a1fa06a7d7108/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/kernc/backtesting.py/blob/ca2e2611621e472542ba90f7243a1fa06a7d7108/LICENSE.md",
+  "found": [
+   31
+  ],
+  "lists": []
+ },
+ {
+  "nameWithOwner": "mementum/backtrader",
+  "url": "https://github.com/mementum/backtrader",
+  "createdAt": "2015-01-10T07:14:52Z",
+  "pushedAt": "2024-08-19T17:47:36Z",
+  "isArchived": false,
+  "stargazerCount": 23941,
+  "forkCount": 5333,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "GPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "b853d7c90b6721476eb5a5ea3135224e33db1f14",
+    "committedDate": "2023-04-19T14:13:08Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 4360,
+  "idle": 1339,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/mementum/backtrader/blob/b853d7c90b6721476eb5a5ea3135224e33db1f14/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/mementum/backtrader/blob/b853d7c90b6721476eb5a5ea3135224e33db1f14/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "stefan-jansen/zipline-reloaded",
+  "url": "https://github.com/stefan-jansen/zipline-reloaded",
+  "createdAt": "2021-02-25T06:26:03Z",
+  "pushedAt": "2026-12-14T13:01:51Z",
+  "isArchived": false,
+  "stargazerCount": 2048,
+  "forkCount": 356,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 2
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "bdf356fa8af4673a87fa9544d5e2040d826b78d8",
+    "committedDate": "2026-12-01T14:01:48Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2123,
+  "idle": 17,
+  "commits": 194,
+  "authors": 8,
+  "readme": "https://github.com/stefan-jansen/zipline-reloaded/blob/bdf356fa8af4673a87fa9544d5e2040d826b78d8/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/stefan-jansen/zipline-reloaded/blob/bdf356fa8af4673a87fa9544d5e2040d826b78d8/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 194,
+  "full": true
+ },
+ {
+  "nameWithOwner": "nautechsystems/nautilus_trader",
+  "url": "https://github.com/nautechsystems/nautilus_trader",
+  "createdAt": "2018-06-25T06:26:16Z",
+  "pushedAt": "2026-12-19T06:30:19Z",
+  "isArchived": false,
+  "stargazerCount": 32438,
+  "forkCount": 4496,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 112
+  },
+  "licenseInfo": {
+   "spdxId": "LGPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "2700cbe859d88d9158021db5547844e4e0b0b964",
+    "committedDate": "2026-12-19T06:30:19Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3099,
+  "idle": 0,
+  "commits": 1729,
+  "authors": 79,
+  "readme": "https://github.com/nautechsystems/nautilus_trader/blob/2700cbe859d88d9158021db5547844e4e0b0b964/README.md",
+  "remote": true,
+  "api": true,
+  "license": "https://github.com/nautechsystems/nautilus_trader/blob/2700cbe859d88d9158021db5547844e4e0b0b964/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 1729,
+  "full": true
+ },
+ {
+  "nameWithOwner": "fasiondog/hikyuu",
+  "url": "https://github.com/fasiondog/hikyuu",
+  "createdAt": "2012-07-18T23:21:42Z",
+  "pushedAt": "2026-12-18T16:00:54Z",
+  "isArchived": false,
+  "stargazerCount": 3876,
+  "forkCount": 897,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 5
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "65c4f06f7b087ac121b170bae9170ab6657a1aca",
+    "committedDate": "2026-12-16T19:37:28Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 5266,
+  "idle": 2,
+  "commits": 1247,
+  "authors": 2,
+  "readme": "https://github.com/fasiondog/hikyuu/blob/65c4f06f7b087ac121b170bae9170ab6657a1aca/readme.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/fasiondog/hikyuu/blob/65c4f06f7b087ac121b170bae9170ab6657a1aca/LICENSE",
+  "found": [
+   1,
+   13
+  ],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 1247,
+  "full": true
+ },
+ {
+  "nameWithOwner": "akfamily/akquant",
+  "url": "https://github.com/akfamily/akquant",
+  "createdAt": "2026-01-30T15:38:26Z",
+  "pushedAt": "2026-12-18T08:49:15Z",
+  "isArchived": false,
+  "stargazerCount": 2719,
+  "forkCount": 368,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "2157417951e96820738d35b12d1a81beadf19ba3",
+    "committedDate": "2026-12-18T08:48:25Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 322,
+  "idle": 0,
+  "commits": 620,
+  "authors": 4,
+  "readme": "https://github.com/akfamily/akquant/blob/2157417951e96820738d35b12d1a81beadf19ba3/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/akfamily/akquant/blob/2157417951e96820738d35b12d1a81beadf19ba3/LICENSE",
+  "found": [
+   1
+  ],
+  "lists": [],
+  "graphCount": 620,
+  "full": true
+ },
+ {
+  "nameWithOwner": "bukosabino/ta",
+  "url": "https://github.com/bukosabino/ta",
+  "createdAt": "2018-01-02T18:08:48Z",
+  "pushedAt": "2026-03-18T13:04:55Z",
+  "isArchived": false,
+  "stargazerCount": 5286,
+  "forkCount": 1165,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 124
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+    "committedDate": "2026-03-18T13:04:55Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3272,
+  "idle": 275,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/bukosabino/ta/blob/a890410710a6e483c9ba08da7f3dd5089e4b9dff/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/bukosabino/ta/blob/a890410710a6e483c9ba08da7f3dd5089e4b9dff/LICENSE",
+  "found": [
+   11
+  ],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "TulipCharts/tulipindicators",
+  "url": "https://github.com/TulipCharts/tulipindicators",
+  "createdAt": "2016-12-01T04:11:05Z",
+  "pushedAt": "2024-02-02T23:02:49Z",
+  "isArchived": false,
+  "stargazerCount": 944,
+  "forkCount": 178,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 34
+  },
+  "licenseInfo": {
+   "spdxId": "LGPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "be18abb13e075ba866898dcc7cb52399603302a6",
+    "committedDate": "2024-01-08T22:07:11Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3670,
+  "idle": 1075,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/TulipCharts/tulipindicators/blob/be18abb13e075ba866898dcc7cb52399603302a6/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/TulipCharts/tulipindicators/blob/be18abb13e075ba866898dcc7cb52399603302a6/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "xgboosted/pandas-ta-classic",
+  "url": "https://github.com/xgboosted/pandas-ta-classic",
+  "createdAt": "2025-06-17T14:56:30Z",
+  "pushedAt": "2026-12-16T12:23:39Z",
+  "isArchived": false,
+  "stargazerCount": 504,
+  "forkCount": 121,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 2
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "3cf432df606a1788592ae4f9b4e24d8e006b8526",
+    "committedDate": "2026-12-16T12:23:38Z"
+   }
+  },
+  "checked": "2026-12-19T06:32:04+00:00",
+  "days": 549,
+  "idle": 2,
+  "commits": 834,
+  "authors": 8,
+  "readme": "https://github.com/xgboosted/pandas-ta-classic/blob/3cf432df606a1788592ae4f9b4e24d8e006b8526/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/xgboosted/pandas-ta-classic/blob/3cf432df606a1788592ae4f9b4e24d8e006b8526/LICENSE",
+  "found": [
+   9
+  ],
+  "lists": [],
+  "graphCount": 834,
+  "full": true
+ },
+ {
+  "nameWithOwner": "rsheftel/pandas_market_calendars",
+  "url": "https://github.com/rsheftel/pandas_market_calendars",
+  "createdAt": "2016-12-07T02:28:15Z",
+  "pushedAt": "2026-12-17T11:13:19Z",
+  "isArchived": false,
+  "stargazerCount": 1023,
+  "forkCount": 231,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 1
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "4d7203ee8f94345d74abd191eca4a066f4dd6d11",
+    "committedDate": "2026-12-14T12:14:11Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3664,
+  "idle": 4,
+  "commits": 193,
+  "authors": 32,
+  "readme": "https://github.com/rsheftel/pandas_market_calendars/blob/4d7203ee8f94345d74abd191eca4a066f4dd6d11/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/rsheftel/pandas_market_calendars/blob/4d7203ee8f94345d74abd191eca4a066f4dd6d11/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 193,
+  "full": true
+ },
+ {
+  "nameWithOwner": "gerrymanoim/exchange_calendars",
+  "url": "https://github.com/gerrymanoim/exchange_calendars",
+  "createdAt": "2020-10-30T15:43:44Z",
+  "pushedAt": "2026-12-01T03:10:18Z",
+  "isArchived": false,
+  "stargazerCount": 700,
+  "forkCount": 199,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 36
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "eb6e13dbd430ab3dfc9770d19a419defa99b626f",
+    "committedDate": "2026-11-29T11:39:42Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2240,
+  "idle": 19,
+  "commits": 20,
+  "authors": 3,
+  "readme": "https://github.com/gerrymanoim/exchange_calendars/blob/eb6e13dbd430ab3dfc9770d19a419defa99b626f/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/gerrymanoim/exchange_calendars/blob/eb6e13dbd430ab3dfc9770d19a419defa99b626f/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "nkaz001/hftbacktest",
+  "url": "https://github.com/nkaz001/hftbacktest",
+  "createdAt": "2022-08-25T14:56:36Z",
+  "pushedAt": "2025-12-23T15:57:58Z",
+  "isArchived": false,
+  "stargazerCount": 5243,
+  "forkCount": 994,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 9
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "5f3ec40b2afb764e0fea112f941ed85523ef4e88",
+    "committedDate": "2025-12-23T15:31:05Z"
+   }
+  },
+  "checked": "2026-12-19T06:32:04+00:00",
+  "days": 1576,
+  "idle": 360,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/README.rst",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "abides-sim/abides",
+  "url": "https://github.com/abides-sim/abides",
+  "createdAt": "2019-03-06T23:20:48Z",
+  "pushedAt": "2023-07-06T21:34:29Z",
+  "isArchived": false,
+  "stargazerCount": 616,
+  "forkCount": 169,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "NOASSERTION"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "c4bf157678928934417aba6073eb0651aeaf6d15",
+    "committedDate": "2020-11-19T13:57:24Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2844,
+  "idle": 2220,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/abides-sim/abides/blob/c4bf157678928934417aba6073eb0651aeaf6d15/README.md",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/abides-sim/abides/blob/c4bf157678928934417aba6073eb0651aeaf6d15/LICENSE.txt",
+  "found": [
+   32
+  ],
+  "lists": []
+ },
+ {
+  "nameWithOwner": "Crypto-toolbox/HFT-Orderbook",
+  "url": "https://github.com/Crypto-toolbox/HFT-Orderbook",
+  "createdAt": "2017-07-26T08:42:19Z",
+  "pushedAt": "2026-11-26T21:13:34Z",
+  "isArchived": false,
+  "stargazerCount": 1399,
+  "forkCount": 311,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 2
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "50b9583e2beb1856786fc8d674bd5ec72a92f65d",
+    "committedDate": "2026-11-08T11:29:22Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3432,
+  "idle": 40,
+  "commits": 14,
+  "authors": 2,
+  "readme": "https://github.com/Crypto-toolbox/HFT-Orderbook/blob/50b9583e2beb1856786fc8d674bd5ec72a92f65d/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/Crypto-toolbox/HFT-Orderbook/blob/50b9583e2beb1856786fc8d674bd5ec72a92f65d/LICENSE",
+  "found": [
+   33
+  ],
+  "lists": []
+ },
+ {
+  "nameWithOwner": "quantstart/qstrader",
+  "url": "https://github.com/quantstart/qstrader",
+  "createdAt": "2018-12-21T15:46:23Z",
+  "pushedAt": "2019-03-08T03:38:54Z",
+  "isArchived": false,
+  "stargazerCount": 160,
+  "forkCount": 59,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 7
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "e6d86a3ac3dc507b26e27b1f20c2949a69438ef7",
+    "committedDate": "2018-12-21T15:54:19Z"
+   }
+  },
+  "checked": "2026-12-19T06:32:04+00:00",
+  "days": 2919,
+  "idle": 2919,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/quantstart/qstrader/blob/e6d86a3ac3dc507b26e27b1f20c2949a69438ef7/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/quantstart/qstrader/blob/e6d86a3ac3dc507b26e27b1f20c2949a69438ef7/LICENSE",
+  "found": [
+   34
+  ],
+  "lists": []
+ },
+ {
+  "nameWithOwner": "quantopian/empyrical",
+  "url": "https://github.com/quantopian/empyrical",
+  "createdAt": "2016-03-18T10:22:52Z",
+  "pushedAt": "2024-07-26T06:19:42Z",
+  "isArchived": false,
+  "stargazerCount": 1531,
+  "forkCount": 474,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 28
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "40f61b4f229df10898d46d08f7b1bdc543c0f99c",
+    "committedDate": "2020-10-14T13:22:39Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3927,
+  "idle": 2256,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/quantopian/empyrical/blob/40f61b4f229df10898d46d08f7b1bdc543c0f99c/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/quantopian/empyrical/blob/40f61b4f229df10898d46d08f7b1bdc543c0f99c/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "quantopian/zipline",
+  "url": "https://github.com/quantopian/zipline",
+  "createdAt": "2012-10-19T15:50:29Z",
+  "pushedAt": "2024-02-13T08:02:51Z",
+  "isArchived": false,
+  "stargazerCount": 20327,
+  "forkCount": 5063,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 331
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "014f1fc339dc8b7671d29be2d85ce57d3daec343",
+    "committedDate": "2020-10-14T16:36:49Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 5173,
+  "idle": 2256,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/quantopian/zipline/blob/014f1fc339dc8b7671d29be2d85ce57d3daec343/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/quantopian/zipline/blob/014f1fc339dc8b7671d29be2d85ce57d3daec343/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "gbeced/pyalgotrade",
+  "url": "https://github.com/gbeced/pyalgotrade",
+  "createdAt": "2012-03-07T01:09:54Z",
+  "pushedAt": "2026-11-13T21:57:56Z",
+  "isArchived": true,
+  "stargazerCount": 4681,
+  "forkCount": 1380,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "NOASSERTION"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "273371c89d361cac58bf28f318cc41086c16b100",
+    "committedDate": "2026-11-13T21:57:56Z"
+   }
+  },
+  "checked": "2026-12-19T06:32:04+00:00",
+  "days": 5400,
+  "idle": 35,
+  "commits": 1,
+  "authors": 1,
+  "readme": "https://github.com/gbeced/pyalgotrade/blob/273371c89d361cac58bf28f318cc41086c16b100/README.md",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/gbeced/pyalgotrade/blob/273371c89d361cac58bf28f318cc41086c16b100/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "tradingview/lightweight-charts",
+  "url": "https://github.com/tradingview/lightweight-charts",
+  "createdAt": "2019-05-24T14:41:49Z",
+  "pushedAt": "2026-12-18T10:31:38Z",
+  "isArchived": false,
+  "stargazerCount": 18372,
+  "forkCount": 2815,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 104
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "f095ffc364579ae2b218aa84649c341411bc7bac",
+    "committedDate": "2026-12-18T10:28:57Z"
+   }
+  },
+  "checked": "2026-12-19T06:34:13+00:00",
+  "days": 2765,
+  "idle": 0,
+  "commits": 263,
+  "authors": 16,
+  "readme": "https://github.com/tradingview/lightweight-charts/blob/f095ffc364579ae2b218aa84649c341411bc7bac/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/tradingview/lightweight-charts/blob/f095ffc364579ae2b218aa84649c341411bc7bac/LICENSE",
+  "found": [
+   27
+  ],
+  "lists": [],
+  "graphCount": 263,
+  "full": true
+ },
+ {
+  "nameWithOwner": "fivetran/great_expectations",
+  "url": "https://github.com/fivetran/great_expectations",
+  "createdAt": "2017-09-11T00:18:46Z",
+  "pushedAt": "2026-12-15T22:15:23Z",
+  "isArchived": false,
+  "stargazerCount": 11994,
+  "forkCount": 1899,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 31
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
+    "committedDate": "2026-12-15T17:08:52Z"
+   }
+  },
+  "checked": "2026-12-19T06:34:13+00:00",
+  "days": 3386,
+  "idle": 3,
+  "commits": 86,
+  "authors": 26,
+  "readme": "https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/LICENSE",
+  "found": [],
+  "lists": []
+ },
+ {
+  "nameWithOwner": "apache/echarts",
+  "url": "https://github.com/apache/echarts",
+  "createdAt": "2013-04-03T03:18:59Z",
+  "pushedAt": "2026-12-15T19:12:25Z",
+  "isArchived": false,
+  "stargazerCount": 67983,
+  "forkCount": 19892,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1215
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "51b1f214ab522b2737f2833b43a55b42fa219dc2",
+    "committedDate": "2026-12-15T19:12:25Z"
+   }
+  },
+  "checked": "2026-12-19T06:34:13+00:00",
+  "days": 5008,
+  "idle": 3,
+  "commits": 57,
+  "authors": 18,
+  "readme": "https://github.com/apache/echarts/blob/51b1f214ab522b2737f2833b43a55b42fa219dc2/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/apache/echarts/blob/51b1f214ab522b2737f2833b43a55b42fa219dc2/LICENSE",
+  "found": [
+   30
+  ],
+  "lists": []
+ }
+]
