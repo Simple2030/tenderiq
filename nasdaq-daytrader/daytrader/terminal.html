@@ -2262,10 +2262,14 @@
           stat("החלטה בניסוי", choice(c)) +
           stat(
             "הסתברות חזויה",
-            c && c.trained >= 8 ? pct(c.p[c.winner] * 100) : "אין מספיק מידע",
+            c && c.trained >= 8 ? pct((c.adjusted_probability ?? c.p[c.winner]) * 100) : "אין מספיק מידע",
           ) +
           "<h3>05 · למידה משגיאות</h3>" +
-          stat("תצפיות אימון כולל עבר", v?.n ?? 0) +
+          stat("תצפיות אימון עדכניות", v?.training?.n ?? v?.n ?? 0) +
+          stat("מתוכן שחזור אירועים היסטורי", v?.training?.prior ?? 0) +
+          stat("תצפיות בעת נעילת ההחלטה", c?.trained ?? v?.total_at_lock ?? v?.n ?? 0) +
+          stat("שיפור שגיאה מול הבסיס באימון", score(v?.training?.improvement,4)) +
+          stat("אבחון אימון", ({small_sample:"מדגם קטן",under_baseline:"אין שיפור לאחרונה",ahead_in_training:"שיפור באימון בלבד"})[v?.training?.state] || "ממתין") +
           modelNames.map((m, i) => stat(m, score(v?.loss?.[i], 4))).join("") +
           "<small>שגיאה ריבועית ממוצעת לפני כל עדכון. נמוך יותר עדיף. בחירת מודל מתחשבת גם במורכבותו.</small>" +
           "<h3>06 · תחרות מחוץ למדגם</h3>" +
@@ -2291,6 +2295,11 @@
           stat("פער מול בני אדם", comparison(a?.composite?.human)) +
           stat("מבחן מקריות לנבחרת", chanceLabel(a?.composite?.chance)) +
           stat("חוסרים ברצף", a?.gaps ?? 0) +
+          "<h3>שחזור מהיר · 21 ימי מסחר</h3>" +
+          Object.entries(data?.cloud?.fast_replay?.books || {}).map(([name,x]) =>
+            stat(name==="rebound-v1"?"התאוששות מירידה":"פריצה בנפח גבוה",
+              x.round_trips+" סבבים · "+pct(100*x.net)+" נטו · "+esc(x.tier))).join("") +
+          "<small>שחזור בלבד. 6% סביר · 8% הצלחה · 10% מעולה · 15% טירוף. דירוג לפי יעד אישי, ללא קביעת מובהקות.</small>" +
           "<p>" +
           ({
             unconfirmed: "היתרון לא עבר מבחן מקריות",
