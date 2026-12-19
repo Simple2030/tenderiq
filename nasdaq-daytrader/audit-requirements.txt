@@ -1,0 +1,4 @@
+ta-lib==0.8.4
+skfolio==1.17.11
+quantstats==0.0.86
+empyrical-reloaded==0.5.9

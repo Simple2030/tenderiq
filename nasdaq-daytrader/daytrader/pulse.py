@@ -4,6 +4,7 @@ from itertools import combinations, product
 from math import erfc, sqrt
 from statistics import fmean, stdev
 
+from . import integrity
 from .committee import POLICY
 from .config import CostConfig
 from .costs import CostModel
@@ -129,7 +130,9 @@ def returns(start, stop):
 def outcome(day, end, symbol, width):
     # Allow five minutes for dissemination. Ignore every price after the planned exit.
     slots = day.get(symbol, {})
-    if not all(slots.get(i) for i in range(end + 5, end + 16, width)):
+    if integrity.interval(slots, end + 5, end + 15, width):
+        return None
+    if slots[end + 5].open > CASH * WEIGHT:
         return None
     return returns(slots[end + 5].open, slots[end + 15].open)
 

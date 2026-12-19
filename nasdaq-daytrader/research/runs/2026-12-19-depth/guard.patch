@@ -1,0 +1,7 @@
+--- a/daytrader/execution.py
++++ b/daytrader/execution.py
+@@ -3,0 +4 @@
++from math import isfinite
+@@ -78,0 +80,2 @@
++    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and isfinite(v) and v > 0 for v in (a, b)):
++        return None

@@ -1,0 +1,64 @@
+﻿כלי,יתרון,ציון,המלצה,נימוק,מה להעתיק כרעיון,מקור
+polars,קישור מאז אירוע ידוע,8.33,לבדוק לעומק,שוויון זמנים דרש כלל נוסף,לאסור כפילות סמל וזמן קליטה,https://github.com/pola-rs/polars/blob/4d5208aa6e71725ce542d64366d66b5ba4a79b12/README.md
+pandera,סכימה ניתנת להרצה,8.33,לבדוק לעומק,חריג מסוג בלתי צפוי באינדקס כפול,איפוס אינדקס ובדיקת מפתח,https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/README.md
+PythonMatchingEngine,הדמיית תור והשהיה,—,לא לקחת,תחזוקה ישנה וחסר קלט עומק,"אירועי הגיע, המתין, מולא",https://github.com/Surbeivol/PythonMatchingEngine/blob/f94150294a85d7b415ca4518590b5a661d6f9958/README.md
+sqlalchemy,גישה אחידה למסדי נתונים,—,יש לנו טוב יותר,חיבור SQLite מקומי כבר קיים,עסקה אטומית ליום,https://github.com/sqlalchemy/sqlalchemy/blob/ee6b3f96209770b7f491e0d87604255829d666c9/README.rst
+dvc,מעקב אחר קובצי ניסוי,—,לבדוק לעומק,בדיקת שחזור לפני מעבר לאחסון נוסף,גיבוב קלט לפני ניסוי,https://github.com/treeverse/dvc/blob/1394c774776785f57d612e78f8191051f005abf5/README.rst
+mlflow,השוואת גרסאות ופרמטרים,—,לבדוק לעומק,מסלול התקנה מרחוק בתיעוד,רישום חיפוש כושל לצד מנצחים,https://github.com/mlflow/mlflow/blob/a9dd5b071a40ff03a7a66f7583ecc0d3a9007a42/README.md
+sktime,חלוקה לפי זמן,—,לבדוק לעומק,לבחון הפרדה בין חלונות,מרווח בין למידה לבדיקה,https://github.com/sktime/sktime/blob/de9f0c1391ea3b99a7c96eafa8745e83c12fb5b2/README.md
+darts,השוואת סדרות,—,לא לקחת,חופף לניסויי חיזוי אחרים,מבחן אחיד לאופק קבוע,https://github.com/unit8co/darts/blob/7c0c46aa0bd103441c07b1e9f2053c72601dfa5c/README.md
+statsforecast,מודלי בסיס סטטיסטיים,—,לבדוק לעומק,נדרש רף השוואה פשוט,תחזית תמימה לצד מודל,https://github.com/Nixtla/statsforecast/blob/b395c419930c3e6530e9b284de9b1112b5fd6f16/README.md
+mlforecast,מאפייני השהיה,—,לבדוק לעומק,לבדוק הצצה דרך תכונות נגזרות,שעת זמינות לכל תכונה,https://github.com/Nixtla/mlforecast/blob/3080e2fa49e6999a6c41fb7628e276035c711500/README.md
+MAPIE,תחומי חיזוי,—,לבדוק לעומק,שינוי משטר עלול לפגוע בכיסוי,בקרת שיעור כיסוי לפי תקופה,https://github.com/scikit-learn-contrib/MAPIE/blob/10765e4e542a5931fe8949e5433c5c0c288f7c83/README.md
+evidently,שינוי התפלגות,—,לבדוק לעומק,לתקף שיעור התרעות שווא,חלון ייחוס קפוא,https://github.com/evidentlyai/evidently/blob/34771fe41c08ca074d96a52aaf4a45cd640cbaf5/README.md
+deepchecks,בדיקות איכות למודלים,—,לא לקחת,רישוי ותחזוקה,רשימת בדיקות לפני קידום,https://github.com/deepchecks/deepchecks/blob/98475d17b08a21fca29d533b94b8ec3c70544a85/README.md
+ruptures,נקודות שינוי,—,לא לקחת,זיהוי בדיעבד אינו הוכחה לחיזוי,בדיקת עבר מבודדת,https://github.com/deepcharles/ruptures/blob/ee1c8ff8a548d54c641b2bb471562165931f31c7/README.md
+cvxportfolio,עלות שינוי משקל,—,לא לקחת,מגבלות רישוי וחפיפה,תקציב מחזור יומי,https://github.com/cvxgrp/cvxportfolio/blob/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/README.rst
+cvxpy,פתרון בעיות עם אילוצים,—,לבדוק לעומק,רלוונטי לאחר הוכחת יתרון,בדיקת אילוצי ריכוז,https://github.com/cvxpy/cvxpy/blob/4d224642307c9606129db290a57f4a867b036435/README.md
+scikit-learn,ספריית ייחוס,—,לבדוק לעומק,כלי כיול מחייבים הפרדת זמן,השוואה לתחזית קבועה,https://github.com/scikit-learn/scikit-learn/blob/d9d9277014b11591f1786549be0dbfac04874af5/README.rst
+hypothesis,יצירת מקרי קצה,—,לבדוק לעומק,מועמד להרחבת בדיקות מחיר,מחולל סדרות סותרות,https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/README.md
+pydantic,סוגי מידע וגבולות,—,לבדוק לעומק,נחוצה הקפדה על המרות אוטומטיות,כלל דחיית מחיר פסול,https://github.com/pydantic/pydantic/blob/779f9c03144d2732b0d7ec792b6a6507525ae098/README.md
+arrow,טבלאות עמודתיות,—,לא לקחת,מיותר ליומן קטן,שדות זמן קשיחים,https://github.com/apache/arrow/blob/06a6ad82caaaeb7a260c544e229485962f6d2f6c/README.md
+datahub,קטלוג נתונים,—,לא לקחת,שירות רחב לצוות קטן,מקור ורישיון לכל שדה,https://github.com/datahub-project/datahub/blob/5bec4e0085b04fc3f9a55b3f63f0552e8c1970df/README.md
+iceberg,צילום מצב טבלה,—,לא לקחת,מורכבות תפעולית,גרסת קלט למחקר,https://github.com/apache/iceberg/blob/3892aebdd504545d3c741360fb260e1badd05a6b/README.md
+feast,תכונות בזמן אמת ובעבר,—,לבדוק לעומק,לפני שירות נוסף לבדוק חלופה קלה,קישור לערך האחרון שהיה ידוע,https://github.com/feast-dev/feast/blob/cd769a3c0fc41be39d793c1daecf8245ce635eea/README.md
+marquez,מעקב שושלת נתונים,—,לא לקחת,פעילות ישנה,קשר בין ריצה לקלט,https://github.com/MarquezProject/marquez/blob/180f37b22387146187af1ef0279e3ee1d1ccd789/README.md
+OpenLineage,תקן קשרי נתונים,—,לבדוק לעומק,נדרשת בדיקת תקורה,"קלט, תהליך, תוצאה",https://github.com/OpenLineage/OpenLineage/blob/96a9e54ebd0b3fc9f2a2a0b2753afbae7c028211/README.md
+streamlit,יישומי מחקר מהירים,—,יש לנו טוב יותר,תצוגה מקומית עברית קיימת,סינון ניסויים,https://github.com/streamlit/streamlit/blob/86c54c0fd2e6a971b8ca1566efda1d8ddbbe5690/README.md
+plotly.py,גרפים אינטראקטיביים,—,לבדוק לעומק,חובה לבחון RTL וצפיפות,הצלבת מסלולי הון,https://github.com/plotly/plotly.py/blob/fcf60eae50150daf4f24ebe3673f2619bbec91a5/README.md
+narwhals,ממשק אחיד לטבלאות,—,לא לקחת,עוד שכבת תלות ללא צורך מוכח,מבנה שדות אחיד,https://github.com/narwhals-dev/narwhals/blob/fdade9c6b3ede88ddd0230ea25b4b2a5808a4f3a/README.md
+parquet-format,מפרט קובץ עמודתי,—,יש לנו טוב יותר,כבר נקרא בארכיון,לתעד גרסת סכימה,https://github.com/apache/parquet-format/blob/c71c5eff3c6c9a1ce9352b83693bc589cf299b74/README.md
+backtesting.py,מילוי בבר הבא,8.33,לא לקחת,דקה חסרה שינתה תזמון ורישיון AGPL,לקחת רעיון ליומן מילוי בלבד,https://github.com/kernc/backtesting.py/blob/ca2e2611621e472542ba90f7243a1fa06a7d7108/README.md
+backtrader,אירועי מילוי,8.33,לא לקחת,חוסר רצף ופעילות ישנה,להפריד אישור פקודה ממילוי,https://github.com/mementum/backtrader/blob/b853d7c90b6721476eb5a5ea3135224e33db1f14/README.rst
+pandas_market_calendars,לו״ז מסחר,10.0,לבדוק לעומק,חשבון אישי ותלות בלוח האחר,לשמור כחלופה,https://github.com/rsheftel/pandas_market_calendars/blob/4d7203ee8f94345d74abd191eca4a066f4dd6d11/README.rst
+exchange_calendars,לו״ז מסחר,10.0,לבדוק לעומק,חשבון אישי וכינוי ללוח ניו יורק,בדיקת יום חריג מול הודעת הבורסה,https://github.com/gerrymanoim/exchange_calendars/blob/eb6e13dbd430ab3dfc9770d19a419defa99b626f/README.md
+Finviz,רשימת מעקב,—,לא לקחת,עיכוב נתונים בגרסה החינמית,הצגה ברורה של השהיה,https://finviz.com/elite
+Simply Wall St,ניתוח תיקים,—,לא לקחת,אינו מענה מוכח ברמת דקה,תצוגת הסבר מסוכמת,https://simplywall.st/plans
+quantstats,דוח ירידות משיא,10.0,לבדוק לעומק,בקרת הפסד כבר מהחודש הראשון. בעלים אישי,לכלול הון פתיחה בשיא,https://github.com/ranaroussi/quantstats/blob/d1a214fb906e76f974f45cdccf923b601c67a756/README.md
+ffn,השוואת הון סופי להתחלה,10.0,יש לנו טוב יותר,הדוח הקיים מחובר כבר ליומן העסקאות,בדיקת קצה מול נקודות פתיחה וסיום,https://github.com/pmorissette/ffn/blob/3f2fff14f54281ad594e3e1f5e721540deccecf1/README.md
+empyrical-reloaded,שרשור תשואות,10.0,לבדוק לעומק,מתאים כביקורת חיצונית. חשבון אישי,סדרת תשואות נטו לבדיקות בלבד,https://github.com/stefan-jansen/empyrical-reloaded/blob/b057c73e61a2f782786dd49fedfbe84c68a7a80d/README.md
+PyPortfolioOpt,מטריצת תלות,10.0,לא לקחת,אותו חישוב כמו skfolio ופחות פעילות לאחרונה,לציין במפורש תדירות ויחידות,https://github.com/PyPortfolio/PyPortfolioOpt/blob/a6638d2e06dae6f444fd022cfd4b3c528902a85b/README.md
+TA-Lib,ממוצע נע,10.0,לקחת,ממשק חישוב חוזר בארגון פעיל,להגן על חלון ללא היסטוריה מספיקה,https://github.com/TA-Lib/ta-lib-python/blob/47f855c53b4174350a369e3bc4722f15a888ed29/README.md
+skfolio,שונות משותפת,10.0,לקחת,מודד תנועה משותפת מעבר לציון נפרד לכל אסטרטגיה,"מטריצה לפי תאריך חיתוך, בתחילה רק במעקב",https://github.com/skfolio/skfolio/blob/fbd426f8b428ed7323be4921a704efdc071473be/README.rst
+pyfolio-reloaded,ניתוח התפלגות,—,לבדוק לעומק,אפשר להרחיב אבחון זנבות,עמוד חריגות נפרד,https://github.com/stefan-jansen/pyfolio-reloaded/blob/fa1fee0112ac3e55272cc40e5346eb540ea574f6/README.md
+pyfolio,דוח ביצועים ותיק,—,לא לקחת,יש גרסה מתוחזקת יותר באותה משפחה,מבנה פרקי הדוח,https://github.com/quantopian/pyfolio/blob/4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa/README.md
+QuantInvestStrats,השוואת אסטרטגיות,—,לבדוק לעומק,מגוון שיטות דורש בקרת ריבוי ניסויים,תבנית ניסוי אחידה,https://github.com/ArturSepp/QuantInvestStrats/blob/796882fb4108e366f102adfb8bd0d0866cbe49e0/README.md
+zipline-reloaded,סימולציה לפי אירוע,—,לבדוק לעומק,מועמד להשוואת תזמון,אימות סדר אירועים במנוע חיצוני,https://github.com/stefan-jansen/zipline-reloaded/blob/bdf356fa8af4673a87fa9544d5e2040d826b78d8/README.md
+nautilus_trader,מנוע אירועים,—,לבדוק לעומק,בדיקת עומק דורשת בידוד מהמסחר ובדיקת התקנה,יומן אירועים עם מזהים,https://github.com/nautechsystems/nautilus_trader/blob/2700cbe859d88d9158021db5547844e4e0b0b964/README.md
+hikyuu,מסגרת מחקר כמותית,—,לא לקחת,החלפת מנוע רחבה לצורך נקודתי,להפריד מילוי מהחלטה,https://github.com/fasiondog/hikyuu/blob/65c4f06f7b087ac121b170bae9170ab6657a1aca/readme.md
+akquant,סימולציה בפייתון,—,לא לקחת,אין הצדקה למנוע נוסף בשלב זה,חוזה נתונים אחיד,https://github.com/akfamily/akquant/blob/2157417951e96820738d35b12d1a81beadf19ba3/README.md
+ta,חילוץ מאפייני מחיר,—,לא לקחת,חופף לתשתית שנבחרה,קטלוג מאפיינים,https://github.com/bukosabino/ta/blob/a890410710a6e483c9ba08da7f3dd5089e4b9dff/README.md
+tulipindicators,חישובי C,—,לא לקחת,חפיפה ותחזוקה ישנה,חתימת קלט אחידה,https://github.com/TulipCharts/tulipindicators/blob/be18abb13e075ba866898dcc7cb52399603302a6/README.md
+pandas-ta-classic,עמודות מחושבות,—,לא לקחת,מיותר במקביל ל־TA-Lib,רישום אורך החימום,https://github.com/xgboosted/pandas-ta-classic/blob/3cf432df606a1788592ae4f9b4e24d8e006b8526/README.md
+hftbacktest,שחזור ספר פקודות,—,לא לקחת,חסרים במבחן אירועי עומק מתוזמנים,להפריד עיכוב ומקום בתור,https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/README.rst
+abides,בורסה רב־סוכנית,—,לא לקחת,מנגנון רחב וישן למשימה,תסריטי עומס בדויים,https://github.com/abides-sim/abides/blob/c4bf157678928934417aba6073eb0651aeaf6d15/README.md
+HFT-Orderbook,ספר פקודות מוגבלות,—,לבדוק לעומק,אפשר לבחון קדימות ללא ברוקר,תור מחיר וזמן,https://github.com/Crypto-toolbox/HFT-Orderbook/blob/50b9583e2beb1856786fc8d674bd5ec72a92f65d/README.md
+qstrader,מסגרת אירועים,—,לא לקחת,חפיפה ועדכון ישן,גבולות מודולים,https://github.com/quantstart/qstrader/blob/e6d86a3ac3dc507b26e27b1f20c2949a69438ef7/README.md
+empyrical,מדדי תשואה,—,לא לקחת,גרסת ההמשך כבר נבחנה,בדיקות השוואה,https://github.com/quantopian/empyrical/blob/40f61b4f229df10898d46d08f7b1bdc543c0f99c/README.md
+zipline,מנוע אירועים ותיק,—,לא לקחת,עדיפות לבדיקת גרסת ההמשך,סדר שלבי יום,https://github.com/quantopian/zipline/blob/014f1fc339dc8b7671d29be2d85ce57d3daec343/README.rst
+pyalgotrade,אירועים בפייתון,—,לא לקחת,המאגר בארכיון,אירוע לכל עדכון מחיר,https://github.com/gbeced/pyalgotrade/blob/273371c89d361cac58bf28f318cc41086c16b100/README.md
+lightweight-charts,גרפי מחיר אינטראקטיביים,—,לבדוק לעומק,נדרש ייחוס ובדיקת תוויות בעברית,סימון טריגרים ועסקאות על ציר זמן,https://github.com/tradingview/lightweight-charts/blob/f095ffc364579ae2b218aa84649c341411bc7bac/README.md
+great_expectations,כללי אימות,—,לבדוק לעומק,יש לבחון עלות הפעלה מול בדיקות מקומיות,חוזה לשדות חסרים ולכפילויות,https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/README.md
+echarts,תרשימי נתונים,—,לבדוק לעומק,"עשוי להתאים למפת קשרים, דורש מבחן RTL",מפת חום לתלות בין תיקים,https://github.com/apache/echarts/blob/51b1f214ab522b2737f2833b43a55b42fa219dc2/README.md
+TradingView,תרגול בדמו,—,לבדוק לעומק,זכויות שילוב לא אומתו,מנגנון תרגול,https://www.tradingview.com/pricing/
+TipRanks MCP,תחזיות אנליסטים,—,לבדוק לעומק,נדרש חשבון ויש הבדלים בתיאור המכסות,תיעוד תאריך תחזית והקפאתה,https://mcp.tipranks.com/

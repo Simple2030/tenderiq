@@ -5,7 +5,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from . import cloud, entry, entry_live, pulse_run
+from . import chance, cloud, entry, entry_live, pulse_run
 from . import cloud_db as store
 from . import cloud_skills as skills
 
@@ -109,7 +109,9 @@ def evaluate(db, days, run):
                     valid = False
                     break
                 r = result["r"]
-                log.append({"status": "done", "t": t, "symbol": s, "r": r})
+                benchmark = entry.label(day, t, 5, "QQQ")
+                log.append({"status": "done", "t": t, "symbol": s, "r": r,
+                            "benchmark": {"r":benchmark["r"]} if benchmark else None})
                 net += r[1]
                 stress += r[2]
                 trades += 1
@@ -142,7 +144,7 @@ def valid_log(r):
     )
 
 
-def evidence(db, dates):
+def evidence(db, dates, *, strict=True):
     if len(set(dates)) < 63 or dates != sorted(set(dates)):
         return
     expected = dates[-63:]
@@ -173,7 +175,14 @@ def evidence(db, dates):
             results.append(r)
         n = sum(r["trades"] for r in results)
         if len(results) == 63 and n >= 100:
+            audit = None
+            if strict:
+                count, windows = db.execute("SELECT count(DISTINCT book), count(DISTINCT day) FROM trials").fetchone()
+                audit = chance.compare_book([r["log"] for r in results], count*2, max(1,windows-62))
+                if audit["status"] != "review":
+                    continue
             return {
+                "chance": audit,
                 "book": uid,
                 "days": 63,
                 "through": expected[-1],
@@ -205,7 +214,7 @@ def daily():
                     and (now.date() - datetime.fromisoformat(dates[-1]).date()).days
                     <= 5
                 ):
-                    result = evidence(db, dates)
+                    result = evidence(db, dates, strict=True)
                     if result:
                         db.execute(
                             "INSERT OR IGNORE INTO alerts VALUES('preregistered',?)",
@@ -217,7 +226,7 @@ def daily():
             )
             stats = store.snapshot(db)
             alert = db.execute(
-                "SELECT evidence FROM alerts WHERE id='preregistered'"
+                "SELECT evidence FROM alerts WHERE id='preregistered' AND json_extract(evidence,'$.chance.status')='review'"
             ).fetchone()
             stats.update(
                 plans=db.execute("SELECT count(*) FROM plans").fetchone()[0],

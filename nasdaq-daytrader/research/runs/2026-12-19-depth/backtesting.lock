@@ -1,0 +1,15 @@
+backtesting==0.6.6
+bokeh==3.10.2
+jinja2==3.1.6
+markupsafe==3.0.4
+narwhals==2.31.0
+numpy==2.5.5
+packaging==26.4
+pandas==2.3.3
+pillow==13.0.0
+python-dateutil==4.0.0
+pytz==2026.6
+pyyaml==6.0.5
+tornado==6.6.2
+tzdata==2026.6
+xyzservices==2026.9.1

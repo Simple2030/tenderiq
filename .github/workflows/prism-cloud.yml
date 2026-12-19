@@ -81,6 +81,15 @@ jobs:
             next=$(git commit-tree "$tree" -m "Paper research checkpoint $GITHUB_RUN_ID")
           fi
           git push origin "$next:refs/heads/codex/prism-memory"
+      - name: Verify replay calculations independently after checkpoint
+        if: hashFiles('nasdaq-daytrader/state/ci/audit_input.json') != ''
+        run: |
+          set -eu
+          python -m venv "$RUNNER_TEMP/stocky-audit"
+          audit="$RUNNER_TEMP/stocky-audit/bin/python"
+          "$audit" -m pip install --only-binary=:all: --disable-pip-version-check -r audit-requirements.txt
+          "$audit" -m daytrader.research_audit state/ci/prism.sqlite state/ci/audit_input.json > "$RUNNER_TEMP/audit.json"
+          cat "$RUNNER_TEMP/audit.json" | tee -a "$GITHUB_STEP_SUMMARY"
   notify:
     needs: lab
     if: needs.lab.outputs.verified == 'true' && github.event.repository.visibility == 'public'

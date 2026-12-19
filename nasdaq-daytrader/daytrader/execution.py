@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta
 
+from . import integrity
 from . import pulse
 from .config import CostConfig
 from .costs import CostModel
@@ -69,12 +70,12 @@ def planned(day, t):
 
 def settle(day, bars, row, symbol):
     t = row["t"]
+    if integrity.interval(bars.get(symbol, {}), t + 5, t + 15, 1):
+        return None
     if row.get("revision") != REVISION:
         old = pulse.outcome(bars, t, symbol, 1)
         return {"r": old} if old is not None else None
     tape = bars.get(symbol, {})
-    if not all(tape.get(i) for i in range(t + 5, t + 16)):
-        return None
     a, b = tape[t + 5].open, tape[t + 15].open
     qty = int(pulse.CASH * pulse.WEIGHT / a)
     if not qty:
@@ -114,7 +115,10 @@ def reconciled(day, row):
         buy, sell = row["fills"]
         qty = buy["qty"]
         if (
-            qty <= 0
+            not integrity.price(buy["price"])
+            or not integrity.price(sell["price"])
+            or type(qty) is not int
+            or qty <= 0
             or qty != sell["qty"]
             or buy["side"] != "buy"
             or sell["side"] != "sell"

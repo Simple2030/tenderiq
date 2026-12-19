@@ -1,0 +1,31 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STOCKY | מעבדת החלטות</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 Arial,sans-serif;color:#193345;background:#f2f5f6;margin:0}main{width:min(1240px,94%);margin:auto;padding-bottom:60px}header,nav,.line{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{padding:24px 0;border-bottom:1px solid #c9d3d7;color:#546879}strong{font:bold 24px Arial;letter-spacing:3px;color:#103747}strong:before{content:'◩ ';color:#00836c}a{color:#066d66;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(26px,4vw,46px);letter-spacing:-1.3px;line-height:1.1;margin-bottom:14px}h2{margin:26px 0 10px}p{max-width:88ch;margin:9px 0}section,.wrap{background:white;border:1px solid #dce3e7;border-radius:15px;margin:16px 0}section{padding:22px}select,input,button{font:inherit;padding:8px 13px;border:1px solid #ccd9df;border-radius:9px;background:white;color:#193345}button{cursor:pointer}button.on{background:#10483f;color:white}#tabs{display:flex;flex-wrap:wrap;gap:6px}#display{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:center}aside{background:#f1f7f6;padding:18px;border-radius:12px;overflow-wrap:anywhere}bdi{font:600 19px/1.7 monospace;display:block;color:#00735e}small{color:#506779}svg{width:100%;max-height:246px}#slider{width:100%;padding:0;accent-color:#087869}.wrap{overflow:auto;max-height:605px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:right}td,th{padding:11px 14px;min-width:105px;max-width:260px;border-bottom:1px solid #e6edef}th{position:sticky;top:0;background:#15394b;color:white;z-index:2}tr:nth-child(odd){background:#f7fafb}tr:hover{background:#e4f3f1}td:first-child{font-weight:bold;background:#edf4f6;position:sticky;right:0;z-index:1}td:nth-child(3),td:nth-child(6){min-width:160px}#all td{min-width:128px}#all td:nth-child(6),#all td:nth-child(7){min-width:220px}#chart{direction:ltr}#action{border-right:5px solid #07836d;padding-right:14px}summary{cursor:pointer;font-weight:bold} @media(max-width:720px){#display{grid-template-columns:1fr}section{padding:12px}td:first-child{max-width:108px;overflow-wrap:anywhere}nav{gap:9px}button{font-size:14px}}
+</style><main><header><strong dir="ltr">STOCKY</strong><nav><a href="#demo">מעבדה</a><a href="#free">טבלת חינם</a><a href="#layers">ארכיטקטורה</a><a href="#all">כל הכלים</a><a href="README.md">דוח מלא</a></nav><small>19.12.2026 &nbsp; / &nbsp; מחקר מדומה</small></header>
+<h1>מה כדאי להכניס ל־STOCKY?</h1><p id="action">לבחור ב־<b>skfolio</b> לבדיקת תלות בין אסטרטגיות וב־<b>TA-Lib</b> לחישוב ממוצע נע. להשאיר את החלטות הסיכון והבקרה בידי STOCKY.</p>
+<small>@STATS@</small>
+<section id="demo"><div id="tabs" dir="ltr"></div><div class="line"><h2 id="title"></h2><label>תיק מדומה <select id="fund"></select></label></div>
+<div id="display"><div><div id="chart"></div><input aria-label="בחירת נקודת בדיקה" id="slider" type="range" min="0" dir="ltr"><small id="pos"></small></div><aside id="values"></aside></div>
+<p><small>פלט מהרצת Python מול חישוב עצמאי. בחרו תיק וגררו את הסמן לבדיקת ערך. הנתונים בדויים, אחרי עלות מדומה. הציון מתייחס לפעולה המוצגת בלבד.</small></p>
+<nav><a href="fixture.csv">קלט CSV ↓</a><a href="results.json">פלט גולמי ↓</a><a href="audit.md">ביקורת וניקוד</a><a id="shot">צילום ההרצה</a></nav></section>
+<h2 id="free">קוד פתוח ומסלולים חינמיים</h2><p>מקף מציין שהכלי לא קיבל ציון. יתרונות שלא נבדקו הם טענות היוצרים. מסלול חינם עשוי לחייב חשבון.</p><a href="free.csv">הורדת טבלת חינם ↓</a>@FREE@
+<h2 id="layers">החלטה לכל שכבה</h2>@LAYERS@
+<h2>מוקדי קושי למנהל המחקר</h2>@PAIN@
+<div id="all"><div class="line"><h2>כל כרטיסי ההחלטה</h2><input id="query" type="search" placeholder="חיפוש כלי, רישיון או החלטה"><a href="tools.csv">טבלת המקורות והעלויות ↓</a></div><p>גללו לרוחב למידע על תחזוקה, מקורות ועלות. כוכבים מודדים פופולריות. אומדן עבודה לשנה לשתי הבחירות יחד הוא @COST@ ₪ לפי הנחות הדוח, ללא הוצאה בפועל.</p>@GRID@</div>
+<h2>מקורות והיקף</h2><p>נתוני פעילות נמשכו מ־GitHub. תיאורי הספקים משקפים את הנטען בדפים במועד הבדיקה. אין במבחן נתוני שוק, מסחר בפועל או הוכחת רווחיות.</p><nav><a href="search-log.csv">יומן חיפושים</a><a href="health.json">נתוני מאגרים</a><a href="tests.csv">פירוט המבחנים</a></nav>@SOURCES@
+</main><script>
+const data=@DATA@, names=@NAMES@, el=id=>document.getElementById(id)
+let key='skfolio'
+for(const k in data){const btn=document.createElement('button');btn.textContent=k;btn.onclick=()=>{key=k;reset()};el('tabs').append(btn)}
+names.forEach((n,i)=>el('fund').add(new Option(n,i)))
+function reset(){let a=data[key].actual[0],s=el('slider');s.max=a.length-1;s.value=a.length===4?1:a.length-1;s.disabled=a.length===1;[...el('tabs').children].forEach(b=>b.className=b.textContent===key?'on':'');draw()}
+function draw(){
+const i=+el('fund').value,j=+el('slider').value,d=data[key],a=d.actual[i],x=a[j],e=d.expected[i][j],low=Math.min(...a,0),high=Math.max(...a,0),y=v=>196-165*(v-low)/(high-low||1),step=680/a.length,fmt=v=>v.toPrecision(12)
+el('title').textContent=d.label+' · '+names[i];el('shot').href='proof/'+key+'.png'
+el('pos').textContent=a.length===4?'מול תיק '+names[j]:a.length===1?'כל תקופת הבדיקה':'חודש '+(j+1+(key==='TA-Lib'?2:0))
+el('chart').innerHTML='<svg viewBox="0 0 710 230"><path stroke="#93a5ad" d="M10 '+y(0)+'h690"/>'+a.map((v,k)=>'<rect x="'+(15+k*step+step*.17)+'" y="'+Math.min(y(v),y(0))+'" width="'+step*.66+'" height="'+Math.max(2,Math.abs(y(v)-y(0)))+'" rx="2" fill="'+(k===j?'#12456e':v<0?'#cb705e':'#56b9a5')+'"/><text x="'+(15+step*(k+.5))+'" y="219" text-anchor="middle" font-size="13">'+(a.length===4?names[k]:a.length===1?'כל התקופה':k+1+(key==='TA-Lib'?2:0))+'</text>').join('')+'</svg>'
+el('values').innerHTML='<small>'+key+' · '+d.version+'</small><bdi dir="ltr">'+fmt(x)+'</bdi>חישוב עצמאי<bdi dir="ltr">'+fmt(e)+'</bdi>פער מוחלט<bdi dir="ltr">'+Math.abs(x-e).toExponential(3)+'</bdi><small>'+d.count+' ערכים נבדקו · '+(d.passed?'עבר':'נכשל')+'</small>'
+}
+el('fund').onchange=draw;el('slider').oninput=draw;reset()
+el('query').oninput=()=>document.querySelectorAll('#all tr').forEach((r,i)=>r.hidden=i>0&&!r.textContent.toLowerCase().includes(el('query').value.toLowerCase()))
+</script></html>

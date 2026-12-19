@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from statistics import fmean, median
 
+from . import integrity
 from .data import fetch_yahoo
 from .feeds import ET
 
@@ -38,6 +39,7 @@ def minutes(now):
 
 def pack(streams, width, now):
     days = {}
+    seen = set()
     for symbol, bars in streams.items():
         for bar in bars:
             ts = bar.ts.astimezone(ET)
@@ -50,6 +52,19 @@ def pack(streams, width, now):
                 or ts.second
                 or ts.microsecond
                 or ts + timedelta(minutes=width) > now
+            ):
+                continue
+            # Invalid duplicates must taint a valid first observation too.
+            key = (symbol, ts)
+            conflict = key in seen
+            seen.add(key)
+            if conflict:
+                days.setdefault(str(ts.date()), {}).setdefault(symbol, {})[j] = None
+                continue
+            if (
+                getattr(bar, "symbol", symbol) != symbol
+                or not all(integrity.price(v) for v in (bar.low, bar.high, bar.open, bar.close))
+                or type(bar.volume) not in (float, int)
                 or not 0
                 < bar.low
                 <= min(bar.open, bar.close)

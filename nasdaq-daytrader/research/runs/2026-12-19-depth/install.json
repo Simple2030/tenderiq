@@ -1,0 +1,1 @@
+{"backtesting": {"seconds": 3.3349180419463664, "ok": true}, "backtrader": {"seconds": 2.306824125116691, "ok": true}, "exchange-calendars": {"seconds": 2.189813416916877, "ok": true}, "pandas-market-calendars": {"seconds": 2.169353833887726, "ok": true}, "polars": {"seconds": 5.378630874911323, "ok": true}, "pandera": {"seconds": 4.382643582997844, "ok": true}}

@@ -36,9 +36,15 @@ def fetch_yahoo(symbol: str, interval: str = "5m", rng: str = "60d") -> list[Bar
     res = r.json()["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
     out = []
-    for i, t in enumerate(res.get("timestamp") or []):
+    from collections import Counter
+    from .integrity import price
+    times = res.get("timestamp") or []
+    occurrences = Counter(times)
+    for i, t in enumerate(times):
+        if occurrences[t] != 1:
+            continue
         o, h, l, c, v = (q[k][i] for k in ("open", "high", "low", "close", "volume"))
-        if None in (o, h, l, c):
+        if not all(price(value) for value in (o,h,l,c)) or type(v) not in (int,float):
             continue
         ts = datetime.fromtimestamp(t, ET)
         if SESSION_OPEN <= ts.time() < SESSION_CLOSE:
