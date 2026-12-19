@@ -1,0 +1,10 @@
+{
+ "days": 504,
+ "tool_mean_ic": 0.02584,
+ "own_mean_ic": 0.02584,
+ "max_abs_diff_daily_ic": 0.0,
+ "ic_t": 3.81,
+ "tool_top_minus_bottom_demeaned": 0.001143,
+ "own_top_minus_bottom": 0.001143,
+ "planted_ic_note": "factor loads 0.0005 on a 0.015 daily noise: true IC about 0.033"
+}

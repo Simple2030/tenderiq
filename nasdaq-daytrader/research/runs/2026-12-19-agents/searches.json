@@ -1,0 +1,3355 @@
+[
+ {
+  "n": 1,
+  "part": "agents",
+  "query": "multi-agent llm trading",
+  "at": "2026-12-19T18:30:38+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-07-16T15:02:10Z",
+    "description": "Circuit Framework — multi-agent LLM trading research system",
+    "forksCount": 4,
+    "fullName": "EthanXiang777/circuit-framework",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "U_kgDOCVPrNQ",
+     "is_bot": false,
+     "login": "EthanXiang777",
+     "type": "User",
+     "url": "https://github.com/EthanXiang777"
+    },
+    "pushedAt": "2026-07-16T16:57:57Z",
+    "stargazersCount": 230,
+    "url": "https://github.com/EthanXiang777/circuit-framework"
+   },
+   {
+    "createdAt": "2026-06-23T15:42:53Z",
+    "description": "多智能体 LLM 股票/加密交易决策台 —— 13 位 AI 分析师研究、辩论、风控压测,收敛出可追溯、可实时观看的交易决策。 | Multi-agent LLM trading desk: 13 AI analysts research, debate & stress-test risk to converge on one traceable, streamed stock/crypto trade decision. Not financial advice.",
+    "forksCount": 10,
+    "fullName": "QuantiaAI/helm-agents",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "O_kgDOEafgsQ",
+     "is_bot": false,
+     "login": "QuantiaAI",
+     "type": "Organization",
+     "url": "https://github.com/QuantiaAI"
+    },
+    "pushedAt": "2026-06-23T18:41:41Z",
+    "stargazersCount": 82,
+    "url": "https://github.com/QuantiaAI/helm-agents"
+   },
+   {
+    "createdAt": "2026-05-03T06:53:26Z",
+    "description": "TradingAgents — multi-agent LLM trading framework + WebUI",
+    "forksCount": 9,
+    "fullName": "aiunlocked1412/TradingAgentsGank",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOC03apQ",
+     "is_bot": false,
+     "login": "aiunlocked1412",
+     "type": "User",
+     "url": "https://github.com/aiunlocked1412"
+    },
+    "pushedAt": "2026-05-03T13:40:14Z",
+    "stargazersCount": 13,
+    "url": "https://github.com/aiunlocked1412/TradingAgentsGank"
+   },
+   {
+    "createdAt": "2025-10-22T15:40:51Z",
+    "description": "Multi-Agent LLM Financial Trading Framework (Python). Upstream study copy of TauricResearch/TradingAgents - arXiv 2412.20138.",
+    "forksCount": 5,
+    "fullName": "lucas8wong/multi-agent-llm-trading-framework",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBzjARg",
+     "is_bot": false,
+     "login": "lucas8wong",
+     "type": "User",
+     "url": "https://github.com/lucas8wong"
+    },
+    "pushedAt": "2025-10-22T15:38:22Z",
+    "stargazersCount": 8,
+    "url": "https://github.com/lucas8wong/multi-agent-llm-trading-framework"
+   },
+   {
+    "createdAt": "2025-10-27T21:12:26Z",
+    "description": "Multi-agent LLM trading system implementing arXiv:2510.04787: agents develop grid-trading strategies offline and a low-latency bot executes them on Binance spot. Research implementation under active correction, not for live capital.",
+    "forksCount": 4,
+    "fullName": "general-liquidity/TiMi",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "O_kgDOD17IaQ",
+     "is_bot": false,
+     "login": "general-liquidity",
+     "type": "Organization",
+     "url": "https://github.com/general-liquidity"
+    },
+    "pushedAt": "2026-08-13T18:39:21Z",
+    "stargazersCount": 7,
+    "url": "https://github.com/general-liquidity/TiMi"
+   },
+   {
+    "createdAt": "2026-01-31T15:36:16Z",
+    "description": "A research-oriented multi-agent trading simulator using open LLMs. Specialized agents perform news sentiment analysis (DistilBERT), technical analysis via moving-average crossovers, and trade decision generation with GPT-2, coordinated by an execution simulator and orchestrator. ",
+    "forksCount": 2,
+    "fullName": "Refinath/multi_agent_llm_trading",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjI1MzgyMjA0",
+     "is_bot": false,
+     "login": "Refinath",
+     "type": "User",
+     "url": "https://github.com/Refinath"
+    },
+    "pushedAt": "2026-02-01T14:35:43Z",
+    "stargazersCount": 5,
+    "url": "https://github.com/Refinath/multi_agent_llm_trading"
+   },
+   {
+    "createdAt": "2026-02-28T16:18:10Z",
+    "description": "RL reward modeling + episodic trade memory + LoRA fine-tuning pipeline built on top of a multi-agent LLM trading system — LangGraph, LangChain, PEFT",
+    "forksCount": 1,
+    "fullName": "Mithil-hub/AlphaLoop-Self-Improving-Multi-Agent-Trading-System-with-RL-Feedback",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjcyNzM0MTcw",
+     "is_bot": false,
+     "login": "Mithil-hub",
+     "type": "User",
+     "url": "https://github.com/Mithil-hub"
+    },
+    "pushedAt": "2026-02-28T16:26:51Z",
+    "stargazersCount": 5,
+    "url": "https://github.com/Mithil-hub/AlphaLoop-Self-Improving-Multi-Agent-Trading-System-with-RL-Feedback"
+   },
+   {
+    "createdAt": "2026-04-19T18:59:55Z",
+    "description": "Multi-agent LLM trading system with Kronos, FinGPT and TradingAgents",
+    "forksCount": 1,
+    "fullName": "RAFAELDCOELHO/autonomous-hedge-fund",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "U_kgDOCtLyew",
+     "is_bot": false,
+     "login": "RAFAELDCOELHO",
+     "type": "User",
+     "url": "https://github.com/RAFAELDCOELHO"
+    },
+    "pushedAt": "2026-11-24T14:28:51Z",
+    "stargazersCount": 3,
+    "url": "https://github.com/RAFAELDCOELHO/autonomous-hedge-fund"
+   },
+   {
+    "createdAt": "2026-03-23T13:21:57Z",
+    "description": "Multi-agent LLM trading framework: hard-discipline (code) + soft-judgment (LLM) hybrid. Best risk-adjusted performance on NVDA 6-month benchmark — +43.9% / -3.2% MDD, beating RSI, Momentum, Buy & Hold, and single-agent LLM. Raw returns top all baselines once the position cap is lifted. Adapted from TauricResearch/TradingAgents, built on LangGraph.",
+    "forksCount": 2,
+    "fullName": "Handshakeworm/TradeHive-TradingAgents",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODOdfcw",
+     "is_bot": false,
+     "login": "Handshakeworm",
+     "type": "User",
+     "url": "https://github.com/Handshakeworm"
+    },
+    "pushedAt": "2026-05-26T01:55:18Z",
+    "stargazersCount": 3,
+    "url": "https://github.com/Handshakeworm/TradeHive-TradingAgents"
+   },
+   {
+    "createdAt": "2026-05-18T08:55:07Z",
+    "description": "Taiwan-market fork of TradingAgents: multi-agent LLM trading analysis with FinMind, PTT, CMoney",
+    "forksCount": 0,
+    "fullName": "chianglianglin/trading-agents-tw",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjc3MTgyMjU0",
+     "is_bot": false,
+     "login": "chianglianglin",
+     "type": "User",
+     "url": "https://github.com/chianglianglin"
+    },
+    "pushedAt": "2026-05-18T08:55:11Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/chianglianglin/trading-agents-tw"
+   },
+   {
+    "createdAt": "2026-09-28T13:29:36Z",
+    "description": "QuantAgent: A Multi-Agent LLM Trading Research Framework, with A-share and Hong Kong market data",
+    "forksCount": 0,
+    "fullName": "QiuMoonlit/QuantAgents",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOEe8RFQ",
+     "is_bot": false,
+     "login": "QiuMoonlit",
+     "type": "User",
+     "url": "https://github.com/QiuMoonlit"
+    },
+    "pushedAt": "2026-10-06T01:14:32Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/QiuMoonlit/QuantAgents"
+   },
+   {
+    "createdAt": "2026-09-02T15:38:16Z",
+    "description": "Multi-agent LLM system for trading strategy generation, validation, debate, refinement, and look-ahead-safe backtesting with realistic transaction-cost controls.",
+    "forksCount": 0,
+    "fullName": "Parthchauh/multi-agent-llm-trading-system",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCB6cbw",
+     "is_bot": false,
+     "login": "Parthchauh",
+     "type": "User",
+     "url": "https://github.com/Parthchauh"
+    },
+    "pushedAt": "2026-10-24T15:42:48Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/Parthchauh/multi-agent-llm-trading-system"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "part": "agents",
+  "query": "trading agents llm framework",
+  "at": "2026-12-19T18:30:41+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 3,
+  "part": "agents",
+  "query": "llm hedge fund agents",
+  "at": "2026-12-19T18:30:44+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 4,
+  "part": "agents",
+  "query": "financial analyst agent llm",
+  "at": "2026-12-19T18:30:46+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 5,
+  "part": "agents",
+  "query": "quant research agent autonomous",
+  "at": "2026-12-19T18:30:49+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-07-23T15:53:32Z",
+    "description": "AI Quant Research Agent — autonomous multi-agent quantitative research platform",
+    "forksCount": 0,
+    "fullName": "david-preziuso/quant-agent",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCMvDIw",
+     "is_bot": false,
+     "login": "david-preziuso",
+     "type": "User",
+     "url": "https://github.com/david-preziuso"
+    },
+    "pushedAt": "2026-12-14T21:47:13Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/david-preziuso/quant-agent"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "part": "agents",
+  "query": "llm stock prediction agent memory",
+  "at": "2026-12-19T18:30:52+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 7,
+  "part": "alpha",
+  "query": "formulaic alpha mining",
+  "at": "2026-12-19T18:30:55+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-09-28T02:25:28Z",
+    "description": "Official code for \"AlphaPareto: Formulaic Alpha Discovery with LLM-Guided Multi-Objective Reinforcement Learning\" — LLM-guided Pareto multi-objective RL for formulaic alpha mining, evaluated on Chinese A-share markets (CSI 300/800/All) with Qlib.",
+    "forksCount": 2,
+    "fullName": "BiQiBaoWinner/AlphaPareto",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOC-moaQ",
+     "is_bot": false,
+     "login": "BiQiBaoWinner",
+     "type": "User",
+     "url": "https://github.com/BiQiBaoWinner"
+    },
+    "pushedAt": "2026-10-19T08:03:41Z",
+    "stargazersCount": 11,
+    "url": "https://github.com/BiQiBaoWinner/AlphaPareto"
+   },
+   {
+    "createdAt": "2024-08-05T15:11:33Z",
+    "description": "EvoAlpha: An LLM-Enhanced Evolutionary Framework for Formulaic Alpha Mining",
+    "forksCount": 2,
+    "fullName": "wuyihong994/EvoAlpha",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjU1MzQ4MDgy",
+     "is_bot": false,
+     "login": "wuyihong994",
+     "type": "User",
+     "url": "https://github.com/wuyihong994"
+    },
+    "pushedAt": "2026-05-04T13:16:33Z",
+    "stargazersCount": 8,
+    "url": "https://github.com/wuyihong994/EvoAlpha"
+   },
+   {
+    "createdAt": "2026-01-20T07:59:04Z",
+    "description": "AlphaTree: Structure-Aware Reinforcement Learning for Formulaic Alpha Mining",
+    "forksCount": 0,
+    "fullName": "ftwangyang/AlphaTree",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCH3gvg",
+     "is_bot": false,
+     "login": "ftwangyang",
+     "type": "User",
+     "url": "https://github.com/ftwangyang"
+    },
+    "pushedAt": "2026-01-20T08:10:27Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/ftwangyang/AlphaTree"
+   },
+   {
+    "createdAt": "2026-03-30T02:24:55Z",
+    "description": "This repository integrates recent articles on automatically formulaic alpha mining.",
+    "forksCount": 0,
+    "fullName": "jiaxingx0718/AlphaMiner",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCNjJ4w",
+     "is_bot": false,
+     "login": "jiaxingx0718",
+     "type": "User",
+     "url": "https://github.com/jiaxingx0718"
+    },
+    "pushedAt": "2026-04-05T16:46:25Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/jiaxingx0718/AlphaMiner"
+   },
+   {
+    "createdAt": "2026-05-23T21:02:26Z",
+    "description": "复现《EvoAlpha: An LLM-Enhanced Evolutionary Framework for Formulaic Alpha Mining》提到的使用大语言模型进行因子挖掘方法。",
+    "forksCount": 0,
+    "fullName": "nhl-dp/EvoAlpha",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODDh_Vw",
+     "is_bot": false,
+     "login": "nhl-dp",
+     "type": "User",
+     "url": "https://github.com/nhl-dp"
+    },
+    "pushedAt": "2026-05-24T02:15:24Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/nhl-dp/EvoAlpha"
+   },
+   {
+    "createdAt": "2026-05-19T03:54:58Z",
+    "description": "LLM + MCTS formulaic alpha mining for crypto perpetual futures (BTC, ETH, SOL, etc.).",
+    "forksCount": 0,
+    "fullName": "FeFHOG/QuantumRandy",
+    "isArchived": true,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "U_kgDOBbe1nQ",
+     "is_bot": false,
+     "login": "FeFHOG",
+     "type": "User",
+     "url": "https://github.com/FeFHOG"
+    },
+    "pushedAt": "2026-11-30T09:23:11Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/FeFHOG/QuantumRandy"
+   },
+   {
+    "createdAt": "2026-05-22T00:04:41Z",
+    "description": "LLM + MCTS formulaic alpha mining for crypto perpetual futures (BTC, ETH, SOL, etc.).",
+    "forksCount": 0,
+    "fullName": "s16173760/QuantumRandy",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCbuoCw",
+     "is_bot": false,
+     "login": "s16173760",
+     "type": "User",
+     "url": "https://github.com/s16173760"
+    },
+    "pushedAt": "2026-05-20T05:19:06Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/s16173760/QuantumRandy"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "part": "alpha",
+  "query": "alpha factor mining reinforcement learning",
+  "at": "2026-12-19T18:30:57+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 9,
+  "part": "alpha",
+  "query": "symbolic regression alpha factors",
+  "at": "2026-12-19T18:31:00+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 10,
+  "part": "alpha",
+  "query": "llm alpha factor generation",
+  "at": "2026-12-19T18:31:02+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 11,
+  "part": "alpha",
+  "query": "quantitative investment platform machine learning",
+  "at": "2026-12-19T18:31:05+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 12,
+  "part": "alpha",
+  "query": "factor analysis alphalens",
+  "at": "2026-12-19T18:31:08+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 13,
+  "part": "text",
+  "query": "sec edgar filings python",
+  "at": "2026-12-19T18:31:10+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-05-05T04:02:33Z",
+    "description": "RAG over public SEC EDGAR filings — Python, LangChain, LangGraph. Local-first portfolio project.",
+    "forksCount": 0,
+    "fullName": "GanB/edgar-analyst",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "MDQ6VXNlcjY0NDA1OTQ=",
+     "is_bot": false,
+     "login": "GanB",
+     "type": "User",
+     "url": "https://github.com/GanB"
+    },
+    "pushedAt": "2026-05-09T01:44:11Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/GanB/edgar-analyst"
+   },
+   {
+    "createdAt": "2026-08-30T19:30:12Z",
+    "description": "Financial statement analysis of YETI Holdings built from SEC EDGAR filings. Python, SQL (DuckDB), React.",
+    "forksCount": 0,
+    "fullName": "nick-stafford/yeti-coverage",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjc3NTYwMDA0",
+     "is_bot": false,
+     "login": "nick-stafford",
+     "type": "User",
+     "url": "https://github.com/nick-stafford"
+    },
+    "pushedAt": "2026-08-30T19:48:58Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/nick-stafford/yeti-coverage"
+   },
+   {
+    "createdAt": "2026-09-18T13:41:36Z",
+    "description": "DCF and multiples valuation dashboard for US-listed companies, built on SEC EDGAR filings. Python + Streamlit.",
+    "forksCount": 0,
+    "fullName": "andresf-rodriguez/Finance_DCF_Dashboard",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODnElmg",
+     "is_bot": false,
+     "login": "andresf-rodriguez",
+     "type": "User",
+     "url": "https://github.com/andresf-rodriguez"
+    },
+    "pushedAt": "2026-09-18T15:03:57Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/andresf-rodriguez/Finance_DCF_Dashboard"
+   },
+   {
+    "createdAt": "2026-09-26T13:42:45Z",
+    "description": "Peer benchmark of 10 US-listed auto suppliers (Dana vs 9 peers) built from public SEC EDGAR filings. Python + Tableau.",
+    "forksCount": 0,
+    "fullName": "pedacitodecielo-lab/auto-supplier-benchmark",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD1DaPg",
+     "is_bot": false,
+     "login": "pedacitodecielo-lab",
+     "type": "User",
+     "url": "https://github.com/pedacitodecielo-lab"
+    },
+    "pushedAt": "2026-09-26T13:43:26Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/pedacitodecielo-lab/auto-supplier-benchmark"
+   },
+   {
+    "createdAt": "2026-11-13T11:58:07Z",
+    "description": "FP&A analytics on Target Corp’s real SEC EDGAR filings: Python/DuckDB Bronze-Silver-Gold pipeline, management P&L, actual vs guidance variance, working capital & free cash flow, rolling forecast (ETS/SARIMA, MAE/WAPE), cash scenarios, Power BI dashboard and Streamlit simulator.",
+    "forksCount": 0,
+    "fullName": "norahabrich/fpa-analytics",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCPB8XQ",
+     "is_bot": false,
+     "login": "norahabrich",
+     "type": "User",
+     "url": "https://github.com/norahabrich"
+    },
+    "pushedAt": "2026-11-16T10:10:30Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/norahabrich/fpa-analytics"
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "part": "text",
+  "query": "earnings call transcript llm analysis",
+  "at": "2026-12-19T18:31:13+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 15,
+  "part": "text",
+  "query": "financial sentiment analysis finbert",
+  "at": "2026-12-19T18:31:16+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2025-03-19T12:22:18Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "ShivamKhunger/Financial-Sentiment-Analysis-Finbert",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCEkb-g",
+     "is_bot": false,
+     "login": "ShivamKhunger",
+     "type": "User",
+     "url": "https://github.com/ShivamKhunger"
+    },
+    "pushedAt": "2025-03-19T13:10:37Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/ShivamKhunger/Financial-Sentiment-Analysis-Finbert"
+   },
+   {
+    "createdAt": "2026-07-10T18:17:30Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "David1-Hieu/Financial-Sentiment-Analysis-FinBERT",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCxTnIw",
+     "is_bot": false,
+     "login": "David1-Hieu",
+     "type": "User",
+     "url": "https://github.com/David1-Hieu"
+    },
+    "pushedAt": "2026-07-10T18:23:39Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/David1-Hieu/Financial-Sentiment-Analysis-FinBERT"
+   },
+   {
+    "createdAt": "2025-04-10T23:37:03Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "ShengHao011/Financial-Sentiment-Analysis-finBERT-on-Reddit-and-News",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBztckw",
+     "is_bot": false,
+     "login": "ShengHao011",
+     "type": "User",
+     "url": "https://github.com/ShengHao011"
+    },
+    "pushedAt": "2025-04-10T23:53:22Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/ShengHao011/Financial-Sentiment-Analysis-finBERT-on-Reddit-and-News"
+   },
+   {
+    "createdAt": "2026-10-19T09:55:04Z",
+    "description": "Evaluating Domain Adaptation in Financial Sentiment Analysis: FinBERT vs. Traditional NLP Baselines",
+    "forksCount": 0,
+    "fullName": "nfcolak/essential_text",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBnQbeg",
+     "is_bot": false,
+     "login": "nfcolak",
+     "type": "User",
+     "url": "https://github.com/nfcolak"
+    },
+    "pushedAt": "2026-11-20T21:36:43Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/nfcolak/essential_text"
+   },
+   {
+    "createdAt": "2026-09-28T14:38:35Z",
+    "description": "FedCC-LoRA: Cluster-Consistent Federated LoRA for Heterogeneous Financial Sentiment Analysis (FinBERT + LoRA-MoE)",
+    "forksCount": 0,
+    "fullName": "devcode-X/fedcclora",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCi9tlg",
+     "is_bot": false,
+     "login": "devcode-X",
+     "type": "User",
+     "url": "https://github.com/devcode-X"
+    },
+    "pushedAt": "2026-09-28T14:46:41Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/devcode-X/fedcclora"
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "part": "text",
+  "query": "financial news llm dataset point-in-time",
+  "at": "2026-12-19T18:31:18+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 17,
+  "part": "text",
+  "query": "financial llm open source finetune",
+  "at": "2026-12-19T18:31:21+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 18,
+  "part": "text",
+  "query": "structured extraction llm pydantic",
+  "at": "2026-12-19T18:31:24+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 19,
+  "part": "validation",
+  "query": "llm lookahead bias backtest",
+  "at": "2026-12-19T18:31:26+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 20,
+  "part": "validation",
+  "query": "deflated sharpe ratio",
+  "at": "2026-12-19T18:31:29+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-05-15T15:17:30Z",
+    "description": "scikit-learn-compatible time-series cross-validation: purging, embargo, combinatorial purged CV, and deflated Sharpe ratios",
+    "forksCount": 13,
+    "fullName": "eslazarev/purged-cross-validation",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 2,
+    "owner": {
+     "id": "MDQ6VXNlcjI0ODY0MjY1",
+     "is_bot": false,
+     "login": "eslazarev",
+     "type": "User",
+     "url": "https://github.com/eslazarev"
+    },
+    "pushedAt": "2026-12-13T17:17:04Z",
+    "stargazersCount": 70,
+    "url": "https://github.com/eslazarev/purged-cross-validation"
+   },
+   {
+    "createdAt": "2026-07-03T01:35:58Z",
+    "description": "Detect backtest overfitting & multiple testing: Deflated Sharpe Ratio, PBO (CSCV), purged/embargoed CV, Harvey-Liu haircut. Research/education only, not investment advice.",
+    "forksCount": 7,
+    "fullName": "quantskills/skill-backtest-overfit",
+    "isArchived": false,
+    "license": {
+     "key": "gpl-3.0",
+     "name": "GNU General Public License v3.0",
+     "url": "https://api.github.com/licenses/gpl-3.0"
+    },
+    "openIssuesCount": 2,
+    "owner": {
+     "id": "O_kgDOEUh2Kg",
+     "is_bot": false,
+     "login": "quantskills",
+     "type": "Organization",
+     "url": "https://github.com/quantskills"
+    },
+    "pushedAt": "2026-11-05T08:39:14Z",
+    "stargazersCount": 43,
+    "url": "https://github.com/quantskills/skill-backtest-overfit"
+   },
+   {
+    "createdAt": "2026-03-21T13:48:26Z",
+    "description": "Deflated Sharpe Ratio — stop deploying overfitted strategies. Bailey & Lopez de Prado (2014) + Regime Decay Detection.",
+    "forksCount": 5,
+    "fullName": "mnemox-ai/deflated-sharpe",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "O_kgDOD7KqFw",
+     "is_bot": false,
+     "login": "mnemox-ai",
+     "type": "Organization",
+     "url": "https://github.com/mnemox-ai"
+    },
+    "pushedAt": "2026-03-21T13:56:47Z",
+    "stargazersCount": 9,
+    "url": "https://github.com/mnemox-ai/deflated-sharpe"
+   },
+   {
+    "createdAt": "2026-03-24T12:12:28Z",
+    "description": "Statistical overfitting audit for algorithmic trading backtests. Deflated Sharpe Ratio, Probability of Backtest Overfitting, Monte Carlo permutation tests.",
+    "forksCount": 2,
+    "fullName": "Aliipou/backtest-audit",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCZ1Agw",
+     "is_bot": false,
+     "login": "Aliipou",
+     "type": "User",
+     "url": "https://github.com/Aliipou"
+    },
+    "pushedAt": "2026-05-17T17:46:27Z",
+    "stargazersCount": 8,
+    "url": "https://github.com/Aliipou/backtest-audit"
+   },
+   {
+    "createdAt": "2023-01-01T05:26:07Z",
+    "description": "Deflated Sharpe Ratio",
+    "forksCount": 1,
+    "fullName": "Nikhil-Kumar-Patel/The-deflated-sharpe-ratio",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBiFTeg",
+     "is_bot": false,
+     "login": "Nikhil-Kumar-Patel",
+     "type": "User",
+     "url": "https://github.com/Nikhil-Kumar-Patel"
+    },
+    "pushedAt": "2023-01-15T16:30:55Z",
+    "stargazersCount": 6,
+    "url": "https://github.com/Nikhil-Kumar-Patel/The-deflated-sharpe-ratio"
+   },
+   {
+    "createdAt": "2025-04-08T12:11:06Z",
+    "description": "Daily-bar US equity research and Alpaca paper trading: pre-registered experiments, purged walk-forward evaluation, deflated Sharpe ratios, and a tranched volatility-scaled momentum baseline with its forward expectation over T-bills stated honestly.",
+    "forksCount": 0,
+    "fullName": "boom90lb/prism",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjM5NzI4MzYx",
+     "is_bot": false,
+     "login": "boom90lb",
+     "type": "User",
+     "url": "https://github.com/boom90lb"
+    },
+    "pushedAt": "2026-11-30T06:20:23Z",
+    "stargazersCount": 6,
+    "url": "https://github.com/boom90lb/prism"
+   },
+   {
+    "createdAt": "2026-04-15T19:02:29Z",
+    "description": "End-to-end ML system for prediction market trading — 521K markets, 78 features, 7 model architectures, walk-forward validation, live VPS A/B across 7 configs. Honest research-stop on alpha decay (NO-GO verdict). AFML methodology: Purged K-Fold, Deflated Sharpe Ratio, meta-labeling, focal loss.",
+    "forksCount": 2,
+    "fullName": "Farxida/prediction-market-ml",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "MDQ6VXNlcjQ2NDA0Mjg5",
+     "is_bot": false,
+     "login": "Farxida",
+     "type": "User",
+     "url": "https://github.com/Farxida"
+    },
+    "pushedAt": "2026-04-28T14:42:21Z",
+    "stargazersCount": 6,
+    "url": "https://github.com/Farxida/prediction-market-ml"
+   },
+   {
+    "createdAt": "2026-08-02T17:00:31Z",
+    "description": "Is your backtest real? Deflated Sharpe Ratio, backtest-overfitting (PBO) and lookahead checks with measured false-positive rates. Works with vectorbt, backtesting.py and TradingView.",
+    "forksCount": 4,
+    "fullName": "Kuzi-DEV/Tokio-ai",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 5,
+    "owner": {
+     "id": "U_kgDOD8c2Tw",
+     "is_bot": false,
+     "login": "Kuzi-DEV",
+     "type": "User",
+     "url": "https://github.com/Kuzi-DEV"
+    },
+    "pushedAt": "2026-12-15T13:25:37Z",
+    "stargazersCount": 5,
+    "url": "https://github.com/Kuzi-DEV/Tokio-ai"
+   },
+   {
+    "createdAt": "2025-08-20T10:55:49Z",
+    "description": "Out-of-sample test of the martingale null for BTC, ETH and SOL returns. Purged, embargoed walk-forward CV; Clark-West MSPE tests fixing the nested-model bias of Diebold-Mariano; Holm and Benjamini-Hochberg control; stationary-bootstrap and deflated Sharpe ratios. 5 of 18 settings reject, 2 survive FDR, none survives FWER or costs.",
+    "forksCount": 3,
+    "fullName": "ITheClixs/crypto-return-predictability",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCAz6BQ",
+     "is_bot": false,
+     "login": "ITheClixs",
+     "type": "User",
+     "url": "https://github.com/ITheClixs"
+    },
+    "pushedAt": "2026-11-22T10:17:38Z",
+    "stargazersCount": 4,
+    "url": "https://github.com/ITheClixs/crypto-return-predictability"
+   },
+   {
+    "createdAt": "2026-05-08T03:23:02Z",
+    "description": "Production-grade, event-driven algorithmic trading infrastructure for NSE India. Features real-time microstructure   analysis (OFI, VPIN), Options Greeks/IV surface calibration, institutional risk controls (Kill Switch), and   high-fidelity backtesting with Deflated Sharpe Ratio (DSR) validation",
+    "forksCount": 1,
+    "fullName": "Algo-Ankit/TradeProject",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCJX98Q",
+     "is_bot": false,
+     "login": "Algo-Ankit",
+     "type": "User",
+     "url": "https://github.com/Algo-Ankit"
+    },
+    "pushedAt": "2026-05-08T03:42:35Z",
+    "stargazersCount": 3,
+    "url": "https://github.com/Algo-Ankit/TradeProject"
+   },
+   {
+    "createdAt": "2026-06-27T22:50:21Z",
+    "description": "Pure-Python, zero-dependency battery to detect backtest overfitting and deflate Sharpe ratios (AFML) — reproducible, auditable, 382 tests.",
+    "forksCount": 0,
+    "fullName": "KinSushi/backtest-overfitting-lab",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODFhxXA",
+     "is_bot": false,
+     "login": "KinSushi",
+     "type": "User",
+     "url": "https://github.com/KinSushi"
+    },
+    "pushedAt": "2026-06-27T22:59:00Z",
+    "stargazersCount": 3,
+    "url": "https://github.com/KinSushi/backtest-overfitting-lab"
+   },
+   {
+    "createdAt": "2026-12-10T03:26:40Z",
+    "description": "Backtest overfitting demo in Rust: random trading rules + Deflated Sharpe Ratio (Bailey & López de Prado)",
+    "forksCount": 0,
+    "fullName": "haninhammoud01/backtest-overfit-rs",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODZKJxg",
+     "is_bot": false,
+     "login": "haninhammoud01",
+     "type": "User",
+     "url": "https://github.com/haninhammoud01"
+    },
+    "pushedAt": "2026-12-12T10:45:25Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/haninhammoud01/backtest-overfit-rs"
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "part": "validation",
+  "query": "combinatorial purged cross validation",
+  "at": "2026-12-19T18:31:32+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-03-26T05:01:32Z",
+    "description": "Combinatorial Purged Cross-Validation, DSR correction, and HRP portfolio for quant finance",
+    "forksCount": 0,
+    "fullName": "ninja-otaku/cpcv-py",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjg3NTQ0NTg=",
+     "is_bot": false,
+     "login": "ninja-otaku",
+     "type": "User",
+     "url": "https://github.com/ninja-otaku"
+    },
+    "pushedAt": "2026-03-26T05:42:21Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/ninja-otaku/cpcv-py"
+   },
+   {
+    "createdAt": "2025-09-03T23:20:37Z",
+    "description": "A Python module for time series cross-validation using Combinatorial Purged Cross-Validation (CPCV) with embargo to   prevent data leakage.",
+    "forksCount": 0,
+    "fullName": "Yosri-Ben-Halima/cpcv-train-test-data-split-module",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOB73M2w",
+     "is_bot": false,
+     "login": "Yosri-Ben-Halima",
+     "type": "User",
+     "url": "https://github.com/Yosri-Ben-Halima"
+    },
+    "pushedAt": "2025-09-04T11:19:45Z",
+    "stargazersCount": 2,
+    "url": "https://github.com/Yosri-Ben-Halima/cpcv-train-test-data-split-module"
+   },
+   {
+    "createdAt": "2022-04-11T00:34:06Z",
+    "description": "Code for Combinatorial Purged Cross Validation",
+    "forksCount": 2,
+    "fullName": "jubro839/CPCV",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjg3Mjk1NjY5",
+     "is_bot": false,
+     "login": "jubro839",
+     "type": "User",
+     "url": "https://github.com/jubro839"
+    },
+    "pushedAt": "2022-04-11T07:55:19Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/jubro839/CPCV"
+   },
+   {
+    "createdAt": "2026-04-08T05:27:05Z",
+    "description": "Combinatorial Purged Cross-Validation for Financial ML implementation",
+    "forksCount": 0,
+    "fullName": "Jero110/CPCV",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBapVZA",
+     "is_bot": false,
+     "login": "Jero110",
+     "type": "User",
+     "url": "https://github.com/Jero110"
+    },
+    "pushedAt": "2026-05-21T20:24:03Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/Jero110/CPCV"
+   },
+   {
+    "createdAt": "2023-11-13T22:03:16Z",
+    "description": "Um alternativa as diversas validações cruzadas usadas na literatura de predição do movimento de mercado.",
+    "forksCount": 0,
+    "fullName": "bAlemar/Combinatorial-Purged-Cross-Validation",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBi2Jkg",
+     "is_bot": false,
+     "login": "bAlemar",
+     "type": "User",
+     "url": "https://github.com/bAlemar"
+    },
+    "pushedAt": "2023-11-14T12:54:37Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/bAlemar/Combinatorial-Purged-Cross-Validation"
+   },
+   {
+    "createdAt": "2026-07-23T23:37:35Z",
+    "description": "Combinatorial Purged Cross-Validation with embargo for financial time series, scikit-learn compatible. Includes a formal no-leakage proof and an independent empirical verification against ~98 years of real market data.",
+    "forksCount": 0,
+    "fullName": "landtml/cpcv-sklearn",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBYW5Nw",
+     "is_bot": false,
+     "login": "landtml",
+     "type": "User",
+     "url": "https://github.com/landtml"
+    },
+    "pushedAt": "2026-11-15T22:13:11Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/landtml/cpcv-sklearn"
+   },
+   {
+    "createdAt": "2026-12-16T20:56:05Z",
+    "description": "A mechanical checklist every claimed trading edge must pass, an enforcement guard, and a nested combinatorial purged cross-validation splitter.",
+    "forksCount": 0,
+    "fullName": "biggerst2/backtest-death-tests-and-nested-cpcv",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOB1w_EQ",
+     "is_bot": false,
+     "login": "biggerst2",
+     "type": "User",
+     "url": "https://github.com/biggerst2"
+    },
+    "pushedAt": "2026-12-16T20:56:14Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/biggerst2/backtest-death-tests-and-nested-cpcv"
+   },
+   {
+    "createdAt": "2026-06-15T05:46:08Z",
+    "description": "QuantEngine v2.0 — Institutional backtest platform with multi-asset backtesting, 5-phase analysis pipeline, NLP Strategy Builder, and combinatorial purged cross-validation",
+    "forksCount": 0,
+    "fullName": "tinashej9-cloud/quantengine",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODXnMaw",
+     "is_bot": false,
+     "login": "tinashej9-cloud",
+     "type": "User",
+     "url": "https://github.com/tinashej9-cloud"
+    },
+    "pushedAt": "2026-06-15T05:46:09Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/tinashej9-cloud/quantengine"
+   },
+   {
+    "createdAt": "2026-12-10T13:06:28Z",
+    "description": "High-throughput quantitative backtesting & overfitting validation engine combining Polars/ArcticDB storage, a C++17 (pybind11) execution simulator (68.9x speedup), Combinatorial Purged Cross-Validation (CPCV), and Deflated Sharpe Ratio (DSR).",
+    "forksCount": 0,
+    "fullName": "abdaidilazrie/quant-cpcv-backtest-engine",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBzwAKA",
+     "is_bot": false,
+     "login": "abdaidilazrie",
+     "type": "User",
+     "url": "https://github.com/abdaidilazrie"
+    },
+    "pushedAt": "2026-12-10T13:08:47Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/abdaidilazrie/quant-cpcv-backtest-engine"
+   },
+   {
+    "createdAt": "2025-10-28T07:05:55Z",
+    "description": "**\"Developed a quantitative backtesting and risk analysis framework using dynamic bet sizing, Combinatorial Purged Cross-Validation (CPCV), and Deflated Sharpe Ratio (DSR) to ensure robust strategy evaluation, prevent overfitting, and measure risk-adjusted performance in financial models.\"**",
+    "forksCount": 0,
+    "fullName": "pradeep8949yadav/Backtesting-Strategy-Risk-Analysis",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOC4uFTA",
+     "is_bot": false,
+     "login": "pradeep8949yadav",
+     "type": "User",
+     "url": "https://github.com/pradeep8949yadav"
+    },
+    "pushedAt": "2025-10-28T07:06:43Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/pradeep8949yadav/Backtesting-Strategy-Risk-Analysis"
+   },
+   {
+    "createdAt": "2026-06-17T13:46:58Z",
+    "description": "Deterministic, leakage-guarded backtesting engine for prop-firm (FTMO-style) challenges — conservative fills, MAE-aware challenge accounting, executable look-ahead guards, DSR/PSR/PBO + bootstrap deflation, and combinatorial purged cross-validation. Harness only; no strategies or data.",
+    "forksCount": 0,
+    "fullName": "bluePanda777-dot/backtestRepo",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOEY4hTg",
+     "is_bot": false,
+     "login": "bluePanda777-dot",
+     "type": "User",
+     "url": "https://github.com/bluePanda777-dot"
+    },
+    "pushedAt": "2026-06-17T16:42:45Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/bluePanda777-dot/backtestRepo"
+   },
+   {
+    "createdAt": "2026-10-04T15:48:27Z",
+    "description": "Aircraft taxi-out time prediction using PRC Data Challenge flight data. Compares classical ML models, including Ridge, Elastic Net, XGBoost, LightGBM, CatBoost, and stacking, evaluated with Combinatorial Purged Cross-Validation. Examines predictive performance and generalization under operational data shifts.",
+    "forksCount": 0,
+    "fullName": "HeroVoltsy/PRCDataChallengeSubmission_QuickPanda",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBkUl2A",
+     "is_bot": false,
+     "login": "HeroVoltsy",
+     "type": "User",
+     "url": "https://github.com/HeroVoltsy"
+    },
+    "pushedAt": "2026-10-04T15:56:57Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/HeroVoltsy/PRCDataChallengeSubmission_QuickPanda"
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "part": "validation",
+  "query": "llm evaluation framework agents",
+  "at": "2026-12-19T18:31:35+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 23,
+  "part": "models",
+  "query": "time series foundation model forecasting",
+  "at": "2026-12-19T18:31:38+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-05-29T01:00:50Z",
+    "description": "Interactive playground for time-series foundation model forecasting",
+    "forksCount": 0,
+    "fullName": "atozto9/tsfm-playground",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjYyMjM0MDI1",
+     "is_bot": false,
+     "login": "atozto9",
+     "type": "User",
+     "url": "https://github.com/atozto9"
+    },
+    "pushedAt": "2026-06-12T06:13:22Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/atozto9/tsfm-playground"
+   },
+   {
+    "createdAt": "2026-10-03T11:25:55Z",
+    "description": "Do Time-Series Foundation Models Forecast Indian Market Volatility?",
+    "forksCount": 0,
+    "fullName": "Akshit-Agrawal-769/nifty-vol-tsfm",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODXbQ8Q",
+     "is_bot": false,
+     "login": "Akshit-Agrawal-769",
+     "type": "User",
+     "url": "https://github.com/Akshit-Agrawal-769"
+    },
+    "pushedAt": "2026-10-03T18:21:03Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/Akshit-Agrawal-769/nifty-vol-tsfm"
+   },
+   {
+    "createdAt": "2026-11-13T07:09:39Z",
+    "description": "Target-Calibrated Input Context Selection for Multivariate Time-Series Foundation Model Forecasting",
+    "forksCount": 0,
+    "fullName": "shiureseshin/TASCA",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBw8IGA",
+     "is_bot": false,
+     "login": "shiureseshin",
+     "type": "User",
+     "url": "https://github.com/shiureseshin"
+    },
+    "pushedAt": "2026-11-13T07:12:15Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/shiureseshin/TASCA"
+   },
+   {
+    "createdAt": "2026-11-30T16:35:12Z",
+    "description": "Curated list of open-source time series foundation models, forecasting frameworks and benchmarks (API-verified)",
+    "forksCount": 0,
+    "fullName": "ZanePoe/awesome-time-series",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjE2MDQ3NDI2",
+     "is_bot": false,
+     "login": "ZanePoe",
+     "type": "User",
+     "url": "https://github.com/ZanePoe"
+    },
+    "pushedAt": "2026-12-14T10:12:56Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/ZanePoe/awesome-time-series"
+   },
+   {
+    "createdAt": "2026-11-18T17:58:22Z",
+    "description": " Do zero-shot time series foundation models forecast 12-month mortgage delinquency curves better than chain-ladder and hazard-regression baselines? ",
+    "forksCount": 0,
+    "fullName": "BK5102/reserve",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjczNzU5ODA1",
+     "is_bot": false,
+     "login": "BK5102",
+     "type": "User",
+     "url": "https://github.com/BK5102"
+    },
+    "pushedAt": "2026-11-23T04:34:38Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/BK5102/reserve"
+   },
+   {
+    "createdAt": "2026-09-12T06:10:01Z",
+    "description": "Zero-shot time-series foundation model forecasting of next-over scoring in T20 and ODI cricket using Cricsheet ball-by-ball data.",
+    "forksCount": 0,
+    "fullName": "jaison-castelino/cricket-zero-shot-tsfm",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjQyOTEwNzg2",
+     "is_bot": false,
+     "login": "jaison-castelino",
+     "type": "User",
+     "url": "https://github.com/jaison-castelino"
+    },
+    "pushedAt": "2026-09-12T06:10:02Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/jaison-castelino/cricket-zero-shot-tsfm"
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "part": "models",
+  "query": "tabular foundation model",
+  "at": "2026-12-19T18:31:41+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-06-16T21:06:19Z",
+    "description": "TabFM (Tabular Foundation Model) is a pretrained tabular foundation model developed by Google Research for tabular data regression and classification. ",
+    "forksCount": 291,
+    "fullName": "google-research/tabfm",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 32,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjQzODMwNjg4",
+     "is_bot": false,
+     "login": "google-research",
+     "type": "Organization",
+     "url": "https://github.com/google-research"
+    },
+    "pushedAt": "2026-12-18T19:46:13Z",
+    "stargazersCount": 2884,
+    "url": "https://github.com/google-research/tabfm"
+   },
+   {
+    "createdAt": "2025-02-07T22:36:29Z",
+    "description": "TabICLv2: An open tabular foundation model",
+    "forksCount": 213,
+    "fullName": "soda-inria/tabicl",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 49,
+    "owner": {
+     "id": "O_kgDOBeJE1g",
+     "is_bot": false,
+     "login": "soda-inria",
+     "type": "Organization",
+     "url": "https://github.com/soda-inria"
+    },
+    "pushedAt": "2026-12-03T15:27:41Z",
+    "stargazersCount": 1556,
+    "url": "https://github.com/soda-inria/tabicl"
+   },
+   {
+    "createdAt": "2023-07-27T14:46:50Z",
+    "description": "⚡ Easy API access to the tabular foundation model TabPFN ⚡",
+    "forksCount": 27,
+    "fullName": "PriorLabs/tabpfn-client",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 9,
+    "owner": {
+     "id": "O_kgDOCJqFSQ",
+     "is_bot": false,
+     "login": "PriorLabs",
+     "type": "Organization",
+     "url": "https://github.com/PriorLabs"
+    },
+    "pushedAt": "2026-12-17T13:00:13Z",
+    "stargazersCount": 262,
+    "url": "https://github.com/PriorLabs/tabpfn-client"
+   },
+   {
+    "createdAt": "2026-09-13T08:39:32Z",
+    "description": "A pretrained tabular foundation model for classification and regression by Nums AI Inc.",
+    "forksCount": 9,
+    "fullName": "nums-ai/causilo",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 6,
+    "owner": {
+     "id": "O_kgDOEl8OUA",
+     "is_bot": false,
+     "login": "nums-ai",
+     "type": "Organization",
+     "url": "https://github.com/nums-ai"
+    },
+    "pushedAt": "2026-12-19T15:31:07Z",
+    "stargazersCount": 154,
+    "url": "https://github.com/nums-ai/causilo"
+   },
+   {
+    "createdAt": "2025-10-31T08:45:04Z",
+    "description": "TabTune: A Unified Library for Inference and Fine-Tuning Tabular Foundation Models",
+    "forksCount": 18,
+    "fullName": "Lexsi-Labs/TabTune",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 9,
+    "owner": {
+     "id": "O_kgDOB7lN1g",
+     "is_bot": false,
+     "login": "Lexsi-Labs",
+     "type": "Organization",
+     "url": "https://github.com/Lexsi-Labs"
+    },
+    "pushedAt": "2026-12-08T14:28:56Z",
+    "stargazersCount": 150,
+    "url": "https://github.com/Lexsi-Labs/TabTune"
+   },
+   {
+    "createdAt": "2024-10-18T16:52:44Z",
+    "description": "Inference code for \"TabDPT: Scaling Tabular Foundation Models on Real Data\"",
+    "forksCount": 24,
+    "fullName": "layer6ai-labs/TabDPT-inference",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 7,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjMxMDQxMDE4",
+     "is_bot": false,
+     "login": "layer6ai-labs",
+     "type": "Organization",
+     "url": "https://github.com/layer6ai-labs"
+    },
+    "pushedAt": "2026-11-12T22:51:43Z",
+    "stargazersCount": 133,
+    "url": "https://github.com/layer6ai-labs/TabDPT-inference"
+   },
+   {
+    "createdAt": "2025-04-07T08:02:20Z",
+    "description": "A Playground for Tabular Foundation Models",
+    "forksCount": 35,
+    "fullName": "automl/TFM-Playground",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 15,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjY0NjkwNTM=",
+     "is_bot": false,
+     "login": "automl",
+     "type": "Organization",
+     "url": "https://github.com/automl"
+    },
+    "pushedAt": "2026-12-18T14:05:22Z",
+    "stargazersCount": 120,
+    "url": "https://github.com/automl/TFM-Playground"
+   },
+   {
+    "createdAt": "2025-05-21T16:59:44Z",
+    "description": "TabSTAR: A Tabular Foundation Model for Tabular Data with Text Fields",
+    "forksCount": 16,
+    "fullName": "alanarazi7/TabSTAR",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 5,
+    "owner": {
+     "id": "MDQ6VXNlcjM2OTUyNzc4",
+     "is_bot": false,
+     "login": "alanarazi7",
+     "type": "User",
+     "url": "https://github.com/alanarazi7"
+    },
+    "pushedAt": "2026-10-16T20:50:56Z",
+    "stargazersCount": 94,
+    "url": "https://github.com/alanarazi7/TabSTAR"
+   },
+   {
+    "createdAt": "2026-05-13T16:35:55Z",
+    "description": "Open-source tabular foundation model for fast, training-free regression with predictive distributions.",
+    "forksCount": 15,
+    "fullName": "Synthefy/synthefy-nori",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 18,
+    "owner": {
+     "id": "O_kgDOCFpRBw",
+     "is_bot": false,
+     "login": "Synthefy",
+     "type": "Organization",
+     "url": "https://github.com/Synthefy"
+    },
+    "pushedAt": "2026-12-17T05:17:30Z",
+    "stargazersCount": 82,
+    "url": "https://github.com/Synthefy/synthefy-nori"
+   },
+   {
+    "createdAt": "2023-04-30T17:05:05Z",
+    "description": "AI Healthcare System & Clinical Data Platform. Combines a Databricks Medallion Lakehouse with TabICLv2 tabular foundation models, calibrated tree ensembles (CatBoost, XGBoost), multi-agent RAG, and clinical decision support portal.",
+    "forksCount": 18,
+    "fullName": "pavanbadempet/AI-Healthcare-System",
+    "isArchived": false,
+    "license": {
+     "key": "agpl-3.0",
+     "name": "GNU Affero General Public License v3.0",
+     "url": "https://api.github.com/licenses/agpl-3.0"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "MDQ6VXNlcjExNjQ3MzIx",
+     "is_bot": false,
+     "login": "pavanbadempet",
+     "type": "User",
+     "url": "https://github.com/pavanbadempet"
+    },
+    "pushedAt": "2026-11-09T06:12:42Z",
+    "stargazersCount": 78,
+    "url": "https://github.com/pavanbadempet/AI-Healthcare-System"
+   },
+   {
+    "createdAt": "2026-11-18T11:25:06Z",
+    "description": "Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems https://arxiv.org/abs/2612.02229",
+    "forksCount": 3,
+    "fullName": "hachure-ai/Lattice",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "O_kgDOFPugPw",
+     "is_bot": false,
+     "login": "hachure-ai",
+     "type": "Organization",
+     "url": "https://github.com/hachure-ai"
+    },
+    "pushedAt": "2026-12-18T14:27:38Z",
+    "stargazersCount": 78,
+    "url": "https://github.com/hachure-ai/Lattice"
+   },
+   {
+    "createdAt": "2025-07-11T22:32:18Z",
+    "description": "Training code for TabDPT: Scaling Tabular Foundation Models on Real Data",
+    "forksCount": 10,
+    "fullName": "layer6ai-labs/TabDPT-training",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 3,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjMxMDQxMDE4",
+     "is_bot": false,
+     "login": "layer6ai-labs",
+     "type": "Organization",
+     "url": "https://github.com/layer6ai-labs"
+    },
+    "pushedAt": "2025-08-03T00:36:24Z",
+    "stargazersCount": 72,
+    "url": "https://github.com/layer6ai-labs/TabDPT-training"
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "part": "models",
+  "query": "online learning python streaming",
+  "at": "2026-12-19T18:31:44+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 26,
+  "part": "models",
+  "query": "conformal prediction time series",
+  "at": "2026-12-19T18:31:47+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2022-02-09T21:40:41Z",
+    "description": "",
+    "forksCount": 13,
+    "fullName": "mzaffran/AdaptiveConformalPredictionsTimeSeries",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "MDQ6VXNlcjQwMDI5NjE3",
+     "is_bot": false,
+     "login": "mzaffran",
+     "type": "User",
+     "url": "https://github.com/mzaffran"
+    },
+    "pushedAt": "2022-04-07T15:58:23Z",
+    "stargazersCount": 73,
+    "url": "https://github.com/mzaffran/AdaptiveConformalPredictionsTimeSeries"
+   },
+   {
+    "createdAt": "2024-05-07T05:57:10Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "baiting0522/conformal-prediction-time-series",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCg27vg",
+     "is_bot": false,
+     "login": "baiting0522",
+     "type": "User",
+     "url": "https://github.com/baiting0522"
+    },
+    "pushedAt": "2024-05-07T06:23:21Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/baiting0522/conformal-prediction-time-series"
+   },
+   {
+    "createdAt": "2026-11-14T11:08:14Z",
+    "description": "An advanced uncertainty quantification pipeline for non-stationary time series using Adaptive Conformal Inference (ACI).",
+    "forksCount": 0,
+    "fullName": "ayabalat08-rgb/Adaptive-Conformal-Prediction-Time-Series",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD5ttLw",
+     "is_bot": false,
+     "login": "ayabalat08-rgb",
+     "type": "User",
+     "url": "https://github.com/ayabalat08-rgb"
+    },
+    "pushedAt": "2026-11-14T20:42:01Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/ayabalat08-rgb/Adaptive-Conformal-Prediction-Time-Series"
+   }
+  ]
+ },
+ {
+  "n": 27,
+  "part": "skills",
+  "query": "claude skills trading",
+  "at": "2026-12-19T18:31:49+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-11-03T11:36:38Z",
+    "description": "Claude Skill for Taiwan index futures swing trading: SMC, Fibonacci, ATR trailing stop, multi-timeframe analysis. Educational use only.Claude Skill：台指期／TMF 波段交易分析框架（SMC、費波那契、ATR 移動停利、多週期共振）｜僅供教育參考claude-skill trading smc tradingview pine-script taiwan-futures atr",
+    "forksCount": 0,
+    "fullName": "jingchigao/xg-trading-system-public",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCab9Mg",
+     "is_bot": false,
+     "login": "jingchigao",
+     "type": "User",
+     "url": "https://github.com/jingchigao"
+    },
+    "pushedAt": "2026-11-03T11:36:40Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/jingchigao/xg-trading-system-public"
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "part": "skills",
+  "query": "claude code plugin stock",
+  "at": "2026-12-19T18:31:52+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-06-06T00:23:22Z",
+    "description": "Claude Code plugin - stock buy review deep skill",
+    "forksCount": 0,
+    "fullName": "qkrwjddnjs70-sys/stock-tools",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOEIjXUA",
+     "is_bot": false,
+     "login": "qkrwjddnjs70-sys",
+     "type": "User",
+     "url": "https://github.com/qkrwjddnjs70-sys"
+    },
+    "pushedAt": "2026-06-06T00:23:47Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/qkrwjddnjs70-sys/stock-tools"
+   }
+  ]
+ },
+ {
+  "n": 29,
+  "part": "skills",
+  "query": "claude skills finance investing",
+  "at": "2026-12-19T18:31:55+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 30,
+  "part": "skills",
+  "query": "awesome claude skills",
+  "at": "2026-12-19T18:31:58+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2025-10-17T07:15:01Z",
+    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+    "forksCount": 10418,
+    "fullName": "ComposioHQ/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 1985,
+    "owner": {
+     "id": "O_kgDOB6g3rw",
+     "is_bot": false,
+     "login": "ComposioHQ",
+     "type": "Organization",
+     "url": "https://github.com/ComposioHQ"
+    },
+    "pushedAt": "2026-09-18T07:16:11Z",
+    "stargazersCount": 81907,
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2025-10-16T20:42:39Z",
+    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows — particularly Claude Code",
+    "forksCount": 2321,
+    "fullName": "travisvn/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 1072,
+    "owner": {
+     "id": "MDQ6VXNlcjI2ODY0MTU=",
+     "is_bot": false,
+     "login": "travisvn",
+     "type": "User",
+     "url": "https://github.com/travisvn"
+    },
+    "pushedAt": "2026-04-28T19:30:24Z",
+    "stargazersCount": 16140,
+    "url": "https://github.com/travisvn/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2025-10-17T15:05:35Z",
+    "description": "A curated list of Claude Skills.",
+    "forksCount": 2881,
+    "fullName": "BehiSecc/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 1038,
+    "owner": {
+     "id": "U_kgDODYJ0EQ",
+     "is_bot": false,
+     "login": "BehiSecc",
+     "type": "User",
+     "url": "https://github.com/BehiSecc"
+    },
+    "pushedAt": "2026-11-02T12:16:33Z",
+    "stargazersCount": 10566,
+    "url": "https://github.com/BehiSecc/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2025-10-21T11:29:25Z",
+    "description": "🎯 The definitive collection of 50+ verified Awesome Claude Skills for Claude Code, Claude.ai, and API. Boost productivity with TDD, debugging, git workflows, document processing, and more. Community-driven, actively maintained.",
+    "forksCount": 911,
+    "fullName": "karanb192/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 515,
+    "owner": {
+     "id": "MDQ6VXNlcjMyNjQ5Mzc=",
+     "is_bot": false,
+     "login": "karanb192",
+     "type": "User",
+     "url": "https://github.com/karanb192"
+    },
+    "pushedAt": "2026-12-17T04:43:04Z",
+    "stargazersCount": 633,
+    "url": "https://github.com/karanb192/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2025-10-26T02:06:15Z",
+    "description": "Claude Skills developed for brain-workers. Dev by Fleury, an Ex-McKinsey and now AI product manager. 小红书/RedNote@如宝｜AI&Anlalytics. Email me @fleurytian@gmail.com",
+    "forksCount": 54,
+    "fullName": "fleurytian/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 6,
+    "owner": {
+     "id": "U_kgDOCWeAYQ",
+     "is_bot": false,
+     "login": "fleurytian",
+     "type": "User",
+     "url": "https://github.com/fleurytian"
+    },
+    "pushedAt": "2026-05-01T09:23:08Z",
+    "stargazersCount": 335,
+    "url": "https://github.com/fleurytian/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2025-10-17T23:59:04Z",
+    "description": "",
+    "forksCount": 36,
+    "fullName": "JayZeeDesign/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 10,
+    "owner": {
+     "id": "MDQ6VXNlcjIyNTMyNTI3",
+     "is_bot": false,
+     "login": "JayZeeDesign",
+     "type": "User",
+     "url": "https://github.com/JayZeeDesign"
+    },
+    "pushedAt": "2025-10-18T07:19:57Z",
+    "stargazersCount": 173,
+    "url": "https://github.com/JayZeeDesign/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2025-12-23T03:14:39Z",
+    "description": "A curated list of awesome claude skills",
+    "forksCount": 42,
+    "fullName": "Chat2AnyLLM/awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 9,
+    "owner": {
+     "id": "O_kgDODXUStw",
+     "is_bot": false,
+     "login": "Chat2AnyLLM",
+     "type": "Organization",
+     "url": "https://github.com/Chat2AnyLLM"
+    },
+    "pushedAt": "2026-12-19T15:18:53Z",
+    "stargazersCount": 156,
+    "url": "https://github.com/Chat2AnyLLM/awesome-claude-skills"
+   },
+   {
+    "createdAt": "2026-03-07T08:59:07Z",
+    "description": "An awesome Claude skill for structured marketing research system. Covers competitor analysis, avatar profiling, positioning, value propositions, and mental models.",
+    "forksCount": 8,
+    "fullName": "ishwarjha/claude-marketing-research-skill",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 2,
+    "owner": {
+     "id": "MDQ6VXNlcjMyOTQyNzI=",
+     "is_bot": false,
+     "login": "ishwarjha",
+     "type": "User",
+     "url": "https://github.com/ishwarjha"
+    },
+    "pushedAt": "2026-11-08T16:51:27Z",
+    "stargazersCount": 68,
+    "url": "https://github.com/ishwarjha/claude-marketing-research-skill"
+   },
+   {
+    "createdAt": "2026-04-28T17:38:50Z",
+    "description": "🤖 Data Science & AI/ML skill suite derived from BehiSecc/awesome-claude-skills.",
+    "forksCount": 1,
+    "fullName": "Winnershitram/r17-behisecc-awesome-claude-skills-datascience",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD-8AjA",
+     "is_bot": false,
+     "login": "Winnershitram",
+     "type": "User",
+     "url": "https://github.com/Winnershitram"
+    },
+    "pushedAt": "2026-04-28T18:34:37Z",
+    "stargazersCount": 56,
+    "url": "https://github.com/Winnershitram/r17-behisecc-awesome-claude-skills-datascience"
+   },
+   {
+    "createdAt": "2026-03-17T16:30:46Z",
+    "description": "",
+    "forksCount": 12,
+    "fullName": "ArogyaReddy/ComposioHQ-awesome-claude-skills",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 2,
+    "owner": {
+     "id": "MDQ6VXNlcjEyMDMyMTAx",
+     "is_bot": false,
+     "login": "ArogyaReddy",
+     "type": "User",
+     "url": "https://github.com/ArogyaReddy"
+    },
+    "pushedAt": "2026-03-17T16:31:39Z",
+    "stargazersCount": 53,
+    "url": "https://github.com/ArogyaReddy/ComposioHQ-awesome-claude-skills"
+   },
+   {
+    "createdAt": "2026-04-28T17:37:21Z",
+    "description": "🔒 Security & Compliance skill suite derived from travisvn/awesome-claude-skills.",
+    "forksCount": 0,
+    "fullName": "regimentpebblehearth/r09-travisvn-awesome-claude-skills-security",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD-7cTQ",
+     "is_bot": false,
+     "login": "regimentpebblehearth",
+     "type": "User",
+     "url": "https://github.com/regimentpebblehearth"
+    },
+    "pushedAt": "2026-04-28T18:33:31Z",
+    "stargazersCount": 51,
+    "url": "https://github.com/regimentpebblehearth/r09-travisvn-awesome-claude-skills-security"
+   },
+   {
+    "createdAt": "2026-04-28T17:37:01Z",
+    "description": "🛒 E-commerce & Retail skill suite derived from ComposioHQ/awesome-claude-skills.",
+    "forksCount": 1,
+    "fullName": "OrdinaryChart/r08-composiohq-awesome-claude-skills-ecommerce",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD-7V0A",
+     "is_bot": false,
+     "login": "OrdinaryChart",
+     "type": "User",
+     "url": "https://github.com/OrdinaryChart"
+    },
+    "pushedAt": "2026-04-28T18:33:20Z",
+    "stargazersCount": 50,
+    "url": "https://github.com/OrdinaryChart/r08-composiohq-awesome-claude-skills-ecommerce"
+   }
+  ]
+ },
+ {
+  "n": 31,
+  "part": "mcp",
+  "query": "mcp server stock market data",
+  "at": "2026-12-19T18:32:00+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-06-02T22:11:35Z",
+    "description": "Public listing of the hosted Stocklake MCP server: stock market data, indicators, news, insider filings and research for AI assistants. Server code is not in this repo.",
+    "forksCount": 0,
+    "fullName": "mweber89/stocklake-mcp",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjY1NTQwOTQw",
+     "is_bot": false,
+     "login": "mweber89",
+     "type": "User",
+     "url": "https://github.com/mweber89"
+    },
+    "pushedAt": "2026-12-13T21:52:51Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/mweber89/stocklake-mcp"
+   }
+  ]
+ },
+ {
+  "n": 32,
+  "part": "mcp",
+  "query": "mcp server alpaca trading",
+  "at": "2026-12-19T18:32:03+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 33,
+  "part": "mcp",
+  "query": "mcp server sec edgar",
+  "at": "2026-12-19T18:32:06+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2026-06-10T13:20:31Z",
+    "description": "AI-powered investment research MCP server: SEC EDGAR, Alpha Vantage, NewsAPI, Google Trends — deployable on Railway",
+    "forksCount": 0,
+    "fullName": "angelsmolyaninova-design/investment-research-mcp",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD4LhBA",
+     "is_bot": false,
+     "login": "angelsmolyaninova-design",
+     "type": "User",
+     "url": "https://github.com/angelsmolyaninova-design"
+    },
+    "pushedAt": "2026-06-10T15:20:40Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/angelsmolyaninova-design/investment-research-mcp"
+   },
+   {
+    "createdAt": "2026-11-09T17:49:27Z",
+    "description": "Beefi MCP server: SEC EDGAR financials, insider trades, 13F holdings and filings for Claude, ChatGPT and Cursor",
+    "forksCount": 0,
+    "fullName": "capaxelabs/beefi-ai-mcp",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjc0NzA2ODcz",
+     "is_bot": false,
+     "login": "capaxelabs",
+     "type": "Organization",
+     "url": "https://github.com/capaxelabs"
+    },
+    "pushedAt": "2026-11-09T18:21:16Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/capaxelabs/beefi-ai-mcp"
+   },
+   {
+    "createdAt": "2026-12-19T00:36:03Z",
+    "description": "Live $0.004 x402 MCP Server: SEC EDGAR Filings, ECB FX Rates, Weather, Holidays, IP Intel & Market Data",
+    "forksCount": 0,
+    "fullName": "bgdnkor/extra-world-pulse",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOFgUb7w",
+     "is_bot": false,
+     "login": "bgdnkor",
+     "type": "User",
+     "url": "https://github.com/bgdnkor"
+    },
+    "pushedAt": "2026-12-19T00:37:38Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/bgdnkor/extra-world-pulse"
+   },
+   {
+    "createdAt": "2026-04-22T17:30:32Z",
+    "description": "Multi-agent quant research copilot with 3 self-authored MCP servers (sec-edgar / fred-macro / backtest). LangGraph Supervisor + 40-task eval.",
+    "forksCount": 0,
+    "fullName": "LovRanRan/quant-research-copilot",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOB0eQHw",
+     "is_bot": false,
+     "login": "LovRanRan",
+     "type": "User",
+     "url": "https://github.com/LovRanRan"
+    },
+    "pushedAt": "2026-12-16T04:16:44Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/LovRanRan/quant-research-copilot"
+   },
+   {
+    "createdAt": "2026-12-08T16:18:33Z",
+    "description": "24-tool Financial & Alt-Data Remote MCP Server (SEC EDGAR XBRL, Form 4, 13F, ATS jobs, YC startups, Shopify, KYB, Crypto/DeFi)",
+    "forksCount": 0,
+    "fullName": "zxzinn/financial-intelligence-mcp",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBYr0vw",
+     "is_bot": false,
+     "login": "zxzinn",
+     "type": "User",
+     "url": "https://github.com/zxzinn"
+    },
+    "pushedAt": "2026-12-13T05:05:27Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/zxzinn/financial-intelligence-mcp"
+   },
+   {
+    "createdAt": "2026-04-10T23:16:20Z",
+    "description": "Stock & financial intelligence MCP server — SEC EDGAR data for AI agents. 6 tools: financials, filings, compare, insider trades, price history, sector peers. Free, no API key.",
+    "forksCount": 1,
+    "fullName": "Stewyboy1990/stockscope-mcp",
+    "isArchived": true,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjMxMjYxMzE0",
+     "is_bot": false,
+     "login": "Stewyboy1990",
+     "type": "User",
+     "url": "https://github.com/Stewyboy1990"
+    },
+    "pushedAt": "2026-04-11T15:22:31Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/Stewyboy1990/stockscope-mcp"
+   },
+   {
+    "createdAt": "2026-11-27T04:12:59Z",
+    "description": "20 B2B & Regulatory Live Open-Data MCP Servers (SEC EDGAR, OpenFDA, USITC HTS, World Bank, NIH ClinicalTrials, DNS SPF/DMARC) — Zero-dep Python stdio + Hosted Cloud MCP",
+    "forksCount": 0,
+    "fullName": "zhuangruoxiong-cpu/neon-mcp-hub",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOD6xT-Q",
+     "is_bot": false,
+     "login": "zhuangruoxiong-cpu",
+     "type": "User",
+     "url": "https://github.com/zhuangruoxiong-cpu"
+    },
+    "pushedAt": "2026-11-29T13:45:32Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/zhuangruoxiong-cpu/neon-mcp-hub"
+   }
+  ]
+ },
+ {
+  "n": 34,
+  "part": "mcp",
+  "query": "mcp server financial data",
+  "at": "2026-12-19T18:32:08+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2025-06-18T01:28:29Z",
+    "description": "MCP Server Financial Data APIs of Global market without API keys easy to Use, Get Realtime Financial Data From Global Market such US (NASDAQ/NYSE/DOW), China (HKEX, Shenzhen, Shanghai), Europe, India, Japan (TSE), etc.",
+    "forksCount": 2,
+    "fullName": "AI-Hub-Admin/finance-agent-mcp-server",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCwE3QQ",
+     "is_bot": false,
+     "login": "AI-Hub-Admin",
+     "type": "User",
+     "url": "https://github.com/AI-Hub-Admin"
+    },
+    "pushedAt": "2025-10-23T12:35:00Z",
+    "stargazersCount": 10,
+    "url": "https://github.com/AI-Hub-Admin/finance-agent-mcp-server"
+   }
+  ]
+ },
+ {
+  "n": 35,
+  "part": "orchestration",
+  "query": "agent orchestration framework python",
+  "at": "2026-12-19T18:32:11+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 36,
+  "part": "orchestration",
+  "query": "durable workflow agents python",
+  "at": "2026-12-19T18:32:14+00:00",
+  "error": "",
+  "results": []
+ },
+ {
+  "n": 37,
+  "part": "lists",
+  "query": "awesome llm finance",
+  "at": "2026-12-19T18:32:16+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2024-09-17T09:25:45Z",
+    "description": "Large language models in finance: audit, trading, factor research, compliance, credit and evaluation papers",
+    "forksCount": 2,
+    "fullName": "Persdre/awesome-llm-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc-by-4.0",
+     "name": "Creative Commons Attribution 4.0 International",
+     "url": "https://api.github.com/licenses/cc-by-4.0"
+    },
+    "openIssuesCount": 2,
+    "owner": {
+     "id": "MDQ6VXNlcjM1NjI0MDMx",
+     "is_bot": false,
+     "login": "Persdre",
+     "type": "User",
+     "url": "https://github.com/Persdre"
+    },
+    "pushedAt": "2026-11-05T10:26:48Z",
+    "stargazersCount": 6,
+    "url": "https://github.com/Persdre/awesome-llm-finance"
+   },
+   {
+    "createdAt": "2024-03-29T04:27:46Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "7huahua/Awesome-LLM-Finance",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjI2NzYzNjgx",
+     "is_bot": false,
+     "login": "7huahua",
+     "type": "User",
+     "url": "https://github.com/7huahua"
+    },
+    "pushedAt": "2024-03-29T07:40:02Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/7huahua/Awesome-LLM-Finance"
+   },
+   {
+    "createdAt": "2026-02-24T21:26:15Z",
+    "description": "A curated collection of the most impactful Large Language Model resources for the financial industry. 200+ resources, 15+ categories, 30+ papers.",
+    "forksCount": 1,
+    "fullName": "simonpierreboucher02/awesome-llm-finance",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "U_kgDODL-eSw",
+     "is_bot": false,
+     "login": "simonpierreboucher02",
+     "type": "User",
+     "url": "https://github.com/simonpierreboucher02"
+    },
+    "pushedAt": "2026-02-24T21:26:17Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/simonpierreboucher02/awesome-llm-finance"
+   }
+  ]
+ },
+ {
+  "n": 38,
+  "part": "lists",
+  "query": "awesome quant",
+  "at": "2026-12-19T18:32:19+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2015-09-30T09:53:49Z",
+    "description": "A curated list of insanely awesome libraries, packages and resources for Quants (Quantitative Finance)",
+    "forksCount": 4589,
+    "fullName": "wilsonfreitas/awesome-quant",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 492,
+    "owner": {
+     "id": "MDQ6VXNlcjE1ODM5MjI=",
+     "is_bot": false,
+     "login": "wilsonfreitas",
+     "type": "User",
+     "url": "https://github.com/wilsonfreitas"
+    },
+    "pushedAt": "2026-12-19T01:02:07Z",
+    "stargazersCount": 31392,
+    "url": "https://github.com/wilsonfreitas/awesome-quant"
+   },
+   {
+    "createdAt": "2016-05-10T14:42:34Z",
+    "description": "中国的Quant相关资源索引",
+    "forksCount": 1131,
+    "fullName": "thuquant/awesome-quant",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 76,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjE5Mjg4NjA0",
+     "is_bot": false,
+     "login": "thuquant",
+     "type": "Organization",
+     "url": "https://github.com/thuquant"
+    },
+    "pushedAt": "2026-12-17T22:01:36Z",
+    "stargazersCount": 5781,
+    "url": "https://github.com/thuquant/awesome-quant"
+   },
+   {
+    "createdAt": "2018-11-05T21:09:06Z",
+    "description": "Quant/Algorithm trading resources with an emphasis on Machine Learning",
+    "forksCount": 713,
+    "fullName": "grananqvist/Awesome-Quant-Machine-Learning-Trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 32,
+    "owner": {
+     "id": "MDQ6VXNlcjE2ODY1NDcz",
+     "is_bot": false,
+     "login": "grananqvist",
+     "type": "User",
+     "url": "https://github.com/grananqvist"
+    },
+    "pushedAt": "2025-05-21T20:41:58Z",
+    "stargazersCount": 4181,
+    "url": "https://github.com/grananqvist/Awesome-Quant-Machine-Learning-Trading"
+   },
+   {
+    "createdAt": "2017-04-26T11:03:50Z",
+    "description": "Here you can get all the Quantum Machine learning Basics, Algorithms ,Study Materials ,Projects and the descriptions of the projects around the web",
+    "forksCount": 810,
+    "fullName": "krishnakumarsekar/awesome-quantum-machine-learning",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 10,
+    "owner": {
+     "id": "MDQ6VXNlcjE1MDc5NDU0",
+     "is_bot": false,
+     "login": "krishnakumarsekar",
+     "type": "User",
+     "url": "https://github.com/krishnakumarsekar"
+    },
+    "pushedAt": "2024-05-07T21:09:28Z",
+    "stargazersCount": 3722,
+    "url": "https://github.com/krishnakumarsekar/awesome-quantum-machine-learning"
+   },
+   {
+    "createdAt": "2018-01-23T10:07:44Z",
+    "description": "A curated list of awesome quantum computing learning and developing resources.",
+    "forksCount": 481,
+    "fullName": "desireevl/awesome-quantum-computing",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 38,
+    "owner": {
+     "id": "MDQ6VXNlcjE3MTM5MDMy",
+     "is_bot": false,
+     "login": "desireevl",
+     "type": "User",
+     "url": "https://github.com/desireevl"
+    },
+    "pushedAt": "2024-07-24T23:26:58Z",
+    "stargazersCount": 3324,
+    "url": "https://github.com/desireevl/awesome-quantum-computing"
+   },
+   {
+    "createdAt": "2015-06-10T15:56:12Z",
+    "description": ":bar_chart: Websites, Resources, Devices, Wearables, Applications, and Platforms for Self Tracking",
+    "forksCount": 310,
+    "fullName": "woop/awesome-quantified-self",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 52,
+    "owner": {
+     "id": "MDQ6VXNlcjY3Mjg4NjY=",
+     "is_bot": false,
+     "login": "woop",
+     "type": "User",
+     "url": "https://github.com/woop"
+    },
+    "pushedAt": "2026-07-06T15:22:48Z",
+    "stargazersCount": 2830,
+    "url": "https://github.com/woop/awesome-quantified-self"
+   },
+   {
+    "createdAt": "2018-04-25T16:35:33Z",
+    "description": "Curated list of open-source quantum software projects.",
+    "forksCount": 483,
+    "fullName": "qosf/awesome-quantum-software",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 35,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjQ1MjUyNjkx",
+     "is_bot": false,
+     "login": "qosf",
+     "type": "Organization",
+     "url": "https://github.com/qosf"
+    },
+    "pushedAt": "2026-12-19T17:13:22Z",
+    "stargazersCount": 2456,
+    "url": "https://github.com/qosf/awesome-quantum-software"
+   },
+   {
+    "createdAt": "2025-06-30T07:55:08Z",
+    "description": "本仓库面向所有对量化分析或开发感兴趣的量化交易从业者，提供系统性学习量化开发的技术路线，从数据获取、策略开发、回测系统到实盘部署。",
+    "forksCount": 169,
+    "fullName": "0voice/Awesome-QuantDev-Learn",
+    "isArchived": false,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "url": ""
+    },
+    "openIssuesCount": 2,
+    "owner": {
+     "id": "MDEyOk9yZ2FuaXphdGlvbjQzMTA0MTYw",
+     "is_bot": false,
+     "login": "0voice",
+     "type": "Organization",
+     "url": "https://github.com/0voice"
+    },
+    "pushedAt": "2025-07-04T05:41:40Z",
+    "stargazersCount": 1260,
+    "url": "https://github.com/0voice/Awesome-QuantDev-Learn"
+   },
+   {
+    "createdAt": "2026-03-27T05:52:51Z",
+    "description": "量化金融八股文 | 55道高频考点 × 详细解答 | 数学统计 · Python/C++ · 因子与Alpha策略 · 机器学习/深度学习 | 面试 + 学习两用指南",
+    "forksCount": 113,
+    "fullName": "SoYuCry/awesome-quant-interview",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 7,
+    "owner": {
+     "id": "MDQ6VXNlcjg3NTI5Njc5",
+     "is_bot": false,
+     "login": "SoYuCry",
+     "type": "User",
+     "url": "https://github.com/SoYuCry"
+    },
+    "pushedAt": "2026-11-22T10:29:03Z",
+    "stargazersCount": 946,
+    "url": "https://github.com/SoYuCry/awesome-quant-interview"
+   },
+   {
+    "createdAt": "2022-01-01T08:13:27Z",
+    "description": "List of papers related to neural network quantization in recent AI conferences and journals.",
+    "forksCount": 68,
+    "fullName": "Zhen-Dong/Awesome-Quantization-Papers",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 8,
+    "owner": {
+     "id": "MDQ6VXNlcjM0MjQ2OTk3",
+     "is_bot": false,
+     "login": "Zhen-Dong",
+     "type": "User",
+     "url": "https://github.com/Zhen-Dong"
+    },
+    "pushedAt": "2025-03-27T09:13:02Z",
+    "stargazersCount": 858,
+    "url": "https://github.com/Zhen-Dong/Awesome-Quantization-Papers"
+   },
+   {
+    "createdAt": "2024-07-04T02:29:27Z",
+    "description": "A curated list of awesome resources for quantitative investment and trading strategies focusing on artificial intelligence and machine learning applications in finance.",
+    "forksCount": 175,
+    "fullName": "leoncuhk/awesome-quant-ai",
+    "isArchived": false,
+    "license": {
+     "key": "apache-2.0",
+     "name": "Apache License 2.0",
+     "url": "https://api.github.com/licenses/apache-2.0"
+    },
+    "openIssuesCount": 33,
+    "owner": {
+     "id": "MDQ6VXNlcjM2ODYzODU=",
+     "is_bot": false,
+     "login": "leoncuhk",
+     "type": "User",
+     "url": "https://github.com/leoncuhk"
+    },
+    "pushedAt": "2026-11-15T15:37:51Z",
+    "stargazersCount": 699,
+    "url": "https://github.com/leoncuhk/awesome-quant-ai"
+   },
+   {
+    "createdAt": "2018-06-02T15:24:02Z",
+    "description": "Curated list of awesome papers and resources in quantum machine learning",
+    "forksCount": 97,
+    "fullName": "artix41/awesome-quantum-ml",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "MDQ6VXNlcjExNTc5Njg=",
+     "is_bot": false,
+     "login": "artix41",
+     "type": "User",
+     "url": "https://github.com/artix41"
+    },
+    "pushedAt": "2024-06-11T07:18:36Z",
+    "stargazersCount": 532,
+    "url": "https://github.com/artix41/awesome-quantum-ml"
+   }
+  ]
+ },
+ {
+  "n": 39,
+  "part": "lists",
+  "query": "awesome ai in finance",
+  "at": "2026-12-19T18:32:22+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2018-08-29T02:07:02Z",
+    "description": "🔬 A curated list of awesome LLMs & deep learning strategies & tools in financial market.",
+    "forksCount": 1033,
+    "fullName": "georgezouq/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 204,
+    "owner": {
+     "id": "MDQ6VXNlcjU5OTA4NjA=",
+     "is_bot": false,
+     "login": "georgezouq",
+     "type": "User",
+     "url": "https://github.com/georgezouq"
+    },
+    "pushedAt": "2026-11-12T05:25:29Z",
+    "stargazersCount": 6831,
+    "url": "https://github.com/georgezouq/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2024-12-21T09:44:13Z",
+    "description": "Awesome papers on Financial AI and transformative AI ideas.",
+    "forksCount": 7,
+    "fullName": "ihobbang250/Awesome-AI-in-Finance",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "U_kgDOBgr22w",
+     "is_bot": false,
+     "login": "ihobbang250",
+     "type": "User",
+     "url": "https://github.com/ihobbang250"
+    },
+    "pushedAt": "2025-02-27T11:14:23Z",
+    "stargazersCount": 26,
+    "url": "https://github.com/ihobbang250/Awesome-AI-in-Finance"
+   },
+   {
+    "createdAt": "2025-02-09T18:49:20Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "tolufayemi/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjkxNDM4MzE4",
+     "is_bot": false,
+     "login": "tolufayemi",
+     "type": "User",
+     "url": "https://github.com/tolufayemi"
+    },
+    "pushedAt": "2025-02-09T21:08:05Z",
+    "stargazersCount": 1,
+    "url": "https://github.com/tolufayemi/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2026-06-12T10:35:20Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "yash-yashwanth/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODcQhSg",
+     "is_bot": false,
+     "login": "yash-yashwanth",
+     "type": "User",
+     "url": "https://github.com/yash-yashwanth"
+    },
+    "pushedAt": "2026-06-12T10:35:26Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/yash-yashwanth/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2026-05-08T17:56:17Z",
+    "description": "🔬 A curated list of awesome machine learning strategies & tools in financial market.",
+    "forksCount": 0,
+    "fullName": "YvMohsin/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOBZdyXw",
+     "is_bot": false,
+     "login": "YvMohsin",
+     "type": "User",
+     "url": "https://github.com/YvMohsin"
+    },
+    "pushedAt": "2026-05-08T17:56:24Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/YvMohsin/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2026-06-12T09:47:49Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "harshu5429/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCTxj7w",
+     "is_bot": false,
+     "login": "harshu5429",
+     "type": "User",
+     "url": "https://github.com/harshu5429"
+    },
+    "pushedAt": "2026-06-12T09:47:54Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/harshu5429/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2022-07-21T11:04:11Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "jkinda/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjUxMjI3NjI3",
+     "is_bot": false,
+     "login": "jkinda",
+     "type": "User",
+     "url": "https://github.com/jkinda"
+    },
+    "pushedAt": "2022-07-21T11:04:20Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/jkinda/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2026-03-13T15:02:12Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "Shivangisriva/awesome-ai-in-finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCR5XAw",
+     "is_bot": false,
+     "login": "Shivangisriva",
+     "type": "User",
+     "url": "https://github.com/Shivangisriva"
+    },
+    "pushedAt": "2026-03-13T15:02:59Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/Shivangisriva/awesome-ai-in-finance"
+   },
+   {
+    "createdAt": "2026-06-15T18:55:37Z",
+    "description": "",
+    "forksCount": 1,
+    "fullName": "Looprxone/Awesome-AI-In-Finance",
+    "isArchived": false,
+    "license": {
+     "key": "cc0-1.0",
+     "name": "Creative Commons Zero v1.0 Universal",
+     "url": "https://api.github.com/licenses/cc0-1.0"
+    },
+    "openIssuesCount": 1,
+    "owner": {
+     "id": "U_kgDOEChAqg",
+     "is_bot": false,
+     "login": "Looprxone",
+     "type": "User",
+     "url": "https://github.com/Looprxone"
+    },
+    "pushedAt": "2026-06-15T18:57:38Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/Looprxone/Awesome-AI-In-Finance"
+   }
+  ]
+ },
+ {
+  "n": 40,
+  "part": "lists",
+  "query": "awesome systematic trading",
+  "at": "2026-12-19T18:32:25+00:00",
+  "error": "",
+  "results": [
+   {
+    "createdAt": "2022-02-05T20:48:52Z",
+    "description": "A curated list of awesome libraries, packages, strategies, books, blogs, tutorials for systematic trading.",
+    "forksCount": 2032,
+    "fullName": "paperswithbacktest/awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 84,
+    "owner": {
+     "id": "O_kgDOCTzTxg",
+     "is_bot": false,
+     "login": "paperswithbacktest",
+     "type": "Organization",
+     "url": "https://github.com/paperswithbacktest"
+    },
+    "pushedAt": "2026-12-11T08:21:31Z",
+    "stargazersCount": 16609,
+    "url": "https://github.com/paperswithbacktest/awesome-systematic-trading"
+   },
+   {
+    "createdAt": "2021-12-11T17:57:13Z",
+    "description": "A curated list of insanely awesome libraries, packages and resources for systematic trading. Crypto, Stock, Futures, Options, CFDs, FX, and more | 量化交易 | 量化投资",
+    "forksCount": 862,
+    "fullName": "wangzhe3224/awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 71,
+    "owner": {
+     "id": "MDQ6VXNlcjg1NDA1NzU=",
+     "is_bot": false,
+     "login": "wangzhe3224",
+     "type": "User",
+     "url": "https://github.com/wangzhe3224"
+    },
+    "pushedAt": "2026-12-14T14:05:08Z",
+    "stargazersCount": 5568,
+    "url": "https://github.com/wangzhe3224/awesome-systematic-trading"
+   },
+   {
+    "createdAt": "2025-03-19T20:27:48Z",
+    "description": "A curated list of awesome libraries, packages, strategies, books, blogs, tutorials for systematic trading.",
+    "forksCount": 1,
+    "fullName": "dr-m4rc3l/awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjU4NzAxNjk1",
+     "is_bot": false,
+     "login": "dr-m4rc3l",
+     "type": "User",
+     "url": "https://github.com/dr-m4rc3l"
+    },
+    "pushedAt": "2025-03-19T20:31:48Z",
+    "stargazersCount": 4,
+    "url": "https://github.com/dr-m4rc3l/awesome-systematic-trading"
+   },
+   {
+    "createdAt": "2026-08-17T07:27:05Z",
+    "description": "Trying to implement Awesome Systematic Trading repository",
+    "forksCount": 0,
+    "fullName": "fraserb5/trading-system",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOCW7AWw",
+     "is_bot": false,
+     "login": "fraserb5",
+     "type": "User",
+     "url": "https://github.com/fraserb5"
+    },
+    "pushedAt": "2026-12-19T04:44:47Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/fraserb5/trading-system"
+   },
+   {
+    "createdAt": "2026-08-04T00:48:35Z",
+    "description": "量化交易test",
+    "forksCount": 0,
+    "fullName": "greenkitori-oss/awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOEqD18A",
+     "is_bot": false,
+     "login": "greenkitori-oss",
+     "type": "User",
+     "url": "https://github.com/greenkitori-oss"
+    },
+    "pushedAt": "2026-08-04T00:48:36Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/greenkitori-oss/awesome-systematic-trading"
+   },
+   {
+    "createdAt": "2026-03-11T16:52:41Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "buckeyemiao/awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDODKA6sg",
+     "is_bot": false,
+     "login": "buckeyemiao",
+     "type": "User",
+     "url": "https://github.com/buckeyemiao"
+    },
+    "pushedAt": "2026-03-11T16:53:51Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/buckeyemiao/awesome-systematic-trading"
+   },
+   {
+    "createdAt": "2026-09-02T18:31:49Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "Sandeep-Presents/awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjE0ODI4MDcz",
+     "is_bot": false,
+     "login": "Sandeep-Presents",
+     "type": "User",
+     "url": "https://github.com/Sandeep-Presents"
+    },
+    "pushedAt": "2026-09-02T18:32:34Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/Sandeep-Presents/awesome-systematic-trading"
+   },
+   {
+    "createdAt": "2023-06-29T07:00:42Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "yinkafalua/awesome_systematic_trading",
+    "isArchived": false,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "url": "https://api.github.com/licenses/mit"
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "MDQ6VXNlcjg4MDYyOTgx",
+     "is_bot": false,
+     "login": "yinkafalua",
+     "type": "User",
+     "url": "https://github.com/yinkafalua"
+    },
+    "pushedAt": "2023-06-29T07:00:52Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/yinkafalua/awesome_systematic_trading"
+   },
+   {
+    "createdAt": "2026-07-31T09:06:43Z",
+    "description": "",
+    "forksCount": 0,
+    "fullName": "vaibhavsharmasasni-hue/https-github.com-paperswithbacktest-awesome-systematic-trading",
+    "isArchived": false,
+    "license": {
+     "key": "",
+     "name": "",
+     "url": ""
+    },
+    "openIssuesCount": 0,
+    "owner": {
+     "id": "U_kgDOEDkr7A",
+     "is_bot": false,
+     "login": "vaibhavsharmasasni-hue",
+     "type": "User",
+     "url": "https://github.com/vaibhavsharmasasni-hue"
+    },
+    "pushedAt": "2026-07-31T09:06:43Z",
+    "stargazersCount": 0,
+    "url": "https://github.com/vaibhavsharmasasni-hue/https-github.com-paperswithbacktest-awesome-systematic-trading"
+   }
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+﻿מספר,חלק,חיפוש,זמן (UTC),תוצאות,חמש הראשונות
+1,agents,multi-agent llm trading,2026-12-19T18:30:38+00:00,12,EthanXiang777/circuit-framework; QuantiaAI/helm-agents; aiunlocked1412/TradingAgentsGank; lucas8wong/multi-agent-llm-trading-framework; general-liquidity/TiMi
+2,agents,trading agents llm framework,2026-12-19T18:30:41+00:00,0,
+3,agents,llm hedge fund agents,2026-12-19T18:30:44+00:00,0,
+4,agents,financial analyst agent llm,2026-12-19T18:30:46+00:00,0,
+5,agents,quant research agent autonomous,2026-12-19T18:30:49+00:00,1,david-preziuso/quant-agent
+6,agents,llm stock prediction agent memory,2026-12-19T18:30:52+00:00,0,
+7,alpha,formulaic alpha mining,2026-12-19T18:30:55+00:00,7,BiQiBaoWinner/AlphaPareto; wuyihong994/EvoAlpha; ftwangyang/AlphaTree; jiaxingx0718/AlphaMiner; nhl-dp/EvoAlpha
+8,alpha,alpha factor mining reinforcement learning,2026-12-19T18:30:57+00:00,0,
+9,alpha,symbolic regression alpha factors,2026-12-19T18:31:00+00:00,0,
+10,alpha,llm alpha factor generation,2026-12-19T18:31:02+00:00,0,
+11,alpha,quantitative investment platform machine learning,2026-12-19T18:31:05+00:00,0,
+12,alpha,factor analysis alphalens,2026-12-19T18:31:08+00:00,0,
+13,text,sec edgar filings python,2026-12-19T18:31:10+00:00,5,GanB/edgar-analyst; nick-stafford/yeti-coverage; andresf-rodriguez/Finance_DCF_Dashboard; pedacitodecielo-lab/auto-supplier-benchmark; norahabrich/fpa-analytics
+14,text,earnings call transcript llm analysis,2026-12-19T18:31:13+00:00,0,
+15,text,financial sentiment analysis finbert,2026-12-19T18:31:16+00:00,5,ShivamKhunger/Financial-Sentiment-Analysis-Finbert; David1-Hieu/Financial-Sentiment-Analysis-FinBERT; ShengHao011/Financial-Sentiment-Analysis-finBERT-on-Reddit-and-News; nfcolak/essential_text; devcode-X/fedcclora
+16,text,financial news llm dataset point-in-time,2026-12-19T18:31:18+00:00,0,
+17,text,financial llm open source finetune,2026-12-19T18:31:21+00:00,0,
+18,text,structured extraction llm pydantic,2026-12-19T18:31:24+00:00,0,
+19,validation,llm lookahead bias backtest,2026-12-19T18:31:26+00:00,0,
+20,validation,deflated sharpe ratio,2026-12-19T18:31:29+00:00,12,eslazarev/purged-cross-validation; quantskills/skill-backtest-overfit; mnemox-ai/deflated-sharpe; Aliipou/backtest-audit; Nikhil-Kumar-Patel/The-deflated-sharpe-ratio
+21,validation,combinatorial purged cross validation,2026-12-19T18:31:32+00:00,12,ninja-otaku/cpcv-py; Yosri-Ben-Halima/cpcv-train-test-data-split-module; jubro839/CPCV; Jero110/CPCV; bAlemar/Combinatorial-Purged-Cross-Validation
+22,validation,llm evaluation framework agents,2026-12-19T18:31:35+00:00,0,
+23,models,time series foundation model forecasting,2026-12-19T18:31:38+00:00,6,atozto9/tsfm-playground; Akshit-Agrawal-769/nifty-vol-tsfm; shiureseshin/TASCA; ZanePoe/awesome-time-series; BK5102/reserve
+24,models,tabular foundation model,2026-12-19T18:31:41+00:00,12,google-research/tabfm; soda-inria/tabicl; PriorLabs/tabpfn-client; nums-ai/causilo; Lexsi-Labs/TabTune
+25,models,online learning python streaming,2026-12-19T18:31:44+00:00,0,
+26,models,conformal prediction time series,2026-12-19T18:31:47+00:00,3,mzaffran/AdaptiveConformalPredictionsTimeSeries; baiting0522/conformal-prediction-time-series; ayabalat08-rgb/Adaptive-Conformal-Prediction-Time-Series
+27,skills,claude skills trading,2026-12-19T18:31:49+00:00,1,jingchigao/xg-trading-system-public
+28,skills,claude code plugin stock,2026-12-19T18:31:52+00:00,1,qkrwjddnjs70-sys/stock-tools
+29,skills,claude skills finance investing,2026-12-19T18:31:55+00:00,0,
+30,skills,awesome claude skills,2026-12-19T18:31:58+00:00,12,ComposioHQ/awesome-claude-skills; travisvn/awesome-claude-skills; BehiSecc/awesome-claude-skills; karanb192/awesome-claude-skills; fleurytian/awesome-claude-skills
+31,mcp,mcp server stock market data,2026-12-19T18:32:00+00:00,1,mweber89/stocklake-mcp
+32,mcp,mcp server alpaca trading,2026-12-19T18:32:03+00:00,0,
+33,mcp,mcp server sec edgar,2026-12-19T18:32:06+00:00,7,angelsmolyaninova-design/investment-research-mcp; capaxelabs/beefi-ai-mcp; bgdnkor/extra-world-pulse; LovRanRan/quant-research-copilot; zxzinn/financial-intelligence-mcp
+34,mcp,mcp server financial data,2026-12-19T18:32:08+00:00,1,AI-Hub-Admin/finance-agent-mcp-server
+35,orchestration,agent orchestration framework python,2026-12-19T18:32:11+00:00,0,
+36,orchestration,durable workflow agents python,2026-12-19T18:32:14+00:00,0,
+37,lists,awesome llm finance,2026-12-19T18:32:16+00:00,3,Persdre/awesome-llm-finance; 7huahua/Awesome-LLM-Finance; simonpierreboucher02/awesome-llm-finance
+38,lists,awesome quant,2026-12-19T18:32:19+00:00,12,wilsonfreitas/awesome-quant; thuquant/awesome-quant; grananqvist/Awesome-Quant-Machine-Learning-Trading; krishnakumarsekar/awesome-quantum-machine-learning; desireevl/awesome-quantum-computing
+39,lists,awesome ai in finance,2026-12-19T18:32:22+00:00,9,georgezouq/awesome-ai-in-finance; ihobbang250/Awesome-AI-in-Finance; tolufayemi/awesome-ai-in-finance; yash-yashwanth/awesome-ai-in-finance; YvMohsin/awesome-ai-in-finance
+40,lists,awesome systematic trading,2026-12-19T18:32:25+00:00,9,paperswithbacktest/awesome-systematic-trading; wangzhe3224/awesome-systematic-trading; dr-m4rc3l/awesome-systematic-trading; fraserb5/trading-system; greenkitori-oss/awesome-systematic-trading
+41,agents,trading agents,2026-12-19T18:32:51+00:00,10,TauricResearch/TradingAgents; HKUDS/Vibe-Trading; hsliuping/TradingAgents-CN; TraderAlice/OpenAlice; tensortrade-org/tensortrade
+42,agents,ai hedge fund,2026-12-19T18:32:54+00:00,10,virattt/ai-hedge-fund; olaxbt/ai-market-maker; 51bitquant/ai-hedge-fund-crypto; JingHao-Leon/dsh-alpha-desk; AI-Brokers/AIBrokers
+43,agents,financial agent llm,2026-12-19T18:32:56+00:00,0,
+44,agents,quant agent,2026-12-19T18:32:59+00:00,10,0xethanq/astra-quant-agent; roan-maverick/ai-trading-strategy-agents; LegalQuants/lq-skills; mirror29/inalpha; agenticsorg/quantum-agentics
+45,agents,fingpt,2026-12-19T18:33:02+00:00,10,AI4Finance-Foundation/FinGPT; AI4Finance-Foundation/FinRobot; AI4Finance-Foundation/FinRAG; mrspiggot/FinGPT; Ronitt272/LLM-Enhanced-Trading
+46,agents,finrobot,2026-12-19T18:33:05+00:00,10,AI4Finance-Foundation/FinRobot; ChaosJu/deepseek-finrobot; Ludwig-H-PW/FinRobot; ashreim-UPL/RoboFinGraph-Agent; yjt2003/Finrobot_MFM5110FinalProject
+47,alpha,alpha mining,2026-12-19T18:33:08+00:00,10,RndmVariableQ/AlphaAgent; dhj74/AlphaEval; BerkinChen/AlphaSAGE; Argithun/AlphaSpire; gta0804/AlphaPROBE
+48,alpha,factor mining,2026-12-19T18:33:11+00:00,10,charliedream1/ai_quant_trade; DemonDamon/FinnewsHunter; rosemarycox5334-debug/AlphaMaster; jeremy-feng/AlphaNet; AtomNotShy/factor_mining
+49,alpha,qlib,2026-12-19T18:33:14+00:00,10,microsoft/qlib; UFund-Me/Qbot; qusong0627/QuantMind; wolkykim/qlibc; qLab/qLib
+50,alpha,alphalens,2026-12-19T18:33:17+00:00,10,quantopian/alphalens; popbo/alphas; GenjiYin/alphalens_modify; hugo2046/streamlit_alphalens; zer0quant/zer0factor
+51,alpha,symbolic regression,2026-12-19T18:33:20+00:00,10,astroautomata/SymbolicRegression.jl; rouyang2017/SISSO; cavalab/srbench; astroautomata/SymTorch; deep-symbolic-mathematics/LLM-SR
+52,text,edgar,2026-12-19T18:33:23+00:00,10,dgunning/edgartools; sec-edgar/sec-edgar; OndrejNepozitek/Edgar-Unity; jadchaar/sec-edgar-downloader; lefterisloukas/edgar-crawler
+53,text,finbert,2026-12-19T18:33:26+00:00,10,ProsusAI/finBERT; valuesimplex/FinBERT; yya518/FinBERT; matlab-deep-learning/transformer-models; flash131307/multi-agent-investment
+54,text,earnings call,2026-12-19T18:33:29+00:00,10,daniel3303/Equibles; GeminiLn/EarningsCall_Dataset; kamathhrishi/finance-agent; cdubiel08/Earnings-Calls-NLP; kbhujbal/AlphaAnalyst-open-source-autonomous-equity-research-agent
+55,text,structured outputs llm,2026-12-19T18:33:32+00:00,10,mt7180/llm_validation; annierana/StructuredOutPutLLMAgent; dickinsonre/swmm-inp-explainer; mahshad123/generative-ai-projects; creativoma/ai-workbench
+56,validation,lookahead bias llm,2026-12-19T18:33:34+00:00,0,
+57,validation,llm evals,2026-12-19T18:33:37+00:00,10,onejune2018/Awesome-LLM-Eval; verifywise-ai/verifywise; synthetic-lab/synbad; gordicaleksa/serbian-llm-eval; nagi-studio/nagi-bench
+58,models,time series foundation model,2026-12-19T18:33:40+00:00,10,google-research/timesfm; Nixtla/nixtla; mistralai/timestral; ant-intl/Falcon-TST; Time-MoE/Time-MoE
+59,models,online machine learning,2026-12-19T18:33:43+00:00,10,online-ml/river; jubatus/jubatus; online-ml/awesome-online-machine-learning; pmerienne/trident-ml; deng-cy/deep_learning_topology_opt
+60,skills,claude skills,2026-12-19T18:33:46+00:00,10,ComposioHQ/awesome-claude-skills; heydamir/unslop; alirezarezvani/claude-skills; nidhinjs/prompt-master; travisvn/awesome-claude-skills
+61,skills,claude skills quant,2026-12-19T18:33:49+00:00,0,
+62,skills,claude code trading,2026-12-19T18:33:52+00:00,10,cubexch/ai-fund; degentic-tools/claude-code-trading-terminal; pedrobraiti/agentic-trading-mcp; linhan-dev/agent-exec; YonsiG/Claude_trade
+63,mcp,alpaca mcp,2026-12-19T18:33:55+00:00,10,alpacahq/alpaca-mcp-server; laukikk/alpaca-mcp; tedlikeskix/alpaca-mcp-server; CharmingSteve/agent-provost; metachain-org/alpaca-mcp-server
+64,mcp,financial mcp server,2026-12-19T18:33:58+00:00,10,seanWeb3dDev/financial-mcp-server; osamadev/financial_mcp_server; mcp-research/financialdatanet__mcp-server; devin6888/financial-mcp-server4j; peters58466-debug/financial-mcp-server
+65,mcp,yahoo finance mcp,2026-12-19T18:34:01+00:00,10,Alex2Yang97/yahoo-finance-mcp; danishashko/yahoo-finance-mcp; emmanuelay/yahoo-finance-mcp; benethos-hub/yahoo-finance-mcp; citizenhicks/yahoo-finance-mcp
+66,orchestration,agent framework,2026-12-19T18:34:04+00:00,10,FoundationAgents/MetaGPT; camel-ai/camel; TransformerOptimus/SuperAGI; QwenLM/Qwen-Agent; GreyDGL/PentestGPT
+67,orchestration,claude agent sdk,2026-12-19T18:34:07+00:00,10,anthropics/claude-agent-sdk-python; agentclientprotocol/claude-agent-acp; anthropics/claude-agent-sdk-demos; codeany-ai/open-agent-sdk-typescript; anthropics/claude-agent-sdk-typescript

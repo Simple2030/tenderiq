@@ -1,0 +1,202 @@
+[
+ {
+  "id": 1,
+  "direction": -1,
+  "chips": 0
+ },
+ {
+  "id": 2,
+  "direction": 1,
+  "chips": 0
+ },
+ {
+  "id": 3,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 4,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 5,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 6,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 7,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 8,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 9,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 10,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 11,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 12,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 13,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 14,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 15,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 16,
+  "direction": 1,
+  "chips": 0
+ },
+ {
+  "id": 17,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 18,
+  "direction": 0,
+  "chips": 1
+ },
+ {
+  "id": 19,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 20,
+  "direction": -1,
+  "chips": 0
+ },
+ {
+  "id": 21,
+  "direction": 1,
+  "chips": 0
+ },
+ {
+  "id": 22,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 23,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 24,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 25,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 26,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 27,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 28,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 29,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 30,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 31,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 32,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 33,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 34,
+  "direction": 0,
+  "chips": 0
+ },
+ {
+  "id": 35,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 36,
+  "direction": 1,
+  "chips": 1
+ },
+ {
+  "id": 37,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 38,
+  "direction": -1,
+  "chips": 0
+ },
+ {
+  "id": 39,
+  "direction": -1,
+  "chips": 1
+ },
+ {
+  "id": 40,
+  "direction": 1,
+  "chips": 1
+ }
+]

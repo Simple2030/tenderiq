@@ -2,3 +2,4 @@
 - 2026-12-19 · [STOCKY — בדיקות עומק וחריגות](research/runs/2026-12-19-depth/README.md) · [מעבדה](research/runs/2026-12-19-depth/index.html)
 - 2026-12-19 · [אימון מומחים, שחזור חודש ובקרת חלונות](research/runs/2026-12-19-forward/README.md)
 - 2026-12-19 · [בדיקת חיכוך ועלויות ובקרת סקטור](research/runs/2026-12-19-friction/README.md)
+- 2026-12-19 · [שכבת הסוכנים, הידע והסקילים: מה לאמץ ומה לבנות](research/runs/2026-12-19-agents/README.md) · [מעבדה](research/runs/2026-12-19-agents/index.html) · [ביקורת נפרדת](research/runs/2026-12-19-agents/audit.md)
