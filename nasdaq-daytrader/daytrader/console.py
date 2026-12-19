@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import fmean, stdev
 from urllib.parse import urlparse
 
-from . import astra, entry_live, intel, pulse_run, radar
+from . import astra, entry_live, intel, pulse_run, radar, terminal
 from .committee import POLICY
 from .config import CostConfig
 from .costs import CostModel
@@ -219,6 +219,10 @@ def feed():
     if snap["ready"]:
         pulse_run.save(Path("state/panel.json"), snap)
     entry_live.observe(slots, now, public=True)
+    try:
+        terminal.capture(day, slots)
+    except (ValueError, OSError):
+        pass
     return old, snap, intel.tape(slots, now, snap["end"])
 
 
@@ -245,6 +249,7 @@ def main():
         while True:
             try:
                 intel.collect()
+                terminal.sync()
             except (OSError, ValueError, LookupError, TypeError) as exc:
                 print("Intelligence source failed", type(exc).__name__, flush=True)
             threading.Event().wait(300)
@@ -269,8 +274,12 @@ def main():
             if self.path in ASSETS:
                 name, mime = ASSETS[self.path]
                 body = (Path(__file__).parent / name).read_bytes()
-            elif self.path == "/":
-                body = Path(__file__).with_name("equity.html").read_bytes()
+            elif self.path in ("/", "/equity"):
+                body = (
+                    Path(__file__)
+                    .with_name("terminal.html" if self.path == "/" else "equity.html")
+                    .read_bytes()
+                )
                 mime = "text/html"
             elif self.path in ("/radar", "/classic"):
                 body = (
@@ -284,6 +293,8 @@ def main():
             else:
                 if self.path.startswith("/context/") and self.path[9:] in radar.STOCKS:
                     obj = intel.context(self.path[9:], session)
+                elif self.path == "/terminal-data":
+                    obj = terminal.data(panel, history)
                 elif self.path == "/pulse":
                     obj = {
                         "sectors": radar.GROUPS,
