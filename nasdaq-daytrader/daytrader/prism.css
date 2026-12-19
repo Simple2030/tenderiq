@@ -917,8 +917,8 @@ html[data-theme="day"] body {
   --ink: #0a2342;
   --soft: #566b82;
   --label: #455b76;
-  --accent: #075ec2;
-  --blue: #0865de;
+  --accent: #0046ef;
+  --blue: #004bff;
   --sea: var(--accent);
   --chartink: #145fec;
   --rail: #f4f7fb;
@@ -1005,7 +1005,7 @@ html header.prism-head #desk-rail {
   margin: 0;
   gap: 3px;
   overflow: auto;
-  background: #081e39;
+  background: #003ded;
   border: 0;
   scrollbar-width: none;
 }
@@ -1036,7 +1036,7 @@ html header.prism-head #desk-rail :is(a, button) {
   stroke-linejoin: round;
 }
 html header.prism-head #desk-rail :is(a, button):is(:hover, .active) {
-  background: #12375d;
+  background: #002cc1;
   color: white;
   box-shadow: inset -3px 0 #1cc9f3;
 }
@@ -1099,8 +1099,8 @@ html body.terminal .intro #refresh {
 }
 html body.terminal .intro :is(#school, .action:hover) {
   color: white;
-  background: #085fcb;
-  border-color: #085fcb;
+  background: #004aff;
+  border-color: #004aff;
 }
 html body.terminal .metrics {
   gap: 0;
@@ -1311,7 +1311,7 @@ html body.terminal .agent {
   padding: 9px 13px;
 }
 html body #costLab .cl-tabs [aria-pressed="true"] {
-  background: #075fc6;
+  background: #004aff;
   color: white;
 }
 html body #costLab .cl-box {
@@ -1498,3 +1498,8 @@ html body.terminal #more {
     padding: 9px 0;
   }
 }
+html header.prism-head #desk-rail :is(a,button){color:#fff}
+html header.prism-head #desk-rail{background:linear-gradient(165deg,#005aff,#0037ed 62%,#0027b7)}
+html header.prism-head #desk-rail :is(a,button):is(:hover,.active){background:#0024b8;box-shadow:inset -4px 0 #4ff6ff}
+#desk-rail .active svg{color:#67ffff}
+.cloud-note{background:#003cde;color:white;padding:5px 12px;text-align:center;font-size:12px}
