@@ -220,7 +220,9 @@ def advance(ledger, prior, bar):
     rows.append(row)
     if len(rows) % committee.BLOCK == 0:
         for key, model in store["models"].items():
-            review = committee.audit(rows, key)
+            review = committee.audit(
+                rows, key, ledger.get("discovery", {}).get("trials", 0)
+            )
             if len(model["gain"]) < 20 or fmean(model["gain"]) <= 0:
                 review["approved"] = False
                 if "forecast" not in review["veto"]:

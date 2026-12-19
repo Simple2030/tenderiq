@@ -4,23 +4,14 @@ from datetime import datetime, timedelta
 
 from . import integrity
 from . import pulse
-from .config import CostConfig
-from .costs import CostModel
+from .costs import profile
 from .feeds import ET
 
 REVISION = "public-tiered-v2"
 # Direct IBKR Pro US equities, first 300k shares/month, assumed Nasdaq taker.
 # https://www.interactivebrokers.com/en/pricing/commissions-stocks.php
 # https://www.interactivebrokers.com/en/accounts/fees/INETstkfee.php
-TIERED = CostModel(
-    CostConfig(
-        commission_per_share=0.0035,
-        commission_min=0.35,
-        sec_fee_rate=0.0000206,
-        finra_taf_per_share=0.0,
-        finra_taf_max=0.0,
-    )
-)
+TIERED = profile("ibkr-tiered")
 
 
 def leg(ref, qty, buy):
@@ -146,3 +137,15 @@ def reconciled(day, row):
         )
     except (ValueError, TypeError, KeyError, OverflowError):
         return False
+
+
+def compare(price, qty):
+    """Round-trip cost in basis points of notional under each named profile, same order."""
+    fixed = profile("fixed-conservative")
+    buy, sell = fixed.fill_price(price, True), fixed.fill_price(price, False)
+    legacy = qty * (buy - sell) + fixed.fees(qty, buy, False) + fixed.fees(qty, sell, True)
+    tiered = sum(leg(price, qty, b)["cost"] for b in (True, False))
+    return {
+        "fixed-conservative": legacy * 10000 / (price * qty),
+        "ibkr-tiered": tiered * 10000 / (price * qty),
+    }

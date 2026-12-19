@@ -3,6 +3,7 @@
 from math import ceil, isfinite, prod, sqrt
 from statistics import NormalDist, fmean, median, stdev
 
+from . import trials
 from .lab import stats, verdict
 from .specialists import SPECS
 
@@ -42,8 +43,10 @@ def alpha_t(returns, market):
     return intercept / sqrt(variance) if variance > 1e-18 else 0.0
 
 
-def audit(rows, key):
-    """Use completed sessions only. Spending 1/(k(k+1)) bounds repeated looks."""
+def audit(rows, key, discovery=0):
+    """Use completed sessions only. Spending 1/(k(k+1)) bounds repeated looks.
+
+    The Bonferroni factor is the desk-wide census, not this track's own count."""
     calls = [(row, row["calls"][key]) for row in rows if key in row["calls"]]
     trades = sum(bool(c["shares"]) for _, c in calls)
     net = [row["calls"].get(key, {}).get("r", [0, 0, 0])[1] for row in rows]
@@ -53,7 +56,8 @@ def audit(rows, key):
     ]
     t = alpha_t(net, [r["market"] for r in rows])
     look = max(1, len(rows) // BLOCK)
-    p = min(1.0, 2 * NormalDist().cdf(-abs(t)) * TRIALS * look * (look + 1))
+    factor = max(TRIALS, trials.total(discovery))
+    p = min(1.0, 2 * NormalDist().cdf(-abs(t)) * factor * look * (look + 1))
     score = stats(net, trades)
     stress = stats(stressed, trades)
     # Use the whole domain family as robustness check rather than the tested model alone.
@@ -86,6 +90,7 @@ def audit(rows, key):
         "trades": trades,
         "alpha_t": round(t, 4),
         "adjusted_p": p,
+        "trial_factor": factor,
         "screen": screen,
         "family_median_sharpe": median(peers),
     }
