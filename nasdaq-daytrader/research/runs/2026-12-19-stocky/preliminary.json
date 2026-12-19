@@ -1,0 +1,86 @@
+{
+ "quantstats": {
+  "checks": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "ffn": {
+  "checks": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "empyrical-reloaded": {
+  "checks": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "PyPortfolioOpt": {
+  "checks": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "TA-Lib": {
+  "checks": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "skfolio": {
+  "checks": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ }
+}

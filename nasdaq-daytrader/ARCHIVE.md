@@ -1,0 +1,1 @@
+- 2026-12-19 · [STOCKY — סקירת תשתיות מחקר כמותי ומסחר מדומה](research/runs/2026-12-19-stocky/README.md) · [ביקורת עצמאית](research/runs/2026-12-19-stocky/audit.md)
