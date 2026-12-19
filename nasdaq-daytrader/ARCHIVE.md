@@ -1,3 +1,4 @@
 - 2026-12-19 · [STOCKY — סקירת תשתיות מחקר כמותי ומסחר מדומה](research/runs/2026-12-19-stocky/README.md) · [ביקורת עצמאית](research/runs/2026-12-19-stocky/audit.md)
 - 2026-12-19 · [STOCKY — בדיקות עומק וחריגות](research/runs/2026-12-19-depth/README.md) · [מעבדה](research/runs/2026-12-19-depth/index.html)
 - 2026-12-19 · [אימון מומחים, שחזור חודש ובקרת חלונות](research/runs/2026-12-19-forward/README.md)
+- 2026-12-19 · [בדיקת חיכוך ועלויות ובקרת סקטור](research/runs/2026-12-19-friction/README.md)

@@ -78,6 +78,12 @@ def settle(day, bars, row, symbol):
     tape = bars.get(symbol, {})
     a, b = tape[t + 5].open, tape[t + 15].open
     qty = int(pulse.CASH * pulse.WEIGHT / a)
+    signal = row.get("signal") or {}
+    if signal.get("cost_gate") and symbol == row.get("symbol"):
+        reference = signal["facts"]["price"]
+        if not integrity.price(reference):
+            return None
+        qty = min(qty, int(pulse.CASH * pulse.WEIGHT / reference))
     if not qty:
         return None
     at, exit_at = planned(day, t)

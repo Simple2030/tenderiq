@@ -825,3 +825,85 @@ html header.prism-head {
     padding-inline: 6px;
   }
 }
+/* STOCKY · financial workspace */
+:root{--display:Inter,NotoIL,Arial,sans-serif;--sea:#047862;--chartink:#2c56bd;--brand:#072f36}
+html[data-theme="day"],html[data-theme="day"] body{--bg:#eff3f4;--card:#fff;--sheet:#fff;--ink:#102b35;--soft:#506772;--accent:#006957;--blue:#075f68;--ice:#1f5f70;--tagbg:#daf3ec;--tag:#006453;--line:#dbe4e6;--teal:#027564;--a:#007766;--wash:#e2f6ef;--darker:#f5f9fa;--buy:#00826d;--rose:#bd3d43;--shadow:0 3px 10px #18393e06}
+html[data-theme="night"]{--sea:#5ad9ba;--chartink:#91bafa;--accent:#63dbbe}
+html header.prism-head{background:#0b2530;border:0;min-height:72px;padding:0 3.2%;gap:20px;color:white;box-shadow:none}
+html header.prism-head .prism-logo{font:750 24px Inter,Arial;letter-spacing:-1.15px;color:white;gap:9px}
+html header.prism-head .prism-logo svg{width:34px;height:36px}
+html header.prism-head nav :is(a,button){color:#bed0d6;font-weight:510;background:none;min-height:44px;border-radius:9px}
+html header.prism-head nav :is(a,button):is(.active,:hover){background:#20424b;color:white}
+html header.prism-head nav :is(a,button).active:before{content:"";width:6px;height:6px;background:#69e3b8;border-radius:50%;margin-left:7px}
+html .prism-head .sim{border:1px solid #35505a;background:none;color:#a6ebd4;border-radius:6px}
+html .prism-head .prism-tools time{color:#c8dadd}
+html .prism-head #theme{color:#e7f4f6;background:#173844;border:1px solid #34515b;width:38px;height:38px}
+html .terminal .intro #school,html .terminal .monogram,html .academy .school-top,html .terminal .metric:first-child{background:#103942;border-color:#103942;box-shadow:none}
+html .terminal .intro #school:hover{background:#006957}
+html .terminal .card,html .terminal .metric,html body .grid section,html body .band{border-radius:16px;box-shadow:0 3px 8px #0d303605}
+html .terminal .intro{padding-block:12px}
+html .terminal .intro h1,html .top h1{font-weight:720;letter-spacing:-1px}
+html .terminal .metric:not(:first-child){background:var(--card)}
+html .terminal .metric{padding:19px}
+html .terminal .desk{gap:16px}
+html .terminal .watch .stock.active{background:var(--wash);box-shadow:inset -3px 0 var(--sea)}
+html .terminal .intro .action{border-radius:10px;padding:9px 14px}
+html .terminal .card .head{padding:16px}
+html .terminal .card h2{font-size:17px}
+html .terminal .tabs button.active{background:var(--tagbg);color:var(--tag)}
+html .terminal .metrics{gap:16px}
+html main.costdesk{max-width:1540px;width:94%;margin:0 auto;padding:0 0 52px}
+#costLab{position:relative;color:var(--ink);font-family:var(--display);margin-bottom:34px}
+#costLab h1{font-size:clamp(25px,2.25vw,36px);font-weight:720;letter-spacing:-1.2px;margin:0;line-height:1.3}
+#costLab h2{color:var(--ink);font-size:18px;letter-spacing:-.45px;margin:0}
+#costLab small{font-size:13px;line-height:1.6;color:var(--soft)}
+#costLab .cl-row{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+#costLab .cl-title{padding:26px 0 20px}
+#costLab .cl-tabs{background:var(--line);border-radius:12px;padding:4px;display:flex}
+#costLab .cl-tabs button{font:560 14px var(--display);background:none;color:var(--soft);padding:0 16px;min-height:41px;cursor:pointer;border:none;box-shadow:none;border-radius:9px;white-space:nowrap}
+#costLab .cl-tabs [aria-pressed=true]{color:var(--ink);background:var(--card);box-shadow:0 2px 5px #24395215}
+#costLab .cl-market{display:flex;align-items:stretch;overflow:auto;scrollbar-width:thin;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+#costLab .cl-asset{flex:1;padding:13px 19px;border-left:1px solid var(--line);min-width:116px;direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+#costLab .cl-asset b{font-weight:680}
+#costLab .cl-asset span{font-size:13px;font-weight:590}
+#costLab .cl-matrix{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(315px,1fr);gap:18px}
+#costLab .cl-box{padding:22px 25px;background:var(--card);border-radius:18px;border:1px solid var(--line);min-width:0}
+#costLab .cl-value{font:650 clamp(30px,3vw,45px) Inter,sans-serif;letter-spacing:-1.8px;display:block;margin-top:8px}
+#costLab .cl-big{display:flex;justify-content:space-between;align-items:end;gap:10px;padding-top:6px}
+#costLab .cl-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft);margin-top:10px}
+#costLab .cl-legend span:before{content:"";background:var(--stroke);display:inline-block;width:16px;height:3px;vertical-align:middle;border-radius:2px;margin-left:6px}
+#costLab .cl-bars{height:15px;display:flex;gap:3px;overflow:hidden;border-radius:5px;margin:16px 0}
+#costLab .cl-list>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;gap:7px}
+#costLab .cl-list i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:8px}
+#costLab .cl-sum{font:660 31px Inter,sans-serif;letter-spacing:-1px}
+#costLab .cl-foot{padding:13px 0 0;font-size:13px;color:var(--soft);line-height:1.7}
+#costLab .cl-mode{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:640;cursor:pointer}
+#costLab .cl-mode input{accent-color:var(--sea);width:18px;height:18px;margin:0}
+#costLab .cl-pill{font-weight:580;padding:5px 10px;border-radius:7px;background:var(--chip);color:var(--gold,var(--amber));font-size:12px}
+#costLab .cl-plot{display:block;width:100%;height:236px;margin-top:7px;cursor:crosshair;touch-action:pan-y}
+#costLab .cl-detail{text-align:right;min-height:24px;color:var(--soft);font-size:13px}
+#costLab .cl-footer{margin-top:17px;padding:17px 24px;border-radius:16px;color:#e5f4f3;background:#103942;display:flex;align-items:center;gap:25px;justify-content:space-between}
+#costLab .cl-footer a{color:#abf5da;font-weight:620;text-decoration:none;font-size:14px;white-space:nowrap}
+#costLab .cl-footer span{line-height:1.7;font-size:14px}
+#costLab .cl-chartnums{display:flex;gap:30px}
+#costLab .cl-chartnums bdi{display:block;font-size:19px;font-weight:620}
+#costLab .cl-scroll{overflow:auto}
+#costLab table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
+#costLab td,#costLab th{font-size:14px;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 11px;color:var(--ink)}
+#costLab th{font-size:13px;color:var(--soft);font-weight:530}
+#costLab details{margin-top:17px}
+#costLab summary{cursor:pointer;font-weight:640}
+#costLab .cl-down{color:var(--rose)}#costLab .cl-up{color:var(--sea)}
+@media(max-width:1150px){html header.prism-head{flex-wrap:wrap;gap:6px;padding:12px 3% 0}html header.prism-head nav{width:100%;order:3}#costLab .cl-matrix{grid-template-columns:1fr 345px}#costLab .cl-box{padding:18px}}
+@media(max-width:910px){#costLab .cl-matrix{grid-template-columns:1fr}#costLab .cl-footer{align-items:start;flex-direction:column;gap:9px}#costLab .cl-tabs{max-width:100%;overflow:auto}#costLab .cl-plot{height:200px}}
+@media(max-width:620px){html header.prism-head .prism-logo{font-size:20px}html .terminal .metrics,html .terminal .desk{gap:9px}html .terminal .metric{padding:12px}#costLab .cl-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#costLab .cl-title{padding:20px 0 12px}#costLab .cl-box{padding:16px}#costLab .cl-chartnums{gap:13px}#costLab .cl-big{flex-wrap:wrap}#costLab .cl-asset{padding:13px}#costLab .cl-legend{gap:9px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#costLab,.terminal .desk{animation:clshow .35s ease-out}html button,html .prism-head a{transition:background-color .18s,transform .18s}html button:hover,html .prism-head a:hover{transform:translateY(-1px)}html button:active{transform:translateY(1px)}@keyframes clshow{from{opacity:.15;transform:translateY(5px)}}}
+@media(max-width:620px){
+ html header.prism-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:7px 0 10px}
+ html header.prism-head nav :is(a,button){min-width:0;min-height:40px;justify-content:center;padding:0 2px;font-size:12px}
+ #costLab .cl-market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #costLab .cl-asset{min-width:0;gap:3px;font-size:12px;border-bottom:1px solid var(--line);padding:10px 7px;justify-content:space-evenly;flex-wrap:wrap}
+ #costLab .cl-asset span{font-size:11px}
+ #costLab .cl-detail{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+ #cl-period{unicode-bidi:plaintext}
+}
