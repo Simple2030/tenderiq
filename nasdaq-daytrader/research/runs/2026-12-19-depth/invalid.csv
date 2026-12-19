@@ -1,0 +1,13 @@
+﻿מקרה,מקור,לאחר תיקון
+invalid 7 0.0,ZeroDivisionError,rejected
+invalid 7 -1.0,accepted,rejected
+invalid 7 nan,ValueError,rejected
+invalid 7 inf,rejected,rejected
+invalid 7 None,TypeError,rejected
+invalid 7 True,accepted,rejected
+invalid 17 0.0,accepted,rejected
+invalid 17 -1.0,accepted,rejected
+invalid 17 nan,accepted,rejected
+invalid 17 inf,accepted,rejected
+invalid 17 None,TypeError,rejected
+invalid 17 True,accepted,rejected

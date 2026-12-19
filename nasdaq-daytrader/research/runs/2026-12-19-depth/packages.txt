@@ -1,0 +1,6 @@
+backtesting
+backtrader
+exchange-calendars
+pandas-market-calendars
+polars
+pandera[pandas]

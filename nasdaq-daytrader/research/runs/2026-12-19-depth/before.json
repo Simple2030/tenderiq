@@ -1,0 +1,110 @@
+{
+ "backtesting": {
+  "repo": "backtesting.py",
+  "version": "0.6.6",
+  "checks": 15,
+  "failed": 3,
+  "votes": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   false,
+   true
+  ],
+  "score": 8.33
+ },
+ "backtrader": {
+  "repo": "backtrader",
+  "version": "1.9.78.123",
+  "checks": 15,
+  "failed": 3,
+  "votes": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   false,
+   true
+  ],
+  "score": 8.33
+ },
+ "exchange-calendars": {
+  "repo": "exchange_calendars",
+  "version": "4.13.4",
+  "checks": 827,
+  "failed": 0,
+  "votes": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "pandas-market-calendars": {
+  "repo": "pandas_market_calendars",
+  "version": "5.7.2",
+  "checks": 827,
+  "failed": 0,
+  "votes": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   true,
+   true
+  ],
+  "score": 10.0
+ },
+ "polars": {
+  "repo": "polars",
+  "version": "2.2.0",
+  "checks": 582,
+  "failed": 2,
+  "votes": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   false,
+   true
+  ],
+  "score": 8.33
+ },
+ "pandera": {
+  "repo": "pandera",
+  "version": "0.37.1",
+  "checks": 581,
+  "failed": 1,
+  "votes": [
+   true,
+   true,
+   true,
+   null,
+   null,
+   true,
+   null,
+   false,
+   true
+  ],
+  "score": 8.33
+ }
+}

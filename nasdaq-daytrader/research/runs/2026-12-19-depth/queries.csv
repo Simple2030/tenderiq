@@ -1,0 +1,28 @@
+﻿מספר,נבדק,חיפוש,סה״כ,נשמרו,קישור
+1,2026-12-19T08:46:41.221329,point in time financial data joins,4,4,https://github.com/search?type=repositories&q=point+in+time+financial+data+joins
+2,2026-12-19T08:46:43.768405,asof join dataframe,0,0,https://github.com/search?type=repositories&q=asof+join+dataframe
+3,2026-12-19T08:46:46.426885,order execution simulator python equities,2,2,https://github.com/search?type=repositories&q=order+execution+simulator+python+equities
+4,2026-12-19T08:46:49.944347,market replay matching engine,77,35,https://github.com/search?type=repositories&q=market+replay+matching+engine
+5,2026-12-19T08:46:53.524467,market microstructure simulator limit order,71,35,https://github.com/search?type=repositories&q=market+microstructure+simulator+limit+order
+6,2026-12-19T08:46:57.126615,order execution latency simulator,30,30,https://github.com/search?type=repositories&q=order+execution+latency+simulator
+7,2026-12-19T08:46:59.719322,backtesting commission slippage stocks,0,0,https://github.com/search?type=repositories&q=backtesting+commission+slippage+stocks
+8,2026-12-19T08:47:03.275963,dataset validation pandas schema,26,26,https://github.com/search?type=repositories&q=dataset+validation+pandas+schema
+9,2026-12-19T08:47:06.822796,time series anomaly missing data,18,18,https://github.com/search?type=repositories&q=time+series+anomaly+missing+data
+10,2026-12-19T08:47:10.782065,financial market data ingestion python,91,35,https://github.com/search?type=repositories&q=financial+market+data+ingestion+python
+11,2026-12-19T08:47:13.651976,corporate actions adjusted stock prices,7,7,https://github.com/search?type=repositories&q=corporate+actions+adjusted+stock+prices
+12,2026-12-19T08:47:16.256988,financial data lineage versioning,0,0,https://github.com/search?type=repositories&q=financial+data+lineage+versioning
+13,2026-12-19T08:47:20.203017,event sourcing python,803,35,https://github.com/search?type=repositories&q=event+sourcing+python
+14,2026-12-19T08:48:38.866065,market calendar nasdaq trading holidays,2,2,https://github.com/search?type=repositories&q=market+calendar+nasdaq+trading+holidays
+15,2026-12-19T08:48:41.966004,time series cross validation purged,15,15,https://github.com/search?type=repositories&q=time+series+cross+validation+purged
+16,2026-12-19T08:48:45.571649,backtest overfitting deflated sharpe,112,35,https://github.com/search?type=repositories&q=backtest+overfitting+deflated+sharpe
+17,2026-12-19T08:48:49.570005,multiple hypothesis testing python,71,35,https://github.com/search?type=repositories&q=multiple+hypothesis+testing+python
+18,2026-12-19T08:48:53.261445,conformal prediction time series,94,35,https://github.com/search?type=repositories&q=conformal+prediction+time+series
+19,2026-12-19T08:48:56.932025,model drift monitoring python,335,35,https://github.com/search?type=repositories&q=model+drift+monitoring+python
+20,2026-12-19T08:49:00.065649,online change point detection python,14,14,https://github.com/search?type=repositories&q=online+change+point+detection+python
+21,2026-12-19T08:49:03.177598,portfolio turnover optimization python,11,11,https://github.com/search?type=repositories&q=portfolio+turnover+optimization+python
+22,2026-12-19T08:49:06.755306,trading risk position sizing,505,35,https://github.com/search?type=repositories&q=trading+risk+position+sizing
+23,2026-12-19T08:49:10.025985,quantitative research experiment tracking,10,10,https://github.com/search?type=repositories&q=quantitative+research+experiment+tracking
+24,2026-12-19T08:49:12.704514,awesome market microstructure,2,2,https://github.com/search?type=repositories&q=awesome+market+microstructure
+25,2026-12-19T08:49:16.082463,awesome time series analysis,24,24,https://github.com/search?type=repositories&q=awesome+time+series+analysis
+26,2026-12-19T08:49:19.956547,pandera in:name,160,35,https://github.com/search?type=repositories&q=pandera+in%3Aname
+27,2026-12-19T08:49:23.838897,polars in:name,2885,35,https://github.com/search?type=repositories&q=polars+in%3Aname

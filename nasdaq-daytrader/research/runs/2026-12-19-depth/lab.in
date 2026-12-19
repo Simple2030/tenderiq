@@ -1,0 +1,48 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STOCKY | בדיקות עומק</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#153347;font:16px/1.55 Arial,sans-serif}main{width:min(1220px,94%);margin:auto;padding-bottom:80px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #cbd9de}b.logo{letter-spacing:3px;font-size:24px}b.logo:before{content:"◩ ";color:#008073}a{color:#006b67;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(28px,4vw,44px);margin:22px 0 0;line-height:1.2}p{max-width:85ch;margin:9px 0 16px}h2{margin:26px 0 10px}small{color:#50667a}article,.scroll{background:white;border:1px solid #d5e0e5;border-radius:15px;margin:16px 0}article{padding:20px}button,input,select{font:inherit;background:white;padding:7px 11px;border:1px solid #c3d3dd;color:inherit;border-radius:9px}button{cursor:pointer;font-size:15px}button.on{color:white;background:#143952}#tabs{display:flex;gap:6px;flex-wrap:wrap}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.cards>div{background:#f2f6f8;padding:12px;border-radius:9px;min-width:0}pre{margin:4px 0;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font:15px/1.55 monospace;max-height:134px;overflow:auto}#bar{display:flex;gap:3px;height:18px;margin:16px 0}#bar span{flex:1;background:#168274;border-radius:4px}#bar .bad{background:#c45531}#bar .mixed{background:#dfa163}#desc{border-right:4px solid #6094a4;padding-right:12px}input[type=range]{width:100%;accent-color:#12695f;padding:0}#out{font-weight:bold}#status{color:#006c61}#status.warn{color:#ad411f}.scroll{overflow:auto;max-height:560px}table{width:100%;border-spacing:0;font-size:14px}td,th{min-width:110px;padding:11px;text-align:right;border-bottom:1px solid #e3eaee}td:first-child{background:#e9f2f5;font-weight:bold;position:sticky;right:0;overflow-wrap:anywhere}tr:hover{background:#effaf6}th{position:sticky;top:0;background:#173849;color:white;z-index:1}#all td:nth-child(6),#all td:nth-child(7){min-width:185px}#key{font-size:22px}summary{cursor:pointer} @media(max-width:620px){.cards{grid-template-columns:1fr}article{padding:12px}button{font-size:13px}td:first-child{max-width:104px}nav{gap:8px}}
+</style>
+<main><header><b class="logo" dir="ltr">STOCKY</b><nav><a href="#case">בדיקות</a><a href="#random">בקרת אקראיות</a><a href="#free">חינם</a><a href="#layers">שכבות</a><a href="#all">כל הכרטיסים</a></nav><small>מחקר מדומה · 19.12.2026</small></header>
+<h1>מה קורה כשהנתונים משתבשים?</h1>
+<p>שני מנועים דחו את המילוי לדקה הבאה כשהכניסה חסרה. בדיקת STOCKY חשפה מחירים פסולים ביומן הדמה. התיקון נבחן בעותק מבודד.</p>
+<article id="case"><div id="tabs" dir="ltr"></div>
+<div class="row" style="margin-top:15px"><b id="key"></b><span id="out"></span><span id="grade"></span></div>
+<div id="bar" dir="ltr"></div><p id="desc"></p>
+<div class="row"><bdi id="label"></bdi><span id="status"></span></div>
+<div class="cards"><div>התקבל בפועל<pre id="actual"></pre></div><div>נדרש לפי המבחן<pre id="expected"></pre></div></div>
+<input id="num" aria-label="בחירת בדיקה" type="range" min="0" value="0" dir="ltr">
+<nav><small id="count"></small><a href="audit.csv">ציונים ↓</a><a href="fixture.csv">קלט ↓</a><a id="raw">פלט מלא ↓</a><a href="README.md">שיטה ומקורות</a></nav></article>
+<h2>האם היומן פוסל מחירים פגומים?</h2><p>בדיקת הפתיחה והסיום. הערכים התקינים נשמרו. אין שינוי במכונה הפעילה.</p>@GUARD@
+<h2>בדיקת עלויות</h2><p>נקודות בסיס לסבב בסדרת דמה. שורת המקור משתמשת בגודל עסקה ובעלויות שונים. ההשוואה בוחנת חשבון ותזמון.</p>@METRIC@
+<h2 id="random">גם בחירה אקראית יכולה להיראות מוצלחת</h2><p>בחרנו לפי החלק הראשון בלבד. בדקנו שוב מול סל עם אותו שיעור השקעה בכל חודש. הנתונים בנקודות בסיס לחודש. זהו ניסוי דמה בלבד.</p>@CT@<a href="all-trials.csv">כל תוצאות הניסוי ↓</a>
+<h2 id="free">חלופות חינמיות · @M@</h2><p>מקף מציין שהכלי לא נבדק בידיים. היתרון לפי טענות היוצר למעט הפעולה שנמדדה. ציוני הסבב הראשון מתייחסים לפונקציות בודדות.</p><a href="free.csv">טבלת חינם ↓</a>@FREE@
+<h2 id="layers">מה לאמץ ומה לבנות</h2>@LAYERS@
+<div id="all"><div class="row"><h2>כרטיסי החלטה · @N@</h2><input type="search" placeholder="חיפוש לפי כלי או תחום" id="search"><a href="decisions.csv">כל הכרטיסים ↓</a></div>@ALL@</div>
+<h2>ראיות</h2><a href="queries.csv">חיפושי הסבב ↓</a> · <a href="health.json">בריאות מאגרים ↓</a>@SOURCES@</main>
+<script>
+const data=@DATA@,el=id=>document.getElementById(id), notes=['כשחסרה דקת הכניסה, התקבלה עסקה בבר הבא. לפי החוזה המקומי נדרש לפסול את המדידה.','חלון עם דקה חסרה נחשב לעסקה. מנוע האירועים לבדו אינו בודק רצף מלא.','שעות פתיחה וסגירה ב־UTC. כינוי Nasdaq מפנה ללוח ניו יורק.','לוח מקוצר ויום אבל נבדקו בנפרד. קיימת תלות בספריית הלוח האחרת.','שתי רשומות באותו זמן נתנו תוצאה שונה כשהחלפנו סדר. נדרשת הכרעה לפני הקישור.','אינדקס חוזר עם מפתח כפול יצר שגיאה לא צפויה. לאחר איפוס האינדקס הכפילות נדחתה כמתוכנן.','מחיר אפס גרם לחלוקה באפס. הזיזו את הסמן לצפייה במקרים האחרים.','עותק הבדיקה דחה מחירי כניסה ויציאה בלתי תקינים. טרם הוחל במנוע.']
+let key
+const view=x=>Array.isArray(x)&&x.length>5?JSON.stringify(x.slice(0,2))+' …':JSON.stringify(x)
+function draw(){
+const a=data[key].items,i=+el('num').value,[label,act,exp,ok]=a[i]
+el('actual').textContent=view(act);el('expected').textContent=view(exp)
+el('label').textContent=label;el('count').textContent='מקרה '+(i+1)+' מתוך '+a.length+' · חריגות תחילה'
+el('status').textContent=ok?'תואם':'חריגה';el('status').className=ok?'':'warn'
+}
+function choose(k){
+key=k;let {items:a,score,version}=data[k],count=a.filter(v=>!v[3]).length
+el('desc').textContent=notes[Object.keys(data).indexOf(k)];el('key').textContent=k+' · '+version
+el('out').textContent=count+' חריגות מתוך '+a.length+' קבוצות בדיקה'
+el('grade').textContent='ציון לפעולה · '+score
+el('raw').href=k+'.json';el('num').max=a.length-1;el('num').value=0
+el('bar').innerHTML=''
+for(let i=0;i<a.length;i+=Math.ceil(a.length/65)){
+const part=a.slice(i,i+Math.ceil(a.length/65)),b=document.createElement('span')
+b.className=part.every(x=>!x[3])?'bad':part.some(x=>!x[3])?'mixed':'';el('bar').append(b)
+}
+for(const b of el('tabs').children)b.className=b.textContent===k?'on':''
+draw()}
+for(const k of Object.keys(data)){let b=document.createElement('button');b.textContent=k;b.onclick=()=>choose(k);el('tabs').append(b)}
+el('num').oninput=draw;choose('original')
+el('search').oninput=()=>document.querySelectorAll('#all tr').forEach((r,i)=>r.hidden=i>0&&!r.textContent.toLowerCase().includes(el('search').value.toLowerCase()))
+</script></html>

@@ -1,0 +1,1208 @@
+[
+ {
+  "nameWithOwner": "pola-rs/polars",
+  "url": "https://github.com/pola-rs/polars",
+  "createdAt": "2020-05-13T19:45:33Z",
+  "pushedAt": "2026-12-18T17:06:06Z",
+  "isArchived": false,
+  "stargazerCount": 40808,
+  "forkCount": 3332,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 2529
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "4d5208aa6e71725ce542d64366d66b5ba4a79b12",
+    "committedDate": "2026-12-18T14:55:34Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2410,
+  "idle": 0,
+  "commits": 1215,
+  "authors": 60,
+  "readme": "https://github.com/pola-rs/polars/blob/4d5208aa6e71725ce542d64366d66b5ba4a79b12/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/pola-rs/polars/blob/4d5208aa6e71725ce542d64366d66b5ba4a79b12/LICENSE",
+  "graphCount": 1215,
+  "full": true
+ },
+ {
+  "nameWithOwner": "unionai-oss/pandera",
+  "url": "https://github.com/unionai-oss/pandera",
+  "createdAt": "2018-11-01T02:18:34Z",
+  "pushedAt": "2026-12-17T20:50:09Z",
+  "isArchived": false,
+  "stargazerCount": 4568,
+  "forkCount": 575,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 405
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "e48026352e03f0d17c6631d5ea94a61fdd97d33b",
+    "committedDate": "2026-12-17T20:26:30Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2970,
+  "idle": 1,
+  "commits": 113,
+  "authors": 59,
+  "readme": "https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/LICENSE.txt",
+  "graphCount": 113,
+  "full": true
+ },
+ {
+  "nameWithOwner": "mansoor-mamnoon/limit-order-book",
+  "url": "https://github.com/mansoor-mamnoon/limit-order-book",
+  "createdAt": "2025-08-18T04:10:40Z",
+  "pushedAt": "2025-08-30T06:31:33Z",
+  "isArchived": false,
+  "stargazerCount": 94,
+  "forkCount": 28,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 1
+  },
+  "licenseInfo": null,
+  "defaultBranchRef": {
+   "target": {
+    "oid": "78e1fb0e0563388456e5030d858ef43d6407bed3",
+    "committedDate": "2025-08-30T06:31:33Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 488,
+  "idle": 476,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/mansoor-mamnoon/limit-order-book/blob/78e1fb0e0563388456e5030d858ef43d6407bed3/README.md",
+  "remote": false,
+  "api": true
+ },
+ {
+  "nameWithOwner": "Surbeivol/PythonMatchingEngine",
+  "url": "https://github.com/Surbeivol/PythonMatchingEngine",
+  "createdAt": "2019-05-16T12:06:21Z",
+  "pushedAt": "2024-05-03T19:47:38Z",
+  "isArchived": false,
+  "stargazerCount": 138,
+  "forkCount": 28,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 1
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "f94150294a85d7b415ca4518590b5a661d6f9958",
+    "committedDate": "2021-12-30T10:17:35Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2773,
+  "idle": 1814,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/Surbeivol/PythonMatchingEngine/blob/f94150294a85d7b415ca4518590b5a661d6f9958/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/Surbeivol/PythonMatchingEngine/blob/f94150294a85d7b415ca4518590b5a661d6f9958/LICENSE"
+ },
+ {
+  "nameWithOwner": "sqlalchemy/sqlalchemy",
+  "url": "https://github.com/sqlalchemy/sqlalchemy",
+  "createdAt": "2018-11-27T03:35:03Z",
+  "pushedAt": "2026-12-17T18:00:48Z",
+  "isArchived": false,
+  "stargazerCount": 12361,
+  "forkCount": 1956,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 189
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "ee6b3f96209770b7f491e0d87604255829d666c9",
+    "committedDate": "2026-12-17T18:00:28Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2944,
+  "idle": 1,
+  "commits": 251,
+  "authors": 32,
+  "readme": "https://github.com/sqlalchemy/sqlalchemy/blob/ee6b3f96209770b7f491e0d87604255829d666c9/README.rst",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/sqlalchemy/sqlalchemy/blob/ee6b3f96209770b7f491e0d87604255829d666c9/LICENSE",
+  "graphCount": 251,
+  "full": true
+ },
+ {
+  "nameWithOwner": "treeverse/dvc",
+  "url": "https://github.com/treeverse/dvc",
+  "createdAt": "2017-03-04T08:16:33Z",
+  "pushedAt": "2026-12-19T01:49:55Z",
+  "isArchived": false,
+  "stargazerCount": 16058,
+  "forkCount": 1364,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 197
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "1394c774776785f57d612e78f8191051f005abf5",
+    "committedDate": "2026-12-19T01:49:54Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3576,
+  "idle": 0,
+  "commits": 10,
+  "authors": 5,
+  "readme": "https://github.com/treeverse/dvc/blob/1394c774776785f57d612e78f8191051f005abf5/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/treeverse/dvc/blob/1394c774776785f57d612e78f8191051f005abf5/LICENSE"
+ },
+ {
+  "nameWithOwner": "mlflow/mlflow",
+  "url": "https://github.com/mlflow/mlflow",
+  "createdAt": "2018-06-05T16:05:58Z",
+  "pushedAt": "2026-12-19T06:44:56Z",
+  "isArchived": false,
+  "stargazerCount": 29294,
+  "forkCount": 6759,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1008
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "a9dd5b071a40ff03a7a66f7583ecc0d3a9007a42",
+    "committedDate": "2026-12-19T06:36:32Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3118,
+  "idle": 0,
+  "commits": 1753,
+  "authors": 159,
+  "readme": "https://github.com/mlflow/mlflow/blob/a9dd5b071a40ff03a7a66f7583ecc0d3a9007a42/README.md",
+  "remote": true,
+  "api": true,
+  "license": "https://github.com/mlflow/mlflow/blob/a9dd5b071a40ff03a7a66f7583ecc0d3a9007a42/LICENSE.txt",
+  "graphCount": 1753,
+  "full": true
+ },
+ {
+  "nameWithOwner": "sktime/sktime",
+  "url": "https://github.com/sktime/sktime",
+  "createdAt": "2018-11-06T15:08:24Z",
+  "pushedAt": "2026-12-19T00:24:04Z",
+  "isArchived": false,
+  "stargazerCount": 10139,
+  "forkCount": 2704,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1532
+  },
+  "licenseInfo": {
+   "spdxId": "BSD-3-Clause"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "de9f0c1391ea3b99a7c96eafa8745e83c12fb5b2",
+    "committedDate": "2026-12-18T19:43:47Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2964,
+  "idle": 0,
+  "commits": 228,
+  "authors": 85,
+  "readme": "https://github.com/sktime/sktime/blob/de9f0c1391ea3b99a7c96eafa8745e83c12fb5b2/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/sktime/sktime/blob/de9f0c1391ea3b99a7c96eafa8745e83c12fb5b2/LICENSE",
+  "graphCount": 228,
+  "full": true
+ },
+ {
+  "nameWithOwner": "unit8co/darts",
+  "url": "https://github.com/unit8co/darts",
+  "createdAt": "2018-09-13T15:17:28Z",
+  "pushedAt": "2026-12-18T12:01:49Z",
+  "isArchived": false,
+  "stargazerCount": 9630,
+  "forkCount": 1121,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 202
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "7c0c46aa0bd103441c07b1e9f2053c72601dfa5c",
+    "committedDate": "2026-12-18T12:01:48Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3018,
+  "idle": 0,
+  "commits": 110,
+  "authors": 49,
+  "readme": "https://github.com/unit8co/darts/blob/7c0c46aa0bd103441c07b1e9f2053c72601dfa5c/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/unit8co/darts/blob/7c0c46aa0bd103441c07b1e9f2053c72601dfa5c/LICENSE",
+  "graphCount": 110,
+  "full": true
+ },
+ {
+  "nameWithOwner": "Nixtla/statsforecast",
+  "url": "https://github.com/Nixtla/statsforecast",
+  "createdAt": "2021-11-24T02:19:14Z",
+  "pushedAt": "2026-12-18T03:04:19Z",
+  "isArchived": false,
+  "stargazerCount": 5033,
+  "forkCount": 462,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 136
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "b395c419930c3e6530e9b284de9b1112b5fd6f16",
+    "committedDate": "2026-12-18T03:04:16Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 1851,
+  "idle": 1,
+  "commits": 47,
+  "authors": 20,
+  "readme": "https://github.com/Nixtla/statsforecast/blob/b395c419930c3e6530e9b284de9b1112b5fd6f16/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/Nixtla/statsforecast/blob/b395c419930c3e6530e9b284de9b1112b5fd6f16/LICENSE"
+ },
+ {
+  "nameWithOwner": "Nixtla/mlforecast",
+  "url": "https://github.com/Nixtla/mlforecast",
+  "createdAt": "2021-04-26T20:58:42Z",
+  "pushedAt": "2026-12-18T19:04:09Z",
+  "isArchived": false,
+  "stargazerCount": 1322,
+  "forkCount": 165,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 21
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "3080e2fa49e6999a6c41fb7628e276035c711500",
+    "committedDate": "2026-12-17T20:33:46Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2062,
+  "idle": 1,
+  "commits": 70,
+  "authors": 10,
+  "readme": "https://github.com/Nixtla/mlforecast/blob/3080e2fa49e6999a6c41fb7628e276035c711500/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/Nixtla/mlforecast/blob/3080e2fa49e6999a6c41fb7628e276035c711500/LICENSE"
+ },
+ {
+  "nameWithOwner": "scikit-learn-contrib/MAPIE",
+  "url": "https://github.com/scikit-learn-contrib/MAPIE",
+  "createdAt": "2021-03-30T08:47:08Z",
+  "pushedAt": "2026-12-09T15:27:25Z",
+  "isArchived": false,
+  "stargazerCount": 1726,
+  "forkCount": 203,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 35
+  },
+  "licenseInfo": {
+   "spdxId": "BSD-3-Clause"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "10765e4e542a5931fe8949e5433c5c0c288f7c83",
+    "committedDate": "2026-12-09T15:27:24Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2089,
+  "idle": 9,
+  "commits": 24,
+  "authors": 12,
+  "readme": "https://github.com/scikit-learn-contrib/MAPIE/blob/10765e4e542a5931fe8949e5433c5c0c288f7c83/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/scikit-learn-contrib/MAPIE/blob/10765e4e542a5931fe8949e5433c5c0c288f7c83/LICENSE"
+ },
+ {
+  "nameWithOwner": "evidentlyai/evidently",
+  "url": "https://github.com/evidentlyai/evidently",
+  "createdAt": "2020-11-25T15:20:08Z",
+  "pushedAt": "2026-09-29T08:32:43Z",
+  "isArchived": false,
+  "stargazerCount": 8163,
+  "forkCount": 1002,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 261
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+    "committedDate": "2026-09-10T22:58:56Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2214,
+  "idle": 99,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/evidentlyai/evidently/blob/34771fe41c08ca074d96a52aaf4a45cd640cbaf5/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/evidentlyai/evidently/blob/34771fe41c08ca074d96a52aaf4a45cd640cbaf5/LICENSE"
+ },
+ {
+  "nameWithOwner": "deepchecks/deepchecks",
+  "url": "https://github.com/deepchecks/deepchecks",
+  "createdAt": "2021-10-11T14:48:38Z",
+  "pushedAt": "2025-12-28T12:07:44Z",
+  "isArchived": false,
+  "stargazerCount": 4076,
+  "forkCount": 302,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 258
+  },
+  "licenseInfo": {
+   "spdxId": "NOASSERTION"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "98475d17b08a21fca29d533b94b8ec3c70544a85",
+    "committedDate": "2025-11-24T11:36:18Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 1894,
+  "idle": 389,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/deepchecks/deepchecks/blob/98475d17b08a21fca29d533b94b8ec3c70544a85/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/deepchecks/deepchecks/blob/98475d17b08a21fca29d533b94b8ec3c70544a85/LICENSE"
+ },
+ {
+  "nameWithOwner": "SeldonIO/alibi-detect",
+  "url": "https://github.com/SeldonIO/alibi-detect",
+  "createdAt": "2019-10-07T13:29:13Z",
+  "pushedAt": "2025-12-11T16:35:15Z",
+  "isArchived": false,
+  "stargazerCount": 2558,
+  "forkCount": 252,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 131
+  },
+  "licenseInfo": {
+   "spdxId": "NOASSERTION"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "c2fd0e05c648d353467bdb15fd6149a103b3a981",
+    "committedDate": "2025-12-11T16:12:40Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2629,
+  "idle": 372,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/SeldonIO/alibi-detect/blob/c2fd0e05c648d353467bdb15fd6149a103b3a981/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/SeldonIO/alibi-detect/blob/c2fd0e05c648d353467bdb15fd6149a103b3a981/LICENSE"
+ },
+ {
+  "nameWithOwner": "deepcharles/ruptures",
+  "url": "https://github.com/deepcharles/ruptures",
+  "createdAt": "2018-01-20T17:25:20Z",
+  "pushedAt": "2026-10-06T00:36:17Z",
+  "isArchived": false,
+  "stargazerCount": 2140,
+  "forkCount": 212,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 26
+  },
+  "licenseInfo": {
+   "spdxId": "BSD-2-Clause"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "ee1c8ff8a548d54c641b2bb471562165931f31c7",
+    "committedDate": "2026-05-26T14:40:03Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3254,
+  "idle": 206,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/deepcharles/ruptures/blob/ee1c8ff8a548d54c641b2bb471562165931f31c7/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/deepcharles/ruptures/blob/ee1c8ff8a548d54c641b2bb471562165931f31c7/LICENSE"
+ },
+ {
+  "nameWithOwner": "cvxgrp/cvxportfolio",
+  "url": "https://github.com/cvxgrp/cvxportfolio",
+  "createdAt": "2017-01-11T01:16:16Z",
+  "pushedAt": "2026-04-27T14:11:17Z",
+  "isArchived": false,
+  "stargazerCount": 1338,
+  "forkCount": 310,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 27
+  },
+  "licenseInfo": {
+   "spdxId": "GPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "351c782b9b8b395c1a5f886b77e0d55f1bc9396e",
+    "committedDate": "2026-04-27T14:01:55Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3629,
+  "idle": 235,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/cvxgrp/cvxportfolio/blob/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/cvxgrp/cvxportfolio/blob/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/LICENSE"
+ },
+ {
+  "nameWithOwner": "cvxpy/cvxpy",
+  "url": "https://github.com/cvxpy/cvxpy",
+  "createdAt": "2013-07-01T23:48:58Z",
+  "pushedAt": "2026-12-17T19:31:45Z",
+  "isArchived": false,
+  "stargazerCount": 6432,
+  "forkCount": 1276,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 112
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "4d224642307c9606129db290a57f4a867b036435",
+    "committedDate": "2026-12-17T18:56:39Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 4918,
+  "idle": 1,
+  "commits": 105,
+  "authors": 46,
+  "readme": "https://github.com/cvxpy/cvxpy/blob/4d224642307c9606129db290a57f4a867b036435/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/cvxpy/cvxpy/blob/4d224642307c9606129db290a57f4a867b036435/LICENSE",
+  "graphCount": 105,
+  "full": true
+ },
+ {
+  "nameWithOwner": "scikit-learn/scikit-learn",
+  "url": "https://github.com/scikit-learn/scikit-learn",
+  "createdAt": "2010-08-17T09:43:38Z",
+  "pushedAt": "2026-12-18T22:30:05Z",
+  "isArchived": false,
+  "stargazerCount": 68584,
+  "forkCount": 27810,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1527
+  },
+  "licenseInfo": {
+   "spdxId": "BSD-3-Clause"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "d9d9277014b11591f1786549be0dbfac04874af5",
+    "committedDate": "2026-12-18T22:30:05Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 5967,
+  "idle": 0,
+  "commits": 288,
+  "authors": 67,
+  "readme": "https://github.com/scikit-learn/scikit-learn/blob/d9d9277014b11591f1786549be0dbfac04874af5/README.rst",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/scikit-learn/scikit-learn/blob/d9d9277014b11591f1786549be0dbfac04874af5/COPYING",
+  "graphCount": 288,
+  "full": true
+ },
+ {
+  "nameWithOwner": "HypothesisWorks/hypothesis",
+  "url": "https://github.com/HypothesisWorks/hypothesis",
+  "createdAt": "2013-03-10T13:51:19Z",
+  "pushedAt": "2026-12-17T05:46:34Z",
+  "isArchived": false,
+  "stargazerCount": 9426,
+  "forkCount": 740,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 32
+  },
+  "licenseInfo": {
+   "spdxId": "NOASSERTION"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "446ed4f00e18c003aeb0883e8d507e3bf7bfaedc",
+    "committedDate": "2026-12-17T05:46:34Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 5031,
+  "idle": 2,
+  "commits": 463,
+  "authors": 29,
+  "readme": "https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/LICENSE.txt",
+  "graphCount": 463,
+  "full": true
+ },
+ {
+  "nameWithOwner": "pydantic/pydantic",
+  "url": "https://github.com/pydantic/pydantic",
+  "createdAt": "2017-05-03T21:23:58Z",
+  "pushedAt": "2026-12-18T16:23:15Z",
+  "isArchived": false,
+  "stargazerCount": 29966,
+  "forkCount": 3370,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 572
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "779f9c03144d2732b0d7ec792b6a6507525ae098",
+    "committedDate": "2026-12-18T14:59:32Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3516,
+  "idle": 0,
+  "commits": 284,
+  "authors": 59,
+  "readme": "https://github.com/pydantic/pydantic/blob/779f9c03144d2732b0d7ec792b6a6507525ae098/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/pydantic/pydantic/blob/779f9c03144d2732b0d7ec792b6a6507525ae098/LICENSE",
+  "graphCount": 284,
+  "full": true
+ },
+ {
+  "nameWithOwner": "apache/arrow",
+  "url": "https://github.com/apache/arrow",
+  "createdAt": "2016-02-17T08:00:23Z",
+  "pushedAt": "2026-12-18T08:33:58Z",
+  "isArchived": false,
+  "stargazerCount": 17452,
+  "forkCount": 4569,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1692
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "06a6ad82caaaeb7a260c544e229485962f6d2f6c",
+    "committedDate": "2026-12-18T08:33:58Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 3957,
+  "idle": 0,
+  "commits": 362,
+  "authors": 118,
+  "readme": "https://github.com/apache/arrow/blob/06a6ad82caaaeb7a260c544e229485962f6d2f6c/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/apache/arrow/blob/06a6ad82caaaeb7a260c544e229485962f6d2f6c/LICENSE.txt",
+  "graphCount": 362,
+  "full": true
+ },
+ {
+  "nameWithOwner": "datahub-project/datahub",
+  "url": "https://github.com/datahub-project/datahub",
+  "createdAt": "2015-11-18T05:47:40Z",
+  "pushedAt": "2026-12-19T02:29:26Z",
+  "isArchived": false,
+  "stargazerCount": 13137,
+  "forkCount": 3775,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 542
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "5bec4e0085b04fc3f9a55b3f63f0552e8c1970df",
+    "committedDate": "2026-12-19T02:20:46Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 4049,
+  "idle": 0,
+  "commits": 1680,
+  "authors": 108,
+  "readme": "https://github.com/datahub-project/datahub/blob/5bec4e0085b04fc3f9a55b3f63f0552e8c1970df/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/datahub-project/datahub/blob/5bec4e0085b04fc3f9a55b3f63f0552e8c1970df/LICENSE",
+  "graphCount": 1680,
+  "full": true
+ },
+ {
+  "nameWithOwner": "apache/iceberg",
+  "url": "https://github.com/apache/iceberg",
+  "createdAt": "2018-11-19T16:26:46Z",
+  "pushedAt": "2026-12-18T23:20:24Z",
+  "isArchived": false,
+  "stargazerCount": 9512,
+  "forkCount": 3776,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 520
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "3892aebdd504545d3c741360fb260e1badd05a6b",
+    "committedDate": "2026-12-18T23:20:24Z"
+   }
+  },
+  "checked": "2026-12-19T06:46:39+00:00",
+  "days": 2951,
+  "idle": 0,
+  "commits": 636,
+  "authors": 141,
+  "readme": "https://github.com/apache/iceberg/blob/3892aebdd504545d3c741360fb260e1badd05a6b/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/apache/iceberg/blob/3892aebdd504545d3c741360fb260e1badd05a6b/LICENSE",
+  "graphCount": 636,
+  "full": true
+ },
+ {
+  "nameWithOwner": "feast-dev/feast",
+  "url": "https://github.com/feast-dev/feast",
+  "createdAt": "2018-12-10T07:20:15Z",
+  "pushedAt": "2026-12-18T13:06:13Z",
+  "isArchived": false,
+  "stargazerCount": 7403,
+  "forkCount": 1534,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 230
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "cd769a3c0fc41be39d793c1daecf8245ce635eea",
+    "committedDate": "2026-12-18T13:06:13Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 2930,
+  "idle": 0,
+  "commits": 355,
+  "authors": 99,
+  "readme": "https://github.com/feast-dev/feast/blob/cd769a3c0fc41be39d793c1daecf8245ce635eea/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/feast-dev/feast/blob/cd769a3c0fc41be39d793c1daecf8245ce635eea/LICENSE",
+  "graphCount": 355,
+  "full": true
+ },
+ {
+  "nameWithOwner": "MarquezProject/marquez",
+  "url": "https://github.com/MarquezProject/marquez",
+  "createdAt": "2018-07-05T22:43:20Z",
+  "pushedAt": "2026-12-11T01:43:59Z",
+  "isArchived": false,
+  "stargazerCount": 2325,
+  "forkCount": 418,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 217
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "180f37b22387146187af1ef0279e3ee1d1ccd789",
+    "committedDate": "2026-04-12T18:43:52Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 3088,
+  "idle": 250,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/MarquezProject/marquez/blob/180f37b22387146187af1ef0279e3ee1d1ccd789/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/MarquezProject/marquez/blob/180f37b22387146187af1ef0279e3ee1d1ccd789/LICENSE"
+ },
+ {
+  "nameWithOwner": "OpenLineage/OpenLineage",
+  "url": "https://github.com/OpenLineage/OpenLineage",
+  "createdAt": "2020-10-24T21:45:05Z",
+  "pushedAt": "2026-12-18T17:03:18Z",
+  "isArchived": false,
+  "stargazerCount": 2829,
+  "forkCount": 592,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 324
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "96a9e54ebd0b3fc9f2a2a0b2753afbae7c028211",
+    "committedDate": "2026-12-18T11:15:14Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 2246,
+  "idle": 0,
+  "commits": 168,
+  "authors": 40,
+  "readme": "https://github.com/OpenLineage/OpenLineage/blob/96a9e54ebd0b3fc9f2a2a0b2753afbae7c028211/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/OpenLineage/OpenLineage/blob/96a9e54ebd0b3fc9f2a2a0b2753afbae7c028211/LICENSE",
+  "graphCount": 168,
+  "full": true
+ },
+ {
+  "nameWithOwner": "streamlit/streamlit",
+  "url": "https://github.com/streamlit/streamlit",
+  "createdAt": "2019-08-24T00:14:52Z",
+  "pushedAt": "2026-12-19T05:09:35Z",
+  "isArchived": false,
+  "stargazerCount": 46824,
+  "forkCount": 4482,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 1008
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "86c54c0fd2e6a971b8ca1566efda1d8ddbbe5690",
+    "committedDate": "2026-12-19T05:09:33Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 2674,
+  "idle": 0,
+  "commits": 886,
+  "authors": 13,
+  "readme": "https://github.com/streamlit/streamlit/blob/86c54c0fd2e6a971b8ca1566efda1d8ddbbe5690/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/streamlit/streamlit/blob/86c54c0fd2e6a971b8ca1566efda1d8ddbbe5690/LICENSE",
+  "graphCount": 886,
+  "full": true
+ },
+ {
+  "nameWithOwner": "plotly/plotly.py",
+  "url": "https://github.com/plotly/plotly.py",
+  "createdAt": "2013-11-21T05:53:08Z",
+  "pushedAt": "2026-12-18T07:34:35Z",
+  "isArchived": false,
+  "stargazerCount": 18990,
+  "forkCount": 2952,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 664
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "fcf60eae50150daf4f24ebe3673f2619bbec91a5",
+    "committedDate": "2026-12-17T16:55:39Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 4776,
+  "idle": 1,
+  "commits": 246,
+  "authors": 22,
+  "readme": "https://github.com/plotly/plotly.py/blob/fcf60eae50150daf4f24ebe3673f2619bbec91a5/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/plotly/plotly.py/blob/fcf60eae50150daf4f24ebe3673f2619bbec91a5/LICENSE.txt",
+  "graphCount": 246,
+  "full": true
+ },
+ {
+  "nameWithOwner": "narwhals-dev/narwhals",
+  "url": "https://github.com/narwhals-dev/narwhals",
+  "createdAt": "2024-02-19T17:51:14Z",
+  "pushedAt": "2026-12-19T03:31:35Z",
+  "isArchived": false,
+  "stargazerCount": 1786,
+  "forkCount": 327,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 194
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "fdade9c6b3ede88ddd0230ea25b4b2a5808a4f3a",
+    "committedDate": "2026-12-18T17:45:35Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 1033,
+  "idle": 0,
+  "commits": 241,
+  "authors": 54,
+  "readme": "https://github.com/narwhals-dev/narwhals/blob/fdade9c6b3ede88ddd0230ea25b4b2a5808a4f3a/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/narwhals-dev/narwhals/blob/fdade9c6b3ede88ddd0230ea25b4b2a5808a4f3a/LICENSE.md",
+  "graphCount": 241,
+  "full": true
+ },
+ {
+  "nameWithOwner": "apache/parquet-format",
+  "url": "https://github.com/apache/parquet-format",
+  "createdAt": "2014-06-10T07:00:07Z",
+  "pushedAt": "2026-12-14T22:10:25Z",
+  "isArchived": false,
+  "stargazerCount": 2701,
+  "forkCount": 526,
+  "owner": {
+   "__typename": "Organization"
+  },
+  "issues": {
+   "totalCount": 62
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "c71c5eff3c6c9a1ce9352b83693bc589cf299b74",
+    "committedDate": "2026-12-14T22:10:25Z"
+   }
+  },
+  "checked": "2026-12-19T06:47:15+00:00",
+  "days": 4574,
+  "idle": 4,
+  "commits": 21,
+  "authors": 7,
+  "readme": "https://github.com/apache/parquet-format/blob/c71c5eff3c6c9a1ce9352b83693bc589cf299b74/README.md",
+  "remote": false,
+  "api": false,
+  "license": "https://github.com/apache/parquet-format/blob/c71c5eff3c6c9a1ce9352b83693bc589cf299b74/LICENSE"
+ },
+ {
+  "nameWithOwner": "kernc/backtesting.py",
+  "url": "https://github.com/kernc/backtesting.py",
+  "createdAt": "2019-01-02T03:11:32Z",
+  "pushedAt": "2026-08-05T12:39:16Z",
+  "isArchived": false,
+  "stargazerCount": 9426,
+  "forkCount": 1620,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 52
+  },
+  "licenseInfo": {
+   "spdxId": "AGPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "ca2e2611621e472542ba90f7243a1fa06a7d7108",
+    "committedDate": "2026-08-05T12:39:16Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2908,
+  "idle": 135,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/kernc/backtesting.py/blob/ca2e2611621e472542ba90f7243a1fa06a7d7108/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/kernc/backtesting.py/blob/ca2e2611621e472542ba90f7243a1fa06a7d7108/LICENSE.md",
+  "found": [
+   31
+  ],
+  "lists": []
+ },
+ {
+  "nameWithOwner": "mementum/backtrader",
+  "url": "https://github.com/mementum/backtrader",
+  "createdAt": "2015-01-10T07:14:52Z",
+  "pushedAt": "2024-08-19T17:47:36Z",
+  "isArchived": false,
+  "stargazerCount": 23941,
+  "forkCount": 5333,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 0
+  },
+  "licenseInfo": {
+   "spdxId": "GPL-3.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "b853d7c90b6721476eb5a5ea3135224e33db1f14",
+    "committedDate": "2023-04-19T14:13:08Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 4360,
+  "idle": 1339,
+  "commits": 0,
+  "authors": 0,
+  "readme": "https://github.com/mementum/backtrader/blob/b853d7c90b6721476eb5a5ea3135224e33db1f14/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/mementum/backtrader/blob/b853d7c90b6721476eb5a5ea3135224e33db1f14/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ },
+ {
+  "nameWithOwner": "rsheftel/pandas_market_calendars",
+  "url": "https://github.com/rsheftel/pandas_market_calendars",
+  "createdAt": "2016-12-07T02:28:15Z",
+  "pushedAt": "2026-12-17T11:13:19Z",
+  "isArchived": false,
+  "stargazerCount": 1023,
+  "forkCount": 231,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 1
+  },
+  "licenseInfo": {
+   "spdxId": "MIT"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "4d7203ee8f94345d74abd191eca4a066f4dd6d11",
+    "committedDate": "2026-12-14T12:14:11Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 3664,
+  "idle": 4,
+  "commits": 193,
+  "authors": 32,
+  "readme": "https://github.com/rsheftel/pandas_market_calendars/blob/4d7203ee8f94345d74abd191eca4a066f4dd6d11/README.rst",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/rsheftel/pandas_market_calendars/blob/4d7203ee8f94345d74abd191eca4a066f4dd6d11/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ],
+  "graphCount": 193,
+  "full": true
+ },
+ {
+  "nameWithOwner": "gerrymanoim/exchange_calendars",
+  "url": "https://github.com/gerrymanoim/exchange_calendars",
+  "createdAt": "2020-10-30T15:43:44Z",
+  "pushedAt": "2026-12-01T03:10:18Z",
+  "isArchived": false,
+  "stargazerCount": 700,
+  "forkCount": 199,
+  "owner": {
+   "__typename": "User"
+  },
+  "issues": {
+   "totalCount": 36
+  },
+  "licenseInfo": {
+   "spdxId": "Apache-2.0"
+  },
+  "defaultBranchRef": {
+   "target": {
+    "oid": "eb6e13dbd430ab3dfc9770d19a419defa99b626f",
+    "committedDate": "2026-11-29T11:39:42Z"
+   }
+  },
+  "checked": "2026-12-19T06:31:33+00:00",
+  "days": 2240,
+  "idle": 19,
+  "commits": 20,
+  "authors": 3,
+  "readme": "https://github.com/gerrymanoim/exchange_calendars/blob/eb6e13dbd430ab3dfc9770d19a419defa99b626f/README.md",
+  "remote": false,
+  "api": true,
+  "license": "https://github.com/gerrymanoim/exchange_calendars/blob/eb6e13dbd430ab3dfc9770d19a419defa99b626f/LICENSE",
+  "found": [],
+  "lists": [
+   "awesome"
+  ]
+ }
+]
