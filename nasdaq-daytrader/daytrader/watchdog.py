@@ -108,7 +108,7 @@ def alert(days, root=ROOT):
                 [
                     "/usr/bin/osascript",
                     "-e",
-                    'display notification "נמדד לפחות אחוז נטו בכל אחד מ־63 ימי סימולציה. נדרשת ביקורת עצמאית." with title "PRISM • מחקר מדומה"',
+                    'display notification "נמדד לפחות אחוז נטו בכל אחד מ־63 ימי סימולציה. נדרשת ביקורת עצמאית." with title "STOCKY • מחקר מדומה"',
                 ],
                 check=False,
                 timeout=10,
@@ -194,7 +194,7 @@ def cloud_alert(now, root=ROOT):
             [
                 "/usr/bin/osascript",
                 "-e",
-                'display notification "שיטה שהוגדרה מראש השיגה לפחות 1% נטו בכל אחד מ־63 ימי סימולציה. נדרשת בדיקה עצמאית." with title "PRISM • מחקר בענן"',
+                'display notification "שיטה שהוגדרה מראש השיגה לפחות 1% נטו בכל אחד מ־63 ימי סימולציה. נדרשת בדיקה עצמאית." with title "STOCKY • מחקר בענן"',
             ],
             check=True,
             timeout=10,

@@ -614,7 +614,214 @@ html .hero .legend button i {
     grid-template-columns: 1fr 0.8fr 0.9fr 1.4fr;
   }
 }
-#models td,#models th{white-space:normal;min-width:72px}
-#models td:nth-child(3){min-width:140px}
-#models td:first-child,#models th:first-child{min-width:40px}
-#models td:nth-child(n+7){white-space:nowrap}
+#models td,
+#models th {
+  white-space: normal;
+  min-width: 72px;
+}
+#models td:nth-child(3) {
+  min-width: 140px;
+}
+#models td:first-child,
+#models th:first-child {
+  min-width: 40px;
+}
+#models td:nth-child(n + 7) {
+  white-space: nowrap;
+}
+:root[data-theme="day"],
+:root[data-theme="day"] body {
+  --bg: #edf3fc;
+  --accent: #154ce4;
+  --tag: #174cc9;
+  --tagbg: #e7efff;
+  --ink: #10264c;
+  --line: #d7e2f3;
+  --blue: #235de4;
+  --soft: #52688b;
+}
+html header.prism-head {
+  border-top: 3px solid #2363f2;
+}
+.prism-head .prism-logo {
+  letter-spacing: -0.035em;
+  font-size: 22px;
+  font-weight: 850;
+  color: var(--accent);
+}
+.prism-head .prism-logo svg {
+  width: 36px;
+  height: 36px;
+}
+.terminal .intro #school {
+  background: #215cea;
+  color: white;
+  border-color: #215cea;
+  box-shadow: 0 3px 8px #205fd02e;
+  font-weight: 630;
+}
+.terminal .intro #school:hover {
+  background: #1542b3;
+}
+.terminal .intro .action {
+  white-space: nowrap;
+}
+.terminal .metric:first-child {
+  background: linear-gradient(112deg, #123fa7, #2365ec 90%);
+  color: #fff;
+  border-color: #245bd7;
+}
+.terminal .metric:first-child :is(label, small) {
+  color: #e2ecff;
+}
+.terminal .metric:first-child .up,
+.terminal .metric:first-child .spark {
+  --a: #85ffda;
+  color: #85ffda;
+}
+.terminal .metric:first-child .down {
+  color: #ffd1d6;
+}
+.prism-head .sim {
+  border-radius: 8px;
+}
+.terminal .agent:hover,
+.stockgrid .stock:hover {
+  transform: translateY(-1px);
+  transition: transform 0.14s ease;
+}
+.terminal .monogram {
+  background: linear-gradient(145deg, #276afa, #153bba);
+}
+.terminal .watch .stock.active {
+  background: var(--tagbg);
+}
+.terminal dialog.academy {
+  width: min(890px, 95vw);
+  max-height: 91vh;
+}
+.academy .school-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(105deg, #113aa4, #2063ea);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.terminal #details .school-top p,
+.school-top small {
+  color: #e4efff;
+  margin: 0;
+}
+.school-top strong {
+  font-size: 20px;
+}
+.school-top bdi {
+  font-size: 16px;
+  color: white;
+  white-space: nowrap;
+}
+.school-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+  margin: 18px 0;
+}
+.roster {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+.roster button {
+  padding: 9px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 580;
+  font-size: 13px;
+}
+.roster button bdi {
+  color: var(--soft);
+  margin-left: 5px;
+  font-size: 11px;
+}
+.roster button.selected,
+.roster button:hover {
+  background: var(--tagbg);
+  color: var(--tag);
+  border-color: var(--line);
+}
+.roster button small {
+  font-size: 11px;
+}
+.sheet {
+  min-width: 0;
+}
+.sheet h3 {
+  color: var(--accent);
+  margin-top: 14px;
+}
+.sheet summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+}
+.terminal #details .sheet p {
+  margin-bottom: 4px;
+}
+.terminal #details .sheet small {
+  line-height: 1.65;
+}
+@media (max-width: 780px) {
+  .school-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .roster {
+    grid-template-columns: 1fr 1fr;
+    max-height: 170px;
+    overflow: auto;
+  }
+  .roster button {
+    display: block;
+    padding: 4px;
+    text-align: center;
+  }
+  .roster button bdi {
+    display: none;
+  }
+  .school-top {
+    flex-wrap: wrap;
+  }
+  .terminal .intro #school {
+    padding-inline: 9px;
+  }
+  .terminal #details {
+    padding: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .prism-head .prism-logo {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .prism-head .prism-logo svg {
+    width: 26px;
+    height: 26px;
+  }
+  .terminal .intro {
+    justify-content: space-between;
+  }
+  .terminal .intro .flex:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .terminal .intro .action {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+}

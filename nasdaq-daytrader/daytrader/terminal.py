@@ -1,4 +1,4 @@
-"""Read-only projections for the local PRISM trading desk."""
+"""Read-only projections for the local STOCKY trading desk."""
 
 from datetime import datetime
 from pathlib import Path

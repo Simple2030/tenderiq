@@ -1,4 +1,4 @@
-"""PRISM paper-only integration tests, persisted separately from the local run."""
+"""STOCKY paper-only integration tests, persisted separately from the local run."""
 
 import json
 import os
@@ -9,13 +9,13 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import cloud_db as store
-from . import cloud_skills as skills
 from . import (
+    academy,
     entry,
     entry_live,
     execution,
     intel,
+    library,
     public_data,
     pulse,
     pulse_run,
@@ -23,6 +23,8 @@ from . import (
     validation_desk,
     watchdog,
 )
+from . import cloud_db as store
+from . import cloud_skills as skills
 from .feeds import ET
 
 ROOT = Path("state/ci")
@@ -374,7 +376,11 @@ def run(mode):
             if mode in ("window", "audit"):
                 outcome = check_window(db, True)
             if mode in ("training", "audit"):
-                nightly(db, clock())
+                complete = nightly(db, clock())
+                if complete:
+                    academy.nightly(db, complete, clock(), run_id)
+                    if mode == "training" and os.getenv("GITHUB_ACTIONS") == "true":
+                        library.update(db, clock())
             if mode == "training":
                 if db.execute(
                     "SELECT 1 FROM forward WHERE json_extract(payload,'$.status')='pending'"
@@ -423,6 +429,7 @@ def run(mode):
                 "SELECT count(*) FROM forward WHERE json_extract(payload,'$.status')='pending'"
             ).fetchone()[0]
             # Keep the complete history in SQLite and publish a bounded read-only view.
+            stats["academy"] = academy.report(db)
             stats["validation"] = validation_desk.review(db)
             stats["journal"] = []
             for book, payload in db.execute(
@@ -456,7 +463,11 @@ def run(mode):
             stats["verified"] = bool(
                 db.execute("SELECT 1 FROM alerts WHERE id='milestone'").fetchone()
             )
-        print(store.encode({k: v for k, v in stats.items() if k != "journal"}))
+        print(
+            store.encode(
+                {k: v for k, v in stats.items() if k not in ("journal", "academy")}
+            )
+        )
         pulse_run.save(ROOT / "summary.json", stats)
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:

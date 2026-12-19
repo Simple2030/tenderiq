@@ -1,10 +1,12 @@
-name: PRISM paper research CI
+name: STOCKY paper research CI
 on:
   workflow_run:
     workflows: ["Daytrader daily paper run"]
     branches: [main]
     types: [completed]
   schedule:
+    - cron: '13 8 * * *'
+      timezone: America/New_York
     - cron: '30,52 9 * * 1-5'
       timezone: America/New_York
     - cron: '12,32,52 10-14 * * 1-5'
@@ -92,8 +94,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          title='PRISM • אימות יעד הסימולציה לאורך 63 ימי מסחר'
-          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state all --search "in:title PRISM אימות" --json title --jq '.[].title')
+          title='STOCKY • אימות יעד הסימולציה לאורך 63 ימי מסחר'
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state all --search "in:title STOCKY אימות" --json title --jq '.[].title')
           if ! grep -Fqx "$title" <<< "$existing"; then
             gh issue create -R "$GITHUB_REPOSITORY" --assignee "$GITHUB_REPOSITORY_OWNER" --title "$title" --body "נרשמו 63 ימי מסחר מלאים ברצף עם לפחות 1% נטו ביום, 100 עסקאות מדומות לפחות ותוצאה יומית חיובית גם בכפל עלויות. זהו ממצא בסימולציה בלבד, הטעון בדיקה עצמאית. ראיות האימות נמצאות בטבלת alerts במסד הנתונים בענף codex/prism-memory. https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           fi

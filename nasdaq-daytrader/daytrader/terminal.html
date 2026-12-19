@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>PRISM • מסוף מסחר</title>
+    <link rel="icon" href="/stocky.svg" />
+    <title>STOCKY • מסוף מסחר</title>
 
     <style>
       * {
@@ -1024,12 +1025,28 @@
         localStorage.getItem("prism-surface-v2") === "night" ? "night" : "day";
     </script>
     <header class="prism-head">
-      <a class="prism-logo" href="/" dir="ltr" aria-label="PRISM">
-        <svg viewBox="0 0 40 36" aria-hidden="true">
-          <path d="M1 33 19 2H26L8 33Z" fill="var(--accent)" />
-          <path d="M12 33 24 12 29 20 21 33Z" fill="var(--cyan)" />
-          <path d="M25 33 31 23 37 33Z" fill="var(--buy)" /></svg
-        >PRISM</a
+      <a class="prism-logo" href="/" dir="ltr" aria-label="STOCKY"
+        ><svg viewBox="0 0 48 44" aria-hidden="true">
+          <path
+            d="M2 3Q2 17 17 16L21 8L24 12L28 8L32 16Q46 17 46 3Q52 20 38 23L34 34L29 41H19L14 34L10 23Q-4 20 2 3"
+            fill="#1e5dee"
+          />
+          <path
+            d="M2 3Q5 13 18 12L15 19Q3 19 2 3M46 3Q43 13 30 12L33 19Q45 19 46 3"
+            fill="#17bfbe"
+          />
+          <path
+            d="M12 21L21 24L20 27L15 26ZM36 21L27 24L28 27L33 26Z"
+            fill="white"
+          />
+          <path d="M17 37L20 31H28L31 37L28 40H20Z" fill="#0a318d" />
+          <path
+            d="M21 35V36M27 35V36"
+            stroke="white"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          /></svg
+        >STOCKY</a
       >
       <div class="prism-tools">
         <span class="pill off" id="market">טוען נתונים</span
@@ -1077,7 +1094,8 @@
           <small id="date"></small>
         </div>
         <div class="flex">
-          <button class="action" id="lab">מחקר וביצועים</button>
+          <button class="action" id="school">נבחרת ה־16</button
+          ><button class="action" id="lab">מחקר וביצועים</button>
           <button class="action" id="fees">עמלות</button
           ><button class="action" id="risk">בקרת סיכון</button>
           <span id="asof" class="num"></span
@@ -1177,7 +1195,7 @@
       </div>
       <footer class="row">
         <span
-          >PRISM &nbsp; / &nbsp; סימולציה בלבד · נתוני Yahoo עשויים להתעכב · כל
+          >STOCKY &nbsp; / &nbsp; סימולציה בלבד · נתוני Yahoo עשויים להתעכב · כל
           השעות לפי ניו יורק</span
         >
         <div class="flex">
@@ -2024,6 +2042,275 @@
           $("details").textContent = "המקורות אינם זמינים כרגע";
         }
       };
+      const expertise = {
+        RATES: [
+          "ריבית ריאלית",
+          "משרד האוצר האמריקאי",
+          "שינוי בתשואה לעשר שנים מול הרמה וההפתעה ביחס לחציון.",
+          "תשואה ריאלית אינה מודדת לבדה הפתעה במדיניות.",
+          "Diebold & Li",
+          "https://www.sciencedirect.com/science/article/abs/pii/S0304407605000795",
+        ],
+        VXN: [
+          "תנודתיות",
+          "Cboe · VXN",
+          "שינוי לוגריתמי בתנודתיות הגלומה, רמתה ומרחק מהחציון.",
+          "קפיצה בתנודתיות אינה מציינת בהכרח כיוון.",
+          "Corsi · HAR",
+          "https://academic.oup.com/jfec/article-abstract/7/2/174/856522",
+        ],
+        EARNINGS: [
+          "דוחות כספיים",
+          "Microsoft · Yahoo",
+          "צמיחה שנתית בהכנסה תפעולית, תאוצה ושינוי כספי.",
+          "נדרשים שני דיווחים עוקבים. הכיסוי כאן הוא של חברה אחת.",
+          "Bernard & Thomas",
+          "https://ideas.repec.org/a/bla/joares/v27y1989ip1-36.html",
+        ],
+        CAPEX: [
+          "השקעות הון",
+          "Amazon · Yahoo",
+          "צמיחה ותאוצה בהשקעות הון והפרש בדולרים.",
+          "השקעות אמזון הן אומדן חלקי לביקוש לתשתיות.",
+          "Titman, Wei & Xie",
+          "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/capital-investments-and-stock-returns/2C5E2AD6BEBB31D61A126FC4AB6FBFA2",
+        ],
+        POLICY: [
+          "רגולציה ויצוא",
+          "Federal Register",
+          "סיווג כיוון ההגבלה בכותרת, זיקת שבבים ויצוא.",
+          "הכותרת אינה מלמדת על כל החריגים או על התחולה.",
+          "Trade Policy Uncertainty",
+          "https://policyuncertainty.com/trade_cimpr.html",
+        ],
+        FOMC: [
+          "הודעות הפד",
+          "Federal Reserve",
+          "זמן מההודעה האחרונה וסימון פגישה חריגה בתדירותה.",
+          "לא נמדדת ציפיית השוק לפני ההודעה.",
+          "Lucca & Moench",
+          "https://www.newyorkfed.org/research/staff_reports/sr512.html",
+        ],
+        INDEX: [
+          "הרכב המדד",
+          "הודעות Nasdaq",
+          "מספר מצטרפות, היקף התחלופה וזמן ההתראה.",
+          "שינוי חברות אינו מדידה של זרימות הון בפועל.",
+          "Harris & Gurel",
+          "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1986.tb04550.x",
+        ],
+        VOLUME9: [
+          "פעילות בפתיחה",
+          "Yahoo · תשע מניות",
+          "רוחב פעילות בפתיחה, חציון נפח יחסי וריכוזיות.",
+          "מדגם מצומצם. נדרש בסיס השוואה מאותה שעה.",
+          "Gervais et al.",
+          "https://sites.duke.edu/sgervais/research/gervais-kaniel-mingelgrin-2001/",
+        ],
+        trend: [
+          "מגמה",
+          "Yahoo · חמש דקות",
+          "דירוג תשואות חמש ושלושים דקות לקראת הסגירה.",
+          "המבחן בודק התמדה ביום הבא. אופק המחקר המקורי ארוך יותר.",
+          "Time Series Momentum",
+          "https://pages.stern.nyu.edu/~lpederse/papers/TimeSeriesMomentum.pdf",
+        ],
+        relative: [
+          "חוזק יחסי",
+          "Yahoo · מניות ו־QQQ",
+          "תשואה עודפת מול QQQ ודירוג ענפי.",
+          "ממוצע ענפי אינו מסלק את כל גורמי הסיכון.",
+          "Fama & French",
+          "https://www.sciencedirect.com/science/article/pii/0304405X93900235",
+        ],
+        reversion: [
+          "חזרה לממוצע",
+          "Yahoo · מחיר ונפח",
+          "היפוך דירוג הפער ממחיר משוקלל והמהלך בחצי השעה האחרונה.",
+          "ירידה יכולה לשקף מידע קבוע. נדרשת השוואה לאחר עלויות.",
+          "Nagel · Liquidity",
+          "https://www.nber.org/papers/w17653",
+        ],
+        volume: [
+          "מחזור מסחר",
+          "Yahoo · נרות מסחר",
+          "מחזור חמש הדקות האחרונות מול ממוצע שישה נרות וכיוון המחיר.",
+          "נפח אינו עומק שוק או זרימת פקודות.",
+          "Cont et al.",
+          "https://arxiv.org/abs/1011.6402",
+        ],
+        range: [
+          "פריצת טווח",
+          "Yahoo · גבוה ונמוך",
+          "פריצה מול חמשת הנרות הקודמים בשילוב טווח יחסי קטן.",
+          "יש לבדוק פריצות שווא וגם את מחיר הביצוע בפועל.",
+          "Brock et al.",
+          "https://support-and-resistance.technicalanalysis.org.uk/BrockLakonishokLeBaron1992.pdf",
+        ],
+        breadth: [
+          "רוחב השוק",
+          "Yahoo · חמש קבוצות",
+          "מגמת הענף, מרחק מהממוצע המשוקלל ושיעור המשתתפות בעלייה.",
+          "סל קבוע של מניות אינו מייצג את כלל השוק.",
+          "Volume & Returns",
+          "https://sites.duke.edu/sgervais/research/gervais-kaniel-mingelgrin-2001/",
+        ],
+        execution: [
+          "איכות ביצוע",
+          "IBKR · Yahoo",
+          "יחס התנועה לעלות סיבוב, נפח יחסי וטווח המחירים של QQQ.",
+          "החלקה ומרווח הם אומדנים. אין נתוני ברוקר אמיתיים.",
+          "Almgren & Chriss",
+          "https://static1.squarespace.com/static/5df018ec4c9d61288094246c/t/5e39db229a16b072d97fce9b/1580849954431/Optimal%2BExecution%2Bof%2BPortfolio%2BTransaction%2B_%2BAlmgren%26Chriss%2B1999.pdf",
+        ],
+        validation: [
+          "אימות סטטיסטי",
+          "Yahoo · מסד הניסויים",
+          "חציון תשואה, פיזור סביב החציון ושיעור מניות חיוביות. במקביל נבדקות שגיאות המומחים.",
+          "פיזור נמוך אינו הוכחת מובהקות. יש תלות בין המודלים.",
+          "Gneiting & Raftery",
+          "https://www.tandfonline.com/doi/full/10.1198/016214506000001437",
+        ],
+      };
+      function school(selected = "trend") {
+        const a = data?.cloud?.academy,
+          group = Object.entries(expertise),
+          [name, source, method, limit, paper, url] = expertise[selected],
+          v = a?.experts[selected],
+          c = v?.call;
+        const score = (v, n = 3) => (Number.isFinite(v) ? fmt(v, n) : "—");
+        const modelNames = [
+          "שיעור בסיס",
+          "כיוון",
+          "שילוב גורמים",
+          "תלות במצב השוק",
+        ];
+        const comparison = (x) =>
+          x
+            ? score(x.net_bp, 2) + " bp  •  t " + score(x.t, 2)
+            : "אין מדגם משותף";
+        const link = (url, t) =>
+          '<a href="' +
+          esc(url) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          esc(t) +
+          " ↗</a>";
+        const choice = (x) =>
+          !x ? "אין תצפית" : x.action === "CASH" ? "מזומן" : x.action;
+        const body =
+          '<div class="school-top"><div><strong>16 מומחים · 64 מודלים</strong><p>מבחן יומי נפרד בכסף מדומה. החלטות ננעלות לפני הפתיחה. התוצאות מחושבות לאחר הסגירה.</p></div><div><small>יום היעד בניו יורק</small>' +
+          num(a?.target || "טרם ננעל") +
+          "</div></div>" +
+          '<div class="school-grid"><div class="roster">' +
+          group
+            .map(
+              ([k, r], i) =>
+                '<button data-key="' +
+                k +
+                '" class="' +
+                (k === selected ? "selected" : "") +
+                '"><span>' +
+                num(pad(i + 1)) +
+                " " +
+                r[0] +
+                "</span><small>" +
+                esc(choice(a?.experts[k]?.call)) +
+                "</small></button>",
+            )
+            .join("") +
+          "</div>" +
+          '<div class="sheet"><h2>' +
+          name +
+          "</h2><small>" +
+          source +
+          "</small><h3>01 · ידע מקצועי</h3><p>" +
+          method +
+          "</p><small>" +
+          limit +
+          "</small>" +
+          "<h3>02 · מודל מתמטי</h3><p>ארבעה מודלים לוגיסטיים מנסים לחזות אם תישאר תשואה חיובית אחרי עלויות. התוצאה מוצגת כהסתברות." +
+          (c ? " המודל שנבחר כעת הוא " + modelNames[c.winner] + "." : "") +
+          "</p>" +
+          "<h3>03 · מחקר אקדמי</h3>" +
+          link(url, paper) +
+          "<small>מקור השראה לשיטה. לא שחזור מלא של המאמר.</small>" +
+          (v?.reading?.length
+            ? "<details><summary>מחקרים לאימות מ־Crossref</summary>" +
+              v.reading
+                .map(
+                  (j) =>
+                    '<p dir="ltr">' +
+                    link("https://doi.org/" + encodeURI(j.doi), j.title) +
+                    "</p>",
+                )
+                .join("") +
+              "</details>"
+            : "") +
+          "<h3>04 · תצפית שננעלה</h3>" +
+          stat("זמן החלטה", a?.at?.slice(0, 16).replace("T", " ") || "—") +
+          stat(
+            "מועד זמינות מקור",
+            c?.available_at?.slice(0, 16).replace("T", " ") || "—",
+          ) +
+          stat("מועמדת", c?.symbol || "—") +
+          stat("החלטה בניסוי", choice(c)) +
+          stat(
+            "הסתברות חזויה",
+            c && c.trained >= 8 ? pct(c.p[c.winner] * 100) : "אין מספיק מידע",
+          ) +
+          "<h3>05 · למידה משגיאות</h3>" +
+          stat("תצפיות אימון כולל עבר", v?.n ?? 0) +
+          modelNames.map((m, i) => stat(m, score(v?.loss?.[i], 4))).join("") +
+          "<small>שגיאה ריבועית ממוצעת לפני כל עדכון. נמוך יותר עדיף. בחירת מודל מתחשבת גם במורכבותו.</small>" +
+          "<h3>06 · תחרות מחוץ למדגם</h3>" +
+          stat(
+            "תחזיות שנמדדו / עסקאות",
+            (v?.predictions || 0) + " / " + (v?.trades || 0),
+          ) +
+          stat("שגיאה עתידית", score(v?.brier, 4)) +
+          stat(
+            "ברוטו / נטו / כפל עלויות",
+            v?.returns_bp
+              ? v.returns_bp.map((x) => score(x, 2)).join(" / ") + " bp"
+              : "—",
+          ) +
+          stat("פער מול QQQ", comparison(v?.market)) +
+          stat("פער מול קבוצת בני אדם", comparison(v?.human)) +
+          "<small>נתונים בנקודות בסיס ליום על ההון המדומה. קנייה ב־09:35 ומכירה חמש דקות לפני הסגירה, או מזומן.</small></div></div>" +
+          '<div class="window"><h3>כלל המערכת · משקל שווה ל־16 החשבונות</h3>' +
+          stat("ימי מבחן שהסתיימו", (a?.days || 0) + " / 252") +
+          stat("פער ממוצע מול QQQ", comparison(a?.composite?.market)) +
+          stat("ימי השוואה לבני אדם", a?.human_days ?? 0) +
+          stat("פער מול בני אדם", comparison(a?.composite?.human)) +
+          stat("חוסרים ברצף", a?.gaps ?? 0) +
+          "<p>" +
+          ({
+            no_panel:"טרם הצטרפה קבוצת השוואה אנושית",
+            waiting: "המבחן עדיין פתוח",
+            incomplete: "אין כיסוי מלא",
+            did_not_pass: "סף הבדיקה לא הושג",
+            independent_review_required: "התוצאה מחייבת ביקורת בלתי תלויה",
+          }[a?.composite?.test] || "אין עדיין תוצאות") +
+          ". נדרש פאנל אנושי קבוע שתחזיותיו הוגשו מראש. נתוני עבר אינם נספרים כימי מבחן.</p></div>";
+        modal("הנבחרת של סטוקי", body);
+        $("modal").classList.add("academy");
+        $("details")
+          .querySelectorAll("[data-key]")
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                const y = $("details").querySelector(".roster").scrollTop;
+                school(b.dataset.key);
+                $("details").querySelector(".roster").scrollTop = y;
+                $("modal").scrollTop = 0;
+              }),
+          );
+      }
+      $("school").onclick = () => school();
+      $("modal").addEventListener("close", () =>
+        $("modal").classList.remove("academy"),
+      );
+
       async function update() {
         if (loading) return;
         loading = true;
@@ -2032,6 +2319,10 @@
           if (!res.ok) throw Error();
           data = await res.json();
           prepare();
+          if (location.hash === "#academy" && !window.schoolOpened) {
+            window.schoolOpened = true;
+            school();
+          }
           $("error").textContent = "";
         } catch {
           $("error").textContent =
