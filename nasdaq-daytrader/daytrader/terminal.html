@@ -1,0 +1,2064 @@
+<!doctype html>
+<html data-theme="day" lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PRISM • מסוף מסחר</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --bg: #080e16;
+        --card: #101923;
+        --light: #162231;
+        --line: #23303f;
+        --soft: #91a4ba;
+        --ink: #eff5ff;
+        --a: #45e0bd;
+        --red: #ff7789;
+        --blue: #77aaff;
+        --gold: #e9bb6c;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        font:
+          14px NotoIL,
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        color-scheme: dark;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      a {
+        text-decoration: none;
+      }
+      button,
+      select {
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+      }
+      button:hover,
+      a:hover,
+      button:focus-visible {
+        color: var(--a);
+      }
+      button:focus-visible {
+        outline: 1px solid var(--a);
+      }
+      bdi,
+      .num,
+      time {
+        font-family: Inter, NotoIL, sans-serif;
+        font-weight: 650;
+        direction: ltr;
+        unicode-bidi: isolate;
+        font-variant-numeric: tabular-nums;
+      }
+      small,
+      .muted {
+        color: var(--soft);
+        font-size: 12px;
+      }
+      small {
+        display: block;
+      }
+      h2 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      header,
+      .row,
+      .flex,
+      .brand,
+      nav,
+      .tabs,
+      .symbol,
+      .quote,
+      .price,
+      .icon,
+      .change,
+      .pill,
+      .split {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row,
+      .split {
+        justify-content: space-between;
+      }
+      .row {
+        min-width: 0;
+      }
+      header {
+        height: 67px;
+        direction: ltr;
+        background: #0c141f;
+        border-bottom: 1px solid var(--line);
+        padding: 0 2%;
+        gap: 30px;
+      }
+      .brand {
+        font: bold 22px Inter;
+        letter-spacing: 4px;
+        color: #f7fbff;
+      }
+      .brand svg {
+        width: 34px;
+      }
+      .brand em {
+        font: 600 9px Inter;
+        letter-spacing: 2px;
+        color: var(--a);
+        padding: 4px 6px;
+        border: 1px solid #28675b;
+        border-radius: 4px;
+      }
+      nav {
+        direction: rtl;
+        gap: 26px;
+        height: 100%;
+      }
+      nav a,
+      nav button {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        color: #a4b6ca;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      nav .on {
+        color: var(--a);
+        border-bottom: 2px solid var(--a);
+      }
+      .pill,
+      .change {
+        background: var(--wash);
+        color: var(--a);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .pill:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: currentColor;
+        border-radius: 100%;
+      }
+      .off {
+        background: var(--chip);
+        color: var(--gold);
+      }
+      .livebar {
+        direction: rtl;
+        gap: 18px;
+      }
+      .livebar time {
+        font-size: 13px;
+      }
+      .wrap {
+        max-width: 1920px;
+        margin: auto;
+        padding: 16px 1.6% 24px;
+      }
+      .intro {
+        margin: 0 0 14px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 23px;
+        font-weight: 650;
+        letter-spacing: -0.5px;
+      }
+      .intro small {
+        font-size: 13px;
+      }
+      .icon {
+        justify-content: center;
+        width: 33px;
+        height: 33px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 8px;
+      }
+      .icon svg,
+      .glyph svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+      .intro .num {
+        font-size: 12px;
+        color: var(--soft);
+      }
+      .metrics,
+      .desk {
+        display: grid;
+        gap: 12px;
+      }
+      .metrics {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 12px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .metric {
+        padding: 14px 17px;
+        position: relative;
+        min-height: 116px;
+        background: var(--card);
+      }
+      .metric label {
+        font-size: 13px;
+        color: var(--label);
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .metric strong {
+        display: block;
+        font:
+          700 clamp(22px, 1.85vw, 32px) Inter,
+          NotoIL;
+        letter-spacing: -0.7px;
+        margin: 3px 0 5px;
+      }
+      .metric strong small {
+        display: inline;
+        font-size: 14px;
+        letter-spacing: 0;
+      }
+      .metric .spark {
+        position: absolute;
+        width: 31%;
+        height: 43px;
+        left: 13px;
+        top: 34px;
+      }
+      .metric small {
+        font-size: 12px;
+      }
+      .metric .stack {
+        display: flex;
+        gap: 3px;
+        align-items: end;
+      }
+      .stack i {
+        flex: 1;
+        height: 75%;
+        border-radius: 2px;
+        background: var(--line);
+      }
+      .stack .ok {
+        background: #669ef4;
+      }
+      .up {
+        color: var(--a);
+      }
+      .down {
+        color: var(--red);
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .desk {
+        direction: ltr;
+        grid-template-columns: minmax(238px, 21%) minmax(0, 1fr) minmax(
+            250px,
+            22%
+          );
+        align-items: stretch;
+      }
+      .desk > * {
+        direction: rtl;
+      }
+      .head {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .watch {
+        grid-row: span 2;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .watch input {
+        width: 100%;
+        border: none;
+        background: var(--rail);
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        border-radius: 7px;
+        margin-top: 12px;
+        outline: none;
+        font-size: 13px;
+      }
+      .watch input:focus {
+        border-color: #438d93;
+      }
+      .list {
+        overflow: auto;
+        flex: 1;
+        height: 0;
+        min-height: 0;
+        scrollbar-width: thin;
+        scrollbar-color: var(--weak) transparent;
+      }
+      .watchbody {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .tabs {
+        direction: ltr;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--rail);
+        gap: 1px;
+      }
+      .tabs button {
+        color: var(--soft);
+        padding: 4px 9px;
+        border-radius: 5px;
+        font:
+          600 12px Inter,
+          NotoIL;
+        white-space: nowrap;
+      }
+      .tabs button.active {
+        color: var(--ink);
+        background: var(--tagbg);
+      }
+      .rt {
+        direction: rtl;
+      }
+      .stock {
+        direction: ltr;
+        text-align: left;
+        width: 100%;
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 25% 65px;
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 14px;
+        min-height: 61px;
+      }
+      .stock.active {
+        background: var(--wash);
+        box-shadow: inset 3px 0 var(--a);
+      }
+      .stock:hover,
+      .logrow:hover,
+      .agent:hover {
+        background: var(--hover);
+      }
+      .stock small {
+        font-size: 10.5px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        max-width: 88px;
+      }
+      .stock .num {
+        font-size: 13px;
+        text-align: right;
+      }
+      .stock b {
+        font-size: 13px;
+      }
+      .stock .spark {
+        width: 100%;
+        height: 28px;
+      }
+      .stock .num small {
+        font-size: 11px;
+        max-width: none;
+        color: inherit;
+      }
+      .ticker {
+        font: 700 14px Inter;
+      }
+      .symbol {
+        direction: ltr;
+        gap: 9px;
+      }
+      .symbol strong {
+        font: 750 21px Inter;
+      }
+      .symbol small {
+        font-size: 11px;
+        text-align: left;
+      }
+      .monogram {
+        display: grid;
+        place-items: center;
+        height: 38px;
+        width: 38px;
+        border-radius: 11px;
+        color: #d8e5ff;
+        font: bold 19px Inter;
+        background: linear-gradient(135deg, #3263c9, #5f42a9);
+      }
+      .chart {
+        display: flex;
+        flex-direction: column;
+      }
+      .chart .head {
+        border: 0;
+        direction: ltr;
+        flex-wrap: wrap;
+        padding: 16px 18px 8px;
+      }
+      .quote {
+        direction: ltr;
+        gap: 10px;
+      }
+      .quote b {
+        font: 700 25px Inter;
+      }
+      .change {
+        font: 700 12px Inter;
+      }
+      .change.down {
+        background: var(--pink);
+        color: var(--red);
+      }
+      .chartnav {
+        padding: 7px 18px;
+        direction: ltr;
+        flex-wrap: wrap;
+      }
+      .chartnav .tabs button {
+        min-width: 32px;
+      }
+      .legend {
+        direction: ltr;
+        font:
+          600 11px Inter,
+          NotoIL;
+        color: var(--soft);
+        padding: 5px 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .plot {
+        position: relative;
+        direction: ltr;
+        min-height: 295px;
+        flex: 1;
+        cursor: crosshair;
+        touch-action: pan-y;
+      }
+      .plot > svg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+      .tip {
+        display: none;
+        position: absolute;
+        pointer-events: none;
+        background: #192a3dee;
+        box-shadow: 0 6px 22px #0004;
+        border: 1px solid #42586d;
+        padding: 9px 13px;
+        border-radius: 8px;
+        top: 15px;
+        font: 600 12px/1.8 Inter;
+        color: #e8f2ff;
+      }
+      .chartfoot {
+        border-top: 1px solid var(--line);
+        padding: 12px 17px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .chartfoot bdi {
+        font-size: 14px;
+      }
+      .agent {
+        display: flex;
+        gap: 11px;
+        width: 100%;
+        padding: 12px 15px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+      }
+      .agent .copy {
+        flex: 1;
+      }
+      .agent small {
+        font-size: 11.5px;
+      }
+      .glyph {
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        width: 34px;
+        height: 34px;
+        background: color-mix(in srgb, currentColor 11%, transparent);
+      }
+      .token {
+        font:
+          650 12px Inter,
+          NotoIL;
+        padding: 4px 7px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        color: var(--tag);
+        background: var(--tagbg);
+      }
+      .agents {
+        display: flex;
+        flex-direction: column;
+      }
+      .agents .head small {
+        margin-top: 2px;
+      }
+      .agents .foot {
+        margin-top: auto;
+        padding: 13px 15px;
+        background: var(--rail);
+      }
+      .link {
+        font-size: 13px;
+        color: var(--a);
+      }
+      .journal .head {
+        padding: 12px 16px;
+      }
+      .logrow {
+        display: grid;
+        grid-template-columns: 0.8fr 0.85fr 0.95fr 1.65fr;
+        gap: 6px;
+        padding: 10px 16px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .logrow > span,
+      .logrow > bdi {
+        text-align: right;
+      }
+      .logrow.top {
+        color: var(--soft);
+        font-size: 12px;
+        background: var(--rail);
+      }
+      .scroll {
+        height: 196px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--weak) transparent;
+      }
+      .journal .foot {
+        padding: 8px 16px;
+        color: var(--soft);
+        font-size: 12px;
+      }
+      .sector {
+        padding: 10px 16px;
+      }
+      .sector .row {
+        font-size: 13px;
+      }
+      .sector .track {
+        height: 5px;
+        border-radius: 6px;
+        background: var(--rail);
+        margin-top: 6px;
+        position: relative;
+      }
+      .track:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        height: 9px;
+        top: -2px;
+        width: 1px;
+        background: #70829a;
+      }
+      .track i {
+        position: absolute;
+        height: 5px;
+        border-radius: 4px;
+      }
+      .footnote {
+        padding: 12px 16px;
+        color: var(--soft);
+        font-size: 12px;
+      }
+      footer {
+        margin-top: 14px;
+        color: var(--soft);
+        font-size: 12px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        padding: 0;
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        width: min(650px, 93vw);
+        max-height: 85vh;
+      }
+      dialog::backdrop {
+        background: #030912bb;
+        backdrop-filter: blur(4px);
+      }
+      #details {
+        padding: 20px;
+        line-height: 1.8;
+      }
+      #details p {
+        color: var(--label);
+        margin: 5px 0 16px;
+      }
+      #details h3 {
+        font-size: 16px;
+      }
+      dialog .head {
+        position: sticky;
+        top: 0;
+        background: var(--card);
+      }
+      .none {
+        padding: 28px;
+        text-align: center;
+        color: var(--soft);
+      }
+      #error {
+        padding: 8px;
+        color: var(--gold);
+      }
+      #error:empty {
+        display: none;
+      }
+      .stock {
+        grid-template-columns: minmax(0, 1fr) 25% 65px;
+      }
+      .stock small {
+        max-width: 100%;
+      }
+      .stack {
+        direction: ltr;
+      }
+      .watch .head .row {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .watch .head h2 {
+        white-space: nowrap;
+      }
+      @media (min-width: 980px) and (max-width: 1260px) {
+        header {
+          height: 56px;
+          gap: 15px;
+          padding: 0 15px;
+        }
+        .livebar {
+          gap: 10px;
+        }
+        .livebar time,
+        .brand em {
+          display: none;
+        }
+        nav {
+          gap: 17px;
+        }
+        .wrap {
+          padding: 12px;
+        }
+        .desk,
+        .metrics {
+          gap: 10px;
+        }
+        .desk {
+          grid-template-columns: 222px minmax(0, 1fr) 223px;
+        }
+        .metric {
+          padding: 10px 13px;
+          min-height: 94px;
+        }
+        .metric strong {
+          font-size: 22px;
+        }
+        .metric .spark {
+          width: 26%;
+          height: 32px;
+          left: 9px;
+          top: 30px;
+        }
+        .metric label {
+          font-size: 12px;
+        }
+        .metric small {
+          font-size: 11px;
+        }
+        .intro {
+          margin-bottom: 10px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .head {
+          padding: 10px 12px;
+        }
+        .stock {
+          padding: 9px 10px;
+          min-height: 54px;
+        }
+        .tabs button {
+          padding: 4px 6px;
+        }
+        .watch .head .row {
+          gap: 4px;
+        }
+        .watch .tabs button {
+          font-size: 11px;
+          padding: 3px 5px;
+        }
+        .agent {
+          padding: 10px;
+          gap: 8px;
+        }
+        .glyph {
+          width: 29px;
+          height: 29px;
+        }
+        .agent small {
+          font-size: 10.5px;
+        }
+        .agents .foot {
+          padding: 10px;
+        }
+        .agents .foot small {
+          font-size: 10px;
+        }
+        .agents .link {
+          font-size: 11px;
+        }
+        .chart .head {
+          padding: 12px 12px 6px;
+        }
+        .quote b {
+          font-size: 22px;
+        }
+        .plot {
+          min-height: 255px;
+        }
+        .chartnav {
+          padding: 5px 12px;
+        }
+        .legend {
+          padding: 4px 12px;
+        }
+        .chartfoot {
+          padding: 10px 12px;
+        }
+        .chartfoot bdi {
+          font-size: 13px;
+        }
+        .logrow {
+          padding: 9px 12px;
+        }
+        .sector {
+          padding: 9px 11px;
+        }
+        .journal .head {
+          padding: 10px;
+        }
+      }
+      @media (max-width: 979px) {
+        .desk {
+          grid-template-columns: 235px minmax(0, 1fr);
+        }
+        .watch {
+          grid-row: span 2;
+        }
+        .agents {
+          grid-row: 3;
+          grid-column: 1/3;
+        }
+        .agents #agents {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .sectors {
+          grid-row: 2;
+          grid-column: 2;
+        }
+        .journal {
+          grid-row: 4;
+          grid-column: 1/3;
+        }
+        .metric .spark {
+          width: 23%;
+          left: 8px;
+        }
+        .metric {
+          padding: 12px;
+        }
+        .metric strong {
+          font-size: 22px;
+        }
+        nav {
+          gap: 15px;
+        }
+        .brand em {
+          display: none;
+        }
+        .livebar time {
+          display: none;
+        }
+        .chart .head {
+          gap: 4px;
+        }
+        .chartnav {
+          gap: 5px;
+        }
+        .tabs button {
+          padding: 4px 7px;
+        }
+      }
+      @media (max-width: 800px) {
+        .desk {
+          display: flex;
+          flex-direction: column;
+        }
+        .watch {
+          order: 1;
+          height: 380px;
+        }
+        .chart {
+          order: 0;
+        }
+        .agents {
+          order: 2;
+        }
+        .journal {
+          order: 3;
+        }
+        .sectors {
+          order: 4;
+        }
+        .agents #agents {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metric .spark {
+          width: 29%;
+        }
+        .wrap {
+          padding: 12px;
+        }
+        .desk,
+        .metrics {
+          gap: 9px;
+        }
+        header {
+          height: auto;
+          padding: 12px;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .brand svg {
+          width: 26px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          font-size: 13px;
+          gap: 10px;
+          height: 32px;
+          overflow: auto;
+        }
+        nav a,
+        nav button {
+          flex-shrink: 0;
+        }
+        .livebar {
+          gap: 6px;
+        }
+        .pill {
+          font-size: 11px;
+        }
+        .intro small {
+          display: none;
+        }
+        .intro h1 {
+          font-size: 19px;
+        }
+        .metric label,
+        .metric small {
+          font-size: 11px;
+        }
+        .metric {
+          min-height: 92px;
+        }
+        .plot {
+          min-height: 265px;
+        }
+        .chartfoot {
+          padding: 10px;
+        }
+        .chartfoot bdi {
+          font-size: 12px;
+        }
+        .quote b {
+          font-size: 20px;
+        }
+        .quote {
+          gap: 5px;
+        }
+        .symbol strong {
+          font-size: 17px;
+        }
+        .symbol small {
+          max-width: 130px;
+        }
+        .chart .head,
+        .chartnav {
+          padding: 12px 10px 4px;
+        }
+        .legend {
+          padding: 8px 10px 4px;
+          gap: 8px;
+        }
+        .agent {
+          padding: 11px 9px;
+          gap: 7px;
+        }
+        .logrow {
+          padding: 10px;
+          font-size: 12px;
+        }
+        .footnote {
+          padding: 10px;
+        }
+        .intro .num {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 540px) {
+        .agents #agents {
+          grid-template-columns: 1fr;
+        }
+        .metric .spark {
+          display: none;
+        }
+        .metric strong {
+          font-size: 21px;
+        }
+        .intro .num {
+          display: none;
+        }
+        .monogram {
+          display: none;
+        }
+        .chartfoot small {
+          font-size: 11px;
+        }
+        .symbol small {
+          max-width: 124px;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+        .journal .head {
+          flex-wrap: wrap;
+        }
+        .tabs button {
+          padding: 4px 7px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/prism.css" />
+  </head>
+  <body class="terminal">
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("prism-surface-v2") === "night" ? "night" : "day";
+    </script>
+    <header class="prism-head">
+      <a class="prism-logo" href="/" dir="ltr" aria-label="PRISM">
+        <svg viewBox="0 0 40 36" aria-hidden="true">
+          <path d="M1 33 19 2H26L8 33Z" fill="var(--accent)" />
+          <path d="M12 33 24 12 29 20 21 33Z" fill="var(--cyan)" />
+          <path d="M25 33 31 23 37 33Z" fill="var(--buy)" /></svg
+        >PRISM</a
+      >
+      <div class="prism-tools">
+        <span class="pill off" id="market">טוען נתונים</span
+        ><time id="ny"></time><span class="sim">כסף מדומה</span>
+        <button
+          id="theme"
+          title="החלפת תצוגה בהירה וכהה"
+          aria-label="החלפת תצוגה בהירה וכהה"
+        >
+          <svg
+            class="moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
+          </svg>
+          <svg
+            class="sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"
+            />
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="מסכי המערכת">
+        <a href="/" class="active">מסוף מסחר</a
+        ><a href="/equity">מודיעין מניות</a><a href="/radar">רדאר שוק</a
+        ><a href="/radar#research">מעבדת שיטות</a
+        ><a href="/radar#record">מבחן קדימה</a
+        ><a href="/radar#agents">מרכזי ידע</a><a href="/classic">שחזור QQQ</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="row intro">
+        <div class="flex">
+          <h1>סקירת המסחר</h1>
+          <small id="date"></small>
+        </div>
+        <div class="flex">
+          <button class="action" id="lab">מחקר וביצועים</button>
+          <button class="action" id="fees">עמלות</button
+          ><button class="action" id="risk">בקרת סיכון</button>
+          <span id="asof" class="num"></span
+          ><button
+            class="icon"
+            id="refresh"
+            title="רענון נתונים"
+            aria-label="רענון נתונים"
+          ></button>
+        </div>
+      </div>
+      <div id="error" role="status"></div>
+      <div id="metrics" class="metrics"></div>
+      <div class="desk">
+        <section class="card watch">
+          <div class="watchbody">
+            <div class="head">
+              <div class="row">
+                <h2>מעקב</h2>
+                <div class="tabs rt" id="sort">
+                  <button class="active" data-k="all">הכול</button
+                  ><button data-k="up">עולות</button
+                  ><button data-k="down">יורדות</button>
+                </div>
+              </div>
+              <input
+                id="search"
+                placeholder="חיפוש מניה או סימול"
+                aria-label="חיפוש מניה או סימול"
+                autocomplete="off"
+              />
+            </div>
+            <div id="list" class="list"></div>
+            <div class="footnote" id="listinfo"></div>
+          </div>
+        </section>
+        <section class="card chart">
+          <div class="row head">
+            <div id="symbol" class="symbol"></div>
+            <div class="quote" id="quote"></div>
+          </div>
+          <div class="row chartnav">
+            <div class="tabs" id="period">
+              <button class="active" data-k="1">1D</button
+              ><button data-k="5">5D</button><button data-k="21">1M</button
+              ><button data-k="60">3M</button>
+            </div>
+            <div class="tabs rt" id="type">
+              <button class="active" data-k="candles">נרות</button
+              ><button data-k="line">קו</button>
+            </div>
+            <button class="token" id="ma" aria-pressed="true">MA 9</button>
+          </div>
+          <div id="legend" class="legend"></div>
+          <div id="plot" class="plot">
+            <svg id="svg" role="img" aria-label="גרף מחיר ומחזור"></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="chartfoot" id="ohlc"></div>
+        </section>
+        <section class="card agents">
+          <div class="head row">
+            <div>
+              <h2>סוכני המחקר</h2>
+              <small id="agentstamp"></small>
+            </div>
+            <button id="more" class="link">לכל המומחים ←</button>
+          </div>
+          <div id="agents"></div>
+          <div class="foot">
+            <div class="row">
+              <b>סוכנים עם אות</b><span class="num up" id="candidates"></span>
+            </div>
+            <small>אותות ראשוניים לפני עלויות ובקרת סיכון</small>
+          </div>
+        </section>
+        <section class="card journal">
+          <div class="head row">
+            <h2>יומן פעילות</h2>
+            <div class="tabs rt" id="book">
+              <button data-k="local" class="active">תוך־יומי</button
+              ><button data-k="filled">עסקאות בלבד</button
+              ><button data-k="cloud">ענן</button
+              ><button data-k="ref">תיק השוואה</button>
+            </div>
+          </div>
+          <div id="log"></div>
+        </section>
+        <section class="card sectors">
+          <div class="head row">
+            <h2>מגמות לפי ענף</h2>
+            <small>שינוי יומי</small>
+          </div>
+          <div id="sectors"></div>
+          <div class="footnote">ממוצע פשוט של המניות עם נתון השוואה</div>
+        </section>
+      </div>
+      <footer class="row">
+        <span
+          >PRISM &nbsp; / &nbsp; סימולציה בלבד · נתוני Yahoo עשויים להתעכב · כל
+          השעות לפי ניו יורק</span
+        >
+        <div class="flex">
+          <a href="/classic">שחזור QQQ</a> ·
+          <a
+            href="https://github.com/Simple2030/tenderiq/actions/workflows/prism-cloud.yml"
+            >הרצות בענן ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="head row">
+        <h2 id="title"></h2>
+        <button class="icon" id="close" aria-label="סגירה">✕</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+
+    <script>
+      const $ = (id) => document.getElementById(id),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (x) => "&#" + x.charCodeAt(0) + ";",
+          ),
+        fmt = (v, d = 2) =>
+          Number.isFinite(v)
+            ? v.toLocaleString("en-US", {
+                minimumFractionDigits: d,
+                maximumFractionDigits: d,
+              })
+            : "—",
+        pct = (v) =>
+          Number.isFinite(v) ? (v > 0 ? "+" : "") + fmt(v) + "%" : "—",
+        tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "muted"),
+        pad = (v) => String(v).padStart(2, "0"),
+        hour = (t) =>
+          pad(Math.floor((570 + t) / 60)) + ":" + pad((570 + t) % 60),
+        short = (d) => (d ? esc(d.slice(8) + "/" + d.slice(5, 7)) : "—"),
+        num = (v, k = "") => `<bdi class="${k}">${esc(v)}</bdi>`;
+      const paths = [
+        "M3 17L10 10L14 14L22 5M15 5H22V12",
+        "M3 17L8 12L12 16L21 7M3 9L8 4L13 9",
+        "M3 10A9 9 0 1 1 6 19M3 4V10H9",
+        "M4 20V13M10 20V5M16 20V10M22 20V3",
+        "M2 17H22M2 8H22M5 14L11 11L14 13L20 3",
+        "M12 3V21M3 12H21M5 5L19 19M5 19L19 5",
+        "M20 8A9 9 0 1 0 20 16M20 3V8H15",
+      ];
+      const glyph = (i) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`;
+      $("refresh").innerHTML = glyph(6);
+      const agents = [
+        ["trend", "מגמה", "תנועה ב־5 וב־30 דקות", "var(--a)"],
+        ["relative", "חוזק יחסי", "השוואה ל־QQQ ולענף", "var(--blue)"],
+        ["reversion", "חזרה לממוצע", "מרחק ממחיר משוקלל", "var(--violet)"],
+        ["volume", "מחזור מסחר", "חריגה בנפח ובמחיר", "var(--gold)"],
+        ["range", "פריצת טווח", "פריצה ותנודתיות", "var(--red)"],
+        ["breadth", "רוחב שוק", "מגמת ענף ומחיר משוקלל", "var(--cyan)"],
+      ];
+      let data,
+        day,
+        stocks = [],
+        symbol = "QQQ",
+        period = 1,
+        chartType = "candles",
+        ma = true,
+        sort = "all",
+        book = "local",
+        hover,
+        rows,
+        loading = false;
+      function tabs(id, fn) {
+        $(id).onclick = (e) => {
+          const b = e.target.closest("button");
+          if (!b || !data) return;
+          $(id)
+            .querySelectorAll("button")
+            .forEach((x) => x.classList.toggle("active", x === b));
+          fn(b.dataset.k);
+        };
+      }
+      tabs("period", (v) => {
+        period = +v;
+        chart();
+      });
+      tabs("type", (v) => {
+        chartType = v;
+        chart();
+      });
+      tabs("sort", (v) => {
+        sort = v;
+        list();
+      });
+      tabs("book", (v) => {
+        book = v;
+        journal();
+      });
+      $("search").oninput = () => {
+        if (data) list();
+      };
+      $("ma").onclick = () => {
+        ma = !ma;
+        $("ma").setAttribute("aria-pressed", ma);
+        $("ma").style.opacity = ma ? 1 : 0.45;
+        chart();
+      };
+      function spark(raw, color) {
+        if (raw.length < 2) return "";
+        let lo = Math.min(...raw),
+          hi = Math.max(...raw);
+        let pts = raw
+          .map((v, i) => [
+            (i * 100) / (raw.length - 1),
+            31 - ((v - lo) * 27) / (hi - lo || 1),
+          ])
+          .map((p) => p.join(","))
+          .join(" ");
+        return `<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none"><polygon points="0,36 ${pts} 100,36" fill="${color}" opacity=".08"/><polyline points="${pts}" fill="none" stroke="${color}" vector-effect="non-scaling-stroke" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+      }
+      function daily(s) {
+        let c = { ...data.close[s] };
+        for (const [d, all] of Object.entries(data.bars)) {
+          let b = all[s]?.at(-1);
+          if (b && (d === day || (!c[d] && b[0] === 385))) c[d] = b[4];
+        }
+        return Object.entries(c)
+          .filter(([d]) => d <= day)
+          .sort();
+      }
+      function prepare() {
+        day = Object.keys(data.bars).sort().at(-1);
+        if (!day) throw Error("empty");
+        stocks = ["QQQ", ...Object.values(data.groups).flat()].map((s) => {
+          const b = data.bars[day][s] || [],
+            p = b.at(-1)?.[4],
+            d = daily(s),
+            prev = d.filter(([dt]) => dt < day).at(-1)?.[1];
+          return {
+            s,
+            p,
+            b,
+            d,
+            chg: p && prev ? (p / prev - 1) * 100 : null,
+            name: s === "QQQ" ? "Invesco QQQ" : data.names[s] || s,
+          };
+        });
+        const logs = data.logs[day],
+          pf = data.portfolio.at(-1),
+          trade = data.trades.filter((t) => t.date === pf?.date),
+          q = stocks[0],
+          end = q.b.at(-1)?.[0] + 5;
+        $("date").textContent =
+          "יום מסחר · " + day.split("-").reverse().join(".");
+        const et = data.clock.slice(0, 10),
+          clock = data.clock.slice(11, 16),
+          minute =
+            Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3)) - 570;
+        let closed =
+            [0, 6].includes(new Date(et + "T12:00Z").getUTCDay()) ||
+            minute < 0 ||
+            minute >= 390,
+          fresh = day === et && end <= minute && minute - end < 6;
+        $("market").textContent = closed
+          ? "מחוץ לשעות המסחר"
+          : fresh
+            ? "נתונים מתעדכנים"
+            : "מידע מעוכב";
+        $("market").className = "pill " + (closed || !fresh ? "off" : "");
+        $("asof").textContent =
+          "QQQ  /  " +
+          short(day) +
+          "  " +
+          (Number.isFinite(end) ? hour(end) : "—") +
+          " ET";
+        const gain = stocks.slice(1).filter((x) => x.chg > 0).length,
+          loss = stocks.slice(1).filter((x) => x.chg < 0).length,
+          coverage = stocks
+            .slice(1)
+            .filter((x) => Number.isFinite(x.chg)).length;
+        const card = (name, val, sub, extra = "") =>
+          `<div class="card metric"><label>${name}</label><strong>${val}</strong><small>${sub}</small>${extra}</div>`;
+        const tradesByDay = data.portfolio
+          .slice(-7)
+          .map((z) => [
+            z.date,
+            data.trades.filter((t) => t.date === z.date).length,
+          ]);
+        const tradeChart =
+          '<div class="stack spark">' +
+          tradesByDay
+            .map(
+              ([d, n]) =>
+                '<i title="' +
+                short(d) +
+                " · " +
+                n +
+                '" style="height:' +
+                Math.max(
+                  0,
+                  (85 * n) / Math.max(1, ...tradesByDay.map((v) => v[1])),
+                ) +
+                '%;background:#738cff"></i>',
+            )
+            .join("") +
+          "</div>";
+        const grid = `<div class="stack spark">${(data.schedule[day] || []).map((t) => `<i class="${logs?.some((r) => r.at.slice(11, 16) === hour(t) || r.at.slice(11, 16) === hour(t + 1)) ? "ok" : ""}"></i>`).join("")}</div>`;
+        $("metrics").innerHTML =
+          card(
+            "שווי תיק ההשוואה",
+            num(pf ? "$" + fmt(pf.equity) : "—"),
+            num(pct(pf?.ret * 100), tone(pf?.ret)) +
+              " נטו · " +
+              short(pf?.date),
+            spark(
+              data.portfolio.map((r) => r.equity),
+              "var(--a)",
+            ),
+          ) +
+          card(
+            "עסקאות ביום · השוואה",
+            num(pf ? trade.length : "—"),
+            pf ? "פעילות בתיק · " + short(pf.date) : "אין נתונים",
+            tradeChart,
+          ) +
+          card(
+            "עסקאות תוך־יומיות · מקומי",
+            num(logs ? logs.filter((r) => r.status === "done").length : "—"),
+            logs
+              ? logs.length +
+                  " החלטות מתוך " +
+                  data.schedule[day].length +
+                  " חלונות"
+              : "אין תיעוד ליום זה",
+            grid,
+          ) +
+          card(
+            "רוחב השוק · " + coverage + " מניות",
+            num(gain, "up") +
+              " <small>עולות</small>  " +
+              num(loss, "down") +
+              " <small>יורדות</small>",
+            "מול הסגירה הקודמת",
+            `<div class="spark" style="display:flex;align-items:center;direction:ltr;gap:3px">${[gain, loss, coverage - gain - loss].map((n, i) => `<i style="height:7px;border-radius:4px;flex:${n};background:${["var(--a)", "var(--red)", "gray"][i]}"></i>`).join("")}</div>`,
+          );
+        list();
+        chart();
+        journal();
+        research();
+      }
+      function list() {
+        let term = $("search").value.toLowerCase().trim(),
+          a = stocks.filter(
+            (x) =>
+              (x.name + " " + x.s).toLowerCase().includes(term) &&
+              (sort === "all" || tone(x.chg) === sort),
+          );
+        if (sort !== "all") a.sort((x, y) => Math.abs(y.chg) - Math.abs(x.chg));
+        $("list").innerHTML =
+          a
+            .map(
+              (x) =>
+                `<button class="stock ${x.s === symbol ? "active" : ""}" data-s="${x.s}"><div><b class="ticker">${x.s}</b><small>${esc(x.name)}</small></div><div>${spark(
+                  x.b.map((r) => r[4]),
+                  x.chg >= 0 ? "var(--a)" : "var(--red)",
+                )}</div><div class="num">${fmt(x.p)}<small class="${tone(x.chg)}" style="color:var(--${x.chg > 0 ? "a" : x.chg < 0 ? "red" : "soft"})">${pct(x.chg)}</small></div></button>`,
+            )
+            .join("") || '<div class="none">אין תוצאות</div>';
+        $("listinfo").textContent =
+          a.length + " ניירות · שינוי מהסגירה האחרונה";
+      }
+      function selectStock(s) {
+        symbol = s;
+        list();
+        chart();
+        if (innerWidth <= 800)
+          document
+            .querySelector(".chart")
+            .scrollIntoView({ behavior: "smooth" });
+      }
+      $("list").onclick = (e) => {
+        let s = e.target.closest("button")?.dataset.s;
+        if (s) selectStock(s);
+      };
+      function research() {
+        let match = data.panelDate === day;
+        $("agentstamp").textContent = match
+          ? "סריקה · " + hour(data.end) + " ET"
+          : "אין סריקה עדכנית";
+        $("agents").innerHTML = agents
+          .map(([k, n, d, c], i) => {
+            let x = match ? data.signals[k] : null;
+            return `<button class="agent" data-agent="${i}"><span class="glyph" style="color:${c}">${glyph(i)}</span><div class="copy"><b>${n}</b><small>${d}</small></div><span class="token">${esc(x || "—")}</span></button>`;
+          })
+          .join("");
+        $("candidates").textContent = match
+          ? Object.values(data.signals).filter(Boolean).length + " / 6"
+          : "—";
+        let groups = Object.entries(data.groups)
+            .map(([k, v]) => {
+              let a = stocks.filter(
+                (x) => v.includes(x.s) && Number.isFinite(x.chg),
+              );
+              return [
+                k,
+                a.length ? a.reduce((t, x) => t + x.chg, 0) / a.length : null,
+                a.length,
+              ];
+            })
+            .sort((a, b) => b[1] - a[1]),
+          max = Math.max(...groups.map((g) => Math.abs(g[1])), 0.01);
+        $("sectors").innerHTML = groups
+          .map(
+            ([k, v, n]) =>
+              `<div class="sector"><div class="row"><span>${k} ${n < 6 ? "(" + n + ")" : ""}</span>${num(pct(v), tone(v))}</div><div class="track"><i style="${v >= 0 ? "left" : "right"}:50%;width:${(49 * Math.abs(v)) / max}%;background:var(--${v >= 0 ? "a" : "red"})"></i></div></div>`,
+          )
+          .join("");
+      }
+      const reasons = {
+        cost: "עלות גבוהה",
+        agreement: "חוסר הסכמה",
+        news: "אירוע חדשותי",
+        coverage: "כיסוי חסר",
+        stale: "מידע ישן",
+        history: "חסר רקע",
+        halt: "הפסקת מסחר",
+        limit: "מגבלת הפסד",
+        drawdown: "ירידה מהשיא",
+        unpriced: "חסר מחיר",
+        cooldown: "השהיה",
+        halt_stale: "דיווח ישן",
+        late: "איחור",
+      };
+      Object.assign(reasons, {
+        signal: "אות חלש",
+        probability: "הסתברות נמוכה",
+        flow: "מסנן זרימות",
+        forward_loss: "הפסד בניסוי",
+        halt_stale: "נתוני עצירה ישנים",
+      });
+      const stat = (k, v) =>
+        '<div class="row"><span>' + esc(k) + "</span>" + num(v) + "</div>";
+      const usd = (x) => (Number.isFinite(x) ? "$" + fmt(x, 4) : "—");
+      const why = (r) =>
+        (r.reasons || []).map((k) => reasons[k] || k).join(" · ");
+      const statusText = {
+        skip: "הימנעות",
+        done: "נסגרה",
+        missing: "חסר מחיר",
+        pending: "ממתינה",
+      };
+      const names = {
+        lag: "פיגור מול מניה מובילה",
+        spread: "פער חריג מול מניה דומה",
+        flow: "מחזור ולחץ קנייה",
+        move: "תנועה",
+        fast: "תנועה מהירה",
+        vwap: "מרחק ממחיר משוקלל",
+        relative: "חוזק יחסי",
+        sector: "ענף",
+        calm: "תנודתיות נמוכה",
+        break: "פריצה",
+        burst: "חריגת מחזור",
+      };
+      function audit(k) {
+        const v = data.cloud?.validation?.[k];
+        if (!v?.forecasts)
+          return "<p>עדיין אין תחזיות שהבשילו לעסקה מדומה עם ציון הסתברות בגרסת התמחור החדשה.</p>";
+        return (
+          stat("תחזיות שבוצעו", v.forecasts) +
+          stat(
+            "שגיאת הסתברות מול ניחוש של 50%",
+            fmt(v.brier, 4) + " / 0.2500",
+          ) +
+          stat("השוואות מול QQQ", v.pairs) +
+          stat("ימי השוואה", v.days) +
+          stat(
+            "פער נטו ממוצע לעסקה, במשקל שווה ליום",
+            fmt(v.mean_excess_bp) + " bp",
+          )
+        );
+      }
+      function showTrade(r, ref) {
+        if (ref) {
+          modal(
+            "תיק השוואה · " + r.symbol,
+            stat("יום מסחר", r.date) +
+              stat("אסטרטגיה", r.sleeve) +
+              stat("כיוון", r.side) +
+              "<p>זוהי רשומה יומית נפרדת. אין בה זמן ביצוע בדקות או פירוט פקודות. לא שוחזרה לה שעת קנייה או מכירה.</p>",
+          );
+          return;
+        }
+        const s = r.signal || {},
+          a = s.estimate || {},
+          rules = s.rules || [],
+          spec = s.spec;
+        let content =
+          stat("זמן האות בניו יורק", r.at.slice(0, 19).replace("T", " ")) +
+          stat("החלטה", statusText[r.status] || r.status);
+        if (r.book) content += stat("כלל מחקר", r.book);
+        content += '<div class="window"><h3>מה הוביל להחלטה?</h3>';
+        if (spec) {
+          content +=
+            stat("סוכן", agents.find((x) => x[0] === s.agent)?.[1] || s.agent) +
+            stat("כיוון", spec[2] === "fade" ? "היפוך" : "המשך מגמה") +
+            stat("מצב שוק / סף", spec[3] + " / " + spec[4]);
+          for (const [k, v] of Object.entries(s.ranks || {}))
+            content += stat(names[k] || k, fmt(v, 3));
+        } else if (s.rules) {
+          content +=
+            stat("אותות נדרשים", "2 / 3") +
+            stat(
+              "אותות שהתקבלו",
+              rules.map((x) => names[x] || x).join(" · ") || "אין",
+            );
+          for (let [k, v] of [
+            ["פער מהמובילה בנקודות בסיס", s.gap],
+            ["פער בסטיות תקן", s.z],
+            ["מחזור יחסי", s.volume],
+            ["לחץ קנייה", s.pressure],
+          ])
+            if (Number.isFinite(v)) content += stat(k, fmt(v));
+        } else content += "<p>אין פירוט אותות ברשומה ההיסטורית.</p>";
+        if (Number.isFinite(a.lower))
+          content += stat("תחזית שמרנית", fmt(a.lower) + " bp");
+        if (Number.isFinite(a.cost))
+          content += stat(
+            "סף כניסה כולל מרווח ביטחון",
+            fmt(1.25 * a.cost) + " bp",
+          );
+        if (a.probability != null)
+          content += stat(
+            "הסתברות שהוערכה לפני הכניסה",
+            pct(100 * a.probability),
+          );
+        if (why(r)) content += "<p>" + esc(why(r)) + "</p>";
+        content += "</div>";
+        if (r.plan && !r.fills)
+          content += stat(
+            "דקות מתוכננות בלבד",
+            r.plan.map((z) => z.slice(11, 16)).join(" → "),
+          );
+        for (const f of r.fills || []) {
+          content +=
+            '<div class="window"><h3>' +
+            esc(f.at.slice(11, 16)) +
+            " · " +
+            (f.side === "buy"
+              ? "קנייה מדומה בעקבות האות"
+              : "מכירה מדומה בתום עשר דקות") +
+            "</h3>";
+          content +=
+            stat("כמות", f.qty) +
+            stat("מחיר מדומה כולל השפעת הביצוע", usd(f.price)) +
+            stat("עמלת בסיס", usd(f.commission)) +
+            stat("מסחר, סליקה והיטלים", usd(f.venue + f.regulatory)) +
+            stat("מרווח והחלקה הכלולים במחיר", usd(f.friction)) +
+            stat("עלות כוללת לצד", usd(f.cost)) +
+            stat(
+              "מדורג / קבוע לפני היטלי מכירה",
+              usd(f.commission + f.venue) + " / " + usd(f.fixed_ex_regulatory),
+            ) +
+            "</div>";
+        }
+        if (r.fills?.length === 2)
+          content += stat("רווח או הפסד נטו בדולר", usd(r.r[1] * 100000));
+        if (r.r)
+          content += stat(
+            "ברוטו / נטו / כפל עלויות",
+            r.r.map((v) => pct(v * 100)).join(" / "),
+          );
+        if (r.benchmark)
+          content += stat(
+            "פער נטו מול QQQ באותן דקות",
+            fmt((r.r[1] - r.benchmark.r[1]) * 10000) + " bp",
+          );
+        if (r.settled)
+          content += stat(
+            "מועד בדיקת המחירים",
+            r.settled.slice(0, 19).replace("T", " "),
+          );
+        content +=
+          "<small>" +
+          (r.revision === "public-tiered-v2"
+            ? "אומדן IBKR Pro Tiered · כסף מדומה בלבד"
+            : "רשומה קודמת · תמחור מקורי") +
+          "</small>";
+        modal("תיעוד החלטה · " + (r.symbol || "ללא מועמדת"), content);
+      }
+      function journal() {
+        const ref = book === "ref",
+          cloud = book === "cloud";
+        const items = ref
+          ? data.trades.slice().reverse()
+          : cloud
+            ? data.cloud.journal || []
+            : Object.values(data.logs)
+                .flat()
+                .reverse()
+                .filter((r) => book === "local" || r.status === "done");
+        const line = (a) => a.map((x) => "<span>" + x + "</span>").join("");
+        const col = ref
+          ? ["תאריך", "סימול", "כיוון", "שיטה"]
+          : ["יום ושעה", "סימול", "החלטה", "סיבה / נטו"];
+        const html = items
+          .map(
+            (r, i) =>
+              '<button class="logrow" data-i="' +
+              i +
+              '">' +
+              line(
+                ref
+                  ? [
+                      num(short(r.date)),
+                      num(r.symbol),
+                      esc(
+                        { long: "קנייה", sell: "מכירה", short: "שורט" }[
+                          r.side
+                        ] || r.side,
+                      ),
+                      num(r.sleeve),
+                    ]
+                  : [
+                      num(short(r.at.slice(0, 10)) + " " + r.at.slice(11, 16)),
+                      num(r.symbol || "—"),
+                      esc(statusText[r.status]),
+                      r.r
+                        ? num(pct(100 * r.r[1]), tone(r.r[1]))
+                        : esc(why(r) || "—"),
+                    ],
+              ) +
+              "</button>",
+          )
+          .join("");
+        $("log").innerHTML =
+          '<div class="logrow top">' +
+          line(col) +
+          '</div><div class="scroll">' +
+          (html ||
+            '<div class="none">' +
+              (book === "filled"
+                ? "אין עסקאות סגורות בחלונות שתועדו"
+                : "אין רשומות זמינות") +
+              "</div>") +
+          '</div><div class="foot">' +
+          (ref
+            ? "תיק נפרד · רשומות יומיות"
+            : cloud
+              ? "המודל המרכזי ועסקאות הניסוי · עד 100 רשומות"
+              : "שבעת ימי התיעוד המקומיים האחרונים") +
+          " · לחצו על שורה לפירוט</div>";
+        $("log").onclick = (e) => {
+          const b = e.target.closest("button[data-i]");
+          if (b) showTrade(items[b.dataset.i], ref);
+        };
+      }
+      $("fees").onclick = () => {
+        modal(
+          "מומחה עלויות ביצוע",
+          '<h3>IBKR Pro Tiered · מניות ארה״ב</h3><p>עד 300 אלף מניות בחודש. 0.0035 דולר למניה, מינימום 0.35 דולר לפקודה ותקרה של 1% מהשווי. קנייה ומכירה הן שתי פקודות.</p><div class="window"><label class="row">מספר פקודות בחודש<input type="number" id="orders" value="400" min="1"></label><label class="row">מניות לפקודה<input type="number" id="quantity" value="100" min="1"></label><label class="row">מחיר משוער בדולרים<input type="number" id="unit" value="100" min="1" step="any"></label><div id="calc"></div></div><p>ההשוואה מניחה פקודה אחת לכל ביצוע, הסרת נזילות בנאסד״ק, וחשבון ישיר. היא כוללת אומדן עלויות מסחר וסליקה במסלול המדורג. היטלים משותפים, מרווח והחלקה אינם כלולים בהשוואת המסלולים. בסימולציה הם מתועדים בנפרד.</p><a href="https://www.interactivebrokers.com/en/pricing/commissions-stocks.php" target="_blank" rel="noopener">תעריפי הברוקר ↗</a>',
+        );
+        function calc() {
+          const [n, q, p] = ["orders", "quantity", "unit"].map(
+            (k) => $(k).valueAsNumber,
+          );
+          if (
+            !Number.isInteger(n) ||
+            !Number.isInteger(q) ||
+            n < 1 ||
+            q < 1 ||
+            !(p >= 1) ||
+            q * n > 300000
+          ) {
+            $("calc").textContent =
+              "נדרשים מספרים שלמים וחיוביים, מחיר של דולר ומעלה ומחזור עד 300 אלף מניות.";
+            return;
+          }
+          const a = Math.min(q * p * 0.01, Math.max(0.35, 0.0035 * q)),
+            t = (a * 1.000735 + 0.003203 * q) * n,
+            f = Math.min(q * p * 0.01, Math.max(1, 0.005 * q)) * n;
+          $("calc").innerHTML =
+            stat("בסיס לפקודה", usd(a)) +
+            stat("עמלת בסיס חודשית", usd(a * n)) +
+            stat("מדורג כולל אומדן תוספות", usd(t)) +
+            stat("קבוע", usd(f)) +
+            stat(
+              "המסלול הזול בתרחיש",
+              t < f ? "מדורג" : t > f ? "קבוע" : "זהה",
+            );
+        }
+        $("calc").parentElement.oninput = calc;
+        calc();
+      };
+      function chart() {
+        if (!data) return;
+        const x = stocks.find((x) => x.s === symbol),
+          p = $("plot"),
+          svg = $("svg"),
+          w = p.clientWidth,
+          h = p.clientHeight;
+        if (!x || !w) return;
+        $("tip").style.display = "none";
+        hover = null;
+        const intra = period <= 5;
+        rows = intra
+          ? Object.entries(data.bars)
+              .sort()
+              .slice(-period)
+              .flatMap(([d, b]) =>
+                (b[symbol] || []).map(([t, o, hi, lo, c, v]) => ({
+                  d,
+                  t,
+                  o,
+                  hi,
+                  lo,
+                  c,
+                  v,
+                })),
+              )
+          : x.d.slice(-period).map(([d, c]) => ({ d, c, lo: c, hi: c }));
+        const candles = intra && chartType === "candles";
+        $("type").style.display = intra ? "flex" : "none";
+        $("symbol").innerHTML =
+          `<div class="monogram">${symbol.charAt(0)}</div><div><strong>${symbol}</strong><small>${esc(x.name)} · USD</small></div>`;
+        $("quote").innerHTML =
+          `<b>$${fmt(x.p)}</b><span class="change ${tone(x.chg)}" title="שינוי יומי">${pct(x.chg)}</span>`;
+        if (!rows.length) {
+          svg.innerHTML =
+            '<text x="45%" y="50%" fill="var(--soft)">אין נתונים</text>';
+          $("legend").textContent = "";
+          $("ohlc").innerHTML = "";
+          return;
+        }
+        const last = rows.at(-1),
+          hi = Math.max(...rows.map((r) => r.hi)),
+          lo = Math.min(...rows.map((r) => r.lo)),
+          tall = Math.max(hi - lo, 0.02),
+          top = hi + tall * 0.06,
+          bottom = lo - tall * 0.06,
+          maxVolume = Math.max(...rows.map((r) => r.v || 0), 1);
+        const l = 12,
+          r = w - 65,
+          base = h - 29,
+          floor = intra ? base - 60 : base - 6,
+          dx = (r - l) / rows.length,
+          X = (i) => l + (i + 0.5) * dx,
+          Y = (v) => 10 + ((floor - 10) * (top - v)) / (top - bottom);
+        let a = `<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#3daaff" stop-opacity=".33"/><stop offset="1" stop-color="#3286ff" stop-opacity=".01"/></linearGradient></defs>`;
+        function line(x1, y1, x2, y2, c = "var(--grid)", dash = "") {
+          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-dasharray="${dash}"/>`;
+        }
+        function label(x, y, v, fill = "var(--soft)", anchor = "start") {
+          return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-family="Inter,Arial" font-weight="550" font-size="11">${esc(v)}</text>`;
+        }
+        for (let i = 0; i < 6; i++) {
+          let v = bottom + ((top - bottom) * i) / 5,
+            y = Y(v);
+          a += line(l, y, r, y);
+          if (Math.abs(y - Y(last.c)) > 15) a += label(r + 6, y + 4, fmt(v));
+        }
+        let step = Math.max(
+          1,
+          Math.ceil(rows.length / Math.max(3, Math.floor((r - l) / 75))),
+        );
+        rows.forEach((u, i) => {
+          let boundary = i === 0 || rows[i - 1].d !== u.d;
+          if (period === 5 ? boundary : i % step === 0) {
+            const xx = X(i);
+            a +=
+              line(xx, 10, xx, base, "var(--grid)", "3 4") +
+              label(
+                Math.max(22, xx),
+                h - 8,
+                period === 1 ? hour(u.t) : short(u.d),
+                "var(--soft)",
+                "middle",
+              );
+          }
+          const col = u.c >= u.o ? "var(--buy)" : "var(--sell)",
+            bw = Math.max(0.8, dx * 0.69);
+          if (intra) {
+            const v = (48 * u.v) / maxVolume;
+            a += `<rect x="${X(i) - bw / 2}" y="${base - v}" width="${bw}" height="${v}" fill="${col}" opacity=".49"/>`;
+          }
+          if (candles)
+            a +=
+              line(X(i), Y(u.hi), X(i), Y(u.lo), col) +
+              `<rect x="${X(i) - bw / 2}" y="${Y(Math.max(u.o, u.c))}" width="${bw}" height="${Math.max(1, Math.abs(Y(u.o) - Y(u.c)))}" fill="${col}" rx=".5"/>`;
+        });
+        const pts = rows.map((u, i) => X(i) + "," + Y(u.c)).join(" ");
+        if (!candles)
+          a += `<polygon points="${X(0)},${floor} ${pts} ${X(rows.length - 1)},${floor}" fill="url(#fade)"/><polyline points="${pts}" stroke="var(--blue)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+        if (ma && rows.length >= 9) {
+          let avg = rows
+            .map((u, i) =>
+              i < 8
+                ? ""
+                : X(i) +
+                  "," +
+                  Y(rows.slice(i - 8, i + 1).reduce((n, v) => n + v.c, 0) / 9),
+            )
+            .join(" ");
+          a += `<polyline points="${avg}" fill="none" stroke="var(--ma)" stroke-width="1.55"/>`;
+        }
+        let yy = Y(last.c);
+        a +=
+          line(l, yy, r, yy, "var(--buy)", "4 4") +
+          `<rect x="${r}" y="${yy - 10}" width="62" height="20" rx="4" fill="var(--buy)"/>` +
+          label(r + 31, yy + 4, fmt(last.c), "var(--card)", "middle") +
+          '<g id="cross"></g>';
+        if (intra)
+          for (const record of Object.values(data.logs).flat()) {
+            if (record.symbol !== symbol) continue;
+            for (const f of record.fills || []) {
+              const i = rows.findIndex(
+                (u) =>
+                  u.d === f.at.slice(0, 10) && hour(u.t) === f.at.slice(11, 16),
+              );
+              if (i < 0) continue;
+              const buy = f.side === "buy",
+                cy = buy ? Y(rows[i].lo) + 9 : Y(rows[i].hi) - 9;
+              a +=
+                '<circle cx="' +
+                X(i) +
+                '" cy="' +
+                cy +
+                '" r="8" fill="var(--' +
+                (buy ? "buy" : "sell") +
+                ')"/>' +
+                label(X(i), cy + 4, buy ? "B" : "S", "#fff", "middle");
+            }
+          }
+        svg.innerHTML = a;
+        $("legend").innerHTML =
+          `<span>${short(rows[0].d)} — ${short(last.d)}</span><span>${intra ? "5m · " + rows.length + " נרות" : "סגירות · " + rows.length + " ימים"}</span>${ma ? '<span class="gold">━ MA 9</span>' : ""}${intra ? '<span class="up">▥ מחזור</span>' : ""}`;
+        $("ohlc").innerHTML = [
+          [intra ? "פתיחה" : "תחילת טווח", fmt(rows[0].o ?? rows[0].c)],
+          ["גבוה", fmt(hi)],
+          ["נמוך", fmt(lo)],
+          [
+            intra ? "מחזור מצטבר" : "שינוי בטווח",
+            intra
+              ? fmt(rows.reduce((n, r) => n + r.v, 0) / 1e6, 2) + "M"
+              : pct((last.c / rows[0].c - 1) * 100),
+          ],
+        ]
+          .map(([name, v]) => `<div><small>${name}</small>${num(v)}</div>`)
+          .join("");
+        hover = (e) => {
+          let i = Math.min(
+              rows.length - 1,
+              Math.max(
+                0,
+                Math.floor(
+                  (e.clientX - p.getBoundingClientRect().left - l) / dx,
+                ),
+              ),
+            ),
+            u = rows[i],
+            xx = X(i);
+          $("cross").innerHTML =
+            line(xx, 0, xx, base, "#8297ad", "4 3") +
+            line(l, Y(u.c), r, Y(u.c), "#8297ad", "4 3");
+          const tt = $("tip");
+          tt.style.display = "block";
+          tt.style.left = (xx > w * 0.5 ? 16 : Math.max(w - 215, 4)) + "px";
+          tt.innerHTML =
+            esc(u.d) +
+            " " +
+            (intra ? hour(u.t) + " ET" : "") +
+            "<br>" +
+            (intra
+              ? "O " +
+                fmt(u.o) +
+                " &nbsp; H " +
+                fmt(u.hi) +
+                "<br>L " +
+                fmt(u.lo) +
+                " &nbsp; "
+              : "") +
+            "C " +
+            fmt(u.c) +
+            (intra ? "<br>VOL " + fmt(u.v, 0) : "");
+        };
+      }
+      $("plot").onpointermove = (e) => hover?.(e);
+      $("plot").onpointerleave = () => {
+        $("tip").style.display = "none";
+        if ($("cross")) $("cross").innerHTML = "";
+      };
+      new ResizeObserver(() => chart()).observe($("plot"));
+      function modal(title, body) {
+        $("title").textContent = title;
+        $("details").innerHTML = body;
+        if (!$("modal").open) $("modal").showModal();
+      }
+      $("close").onclick = () => $("modal").close();
+      $("agents").onclick = (e) => {
+        let i = e.target.closest("button")?.dataset.agent;
+        if (i === undefined) return;
+        let [k, n, d] = agents[i],
+          s = data.panelDate === day ? data.signals[k] : null;
+        modal(
+          n,
+          `<h3>${d}</h3><p>${["משווה את כיוון המחיר בחצי השעה האחרונה לתנועה בחמש הדקות האחרונות.", "מודד את הפער מול QQQ ומשקלל את מגמת הענף.", "מחפש היפוך בתנועה ביחס למחיר המשוקלל במחזור.", "משלב חריגה במחזור עם כיוון המחיר בטווח הקצר.", "בודק יציאה מטווח המחירים הקודם יחד עם תנודתיות נמוכה.", "מצליב את מגמת הענף עם המרחק ממחיר משוקלל במחזור."][i]}</p><p>נתוני מחיר ומחזור מ־Yahoo. ההשערה נבדקת מול תשואת QQQ באותן דקות ובאותו תקציב יעד.</p><h3>מומחה אימות · משפחת הכללים</h3>${audit(k)}<p>זהו חישוב של כלל הבסיס על תמונת השוק האחרונה. לפני ביצוע מדומה נדרשות בדיקות נוספות של אמינות, עלויות וסיכון.</p>${s ? `<button class="pill" id="jump">לגרף ${esc(s)} ←</button>` : "אין מועמדת זמינה שעברה את סף האות."}`,
+        );
+        if (s)
+          $("jump").onclick = () => {
+            $("modal").close();
+            selectStock(s);
+          };
+      };
+      $("risk").onclick = () =>
+        modal(
+          "בקרת סיכון · סימולציה",
+          "<h3>מגבלות המודל התוך־יומי</h3><p>הפסד יומי של 1% או ירידה של 5% משיא התיק חוסמים כניסות נוספות. אלה ספי עצירה, וההפסד בפועל בסימולציה עלול לחרוג מהם.</p><h3>לפני כל כניסה</h3><p>נדרש אומדן תנועה הגבוה מפי 1.25 מהעלות המשוערת. חדשות מהותיות, מידע ישן, הפסקת מסחר או עסקה פתוחה ללא מחיר עלולים לחסום כניסה.</p><h3>הפרדת חשבונות</h3><p>שווי התיק בראש המסך שייך לתיק ההשוואה. ליומן התוך־יומי, לניסויי הענן ולוועדה יש מדידות נפרדות. המסך אינו שולח פקודות לברוקר.</p>",
+        );
+      $("lab").onclick = () => {
+        let c = data.cloud,
+          l = c.last_closed_session;
+        modal(
+          "מעבדת המחקר בענן",
+          c.through
+            ? `<h3>נתונים עד ${esc(c.through)}</h3><p>${esc(c.sessions)} ימי היסטוריה · ${esc(c.scores)} הערכות · ${esc(c.active)} כללים פעילים מתוך ${esc(c.skills)} שנרשמו.</p><h3>כיסוי ענן ביום האחרון</h3><p>${l ? esc(l.observed) + " מתוך " + esc(l.expected) + " חלונות תועדו. מתוכם " + esc(l.automatic) + " אוטומטיים." : "אין מדידה זמינה."} היומן המקומי נמדד בנפרד.</p><h3>מומחה אימות · מבחן מול השוק</h3><p>כל משפחת כללים נמדדת בעסקאות מדומות חדשות מול QQQ באותן דקות. שגיאה ריבועית נמוכה מ־0.25 עדיפה על תחזית קבועה של 50%. מדגם קטן אינו מוכיח יתרון. אין עדיין מדגם תחזיות של מומחים אנושיים.</p>${agents.map(([k, n]) => "<details><summary>" + n + "</summary>" + audit(k) + "</details>").join("")}<h3>הערכת תוצאות</h3><p>${c.verified === true ? "קיימת תוצאה בסימולציה שדורשת בדיקה עצמאית." : "טרם אומת רצף של 63 ימי מסחר עם לפחות 1% נטו ביום, 100 עסקאות מדומות ותוצאה חיובית בכפל עלויות."}</p><a class="link" href="https://github.com/Simple2030/tenderiq/actions/workflows/prism-cloud.yml">הרצות המחקר ↗</a>`
+            : "סיכום הענן אינו זמין כעת.",
+        );
+      };
+      $("more").onclick = async () => {
+        modal("שמונה מרכזי ידע", "טוען מקורות…");
+        try {
+          let o = await (await fetch("/desk")).json();
+          if ($("title").textContent === "שמונה מרכזי ידע")
+            $("details").innerHTML =
+              '<p><a href="https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/research/codex/SOURCES.md">מחקרים ומקורות לכל תחום ↗</a></p>' +
+              o.sources
+                .map(
+                  ([a, b, c, d, q]) =>
+                    `<h3>${esc(a)}</h3><small>${esc(c.slice(0, 10))} · ${esc(d)}</small><p>${esc(b)}<br>${esc(q)}</p>`,
+                )
+                .join("");
+        } catch {
+          $("details").textContent = "המקורות אינם זמינים כרגע";
+        }
+      };
+      async function update() {
+        if (loading) return;
+        loading = true;
+        try {
+          let res = await fetch("/terminal-data", { cache: "no-store" });
+          if (!res.ok) throw Error();
+          data = await res.json();
+          prepare();
+          $("error").textContent = "";
+        } catch {
+          $("error").textContent =
+            "אין עדכון זמין. בדקו את תאריך הנתונים המוצגים.";
+          $("market").textContent = "אין חיבור";
+        } finally {
+          loading = false;
+        }
+      }
+      function tick() {
+        $("ny").textContent =
+          new Date().toLocaleTimeString("en-GB", {
+            timeZone: "America/New_York",
+          }) + " ET";
+      }
+      $("theme").onclick = () => {
+        const d = document.documentElement.dataset;
+        d.theme = d.theme === "night" ? "day" : "night";
+        localStorage.setItem("prism-surface-v2", d.theme);
+      };
+      tick();
+      setInterval(tick, 1000);
+      $("refresh").onclick = update;
+      update();
+      setInterval(() => {
+        if (!document.hidden) update();
+      }, 45000);
+    </script>
+  </body>
+</html>

@@ -11,7 +11,18 @@ from tempfile import TemporaryDirectory
 
 from . import cloud_db as store
 from . import cloud_skills as skills
-from . import entry, entry_live, intel, public_data, pulse, pulse_run, radar, watchdog
+from . import (
+    entry,
+    entry_live,
+    execution,
+    intel,
+    public_data,
+    pulse,
+    pulse_run,
+    radar,
+    validation_desk,
+    watchdog,
+)
 from .feeds import ET
 
 ROOT = Path("state/ci")
@@ -105,11 +116,11 @@ def settle(db, tape, now):
         row = json.loads(item["payload"])
         if row.get("run") == os.environ.get("GITHUB_RUN_ID", "local"):
             continue
-        rs = pulse.outcome(tape.get(d, {}), t, row["symbol"], 1)
+        rs = execution.settle(d, tape.get(d, {}), row, row["symbol"])
         if rs is not None:
             row.update(
                 status="done",
-                r=rs,
+                **rs,
                 settled=now.isoformat(),
                 settlement_run=os.getenv("GITHUB_RUN_ID", "local"),
             )
@@ -141,8 +152,10 @@ def proposals(db, day, t, stamp):
             reasons.append("history")
         if not proposal:
             reasons.append("signal")
-        elif not entry.hurdle(frame["rows"][proposal]["price"], estimate)["pass"]:
-            reasons.append("cost")
+        else:
+            estimate = execution.hurdle(frame["rows"][proposal]["price"], estimate)
+            if not estimate["pass"]:
+                reasons.append("cost")
         if estimate["probability"] < 0.5:
             reasons.append("probability")
         calls[uid] = {
@@ -150,6 +163,14 @@ def proposals(db, day, t, stamp):
             "asof": trained["day"],
             "reasons": reasons,
             "prior": estimate,
+            "signal": {
+                "agent": skill["agent"],
+                "spec": json.loads(skill["spec"]),
+                "estimate": estimate,
+                "ranks": {k: ranks[proposal][k] for k in json.loads(skill["spec"])[:2]}
+                if proposal
+                else {},
+            },
         }
     ctx = db.execute(
         "SELECT day,metrics FROM context WHERE day<? ORDER BY day DESC LIMIT 1 OFFSET 2",
@@ -192,6 +213,7 @@ def record(db, day, t, now, model, calls):
         "symbol": decision.get("candidate", {}).get("s"),
         "asof": model.get("last"),
         "reasons": decision["reasons"],
+        "signal": execution.signal(decision.get("candidate", {})),
     }
     for uid, call in calls.items():
         journals = store.logs(db, uid)
@@ -216,7 +238,8 @@ def record(db, day, t, now, model, calls):
             "t": t,
             "status": "skip" if reasons else "pending",
             "run": os.environ.get("GITHUB_RUN_ID", "local"),
-            "revision": "public-v1",
+            "revision": execution.REVISION,
+            "plan": execution.planned(stamp, t) if not reasons else None,
         }
         store.put(db, stamp, uid, row)
     return len(calls)
@@ -399,10 +422,41 @@ def run(mode):
             stats["pending"] = db.execute(
                 "SELECT count(*) FROM forward WHERE json_extract(payload,'$.status')='pending'"
             ).fetchone()[0]
+            # Keep the complete history in SQLite and publish a bounded read-only view.
+            stats["validation"] = validation_desk.review(db)
+            stats["journal"] = []
+            for book, payload in db.execute(
+                """SELECT book,payload FROM forward
+                WHERE book=? OR json_extract(payload,'$.status')!='skip'
+                ORDER BY day DESC,slot DESC,book LIMIT 100""",
+                (PRIMARY,),
+            ):
+                rec = json.loads(payload)
+                stats["journal"].append(
+                    {
+                        "book": book,
+                        **{
+                            key: rec.get(key)
+                            for key in (
+                                "at",
+                                "symbol",
+                                "status",
+                                "benchmark",
+                                "signal",
+                                "reasons",
+                                "plan",
+                                "fills",
+                                "r",
+                                "settled",
+                                "revision",
+                            )
+                        },
+                    }
+                )
             stats["verified"] = bool(
                 db.execute("SELECT 1 FROM alerts WHERE id='milestone'").fetchone()
             )
-        print(store.encode(stats))
+        print(store.encode({k: v for k, v in stats.items() if k != "journal"}))
         pulse_run.save(ROOT / "summary.json", stats)
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:

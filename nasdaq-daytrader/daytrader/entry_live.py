@@ -4,7 +4,7 @@ import re
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
-from . import entry, flow_lab, intel, public_data, pulse, pulse_run, radar
+from . import entry, execution, flow_lab, intel, public_data, pulse, pulse_run, radar
 from .feeds import ET
 
 MODEL = Path("paper/entry.json")
@@ -185,7 +185,7 @@ def decide(day, now, t, model, stop=None, root=intel.ROOT):
         # Explain the closest candidate without promoting it.
         c = max(sig.values(), key=lambda x: sum(v > 0 for v in x["strength"].values()))
     result["candidate"] = c
-    c["estimate"] = entry.hurdle(c["price"], model["est"]["agreement"])
+    c["estimate"] = execution.hurdle(c["price"], model["est"]["agreement"])
     events = news(c["s"], now, root)
     # Measure only prices already closed when the headline is processed.
     for event in events["alerts"]:
@@ -217,7 +217,7 @@ def decide(day, now, t, model, stop=None, root=intel.ROOT):
 
 
 def public_check(record, day, now):
-    record["revision"] = "public-v1"
+    record["revision"] = execution.REVISION
     symbol = record.get("candidate", {}).get("s")
     if not symbol:
         return
@@ -255,7 +255,8 @@ def public_check(record, day, now):
         "pass": [
             k
             for k, s in choices.items()
-            if k in estimates and entry.hurdle(frame[s]["price"], estimates[k])["pass"]
+            if k in estimates
+            and execution.hurdle(frame[s]["price"], estimates[k])["pass"]
         ],
     }
 
@@ -269,9 +270,9 @@ def observe(day, now, root=LOG, news_root=intel.ROOT, model=None, public=False):
     for row in log:
         if row["status"] != "pending" or minute < row["t"] + 16:
             continue
-        result = pulse.outcome(day, row["t"], row["candidate"]["s"], 1)
+        result = execution.settle(date, day, row, row["candidate"]["s"])
         if result is not None:
-            row.update(status="done", r=result, settled=now.isoformat())
+            row.update(status="done", **result, settled=now.isoformat())
             changed = True
         elif minute >= row["t"] + 21:
             row["status"] = "missing"
@@ -288,6 +289,10 @@ def observe(day, now, root=LOG, news_root=intel.ROOT, model=None, public=False):
             continue
         if public:
             public_check(record, day, now)
+        record["signal"] = execution.signal(record.get("candidate", {}))
+        if record["status"] == "pending":
+            record["revision"] = execution.REVISION
+            record["plan"] = execution.planned(date, t)
         log.append(record)
         changed = True
     if changed:

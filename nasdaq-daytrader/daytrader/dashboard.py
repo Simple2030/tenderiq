@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from . import desk, learning
 from .centres import AGENTS
+import base64
 import html
 import math
 from datetime import date
@@ -83,6 +84,23 @@ def _qqq_curve(qqq_bars, start_iso: str, end_iso: str | None = None) -> list[tup
         return []
     base = next((b.c for b in reversed(qqq_bars) if b.d < xs[0].d), xs[0].o)
     return [(b.d.isoformat(), b.c / base) for b in xs]
+
+
+def report_style():
+    # Standalone report, no connection required.
+    root=Path(__file__).parent / "type"
+    faces=[]
+    for font in ("inter","noto"):
+        src=base64.b64encode((root/f"{font}.woff2").read_bytes()).decode()
+        license_text=(root/f"LICENSE-{font}.txt").read_text()
+        faces.append(f"/* {license_text} */\n@font-face{{font-family:{font};font-weight:100 900;src:url(data:font/woff2;base64,{src})}}")
+    return "\n".join(faces)+"""
+    body{background:#f1f4f8;color:#132842;font:15px/1.55 inter,noto,sans-serif;font-variant-numeric:tabular-nums}
+    .card,.kpi{border-radius:13px;border:1px solid #dce4ee;box-shadow:0 3px 12px #18365c08}
+    th{background:#eaf1fb;color:#225cc4}td,th{padding:10px;border-color:#e3eaf1}
+    h1,h2{font-weight:680;letter-spacing:-.022em}.muted,.kpi .l{color:#546983}
+    .g{color:#00785f}.r{color:#bf2f48}a{color:#225cc4}
+    """.rstrip()
 
 
 def write_dashboard(reg: dict, ledger: dict, qqq_bars, path: Path) -> None:
@@ -198,6 +216,7 @@ th{{color:#555;background:#fafafa;font-weight:600;white-space:nowrap}} .g{{color
 .badge{{color:#fff;border-radius:20px;padding:2px 9px;font-size:12px;white-space:nowrap}}
 .legend{{font-size:13px;margin-bottom:6px}} .note{{background:#eef4ff;border:1px solid #c6d8ff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6}}
 ol,ul{{line-height:1.7;font-size:14px}}
+{report_style()}
 </style></head><body><main>
 <h1>PRISM · לוח בקרה</h1>
 <div class="muted">מסחר מדומה על נתוני אמת · הון התחלתי $100,000 · עודכן {date.today().isoformat()} · מחקר עודכן {reg["updated"]}</div>

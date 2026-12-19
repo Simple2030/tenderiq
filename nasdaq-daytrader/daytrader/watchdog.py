@@ -7,7 +7,16 @@ from time import sleep
 
 import requests
 
-from . import entry, entry_live, flow_lab, intel, public_data, pulse_run, radar
+from . import (
+    entry,
+    entry_live,
+    execution,
+    flow_lab,
+    intel,
+    public_data,
+    pulse_run,
+    radar,
+)
 from .feeds import ET
 
 ROOT = public_data.ROOT
@@ -41,13 +50,17 @@ def validation(days, root):
     if len(days) < 63:
         return None
     results = []
+    revision = None
     trades = 0
     for d in sorted(days)[-63:]:
         rows = pulse_run.read(root / (d + ".json"), [])
         if [row["t"] for row in rows] != entry.schedule(d, 5):
             return None
+        revision = revision or rows[0].get("revision")
+        if revision not in ("public-v1", execution.REVISION):
+            return None
         if any(
-            row.get("revision") != "public-v1"
+            row.get("revision") != revision
             or row["status"] not in ("done", "skip")
             or set(row["reasons"])
             & {"late", "history", "coverage", "stale", "unpriced", "halt_stale"}
@@ -56,6 +69,8 @@ def validation(days, root):
             return None
         completed = [r for r in rows if r["status"] == "done"]
         for r in completed:
+            if revision == execution.REVISION and not execution.reconciled(d, r):
+                return None
             stamp = datetime.fromisoformat(r["at"]).astimezone(ET)
             if (
                 str(stamp.date()) != d
