@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-18",
+  "data_fetched": "2026-12-18",
+  "checker": {
+    "honest_passes": true,
+    "honest_errors": [],
+    "cases": [
+      {
+        "case": "numbers edited by hand to make the deal look better",
+        "caught": true,
+        "first_error": "residual_land_value does not match the model: numbers were edited by hand"
+      },
+      {
+        "case": "CFO bid ladder polished by hand",
+        "caught": true,
+        "first_error": "CFO page: bid ladder row 15.1M does not match the cash flow"
+      },
+      {
+        "case": "profit bridge that does not add up",
+        "caught": true,
+        "first_error": "CFO page: the profit bridge does not add up to the cash-flow profit"
+      },
+      {
+        "case": "equity hidden from sources and uses",
+        "caught": true,
+        "first_error": "CFO page: sources do not equal uses"
+      },
+      {
+        "case": "price per sqm with no source",
+        "caught": true,
+        "first_error": "assumption price_per_sqm: no source"
+      },
+      {
+        "case": "two-year-old construction cost used silently",
+        "caught": true,
+        "first_error": "assumption cost_main_per_sqm: 776 days old and not listed as missing"
+      },
+      {
+        "case": "assumption deleted",
+        "caught": true,
+        "first_error": "assumption levies: missing"
+      },
+      {
+        "case": "recommended bid above the maximum",
+        "caught": true,
+        "first_error": "recommended bid is above the maximum bid"
+      },
+      {
+        "case": "maximum bid above what the cash flow allows",
+        "caught": true,
+        "first_error": "maximum bid is above what the cash flow allows at the hurdles"
+      },
+      {
+        "case": "'go' while profit misses the target",
+        "caught": true,
+        "first_error": "residual_land_value does not match the model: numbers were edited by hand"
+      },
+      {
+        "case": "verdict outside the three allowed",
+        "caught": true,
+        "first_error": "verdict must be one of ('לגשת', 'לגשת בתנאים', 'לא לגשת')"
+      },
+      {
+        "case": "'go on conditions' with no conditions",
+        "caught": true,
+        "first_error": "'לגשת בתנאים' without conditions: commit to a side instead"
+      },
+      {
+        "case": "condition with no owner",
+        "caught": true,
+        "first_error": "each condition needs what, owner and by when"
+      },
+      {
+        "case": "CEO argues the case against",
+        "caught": true,
+        "first_error": "counter case must be argued by a specialist, not the CEO"
+      },
+      {
+        "case": "token case against",
+        "caught": true,
+        "first_error": "counter case is too thin to test the recommendation"
+      },
+      {
+        "case": "case against left unanswered",
+        "caught": true,
+        "first_error": "counter case has no answer: concede, answer, or say the evidence cannot settle it"
+      },
+      {
+        "case": "pre-mortem with two causes",
+        "caught": true,
+        "first_error": "pre-mortem needs at least three causes"
+      },
+      {
+        "case": "pre-mortem cause with no early signal",
+        "caught": true,
+        "first_error": "pre-mortem 2: needs a cause and an early signal"
+      },
+      {
+        "case": "an agent skipped",
+        "caught": true,
+        "first_error": "agent adam is missing"
+      },
+      {
+        "case": "an agent with no question",
+        "caught": true,
+        "first_error": "agent yael: no question"
+      },
+      {
+        "case": "one alternative only",
+        "caught": true,
+        "first_error": "two alternatives, each with its cost and when it is better"
+      },
+      {
+        "case": "no flip fact",
+        "caught": true,
+        "first_error": "no flip fact: which fact, learnt tomorrow, would change the decision?"
+      },
+      {
+        "case": "no stop condition",
+        "caught": true,
+        "first_error": "next step: no stop"
+      },
+      {
+        "case": "win probability from three tenders, not declared",
+        "caught": true,
+        "first_error": "win probability from fewer than 8 tenders without saying the sample is thin"
+      },
+      {
+        "case": "equity IRR edited in the cash flow",
+        "caught": true,
+        "first_error": "cash flow equity_irr does not match the model at the recommended bid: numbers were edited by hand"
+      },
+      {
+        "case": "cash-flow ceiling edited upward",
+        "caught": true,
+        "first_error": "max_bid_by does not match the cash flow model: numbers were edited by hand"
+      },
+      {
+        "case": "simulated median profit edited",
+        "caught": true,
+        "first_error": "Monte Carlo profit p50 does not match a rerun with the stored seed: numbers were edited by hand"
+      },
+      {
+        "case": "share of scenarios below the hurdle edited down",
+        "caught": true,
+        "first_error": "Monte Carlo P(IRR below target) does not match a rerun with the stored seed: numbers were edited by hand"
+      },
+      {
+        "case": "ranges removed: a single-point answer",
+        "caught": true,
+        "first_error": "a cash flow without uncertainty ranges: add distributions for the inputs that matter"
+      },
+      {
+        "case": "simulation with 500 runs",
+        "caught": true,
+        "first_error": "Monte Carlo with fewer than 1,000 runs"
+      },
+      {
+        "case": "simulation not converged",
+        "caught": true,
+        "first_error": "Monte Carlo not converged: standard error above 2% of the mean"
+      },
+      {
+        "case": "'go' at a bid above the risk-adjusted maximum",
+        "caught": true,
+        "first_error": "bid above the risk-adjusted maximum without conditions that would justify it"
+      },
+      {
+        "case": "no research beyond the model",
+        "caught": true,
+        "first_error": "no research section: each agent lists what they checked, the source, the date and the finding"
+      },
+      {
+        "case": "a finding with no source",
+        "caught": true,
+        "first_error": "research maya: 'מגמות במרחב: יחס זוכה לשומה, ש' checked without source, date and finding"
+      },
+      {
+        "case": "'go' while sale prices are still unchecked",
+        "caught": true,
+        "first_error": "'לגשת' while a critical check is open: למה נדחה המכרז מ־2022 לסגירה ב־2024"
+      },
+      {
+        "case": "sensitivity grid cut down",
+        "caught": true,
+        "first_error": "sensitivity grid must be 5 x 5"
+      }
+    ],
+    "caught": 36,
+    "total": 36,
+    "pass": true
+  },
+  "backtest": {
+    "runs": [
+      {
+        "cutoff": "2018-01-01",
+        "train_tenders": 135,
+        "test_tenders": 494,
+        "train_summary": {
+          "tenders": 135,
+          "lots": 423,
+          "p25": 0.539,
+          "median": 1.005,
+          "p75": 1.535,
+          "p90": 2.867
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.294,
+          "0.5": 0.601,
+          "0.75": 0.769,
+          "0.9": 0.907
+        },
+        "calibration_max_gap": 0.101,
+        "bids_scored": 1578,
+        "brier": 0.1915,
+        "brier_baseline": 0.0956,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2020-01-01",
+        "train_tenders": 201,
+        "test_tenders": 428,
+        "train_summary": {
+          "tenders": 201,
+          "lots": 552,
+          "p25": 0.511,
+          "median": 0.96,
+          "p75": 1.512,
+          "p90": 2.807
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.255,
+          "0.5": 0.553,
+          "0.75": 0.766,
+          "0.9": 0.906
+        },
+        "calibration_max_gap": 0.053,
+        "bids_scored": 1475,
+        "brier": 0.2051,
+        "brier_baseline": 0.0919,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2022-01-01",
+        "train_tenders": 332,
+        "test_tenders": 297,
+        "train_summary": {
+          "tenders": 332,
+          "lots": 858,
+          "p25": 0.543,
+          "median": 1.027,
+          "p75": 1.724,
+          "p90": 3.097
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.328,
+          "0.5": 0.693,
+          "0.75": 0.872,
+          "0.9": 0.933
+        },
+        "calibration_max_gap": 0.193,
+        "bids_scored": 928,
+        "brier": 0.1694,
+        "brier_baseline": 0.0961,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2023-06-01",
+        "train_tenders": 428,
+        "test_tenders": 201,
+        "train_summary": {
+          "tenders": 428,
+          "lots": 1081,
+          "p25": 0.598,
+          "median": 1.048,
+          "p75": 1.804,
+          "p90": 3.359
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.453,
+          "0.5": 0.805,
+          "0.75": 0.958,
+          "0.9": 0.99
+        },
+        "calibration_max_gap": 0.305,
+        "bids_scored": 507,
+        "brier": 0.1077,
+        "brier_baseline": 0.1088,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2024-08-01",
+        "train_tenders": 492,
+        "test_tenders": 137,
+        "train_summary": {
+          "tenders": 492,
+          "lots": 1240,
+          "p25": 0.535,
+          "median": 0.984,
+          "p75": 1.661,
+          "p90": 3.206
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.386,
+          "0.5": 0.755,
+          "0.75": 0.953,
+          "0.9": 0.985
+        },
+        "calibration_max_gap": 0.255,
+        "bids_scored": 390,
+        "brier": 0.1086,
+        "brier_baseline": 0.0961,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2019-01-01",
+        "train_tenders": 42,
+        "test_tenders": 84,
+        "train_summary": {
+          "tenders": 42,
+          "lots": 183,
+          "p25": 0.538,
+          "median": 1.038,
+          "p75": 1.54,
+          "p90": 2.239
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.205,
+          "0.5": 0.445,
+          "0.75": 0.675,
+          "0.9": 0.828
+        },
+        "calibration_max_gap": 0.075,
+        "bids_scored": 0,
+        "brier": null,
+        "brier_baseline": null,
+        "category": "malonaut"
+      },
+      {
+        "cutoff": "2022-01-01",
+        "train_tenders": 74,
+        "test_tenders": 52,
+        "train_summary": {
+          "tenders": 74,
+          "lots": 404,
+          "p25": 0.599,
+          "median": 1.168,
+          "p75": 1.738,
+          "p90": 2.446
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.3,
+          "0.5": 0.603,
+          "0.75": 0.77,
+          "0.9": 0.862
+        },
+        "calibration_max_gap": 0.103,
+        "bids_scored": 0,
+        "brier": null,
+        "brier_baseline": null,
+        "category": "malonaut"
+      },
+      {
+        "cutoff": "2025-01-01",
+        "train_tenders": 103,
+        "test_tenders": 23,
+        "train_summary": {
+          "tenders": 103,
+          "lots": 547,
+          "p25": 0.629,
+          "median": 1.179,
+          "p75": 1.977,
+          "p90": 3.271
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.438,
+          "0.5": 0.801,
+          "0.75": 0.996,
+          "0.9": 1.0
+        },
+        "calibration_max_gap": 0.301,
+        "bids_scored": 0,
+        "brier": null,
+        "brier_baseline": null,
+        "category": "malonaut"
+      },
+      {
+        "cutoff": "2025-06-01",
+        "train_tenders": 107,
+        "test_tenders": 19,
+        "train_summary": {
+          "tenders": 107,
+          "lots": 558,
+          "p25": 0.614,
+          "median": 1.169,
+          "p75": 1.928,
+          "p90": 3.232
+        },
+        "calibration_expected_vs_observed": {
+          "0.25": 0.432,
+          "0.5": 0.847,
+          "0.75": 0.996,
+          "0.9": 1.0
+        },
+        "calibration_max_gap": 0.347,
+        "bids_scored": 0,
+        "brier": null,
+        "brier_baseline": null,
+        "category": "malonaut"
+      }
+    ],
+    "forward": [
+      {
+        "cutoff": "2018-01-01",
+        "train": 38,
+        "test": 169,
+        "coverage80": 0.7869822485207101,
+        "z_mean": -0.3915142811287415,
+        "z_sd": 0.9931937933225968,
+        "median_bias": -0.20108194619196074,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2020-01-01",
+        "train": 56,
+        "test": 151,
+        "coverage80": 0.7814569536423841,
+        "z_mean": -0.47307897165337254,
+        "z_sd": 0.9843567433348566,
+        "median_bias": -0.23257439026337912,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2022-01-01",
+        "train": 107,
+        "test": 100,
+        "coverage80": 0.82,
+        "z_mean": -0.3835148964276799,
+        "z_sd": 0.9497843550760882,
+        "median_bias": -0.19162806070996552,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2023-06-01",
+        "train": 144,
+        "test": 63,
+        "coverage80": 0.7777777777777778,
+        "z_mean": -0.6028050870174826,
+        "z_sd": 0.9941268401996696,
+        "median_bias": -0.2753198554091575,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2024-08-01",
+        "train": 165,
+        "test": 42,
+        "coverage80": 0.8571428571428571,
+        "z_mean": -0.2623420040220421,
+        "z_sd": 0.7299077191684816,
+        "median_bias": -0.14084409784726126,
+        "category": "yazamot"
+      },
+      {
+        "cutoff": "2019-01-01",
+        "train": 0,
+        "test": 0,
+        "error": "too few tenders on one side",
+        "category": "malonaut"
+      },
+      {
+        "cutoff": "2022-01-01",
+        "train": 0,
+        "test": 0,
+        "error": "too few tenders on one side",
+        "category": "malonaut"
+      },
+      {
+        "cutoff": "2025-01-01",
+        "train": 0,
+        "test": 0,
+        "error": "too few tenders on one side",
+        "category": "malonaut"
+      },
+      {
+        "cutoff": "2025-06-01",
+        "train": 0,
+        "test": 0,
+        "error": "too few tenders on one side",
+        "category": "malonaut"
+      }
+    ],
+    "pass": true
+  },
+  "models": {
+    "competition_loo": {
+      "n": 174,
+      "coverage80": 0.8218390804597702,
+      "z_mean": 0.0011410633342154885,
+      "z_sd": 1.0132729860895244
+    },
+    "competition_pass": true,
+    "montecarlo": {
+      "seeds": [
+        7,
+        8
+      ],
+      "p50": [
+        52145019.57282291,
+        52228387.49799633
+      ],
+      "median_shift": 0.0016290850527254951,
+      "p_below_hurdle": [
+        0.4045,
+        0.396
+      ],
+      "p_shift": 0.008500000000000008
+    },
+    "montecarlo_pass": true,
+    "cashflow_vs_static": {
+      "revenue_gap": 1.2048768430287618e-16,
+      "cost_gap": 0.0
+    },
+    "cashflow_pass": true,
+    "pass": true
+  },
+  "independence": {
+    "imports": [
+      "__future__",
+      "argparse",
+      "base64",
+      "bisect",
+      "collections",
+      "copy",
+      "dataclasses",
+      "datetime",
+      "html",
+      "json",
+      "math",
+      "pathlib",
+      "random",
+      "re",
+      "statistics",
+      "sys"
+    ],
+    "outside_stdlib": [],
+    "network": [],
+    "pass": true
+  }
+}
