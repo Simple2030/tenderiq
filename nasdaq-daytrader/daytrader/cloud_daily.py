@@ -227,6 +227,6 @@ def daily():
                 evidence=json.loads(alert[0]) if alert else None,
             )
             pulse_run.save(ROOT / "summary.json", stats)
-            print("PRISM", store.encode(stats))
+            print("STOCKY", store.encode(stats))
     finally:
         db.close()

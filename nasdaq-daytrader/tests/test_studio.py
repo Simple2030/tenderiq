@@ -21,6 +21,7 @@ class Inventory(HTMLParser):
 def test_local_assets_and_both_layouts():
     root = Path(__file__).resolve().parents[1] / "daytrader"
     assert set(ASSETS) == {
+        "/stocky.svg",
         "/prism.css",
         "/inter.woff2",
         "/noto.woff2",

@@ -227,6 +227,7 @@ def feed():
 
 
 ASSETS = {
+    "/stocky.svg": ("stocky.svg", "image/svg+xml"),
     "/prism.css": ("prism.css", "text/css"),
     "/inter.woff2": ("type/inter.woff2", "font/woff2"),
     "/noto.woff2": ("type/noto.woff2", "font/woff2"),

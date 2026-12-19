@@ -1,4 +1,4 @@
-# מעבדת הסימולציה של PRISM
+# מעבדת הסימולציה של STOCKY
 
 [הרצות](https://github.com/Simple2030/tenderiq/actions/workflows/daytrader-daily.yml) · [מונה ניסויים](https://github.com/Simple2030/tenderiq/blob/main/nasdaq-daytrader/paper/prism/summary.json)
 

@@ -18,7 +18,7 @@ OCC = "https://marketdata.theocc.com/volume-query?reportDate={day}&format=csv&vo
 FINRA = "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{day}.txt"
 HALTS = "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts"
 HEADERS = {
-    "User-Agent": "Simple2030 PRISM research https://github.com/Simple2030/tenderiq"
+    "User-Agent": "Simple2030 STOCKY research https://github.com/Simple2030/tenderiq"
 }
 
 

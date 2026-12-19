@@ -1,4 +1,4 @@
-"""PRISM's separate forward gate. A decision is written before either fill exists."""
+"""STOCKY's separate forward gate. A decision is written before either fill exists."""
 
 import re
 from datetime import datetime, time, timedelta

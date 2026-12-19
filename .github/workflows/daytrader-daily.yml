@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       check_only:
-        description: "Run tests and trigger independent PRISM reconciliation without writing daily results"
+        description: "Run tests and trigger independent STOCKY reconciliation without writing daily results"
         type: boolean
         default: false
       force_lab:
