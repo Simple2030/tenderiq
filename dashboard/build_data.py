@@ -57,14 +57,19 @@ OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dashboard" / "data.jso
 
 # Code tables published by the authority's tender site (api/GeneralTablesApi),
 # saved by the workflow to output/rmi_codes.json: 215 tender type, 66 region,
-# 318 land use, 291 bid description.
+# -1 land use, 291 bid description. A tender's KodYeudMichraz uses table -1 (the
+# older, detailed list), not 318, whose codes 1-7 mean different things: 3 is
+# commerce and offices in -1 but protected housing in 318.
+LAND_USE_TABLE = -1
 CODES = ROOT / "output" / "rmi_codes.json"
 # Tender types that are subsidised-housing programmes: מחיר מטרה (5),
 # מחיר למשתכן (7), דיור במחיר מופחת (8).
 PROGRAMME_TYPES = {5, 7, 8}
 RENTAL_TYPE = 6
 AMIDAR_TYPE = 10
-RESIDENTIAL_USES = {1, 2, 3}
+RESIDENTIAL_USES = {1, 2, 12, 13, 14}
+HOTEL_USES = {8, 9}
+EMPLOYMENT_USES = {3, 4, 7, 10, 23, 24, 25, 26}
 BID_WIN, BID_DISQUALIFIED = 1, 3
 
 
@@ -84,9 +89,11 @@ def segment(sug, yeud, units):
         return "דיור להשכרה"
     if sug == AMIDAR_TYPE:
         return "נכסי עמידר"
+    if yeud in HOTEL_USES:
+        return "אחר"
     if yeud in RESIDENTIAL_USES or units:
         return "מגורים · שוק חופשי"
-    if yeud in (4, 5, 6, 7):
+    if yeud in EMPLOYMENT_USES:
         return "תעסוקה, אנרגיה וכרייה"
     return "אחר"
 
@@ -130,11 +137,9 @@ _FORM_ONLY = re.compile(r'^(שותפות מוגבלת|שותפות|ש\.?\s*מ\.?
 _CONTINUES = re.compile(r'^(השקעות|אגודה שיתופית|ושירותי|ניהול|ופיתוח|ובניה)')
 
 
-def partners_of(name):
-    """A joint bid lists its companies separated by commas. Split only when
-    at least two parts are company names, so a couple's names stay one
-    winner. The source cuts long names short, so a last fragment may be
-    partial; it is kept as published."""
+def split_name(name):
+    """The comma-separated parts of a winner's name, legal forms and
+    continuations joined back to the name before them."""
     parts = []
     for p in (p.strip() for p in re.split(r"\s*,\s*", name)):
         if not p:
@@ -146,6 +151,15 @@ def partners_of(name):
             parts[-1] += ", " + p
         else:
             parts.append(p)
+    return parts
+
+
+def partners_of(name):
+    """A joint bid lists its companies separated by commas. Split only when
+    at least two parts are company names, so a couple's names stay one
+    winner. The source cuts long names short, so a last fragment may be
+    partial; it is kept as published."""
+    parts = split_name(name)
     if len(parts) > 1 and sum(1 for p in parts if is_company(p)) >= 2:
         return parts
     return [name.strip()]
@@ -227,7 +241,7 @@ def build(raw, cities, codes):
                     "region": codes.get(66, {}).get(region, f"מרחב {region}" if region is not None else None),
                     "market": market(sug),
                     "tender_type": codes.get(215, {}).get(sug, f"סוג {sug}"),
-                    "land_use": codes.get(318, {}).get(yeud, f"ייעוד {yeud}" if yeud is not None else None),
+                    "land_use": codes.get(LAND_USE_TABLE, {}).get(yeud, f"ייעוד {yeud}" if yeud is not None else None),
                     "total_cost": win + dev if dev else win,
                     "tender": b.get("MichrazName"),
                     "url": f'https://apps.land.gov.il/MichrazimSite/#/michraz/{b.get("MichrazID")}',

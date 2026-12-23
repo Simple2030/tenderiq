@@ -176,7 +176,7 @@ def make_report(raw, data, cities, codes, t, backtest):
     cutoff = vaada if a.backtest else None
 
     lots = [l for l in data["lots"] if not l["duplicate_of"] and (not cutoff or l["date"] < cutoff) and l["tender_id"] != b.get("MichrazID")]
-    use = codes.get(318, {}).get(b.get("KodYeudMichraz"))
+    use = codes.get(bd.LAND_USE_TABLE, {}).get(b.get("KodYeudMichraz"))
     # narrowest first; land use separates high-rise from low-rise, which price very differently
     tiers = [(f"{place}, {cat}, {use}", lambda l: l["place"] == place and l["cat"] == cat and l["land_use"] == use),
              (f"{place}, {cat}", lambda l: l["place"] == place and l["cat"] == cat),
@@ -228,7 +228,7 @@ def make_report(raw, data, cities, codes, t, backtest):
     report = {
         "generated": date.today().isoformat(), "backtest": a.backtest, "source_range": [raw["date_from"], raw["date_to"]],
         "tender": {"id": b.get("MichrazID"), "name": b.get("MichrazName"), "place": place, "hood": hood, "region": region,
-                   "cat": cat, "type": codes.get(215, {}).get(b.get("KodSugMichraz")), "use": codes.get(318, {}).get(b.get("KodYeudMichraz")),
+                   "cat": cat, "type": codes.get(215, {}).get(b.get("KodSugMichraz")), "use": codes.get(bd.LAND_USE_TABLE, {}).get(b.get("KodYeudMichraz")),
                    "units": bd.pos(b.get("YechidotDiur")), "vaada": vaada, "max_to_win": det.get("MaxToWin"),
                    "url": f"https://apps.land.gov.il/MichrazimSite/#/michraz/{b.get('MichrazID')}"},
         "comparables": {"tier": tier_name, "narrowing": narrowing, "reserve_band": rband,

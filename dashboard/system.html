@@ -1,0 +1,188 @@
+<title>ניתוח מכרזי רמ״י</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap">
+<style>
+/* Two views over one filter bar: every tender, every developer. A row opens in place; names link the two views. */
+:root{--frame:#0A1A3F;--frame2:#12306E;--on-frame:#fff;--on-frame2:#C9D6FF;
+  --bg:#FBFAF6;--card:#fff;--line:#E7E3DA;--line2:#F2F0EA;--head:#FCFBF8;--fg:#1B2540;--muted:#5C6578;--data:#2B4C9B;--accent:#2F55E8;--accent-soft:#EEF2FF;--on-accent:#fff;
+  --sans:"Heebo","Segoe UI",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#151D33;--line:#26314F;--line2:#1D2742;--head:#18213A;--fg:#E7ECF7;--muted:#9AA6C0;--data:#7E9BEA;--accent:#8AA2FF;--accent-soft:#1A2550;--on-accent:#0A1A3F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#151D33;--line:#26314F;--line2:#1D2742;--head:#18213A;--fg:#E7ECF7;--muted:#9AA6C0;--data:#7E9BEA;--accent:#8AA2FF;--accent-soft:#1A2550;--on-accent:#0A1A3F;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{direction:rtl}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+header{background:linear-gradient(90deg,var(--frame),var(--frame2));color:var(--on-frame);padding-block:16px 0}
+header .top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:700;margin:0}
+header small{font-size:12px;color:var(--on-frame2)}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tab{font:inherit;font-size:15px;font-weight:600;border:0;background:#ffffff14;color:var(--on-frame2);padding:9px 20px;cursor:pointer}
+.tab b{font-weight:500;font-size:12px;opacity:.8;margin-inline-start:4px}
+.tab[aria-current="page"]{background:var(--bg);color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+main{padding-block:16px 40px;display:grid;gap:14px}
+.filters{display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-size:13px;height:34px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;white-space:nowrap}
+.chip span{color:var(--muted);font-size:12px;margin-inline-start:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.chip[aria-pressed="true"] span{color:inherit;opacity:.8}
+.chip:disabled{opacity:.45;cursor:default}
+select,input{font:inherit;font-size:14px;height:36px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 10px;border-radius:0;min-width:0}
+input{flex:1 1 220px;max-width:340px}
+.link{font:inherit;font-weight:600;font-size:13px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.link:hover{text-decoration:underline}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line)}
+.kpis div{padding:12px 16px;border-inline-start:1px solid var(--line2)}.kpis div:first-child{border-inline-start:0}
+.kpis label{display:block;font-size:12px;color:var(--muted)}
+.kpis strong{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums}.kpis strong small,.kpis small{font-size:12px;font-weight:400;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:start;font-size:12px;font-weight:600;color:var(--muted);background:var(--head);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--accent)}
+th[aria-sort="ascending"] button::after{content:" ↑"}th[aria-sort="descending"] button::after{content:" ↓"}
+td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;font-variant-numeric:tabular-nums}
+td small{display:block;white-space:nowrap;font-size:12px;color:var(--muted)}
+tr.r{cursor:pointer}tr.r:hover>td,tr.r.open>td{background:var(--accent-soft)}
+.x{all:unset;cursor:pointer;color:var(--accent);font-weight:600;white-space:nowrap}.x::before{content:"◂";display:inline-block;margin-inline-end:5px;font-size:11px;transition:transform .15s}
+.x[aria-expanded="true"]::before{transform:rotate(-90deg)}.x:focus-visible{outline:2px solid var(--accent)}
+.nw{white-space:nowrap}.mut{color:var(--muted)}
+tr.d>td{background:var(--head);padding:12px 16px 16px}
+.sub{background:var(--card);border:1px solid var(--line);overflow-x:auto}.sub table{font-size:13px}.sub td,.sub th{padding:7px 10px}
+.facts{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;color:var(--muted)}.facts b{color:var(--fg);font-weight:600}
+.more{display:block;width:100%;font:inherit;font-weight:600;color:var(--accent);background:var(--card);border:0;padding:12px;cursor:pointer}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+details{font-size:13px;color:var(--muted);padding:12px 16px}summary{cursor:pointer;font-weight:600;color:var(--fg)}details p{margin:8px 0 0;max-width:100ch}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;background:linear-gradient(90deg,var(--frame),var(--frame2));color:var(--on-frame);padding:14px 16px}
+.cta b{font-size:15px;font-weight:600}.cta small{display:block;color:var(--on-frame2);font-size:12px}
+.cta a{color:#fff;font-weight:600;border:1px solid #ffffff55;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.sortm{display:none}
+a{color:var(--accent)}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-inline-start:0}.kpis div:nth-child(n+3){border-top:1px solid var(--line2)}
+  .kpis strong{font-size:19px}.tab{flex:1;padding-inline:8px}
+  .cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+  .row select{flex:1 1 40%}input{flex:1 1 100%;max-width:none}.sortm{display:block}
+  .main>thead{display:none}.main>tbody>tr.r{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .main>tbody>tr.r>td{border:0;padding:0}.main>tbody>tr.r>td[data-l]::before{content:attr(data-l) " ";font-size:12px;color:var(--muted)}
+  .main>tbody>tr.r>td.full{grid-column:1/-1}.main>tbody>tr.r:hover,.main>tbody>tr.r.open{background:var(--accent-soft)}
+  .main,.main>tbody{display:block;min-width:0}main>*{min-width:0}.main>tbody>tr.d,.main>tbody>tr.d>td{display:block;min-width:0}tr.d>td{padding:10px 12px}
+}
+</style>
+
+<header><div class="wrap">
+  <div class="top"><h1>ניתוח מכרזי רמ״י</h1><small id="asof"></small></div>
+  <div class="tabs" id="tabs"><button type="button" class="tab" data-v="t">מכרזים<b id="n-t"></b></button><button type="button" class="tab" data-v="d">יזמים<b id="n-d"></b></button></div>
+</div></header>
+<div class="wrap"><main>
+  <section class="filters" aria-label="סינון">
+    <div class="row cats" id="cats"></div>
+    <div class="row">
+      <input id="q" type="search" placeholder="חיפוש יזם, יישוב או מספר מכרז" aria-label="חיפוש">
+      <select id="per" aria-label="תקופה"></select>
+      <select id="reg" aria-label="מרחב"></select>
+      <select id="res" aria-label="תוצאה"><option value="">נמכרו ולא נמכרו</option><option value="s">נמכר לפחות מגרש אחד</option><option value="n">לא נמכר אף מגרש</option></select>
+      <select id="sortm" class="sortm" aria-label="מיון"></select>
+      <button type="button" class="link" id="clear" hidden>ניקוי</button>
+    </div>
+  </section>
+  <section class="kpis" id="kpis" aria-label="סיכום"></section>
+  <section class="card" aria-live="polite"><table class="main" id="tab"></table><button type="button" class="more" id="more" hidden></button></section>
+  <section class="cta"><div><b>בודקים מכרז מסוים?</b><small>רביד לירז · אסטרטגיה וכלכלת נדל״ן</small></div><a href="https://ravidliraz.com/" target="_blank" rel="noopener">שליחת מספר מכרז ←</a></section>
+  <details class="card"><summary>מאיפה הנתונים ואיך הם מחושבים</summary>
+    <p id="m-src"></p>
+    <p><b>מה נכלל:</b> מגורים במכרז רגיל, מחיר מטרה, מחיר למשתכן, מחיר מופחת, דיור להשכרה, דיור מוגן ומלונאות, לפי סוג המכרז והייעוד שרמ״י רשמה. לא נכללים מסחר ומשרדים, תעשייה, מחצבות, אנרגיה, נכסי עמידר והגרלות ללא מחיר. מלונאות כוללת גם ייעוד משולב של נופש ותיירות.</p>
+    <p><b>מגרשים של יזמים:</b> מגרש שזכתה בו חברה, או מגרש של 5 יחידות דיור ומעלה. מגרשים לבנייה עצמית לא מוצגים. זוכים פרטיים מופיעים כ״יחידים״.</p>
+    <p><b>זכייה</b> היא הסכום שהזוכה הציע על הקרקע, ללא מע״מ והוצאות פיתוח אלא אם צוין. <b>במחיר מופחת</b> רמ״י מפרסמת מחיר למ״ר, ולכן מוצגת התמורה המופחתת לקרקע שפורסמה. <b>מול שומה</b>: חציון היחס בין הזכייה לשומת המגרש; כשהשומה נמוכה מאוד היחס יכול להגיע למאות אחוזים. <b>הצעות</b>: חציון ההצעות התקינות למגרש.</p>
+    <p><b>זכייה משותפת</b> נספרת לכל אחד מהשותפים במספר המגרשים והיחידות, אבל הסכום שלה לא נכלל בסכום של אף שותף, כי החלוקה ביניהם לא מפורסמת. יחידות הדיור הן לפי מגרש, כפי שפורסמו; במלונאות אין יחידות דיור. הסכומים נומינליים.</p>
+  </details>
+</main></div>
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+const D=__DATA__,M=D.meta,C=D.cats,N=D.names,$=i=>document.getElementById(i);
+// lot: number, units, appraisal, development, win, bids, partners (−1 private), status (null = sold)
+const R=D.rows.map(r=>({...r,l:r.l.map(([n,u,a,d,w,b,p,s])=>({n,u,a,d,w,b,p,s}))}));
+const nf=new Intl.NumberFormat('he-IL',{maximumFractionDigits:0}),n1=new Intl.NumberFormat('he-IL',{maximumFractionDigits:1});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=s=>`<bdi dir="ltr">${s}</bdi>`,dmy=s=>s.split('-').reverse().join('.'),sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
+const med=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);const m=a.length>>1;return a.length?a.length%2?a[m]:(a[m-1]+a[m])/2:null;};
+const mon=v=>!v?'—':v>=1e9?`${n1.format(v/1e9)} מיליארד ₪`:v>=1e6?`${n1.format(v/1e6)} מ׳ ₪`:`${nf.format(v/1e3)} אלף ₪`;
+const vs=v=>{if(v==null)return'<span class="mut">—</span>';const r=Math.round(v);return L((r>0?'+':r<0?'−':'')+nf.format(Math.abs(r))+'%');};
+const ratio=(l,c)=>l.s===null&&l.a&&l.w&&c!==3?(l.w/l.a-1)*100:null;
+const who=(p)=>p<0?'יחידים':N[p],num=v=>v?nf.format(v):'—';
+const S={v:'t',cats:new Set,q:'',per:'',reg:'',res:'',open:null,lim:50,t:{k:'d',dir:-1},d:{k:'w',dir:-1}};
+$('asof').textContent=`מכרזים מ־${dmy(M.from)} עד ${dmy(M.to)} · מקור: רשות מקרקעי ישראל`;
+$('m-src').innerHTML=`<b>מקור:</b> אתר המכרזים הרשמי של רשות מקרקעי ישראל. נבדקו כל ${nf.format(M.source_tenders)} המכרזים עם תוצאות שוועדתם התכנסה בין ${dmy(M.from)} ל־${dmy(M.to)}, ומהם נבחרו ${nf.format(R.length)} מכרזים של יזמים. נשלף ב־${dmy(M.fetched)}. מכרז שעדיין אין לו תוצאות לא מופיע.${M.failed?` ${nf.format(M.failed)} מכרזים לא הוחזרו מהמקור.`:''}`;
+$('per').innerHTML='<option value="">כל התקופה</option><option value="12">12 החודשים האחרונים</option><option value="36">3 השנים האחרונות</option>'+[...new Set(R.map(r=>r.d.slice(0,4)))].map(y=>`<option value="y${y}">שנת ${y}</option>`).join('');
+$('reg').innerHTML='<option value="">כל המרחבים</option>'+[...new Set(R.map(r=>r.r).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'he')).map(x=>`<option>${esc(x)}</option>`).join('');
+const back=m=>{const d=new Date(M.to);d.setMonth(d.getMonth()-m);return d.toISOString().slice(0,10);};
+const norm=s=>s.replace(/["'״׳`’.,\-־]/g,'').replace(/\s+/g,' ').trim();
+const key=N.map(norm);
+R.forEach(r=>r.txt=norm(`${r.pl} ${r.h}`)+'|'+r.t);
+function base(){
+  const q=norm(S.q),raw=S.q.trim(),hit=q?new Set(key.flatMap((k,i)=>k.includes(q)?[i]:[])):null,from=S.per&&S.per[0]!=='y'?back(+S.per):'';
+  return R.flatMap(r=>{
+    if(S.reg&&r.r!==S.reg||from&&r.d<=from||S.per[0]==='y'&&r.d.slice(0,4)!==S.per.slice(1))return[];
+    const sold=r.l.some(l=>l.s===null);if(S.res==='s'&&!sold||S.res==='n'&&sold)return[];
+    if(!q||r.txt.includes(q)||r.t.includes(raw))return[{r,l:r.l}];
+    return r.l.some(l=>l.p.some(p=>hit.has(p)))?[{r,l:r.l,hit}]:[];
+  });
+}
+const tRow=({r})=>{const s=r.l.filter(l=>l.s===null);return{r,s,d:r.d,t:r.i,pl:r.pl,c:r.c,u:sum(r.l,l=>l.u),n:r.l.length,ns:s.length,w:sum(s,l=>l.w),v:med(s.map(l=>ratio(l,r.c))),b:med((s.length?s:r.l).map(l=>l.b)),p:[...new Set(s.flatMap(l=>l.p))]};};
+function devs(rows){
+  const m=new Map;rows.forEach(({r,hit})=>r.l.forEach(l=>{if(l.s===null)l.p.forEach(p=>{if(p<0||hit&&!hit.has(p))return;(m.get(p)||m.set(p,[]).get(p)).push({r,l});});}));
+  return [...m].map(([p,g])=>{const solo=g.filter(x=>x.l.p.length===1);return{p,g,nm:N[p],n:g.length,j:g.length-solo.length,jw:sum(g.filter(x=>x.l.p.length>1),x=>x.l.w),tn:new Set(g.map(x=>x.r.i)).size,u:sum(g,x=>x.l.u),w:sum(solo,x=>x.l.w),f:sum(solo,x=>(x.l.w||0)+(x.l.d||0)),v:med(g.map(x=>ratio(x.l,x.r.c))),last:g.reduce((a,x)=>x.r.d>a?x.r.d:a,''),mix:C.map((_,i)=>g.filter(x=>x.r.c===i).length)};});
+}
+const COL={t:[['d','ועדה'],['t','מכרז'],['pl','יישוב'],['c','סוג'],['u','יח״ד'],['ns','מגרשים שנמכרו'],['w','סך הזכייה'],['v','מול שומה'],['b','הצעות'],[null,'זוכים']],
+  d:[['nm','יזם'],['n','מגרשים'],['u','יח״ד'],['w','זכייה בקרקע'],['f','כולל פיתוח'],['v','מול שומה'],[null,'במה זכה'],['last','זכייה אחרונה']]};
+const TXT=new Set(['pl','nm']);
+const devLink=p=>p<0?'<span class="mut">יחידים</span>':`<button type="button" class="link" data-dev="${p}">${esc(N[p])}</button>`;
+const tLink=r=>`<button type="button" class="link" data-ten="${r.i}">${esc(r.t)}</button>`;
+const url=i=>`https://apps.land.gov.il/MichrazimSite/#/michraz/${i}`;
+function lotTable(r){
+  return `<div class="facts"><span>${esc(C[r.c])} · מרחב ${esc(r.r)}</span><a href="${url(r.i)}" target="_blank" rel="noopener">המכרז באתר רמ״י ↗</a></div><div class="sub"><table><thead><tr><th>מגרש</th><th>יח״ד</th><th>זוכה</th><th>זכייה</th><th>הוצאות פיתוח</th><th>שומה</th><th>מול שומה</th><th>הצעות</th></tr></thead><tbody>${r.l.map(l=>`<tr><td>${esc(l.n||'—')}</td><td>${num(l.u)}</td><td>${l.s===null?l.p.map(devLink).join(', '):`<span class="mut">${esc(l.s)}</span>`}</td><td class="nw">${l.s===null?mon(l.w):'—'}</td><td class="nw">${mon(l.d)}</td><td class="nw">${mon(l.a)}</td><td>${vs(ratio(l,r.c))}</td><td>${l.b??'—'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function devTable(d){
+  const g=[...d.g].sort((a,b)=>a.r.d<b.r.d?1:-1);
+  return `<div class="facts"><span><b>${nf.format(d.tn)}</b> מכרזים</span><span><b>${nf.format(new Set(g.map(x=>x.r.pl)).size)}</b> יישובים</span>${d.j?`<span>במשותף: <b>${nf.format(d.j)}</b> מגרשים, ${mon(d.jw)} בסכום מלא</span>`:''}</div><div class="sub"><table><thead><tr><th>ועדה</th><th>מכרז</th><th>יישוב</th><th>סוג</th><th>מגרש</th><th>יח״ד</th><th>זכייה</th><th>הוצאות פיתוח</th><th>מול שומה</th><th>הצעות</th></tr></thead><tbody>${g.map(({r,l})=>`<tr><td class="nw">${dmy(r.d)}</td><td>${tLink(r)}</td><td>${esc(r.pl)}</td><td class="nw">${esc(C[r.c])}</td><td>${esc(l.n||'—')}</td><td>${num(l.u)}</td><td class="nw">${mon(l.w)}${l.p.length>1?`<small>עם ${l.p.filter(p=>p!==d.p).map(p=>esc(who(p))).join(', ')}</small>`:''}</td><td class="nw">${mon(l.d)}</td><td>${vs(ratio(l,r.c))}</td><td>${l.b??'—'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function render(){
+  const pre=base(),inC=x=>!S.cats.size||S.cats.has(x.r.c),rows=pre.filter(inC),T=rows.map(tRow),V=devs(rows),cnt=C.map((_,i)=>pre.filter(x=>x.r.c===i).length);
+  $('cats').innerHTML=`<button type="button" class="chip" data-c="" aria-pressed="${!S.cats.size}">הכול<span>${nf.format(pre.length)}</span></button>`+C.map((c,i)=>`<button type="button" class="chip" data-c="${i}" aria-pressed="${S.cats.has(i)}"${cnt[i]||S.cats.has(i)?'':' disabled'}>${esc(c)}<span>${nf.format(cnt[i])}</span></button>`).join('');
+  $('n-t').textContent=nf.format(T.length);$('n-d').textContent=nf.format(V.length);
+  document.querySelectorAll('.tab').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('clear').hidden=!(S.cats.size||S.q||S.per||S.reg||S.res);
+  const sold=T.flatMap(t=>t.s),lots=sum(T,t=>t.n);
+  $('kpis').innerHTML=[['מכרזים',nf.format(T.length),`${nf.format(V.length)} יזמים זוכים`],['מגרשים שנמכרו',nf.format(sold.length),`מתוך ${nf.format(lots)} שהוצעו${lots?` (${nf.format(sold.length/lots*100)}%)`:''}`],['יח״ד במגרשים שנמכרו',nf.format(sum(sold,l=>l.u)),''],['סך הזכיות בקרקע',mon(sum(sold,l=>l.w)).replace(/ (.*)/,' <small>$1</small>'),'ללא הוצאות פיתוח']].map(([a,b,c])=>`<div><label>${a}</label><strong>${b}</strong> <small style="display:block">${c}</small></div>`).join('');
+  const o=S[S.v],list=S.v==='t'?T:V;
+  list.sort((a,b)=>{const x=a[o.k],y=b[o.k];if(x==null)return y==null?0:1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y,'he'):x-y)*o.dir;});
+  const id=x=>S.v==='t'?x.r.i:x.p;
+  if(S.open!=null){const i=list.findIndex(x=>id(x)===S.open);if(i>=S.lim)S.lim=i+10;}
+  const cols=COL[S.v],show=list.slice(0,S.lim);
+  $('sortm').innerHTML=cols.filter(c=>c[0]).map(([k,l])=>`<option value="${k}"${k===o.k?' selected':''}>מיון: ${l}</option>`).join('');
+  $('tab').innerHTML=!list.length?'<tbody><tr><td class="empty">אין תוצאות לסינון הזה.</td></tr></tbody>':`<thead><tr>${cols.map(([k,l])=>`<th${k?` data-k="${k}" aria-sort="${k===o.k?(o.dir>0?'ascending':'descending'):'none'}"`:''}>${k?`<button type="button">${l}</button>`:l}</th>`).join('')}</tr></thead><tbody>${show.map(x=>{const op=S.open===id(x);
+    return `<tr class="r${op?' open':''}" data-id="${id(x)}">`+(S.v==='t'
+    ?`<td class="nw"><button type="button" class="x" aria-expanded="${op}">${dmy(x.d)}</button></td><td class="nw" data-l="מכרז">${esc(x.r.t)}</td><td><b>${esc(x.pl)}</b>${x.r.h?`<small>${esc(x.r.h)}</small>`:''}</td><td>${esc(C[x.c])}</td><td data-l="יח״ד">${num(x.u)}</td><td data-l="נמכרו">${x.ns===x.n?nf.format(x.n):`${nf.format(x.ns)} מתוך ${nf.format(x.n)}`}</td><td class="nw" data-l="זכייה">${mon(x.w)}</td><td data-l="מול שומה">${vs(x.v)}</td><td data-l="הצעות">${x.b==null?'—':n1.format(x.b)}</td><td class="full">${x.p.length?x.p.slice(0,2).map(devLink).join(', ')+(x.p.length>2?` <span class="mut">ועוד ${x.p.length-2}</span>`:''):`<span class="mut">${esc([...new Set(x.r.l.map(l=>l.s))].join(', '))}</span>`}</td>`
+    :`<td class="full"><button type="button" class="x" style="white-space:normal" aria-expanded="${op}">${esc(x.nm)}</button></td><td data-l="מגרשים">${nf.format(x.n)}${x.j?`<small>${nf.format(x.j)} במשותף</small>`:''}</td><td data-l="יח״ד">${num(x.u)}</td><td class="nw" data-l="קרקע">${x.w?mon(x.w):x.j?'<span class="mut">במשותף בלבד</span>':'—'}</td><td class="nw" data-l="כולל פיתוח">${mon(x.f)}</td><td data-l="מול שומה">${vs(x.v)}</td><td class="full">${x.mix.map((n,i)=>n?`${esc(C[i])} ${nf.format(n)}`:'').filter(Boolean).join(' · ')}</td><td class="nw" data-l="אחרונה">${dmy(x.last)}</td>`)
+    +`</tr>${op?`<tr class="d"><td colspan="${cols.length}">${S.v==='t'?lotTable(x.r):devTable(x)}</td></tr>`:''}`;}).join('')}</tbody>`;
+  const rest=list.length-show.length;$('more').hidden=rest<=0;$('more').textContent=`הצגת עוד ${Math.min(50,rest)} (נותרו ${nf.format(rest)})`;
+}
+const set=o=>{Object.assign(S,{open:null,lim:50},o);render();};
+function go(v,q,open){Object.assign(S,{v,q,open,lim:50,per:'',reg:'',res:''});S.cats.clear();['per','reg','res'].forEach(i=>$(i).value='');$('q').value=q;render();const el=document.querySelector('tr.open');if(el)el.scrollIntoView({block:'start'});}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)set({v:b.dataset.v});};
+$('cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;if(c==='')S.cats.clear();else S.cats.has(+c)?S.cats.delete(+c):S.cats.add(+c);const sl=$('cats').scrollLeft;set({});$('cats').scrollLeft=sl;const n=$('cats').querySelector(`[data-c="${c}"]`);if(n)n.focus({preventScroll:true});};
+let tm;$('q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>set({q:e.target.value}),120);};
+for(const i of['per','reg','res'])$(i).onchange=e=>set({[i]:e.target.value});
+$('clear').onclick=()=>go(S.v,'',null);
+$('more').onclick=()=>{S.lim+=50;render();};
+$('sortm').onchange=e=>{S[S.v]={k:e.target.value,dir:TXT.has(e.target.value)?1:-1};render();};
+$('tab').onclick=e=>{
+  const d=e.target.closest('[data-dev]'),t=e.target.closest('[data-ten]'),h=e.target.closest('th[data-k]'),r=e.target.closest('tr.r');
+  if(d)return go('d',N[+d.dataset.dev],+d.dataset.dev);
+  if(t){const x=R.find(r=>r.i===+t.dataset.ten);return go('t',x.t,x.i);}
+  if(e.target.closest('a'))return;
+  if(h){const k=h.dataset.k,o=S[S.v];S[S.v]={k,dir:o.k===k?-o.dir:TXT.has(k)?1:-1};render();document.querySelector(`th[data-k="${k}"] button`).focus();return;}
+  if(r){const i=+r.dataset.id;S.open=S.open===i?null:i;render();const b=document.querySelector(`tr.r[data-id="${i}"] .x`);if(b)b.focus({preventScroll:true});}
+};
+render();
+</script>
