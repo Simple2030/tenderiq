@@ -69,7 +69,6 @@ def main():
     dv += "".join(tagged(body, s, "insights") for s in ("insights", "terms", "all")) + "  </div>"
     method = tagged(body, "method", "method")
     method = must(method, "שיטה ומקורות", "השוואת היזמים: איך זה חושב")
-    method = must(method, ", כמו גינדי,", "")
     method = re.sub(r"    <p><b>במקום מה:</b>.*?</p>\n", "", method, flags=re.S)
     method = method.replace('class="card method"', 'class="card method"')
 

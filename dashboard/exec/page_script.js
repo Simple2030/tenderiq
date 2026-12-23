@@ -24,6 +24,16 @@ dash.calc('by_dev_period', {
         dev_share_pct: total ? dev / total * 100 : null,
         joint_lots: jr.length, joint_m: sum(jr, 'total_m'),
         med_vs_app: med(all.map((r) => num(r.vs_appraisal_pct))),
+        app_lots: all.filter((r) => num(r.vs_appraisal_pct) !== null).length,
+        // the tender behind most of the appraised lots, when one tender decides the median
+        app_note: (() => {
+          const ap = all.filter((r) => num(r.vs_appraisal_pct) !== null), m = new Map();
+          ap.forEach((r) => m.set(r.tender, [...(m.get(r.tender) || []), r]));
+          const t = [...m.values()].sort((a, b) => b.length - a.length)[0];
+          if (!t || t.length < 2 || t.length * 2 <= ap.length) return null;
+          const low = t.every((r) => num(r.appraisal_m) < num(r.dev_m));
+          return `${t.length} מהם במכרז ${t[0].tender} ב${t[0].place}${low ? ', שבו השומה נמוכה מהוצאות הפיתוח' : ''}`;
+        })(),
         med_gap: med(all.map((r) => num(r.gap_pct))),
         med_bids: med(all.map((r) => num(r.bids))),
         single_bid: rs.filter((r) => num(r.bids) === 1).length,
@@ -100,32 +110,34 @@ dash.calc('insights', {
     const a = ranking[0], aR = a && row(a.developer, 'ALL');
     if (a) out.push({ id: 'anchor', pill: 'עוגן', tone: 'ok', developer: a.developer, value: aR.total_m,
       text: `${a.developer}: מקום ראשון בעוצמת רכישה, ${f1(aR.total_m)} מיליון ₪ ב־${aR.lots} מגרשים, בחציון ${sg(aR.med_vs_app)} מול השומה.`,
-      so: 'זה הרף: היקף גדול בלי לשלם מעל השומה.' });
+      so: 'ממוצע הדירוגים הנמוך ביותר בששת המדדים, על כל התקופה.' });
     const cur = at('P3').filter((r) => r.med_vs_app !== null);
     const over = cur.filter((r) => r.med_vs_app > 0).sort((x, y) => y.med_vs_app - x.med_vs_app);
     if (over.length) out.push({ id: 'breach', pill: 'מעל השומה', tone: 'bad', developer: over[0].developer, value: over.length,
       text: `${over.length} מתוך ${cur.length} שילמו בחציון מעל השומה ב־12 החודשים האחרונים: ${over.map((r) => `${r.developer} ${sg(r.med_vs_app)}`).join(', ')}.`,
-      so: 'הם מתמחרים עליית מחירים עתידית; כל האטה במכירות פוגעת בהם ראשונים.' });
+      so: `${over.map((r) => `${r.developer}: ${r.app_lots} מגרשים${r.app_note ? `, ${r.app_note}` : ''}`).join('. ')}.${over.some((r) => r.app_lots < 5) ? ' מדגם קטן, לא מעיד על מדיניות מחיר.' : ''}` });
     else { const c = top(cur, 'med_vs_app'); if (c) out.push({ id: 'breach', pill: 'קרוב לשומה', tone: 'warn', developer: c.developer, value: c.med_vs_app,
       text: `אף יזם לא חצה את השומה בחציון ב־12 החודשים האחרונים. הכי קרוב: ${c.developer}, ${sg(c.med_vs_app)} על ${c.lots} מגרשים.`,
-      so: 'המרווח מול השומה נשחק אצלו יותר מאצל כולם; זה היזם עם הכי פחות כרית מחיר.' }); }
+      so: 'החציון הגבוה ביותר מול השומה מבין היזמים בתקופה הזאת.' }); }
     const l = top(at('ALL').filter((r) => r.win_m).map((r) => ({ ...r, left_pct: r.left_m / r.win_m * 100 })), 'left_pct');
     if (l) out.push({ id: 'left', pill: 'כסף על השולחן', tone: 'warn', developer: l.developer, value: l.left_m,
       text: `${l.developer} השאיר ${f1(l.left_m)} מיליון ₪ מעל ההצעות השניות, ${f1(l.left_pct)}% מסכום הזכיות שלו.`,
-      so: 'הכי הרבה כסף ששולם בלי צורך. תמחור לפי הצורך שלו בקרקע, לא לפי השוק.' });
-    const d = top(at('P3').filter((r) => r.chg_med_vs_app !== null), 'chg_med_vs_app');
-    if (d && d.chg_med_vs_app > 0) out.push({ id: 'drift', pill: 'הידרדרות', tone: 'bad', developer: d.developer, value: d.chg_med_vs_app,
+      so: 'השיעור הגבוה ביותר מבין היזמים. הסכום ידוע רק בדיעבד, אחרי פתיחת ההצעות.' });
+    // a change of medians is stated only when both periods hold at least 5 appraised lots
+    const solid = at('P3').filter((r) => r.chg_med_vs_app !== null && r.app_lots >= 5 && (row(r.developer, 'P2').app_lots || 0) >= 5);
+    const d = top(solid, 'chg_med_vs_app');
+    if (d && d.chg_med_vs_app > 0) out.push({ id: 'drift', pill: 'התייקרות', tone: 'warn', developer: d.developer, value: d.chg_med_vs_app,
       text: `${d.developer} עבר מ־${sg(d.prev_med_vs_app)} ל־${sg(d.med_vs_app)} מול השומה: ${pts(d.chg_med_vs_app)} בשנה.`,
-      so: 'הקפיצה החדה ביותר במחיר ששולם; הקרקע החדשה שלו יקרה בהרבה מהמלאי הקודם.' });
-    const gr = top(at('P3').filter((r) => r.chg_pct_total_m !== null && r.chg_pct_total_m > 0 && r.chg_med_vs_app !== null && r.chg_med_vs_app > 0)
+      so: `העלייה הגדולה ביותר מבין יזמים עם 5 מגרשים לפחות בכל שנה (${row(d.developer, 'P2').app_lots} ואז ${d.app_lots} מגרשים).` });
+    const gr = top(solid.filter((r) => r.chg_pct_total_m !== null && r.chg_pct_total_m > 0 && r.chg_med_vs_app > 0)
       .map((r) => ({ ...r, div: r.chg_pct_total_m })), 'div');
     if (gr) out.push({ id: 'growth', pill: 'צמיחה במחיר', tone: 'warn', developer: gr.developer, value: gr.chg_pct_total_m,
       text: `${gr.developer} הגדיל את ההיקף ב־${sg(gr.chg_pct_total_m)}, ובמקביל שילם ${pts(gr.chg_med_vs_app)} יותר מול השומה.`,
-      so: 'צמיחה שנקנתה במחיר. נפח גדל, המרווח העתידי קטן.' });
+      so: 'גם ההיקף וגם המחיר מול השומה עלו לעומת השנה שלפני.' });
     const c = top(at('ALL'), 'top_tender_share_pct');
     if (c) out.push({ id: 'conc', pill: 'ריכוז', tone: c.top_tender_share_pct >= 50 ? 'bad' : 'warn', developer: c.developer, value: c.top_tender_share_pct,
       text: `${c.developer}: ${f1(c.top_tender_share_pct)}% מהיקף הזכיות שלו במכרז אחד, מתוך ${c.tenders} מכרזים.`,
-      so: 'התיק תלוי בפרויקט יחיד; עיכוב בו הוא עיכוב בכל החברה.' });
+      so: 'השיעור הגבוה ביותר מבין היזמים, על כל התקופה.' });
     return out;
   },
 });
@@ -289,9 +301,9 @@ window.DV.redraw = () => {
     const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const nameW = Math.min(W * 0.34, textW(svg, items.map((d) => d.dev)) + 10);
     const labW = Math.min(W * 0.3, textW(svg, items.map((d) => o.label(d)), '') + 10);
-    const vals = items.flatMap((d) => series.map((s) => d[s.key])).filter((v) => !nn(v));
+    const vals = items.flatMap((d) => series.map((s) => d[s.key])).filter((v) => !nn(v)).map((v) => (o.cap ? Math.min(o.cap, v) : v));
     const lo = Math.min(0, d3.min(vals) ?? 0, o.ref ?? 0), hi = Math.max(0, d3.max(vals) ?? 1, o.ref ?? 0);
-    const x = d3.scaleLinear([lo, hi], [W - nameW, labW]).nice();
+    const x = d3.scaleLinear([lo, hi], [W - nameW, labW]).nice().clamp(true);
     const y = d3.scaleBand(items.map((d) => d.dev), [4, H - 22]).padding(0.22);
     const sb = d3.scaleBand(series.map((s) => s.key), [0, y.bandwidth()]).padding(0.12);
     const nt = W < 520 ? 3 : 4;
@@ -320,12 +332,12 @@ window.DV.redraw = () => {
   // ---------- pricing map ----------
   (() => {
     const el = $('map-chart'); el.innerHTML = '';
-    const W = Math.max(300, el.clientWidth), H = W < 560 ? 460 : 420, m = { t: 26, r: 24, b: 44, l: 52 };
+    const W = Math.max(300, el.clientWidth), H = W < 560 ? 460 : 420, m = { t: 26, r: 24 + Math.min(34, W / 28), b: 44, l: 52 };
     const has = (r) => r && !nn(r.med_vs_app) && !nn(r.med_gap);
     const pts0 = devs.map((d) => ({ d, now: row(d, 'P3'), prev: row(d, 'P2') }));
     const shown = pts0.filter((p) => has(p.now));
     const all = pts0.flatMap((p) => [p.now, p.prev]).filter(has);
-    const x = d3.scaleLinear([Math.min(0, d3.min(all, (r) => r.med_vs_app)), Math.max(0, d3.max(all, (r) => r.med_vs_app))], [m.l, W - m.r]).nice();
+    const CAP = 100, x = d3.scaleLinear([Math.min(0, d3.min(all, (r) => r.med_vs_app)), Math.min(CAP, Math.max(0, d3.max(all, (r) => r.med_vs_app)))], [m.l, W - m.r]).nice().clamp(true);
     const y = d3.scaleLinear([0, d3.max(all, (r) => r.med_gap) || 1], [H - m.b, m.t]).nice();
     const rad = d3.scaleSqrt([0, d3.max(shown, (p) => p.now.total_m) || 1], [6, Math.min(34, W / 28)]);
     const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
@@ -340,10 +352,10 @@ window.DV.redraw = () => {
     const qy = nn(my) ? (H - m.b + m.t) / 2 : y(my);
     const quad = (xx, yy, anchor, t) => svg.append('text').attr('class', 'quad').attr('x', xx).attr('y', yy).attr('text-anchor', anchor).text(t);
     if (W >= 560) {
-      quad(m.l + 6, qy + 16, 'start', 'משמעת: זול מהשומה, פער קטן');
+      quad(m.l + 6, H - m.b - 6, 'start', 'משמעת: זול מהשומה, פער קטן');
       quad(m.l + 6, m.t + 12, 'start', 'זול, אבל משאיר כסף');
       quad(W - m.r - 6, m.t + 12, 'end', 'לחץ: מעל השומה, פער גדול');
-      quad(W - m.r - 6, qy + 16, 'end', 'יקר אבל מדויק');
+      quad(W - m.r - 6, H - m.b - 6, 'end', 'יקר אבל מדויק');
     }
     if (!nn(my)) { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', qy).attr('y2', qy).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4'); svg.append('text').attr('x', m.l + 6).attr('y', qy - 5).attr('text-anchor', 'start').text(`חציון ${f1(my)}%`); }
     if (!nn(mx)) svg.append('line').attr('x1', x(mx)).attr('x2', x(mx)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4');
@@ -364,14 +376,14 @@ window.DV.redraw = () => {
     // labels: beside the bubble, flipped at the edge, nudged down on collision
     const placed = [];
     g.append('text').attr('class', 'lab').each(function (p) {
-      const t = d3.select(this).text(p.d), tw = this.getComputedTextLength(), r = rad(p.now.total_m);
+      const t = d3.select(this).text(p.now.med_vs_app > CAP ? `${p.d} ${ltr(sg(p.now.med_vs_app))}` : p.d).style('direction', 'rtl').style('unicode-bidi', 'embed'), tw = this.getComputedTextLength(), r = rad(p.now.total_m);
       let lx = x(p.now.med_vs_app) + r + 4, anchor = 'start';
       if (lx + tw > W - m.r) { lx = x(p.now.med_vs_app) - r - 4; anchor = 'end'; }
       let ly = y(p.now.med_gap);
       const box = () => (anchor === 'start' ? [lx, lx + tw] : [lx - tw, lx]);
       while (placed.some((q) => Math.abs(q.y - ly) < 13 && !(box()[1] < q.x0 || box()[0] > q.x1))) ly += 13;
       const [x0, x1] = box(); placed.push({ x0, x1, y: ly });
-      t.attr('x', lx).attr('y', ly).attr('dy', '.35em').attr('text-anchor', anchor);
+      t.attr('x', lx).attr('y', ly).attr('dy', '.35em').attr('text-anchor', anchor === 'start' ? 'end' : 'start');
     });
     const miss = pts0.filter((p) => !has(p.now)).map((p) => p.d);
     $('map-missing').textContent = miss.length ? `אין נתון ל־12 החודשים האחרונים (חסרה שומה או הצעה שנייה תקינה): ${miss.join(', ')}.` : '';
@@ -429,7 +441,7 @@ window.DV.redraw = () => {
 
   // ---------- price ----------
   legend('leg-vs', three.map((s) => [s.label, s.color]));
-  hbars('c-vsapp', devs.map((d) => item(d, 'med_vs_app')), three, { fmt: sg, tick: sg, ref: 0, refColor: C.crit, label: (d) => `${sg(d.P3)} \u200F·\u200F ${pts(d.n.chg_med_vs_app)}` });
+  hbars('c-vsapp', devs.map((d) => item(d, 'med_vs_app')), three, { fmt: sg, tick: sg, cap: 100, ref: 0, refColor: C.crit, label: (d) => `${sg(d.P3)} \u200F·\u200F ${pts(d.n.chg_med_vs_app)}` });
   hbars('c-unit', devs.map((d) => item(d, 'k_per_unit')), [{ key: 'ALL', label: 'אלפי ₪ ליח״ד', color: devColor }], { fmt: f0, tick: f0, ref: row(G, 'ALL').k_per_unit, label: (d) => `${f0(d.ALL)} \u200F·\u200F ${f0(d.r.units)} יח״ד` });
 
   // ---------- competition ----------
