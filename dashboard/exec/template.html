@@ -561,13 +561,13 @@ window.DV.redraw = () => {
     const W = Math.max(280, el.clientWidth), bandH = series.length > 1 ? 9 * series.length + 14 : 24, H = items.length * bandH + 26;
     const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const nameW = Math.min(W * 0.34, textW(svg, items.map((d) => d.dev)) + 10);
-    const labW = Math.min(W * 0.3, textW(svg, items.map((d) => o.label(d)), '') + 10);
+    const labW = Math.min(W * (o.cap ? 0.42 : 0.3), textW(svg, items.map((d) => o.label(d)), '') + 10);
     const vals = items.flatMap((d) => series.map((s) => d[s.key])).filter((v) => !nn(v)).map((v) => (o.cap ? Math.min(o.cap, v) : v));
     const lo = Math.min(0, d3.min(vals) ?? 0, o.ref ?? 0), hi = Math.max(0, d3.max(vals) ?? 1, o.ref ?? 0);
     const x = d3.scaleLinear([lo, hi], [W - nameW, labW]).nice().clamp(true);
     const y = d3.scaleBand(items.map((d) => d.dev), [4, H - 22]).padding(0.22);
     const sb = d3.scaleBand(series.map((s) => s.key), [0, y.bandwidth()]).padding(0.12);
-    const nt = W < 520 ? 3 : 4;
+    const nt = W < 520 ? (o.cap ? 2 : 3) : 4;
     svg.append('g').selectAll('line').data(x.ticks(nt)).join('line').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', 0).attr('y2', H - 22).style('stroke', 'var(--cds-chart-grid)');
     svg.append('g').selectAll('text').data(x.ticks(nt)).join('text').attr('x', (v) => x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text((v) => o.tick(v));
     svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H - 22).style('stroke', 'var(--cds-chart-axis)');
@@ -605,7 +605,7 @@ window.DV.redraw = () => {
     svg.append('defs').append('marker').attr('id', 'mk-arr').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5).attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto').append('path').attr('d', 'M0,1L10,5L0,9z').style('fill', 'var(--color-fg-muted)');
     svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 6).attr('y', (v) => y(v)).attr('dy', '.35em').attr('text-anchor', 'end').text((v) => f0(v) + '%');
-    svg.append('g').selectAll('text').data(x.ticks(6)).join('text').attr('x', (v) => x(v)).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((v) => ltr(sg(v)));
+    svg.append('g').selectAll('text').data(x.ticks(W < 560 ? 3 : 6)).join('text').attr('x', (v) => x(v)).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((v) => ltr(sg(v)));
     svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('זכייה מול השומה (חציון)');
     svg.append('text').attr('x', 4).attr('y', m.t - 12).attr('text-anchor', 'start').text('פער מההצעה השנייה');
     // quadrants, split by the appraisal (x=0) and the peer median gap
