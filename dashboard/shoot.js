@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const out = process.argv[2] || '.';
 (async () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body dir="rtl">' + html + '</body></html>';
+  const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + html + '</body></html>';
   const b = await chromium.launch();
   for (const [w, h, scheme, name, expand] of [
     [1440, 900, 'light', 'desktop', false], [1440, 900, 'light', 'desktop-full', true],

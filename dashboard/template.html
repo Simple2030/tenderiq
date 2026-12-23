@@ -2,7 +2,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: navy frame → KPI strip → filters + active tokens → findings → competition row → market row → players → lot table with bid ladder → method → contact */
+/* Layout: navy frame → tab bar in two groups (tender analysis, winner analysis) → KPI strip + filters shared by the market tabs → the open tab's sections → contact.
+   A section names the tabs it belongs to in data-tabs. */
 :root{
   --frame:#0A1A3F; --frame2:#12306E; --on-frame:#FFFFFF; --on-frame2:#C9D6FF;
   --bg:#FBFAF6; --card:#FFFFFF; --line:#E9E6DE; --line2:#F2F0EA; --head:#FCFBF8;
@@ -20,6 +21,8 @@
   --fg:#E7ECF7; --muted:#9AA6C0; --data:#7E9BEA; --data2:#3C4F86; --accent:#8AA2FF; --accent-soft:#1A2550; --accent-line:#2C3A78;
   --up:#4FC08D; --up-soft:#12342A; --down:#C9606C; --warn:#E8B55A; --warn-soft:#3A2C10; --track:#222C48; --on-accent:#0A1A3F; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{direction:rtl}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5;margin:0}
 .wrap{max-width:1360px;margin:0 auto;padding-inline:16px}
 header.top{background:linear-gradient(90deg,var(--frame),var(--frame2));color:var(--on-frame);padding-block:12px;border-bottom:1px solid #2C3A78}
@@ -171,15 +174,47 @@ a{color:var(--accent)}
   .pill.src{display:none}.reset{margin-inline-start:0}.scroll{max-height:75vh}}
 @media (max-width:420px){.mini th{white-space:normal}.mini th,.mini td{padding-inline:5px}#t-band td:first-child,#t-single td:first-child{white-space:nowrap}#t-repeat td:first-child{white-space:normal;overflow-wrap:anywhere}select,input[type=search]{min-width:0;width:100%}.field{width:100%}.kpi strong{font-size:19px}.rung{grid-template-columns:18px minmax(0,1fr) 120px}.dvr{grid-template-columns:minmax(0,34%) minmax(0,1fr) 96px}.rung>span small{display:none}}
 @media (prefers-reduced-motion:no-preference){.fill,.hcol i{transition:width .25s,height .25s}}
+
+.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:0 22px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tgroup{display:flex;flex:none;align-items:stretch;gap:2px}
+.tgroup+.tgroup{border-inline-start:1px solid var(--line);padding-inline-start:20px}
+.tgroup>span{align-self:center;font-size:11px;color:var(--muted);margin-inline-end:8px;white-space:nowrap}
+.tab{font:inherit;font-size:13px;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;border-top:2px solid transparent;color:var(--muted);padding:9px 10px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--fg)}
+.tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tab:focus-visible{outline-offset:-3px}
+.ftoggle{display:none}
+.rg{display:grid;gap:9px}
+.rgr{display:grid;grid-template-columns:86px minmax(0,1fr) 176px;gap:12px;align-items:center;font-size:13px}
+.rgr>span:first-child{white-space:nowrap}
+.rgr .t{height:12px;background:var(--track);position:relative}
+.rgr .t i{position:absolute;top:0;bottom:0;background:var(--data2)}
+.rgr .t b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-inline-start:-1px;background:var(--data)}
+.rgr .t u{position:absolute;top:-3px;bottom:-3px;width:0;border-inline-start:2px dashed var(--muted)}
+.rgr .val{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+.rgr .val b{color:var(--fg);font-weight:600}
+.legend i.m{width:3px;height:12px;background:var(--data)}
+.more{display:block;width:100%;font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:var(--head);border:0;border-top:1px solid var(--line);padding:10px;cursor:pointer}
+@media (max-width:760px){.ftoggle{display:block;width:100%;text-align:right;font-weight:600}.filters:not(.open)>.field,.filters:not(.open)>.reset{display:none}
+  .tgroup>span{display:none}.rgr{grid-template-columns:78px minmax(0,1fr) 122px;gap:8px;font-size:12px}.rgr .val small{display:none}}
+/* developer tabs: the comparison page, in this page's tokens */
+__DV_CSS__
 </style>
 
 <header class="top"><div class="wrap">
   <div class="brand"><div class="mark" aria-hidden="true">ר</div><div><h1>ניתוח מכרזי רמ״י</h1><small>רביד לירז · מי זוכה בקרקע, וכמה הוא משלם</small></div></div>
   <div class="pills"><span class="pill" id="p-range"></span><span class="pill src">מקור: רשות מקרקעי ישראל</span></div>
 </div></header>
+<nav class="tabs" aria-label="חלקי המערכת"><div class="wrap" id="tabs">
+  <div class="tgroup"><span>ניתוח מכרזים</span><button type="button" class="tab" data-tab="overview">סקירה</button><button type="button" class="tab" data-tab="compete">תחרות ושונות</button><button type="button" class="tab" data-tab="lots">כל המגרשים</button></div>
+  <div class="tgroup"><span>ניתוח זכיות</span><button type="button" class="tab" data-tab="winners">מי זוכה</button><button type="button" class="tab" data-tab="devs">השוואת יזמים</button><button type="button" class="tab" data-tab="insights">תובנות ותנאים</button></div>
+  <div class="tgroup"><button type="button" class="tab" data-tab="method">שיטה</button></div>
+</div></nav>
 
 <div class="wrap"><main>
-  <section class="kpis" aria-label="מדדים">
+  <section class="kpis" data-tabs="overview compete winners" aria-label="מדדים">
     <div class="kpi"><label>מגרשים שנזכו</label><strong id="k-lots"></strong><span id="k-lots-s"></span></div>
     <div class="kpi"><label>סך הזכיות</label><strong id="k-sum"></strong><span id="k-sum-s"></span></div>
     <div class="kpi"><label>חציון זכייה למגרש</label><strong id="k-med"></strong><span id="k-med-s"></span></div>
@@ -188,7 +223,8 @@ a{color:var(--accent)}
     <div class="kpi"><label>פער מההצעה השנייה</label><strong id="k-gap"></strong><span id="k-gap-s"></span></div>
   </section>
 
-  <section class="card filters" aria-label="סינון">
+  <section class="card filters" id="filters" data-tabs="overview compete winners lots" aria-label="סינון">
+    <button class="linkbtn ftoggle" id="f-toggle" type="button" aria-expanded="false">סינון: קטגוריה, תקופה, יישוב וחיפוש ▾</button>
     <div class="field"><span>קטגוריה · אפשר לבחור כמה</span><div class="chips" id="f-cat"></div></div>
     <div class="field"><span>סוג זוכה</span><div class="chips" id="f-kind"></div></div>
     <div class="field"><span>תקופה</span><div class="chips" id="f-period"></div></div>
@@ -198,59 +234,64 @@ a{color:var(--accent)}
     <div class="tokens" id="tokens" aria-label="סינון פעיל"></div>
   </section>
 
-  <section class="card findings" aria-labelledby="f-h">
+  <section class="card findings" data-tabs="overview" aria-labelledby="f-h">
     <h2 id="f-h">מה רואים בנתונים</h2>
     <ul id="findings"></ul>
     <div class="scope" id="scope"></div>
   </section>
 
-  <section class="grid3" aria-label="תחרות">
+  <section class="grid3" data-tabs="compete" aria-label="תחרות">
     <div class="card"><h2>כמה שילם הזוכה מול שומת הקרקע</h2><p class="sub">סכום הזכייה מול השומה שפורסמה למגרש, באחוזים</p><div class="hist" id="h-app"></div><div class="hax" id="h-app-ax"></div><div class="qs" id="q-app"></div></div>
     <div class="card"><h2>כמה הזוכה הציע מעל ההצעה השנייה</h2><p class="sub">הפער בין הצעת הזוכה להצעה התקינה הבאה מתחתיה, באחוזים</p><div class="hist" id="h-gap"></div><div class="hax" id="h-gap-ax"></div><div class="qs" id="q-gap"></div></div>
     <div class="card"><h2>כמה הצעות הוגשו על כל מגרש</h2><p class="sub">מספר המגרשים לפי מספר ההצעות התקינות</p><div class="hist" id="h-bidders"></div><div class="hax" id="h-bidders-ax"></div><div class="qs" id="q-bidders"></div></div>
   </section>
 
-  <section class="grid2" aria-label="תחרות לפי עוצמה">
+  <section class="grid2" data-tabs="compete" aria-label="שונות">
+    <div class="card"><h2>כמה המחיר משתנה, לפי עוצמת התחרות</h2><p class="sub">זכייה מול שומה. הפס: המחצית האמצעית של המגרשים (רבעון תחתון עד עליון). פס רחב: קשה יותר לצפות את המחיר. קבוצות עם 10 מגרשים לפחות</p><div class="legend"><span><i style="background:var(--data2)"></i>מחצית המגרשים</span><span><i class="m"></i>חציון</span><span><i class="l"></i>השומה</span></div><div class="rg" id="r-band"></div><div class="hnote" id="r-band-n"></div></div>
+    <div class="card"><h2>כמה הזוכה רחוק מהמציע הטיפוסי</h2><p class="sub">סכום הזכייה מעל חציון ההצעות התקינות על אותו מגרש, באחוזים. מגרשים עם 3 הצעות תקינות לפחות</p><div class="hist" id="h-disp"></div><div class="hax" id="h-disp-ax"></div><div class="qs" id="q-disp"></div><div class="hnote" id="h-disp-n"></div></div>
+    <div class="card wide"><h2>תחרות ושונות לפי מרחב</h2><p class="sub">איפה צפוף, איפה כמעט אין מתחרים, ואיפה המחיר הכי פחות צפוי. מרחבים עם 10 מגרשים לפחות</p><div style="overflow-x:auto"><table class="mini" id="t-comp"></table></div></div>
+  </section>
+
+  <section class="grid2" data-tabs="compete" aria-label="תחרות לפי עוצמה">
     <div class="card"><h2>יותר מתחרים, מחיר גבוה יותר?</h2><p class="sub">חציונים לפי מספר ההצעות על המגרש. מוצגות רק קבוצות עם 10 מגרשים לפחות</p><table class="mini" id="t-band"></table><div class="cta-inline" id="cta-band"></div></div>
     <div class="card curve"><h2>באיזה גובה הצעה זוכים?</h2><p class="sub">כל ההצעות התקינות שהוגשו, לפי גובה ההצעה מול שומת המגרש. העמודה: אחוז ההצעות בטווח הזה שזכו. טווחים דלילים מאוחדים כך שבכל טווח 30 הצעות לפחות</p><div class="hist" id="h-curve"></div><div class="hax" id="h-curve-ax"></div><div class="hnote" id="h-curve-n"></div></div>
     <div class="card wide"><h2>מגרשים עם הצעה אחת בלבד</h2><p class="sub">זכייה ללא תחרות. לחיצה פותחת את המגרש בטבלה</p><table class="mini" id="t-single"></table></div>
   </section>
 
-  <section class="grid2" aria-label="שוק">
+  <section class="grid2" data-tabs="winners" aria-label="זוכים">
     <div class="card"><h2>הזוכים הגדולים</h2><p class="sub">סך סכומי הזכייה. לחיצה מסננת לזוכה</p><div class="bars" id="b-winners"></div></div>
     <div class="card"><h2>שחקנים חוזרים</h2><p class="sub">זוכים בשני מגרשים לפחות. לחיצה מסננת לזוכה</p><table class="mini" id="t-repeat"></table></div>
+  </section>
+
+  <section class="grid2" data-tabs="overview" aria-label="שוק">
     <div class="card"><h2>מחיר קרקע למ״ר לפי יישוב</h2><p class="sub">חציון סכום הזכייה חלקי שטח המגרש, לפני הוצאות פיתוח. יישובים עם 5 מגרשים לפחות</p><div class="bars" id="b-ppsqm"></div></div>
     <div class="card"><h2>מגרשים שנזכו לפי רבעון</h2><p class="sub">מספר המגרשים עם סכום זכייה, לפי רבעון של ועדת המכרזים</p><div class="hist" id="h-time"></div><div class="hax" id="h-time-ax"></div><div class="hnote" id="h-time-n"></div></div>
   </section>
 
-  <section class="grid2" aria-label="זמן ואזור">
+  <section class="grid2" data-tabs="overview" aria-label="זמן ואזור">
     <div class="card"><h2>מגמה: זכייה מול שומה לפי רבעון</h2><p class="sub">חציון סכום הזכייה מול שומת המגרש, לפי רבעון של ועדת המכרזים. רבעון חלקי או עם פחות מ־10 מגרשים מוצג חיוור</p><div class="legend dvlegend"><span><i style="background:var(--up)"></i>מעל השומה</span><span><i style="background:var(--down)"></i>מתחת לשומה</span><span><i class="l"></i>השומה</span></div><div class="dv" id="d-trend"></div><div class="hnote" id="d-trend-n"></div></div>
     <div class="card"><h2>השוואה בין מרחבים</h2><p class="sub">חציון זכייה מול שומה לפי מרחב רמ״י שבו פורסם המכרז. מרחב עם פחות מ־10 מגרשים מוצג חיוור</p><div class="legend dvlegend"><span><i style="background:var(--up)"></i>מעל השומה</span><span><i style="background:var(--down)"></i>מתחת לשומה</span><span><i class="l"></i>השומה</span></div><div class="dv" id="d-region"></div><div class="hnote" id="d-region-n"></div></div>
   </section>
 
-  <section class="card tablecard" aria-labelledby="dev-h">
+  <section class="card tablecard" data-tabs="winners" aria-labelledby="dev-h">
     <div class="tablehead"><h2 id="dev-h">כמה זכה כל יזם ב־12 החודשים האחרונים</h2><span id="dev-count"></span><span class="swipe">גלילה לצד לעמודות נוספות ←</span></div>
     <div class="scroll short"><table class="mini devs" id="t-devs"></table></div>
     <div class="hnote" id="dev-n" style="padding:0 16px 12px"></div>
   </section>
 
-  <section class="card tablecard" aria-labelledby="t-h">
+  <section class="card tablecard" data-tabs="lots" aria-labelledby="t-h">
     <div class="tablehead"><h2 id="t-h">כל המגרשים</h2><span id="t-count"></span></div>
     <div class="scroll"><table class="lots">
       <thead><tr id="t-head"></tr></thead>
       <tbody id="t-body"></tbody>
-    </table></div>
+    </table></div><button type="button" class="more" id="t-more" hidden></button>
   </section>
 
-  <section class="card cta">
-    <div><h2>מתכננים להגיש הצעה במכרז רמ״י?</h2>
-    <p>שלחו מספר מכרז, ואחזיר לכם תמונת תחרות למגרשים דומים: כמה שילמו הזוכים מול השומה, בכמה עקפו את ההצעה השנייה, ומי התחרה. הכול מנתוני המכרזים הרשמיים. משקיעים: שלחו שם יישוב ותקבלו מי קונה בו קרקע.</p>
-    <p>רביד לירז · אסטרטגיה וכלכלת נדל״ן</p></div>
-    <a href="https://ravidliraz.com/" target="_blank" rel="noopener">שליחת מספר מכרז ←</a>
-  </section>
+__DV_BODY__
 
-  <section class="card method" aria-labelledby="m-h">
-    <h2 id="m-h">איך זה חושב</h2>
+
+  <section class="card method" data-tabs="method" aria-labelledby="m-h">
+    <h2 id="m-h">ניתוח מכרזים: איך זה חושב</h2>
     <p id="m-scope"></p>
     <p><b>שומת הקרקע</b> היא שומת המגרש כפי שפורסמה בנתוני המכרז. <b>מחיר הסף</b> שפורסם נמוך ממנה בהרבה (בחציון <span id="m-res"></span> מהשומה), ולכן היחס לסף לא מוצג כמדד לתחרות; הוא מופיע בטבלה ובפירוט ההצעות.</p>
     <p><b>פער מההצעה השנייה</b>: סכום הזכייה חלקי ההצעה הבאה מתחתיו. הצעה שווה לזוכה נותנת פער 0%. זה הפער בדיעבד, הסכום שהזוכה הציע מעבר לנדרש כדי לנצח.</p>
@@ -259,13 +300,25 @@ a{color:var(--accent)}
     <p><b>ברירת המחדל</b> מציגה מגרשי מגורים בשוק החופשי שזכו בהם חברות וקבוצות רכישה. שאר הקטגוריות והיחידים זמינים בלחיצה.</p>
     <p><b>קטגוריות</b> לפי סוג המכרז והייעוד בטבלאות הקודים של רמ״י: מחיר מטרה, מחיר למשתכן ודיור במחיר מופחת נספרים כ"מחיר מטרה / למשתכן"; דיור להשכרה ונכסי עמידר בנפרד; ייעוד תעסוקה, אנרגיה, תחנת כוח או כרייה כ"תעסוקה, אנרגיה וכרייה"; שאר מגרשי המגורים כשוק חופשי. מכרזי "הרשמה והגרלה" ללא מחיר ולכן לא בניתוח.</p>
     <p><b>מחיר קרקע למ״ר</b>: סכום הזכייה חלקי שטח המגרש, לפני הוצאות פיתוח. מגרשים מעל 50,000 מ״ר (מחצבות, שטחים אזוריים) לא נכללים.</p>
+    <p><b>שונות</b>: טווח המחצית האמצעית הוא המרחק בין הרבעון התחתון לעליון של היחס זכייה/שומה, בנקודות אחוז. פער מהמציע הטיפוסי: סכום הזכייה חלקי חציון ההצעות התקינות על אותו מגרש, כולל ההצעה הזוכה. שני המדדים מתארים מכרזים שהסתיימו ואינם תחזית.</p>
     <p>הסכומים נומינליים, ללא הצמדה, כפי שפורסמו. זוכה מסווג כחברה לפי שמו (בע״מ, שותפות, מילת ענף); הסיווג אוטומטי ועלול לטעות. יישובים שחסרים בטבלת הקודים מוצגים בשם האזור מהמכרז, ויישוב לא מזוהה אינו מוצג בגרף המחיר למ״ר.</p>
+  </section>
+__DV_METHOD__
+
+  <section class="card cta">
+    <div><h2>מתכננים להגיש הצעה במכרז רמ״י?</h2>
+    <p>שלחו מספר מכרז, ואחזיר לכם תמונת תחרות למגרשים דומים: כמה שילמו הזוכים מול השומה, בכמה עקפו את ההצעה השנייה, ומי התחרה. הכול מנתוני המכרזים הרשמיים. משקיעים: שלחו שם יישוב ותקבלו מי קונה בו קרקע.</p>
+    <p>רביד לירז · אסטרטגיה וכלכלת נדל״ן</p></div>
+    <a href="https://ravidliraz.com/" target="_blank" rel="noopener">שליחת מספר מכרז ←</a>
   </section>
 </main></div>
 
 <script>
+document.documentElement.dir='rtl'; document.documentElement.lang='he';
 const DATA = __DATA__;
 const M = DATA.meta, L = DATA.lots;
+// bids travel as [sums, winning positions, disqualified positions]
+L.forEach(r=>{const [b,w,d]=r.bids,W=new Set(w),D=new Set(d);r.bids=b.map((sum,i)=>({sum,win:W.has(i),dq:D.has(i)}));});
 const STAT = r => !r.duplicate_of;   // duplicated source rows stay in the table, out of every statistic
 const nf = new Intl.NumberFormat('he-IL',{maximumFractionDigits:0});
 const n1 = new Intl.NumberFormat('he-IL',{maximumFractionDigits:1});
@@ -290,7 +343,7 @@ const PERIODS=[['all','כל התקופה'],['12','12 חודשים'],['6','6 חו
 const since=m=>{const d=new Date(M.date_to);d.setMonth(d.getMonth()-m);return d.toISOString().slice(0,10);};
 const inPeriod=r=>S.period==='all'||(r.date&&r.date>since(+S.period));
 const KINDS = [['חברה','חברות וקבוצות'],['פרטי','יחידים'],['הכל','הכל']];
-const S = {cats:new Set(['מגורים · שוק חופשי']), kind:'חברה', period:'all', place:'', q:'', sort:'win', dir:-1, open:null};
+const S = {cats:new Set(['מגורים · שוק חופשי']), kind:'חברה', period:'all', place:'', q:'', sort:'win', dir:-1, open:null, tab:'overview', limit:150};
 
 function buildChips(el, items, key){
   el.innerHTML = items.map(it=>{const [v,l]=Array.isArray(it)?it:[it,it];return `<button type="button" class="chip" data-v="${esc(v)}">${esc(l)}</button>`;}).join('');
@@ -347,6 +400,8 @@ $('t-head').onclick=e=>{const th=e.target.closest('th');if(!th)return;const k=th
 $('t-body').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.lot');if(!tr)return;toggle(tr.dataset.id);};
 function toggle(id){S.open=S.open===id?null:id;renderTable(rowsNow(),`tr.lot[data-id="${CSS.escape(id)}"] .expand`);}
 
+$('t-more').onclick=()=>{S.limit+=150;renderTable(rowsNow());};
+
 function ladder(r){
   const bids=r.bids||[]; if(!bids.length) return '<div class="empty">לא פורסמו הצעות למגרש הזה.</div>';
   const mx=Math.max(...bids.map(b=>b.sum), r.appraisal||0, r.reserve||0);
@@ -364,7 +419,10 @@ function renderTable(rows, focusSel){
   document.querySelectorAll('#t-head th').forEach(th=>th.setAttribute('aria-sort',th.dataset.k===k?(d>0?'ascending':'descending'):'none'));
   const label=COLS.find(c=>c[0]===k)?.[1]??'';
   $('t-count').textContent=`${nf.format(rows.length)} מגרשים · ממוין לפי ${label} ${d>0?'↑':'↓'} · לחיצה על שורה מציגה את כל ההצעות`;
-  $('t-body').innerHTML=sorted.length?sorted.map(r=>{
+  if(S.open&&sorted.findIndex(r=>r.id===S.open)>=S.limit) S.limit=sorted.findIndex(r=>r.id===S.open)+20;
+  const shownRows=sorted.slice(0,S.limit), rest=sorted.length-shownRows.length;
+  $('t-more').hidden=rest<=0; $('t-more').textContent=`הצגת ${nf.format(Math.min(150,rest))} מגרשים נוספים (נותרו ${nf.format(rest)})`;
+  $('t-body').innerHTML=shownRows.length?shownRows.map(r=>{
     const open=S.open===r.id;
     return `<tr class="lot${open?' open':''}" data-id="${esc(r.id)}">
       <td><button type="button" class="expand" aria-expanded="${open}" aria-label="${dmy(r.date)} · הצעות למגרש">${dmy(r.date)}</button></td>
@@ -422,6 +480,7 @@ function render(){
   hist('h-bidders',[{lo:1,hi:2,label:'1'},{lo:2,hi:4,label:'2–3'},{lo:4,hi:11,label:'4–10'},{lo:11,hi:21,label:'11–20'},{lo:21,hi:51,label:'21–50'},{lo:51,hi:151,label:'51–150'},{lo:151,hi:1e9,label:'151+'}],bidders);
   quants('q-bidders',bidders,v=>n1.format(v));
 
+  const offers=l=>l==='1'?'הצעה אחת':`${ltr(l)} הצעות`;
   const bands=[['1',1,1],['2–3',2,3],['4–10',4,10],['11–20',11,20],['21–50',21,50],['51+',51,1e9]].map(([l,lo,hi])=>{const g=rows.filter(r=>r.bidders>=lo&&r.bidders<=hi);return [l,g];}).filter(([,g])=>g.length>=10);
   $('t-band').innerHTML=bands.length?`<thead><tr><th>הצעות</th><th class="num">מגרשים</th><th class="num">זכייה מול שומה</th><th class="num">מעל השנייה</th><th class="num">חציון זכייה</th></tr></thead><tbody>${bands.map(([l,g])=>`<tr><td>${ltr(l)}</td><td class="num">${g.length}</td><td class="num">${ltr(sgn(median(vals(g,'vs_appraisal_pct'))))}</td><td class="num">${(()=>{const v=median(vals(g,'gap_pct'));return v==null?'—':n1.format(v)+'%';})()}</td><td class="num">${short(median(vals(g,'win')))}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty">אין מספיק מגרשים בסינון הזה.</td></tr></tbody>';
 
@@ -437,14 +496,30 @@ function render(){
     $('h-curve-ax').innerHTML=cv.map(c=>`<span dir="ltr">${c.label}</span>`).join('');
     $('h-curve-n').textContent=`${nf.format(cv.reduce((s,c)=>s+c.n,0))} הצעות על ${nf.format(rows.filter(r=>r.appraisal).length)} מגרשים. אחוז זכייה של הצעות בטווח, לא הסתברות למגרש מסוים.`;
   } else { $('h-curve').innerHTML='<div class="empty">אין מספיק הצעות בסינון הזה.</div>'; $('h-curve-ax').innerHTML=''; $('h-curve-n').textContent=''; }
+  // spread: the middle half of win / appraisal per competition band, on one axis
+  const spread=g=>{const v=vals(g,'vs_appraisal_pct');return v.length>=10?{n:v.length,a:q(v,.25),m:q(v,.5),b:q(v,.75)}:null;};
+  const rb=bands.map(([l,g])=>({l,s:spread(g)})).filter(x=>x.s);
+  if(rb.length){
+    const lo=Math.min(0,...rb.map(x=>x.s.a)),hi=Math.max(0,...rb.map(x=>x.s.b)),pos=v=>((v-lo)/(hi-lo||1)*100).toFixed(1);
+    $('r-band').innerHTML=rb.map(({l,s})=>`<div class="rgr" role="img" aria-label="${l} הצעות: חציון ${sgn(s.m)}, מחצית המגרשים בין ${sgn(s.a)} ל־${sgn(s.b)}, ${s.n} מגרשים"><span>${offers(l)}</span><span class="t" dir="ltr"><i style="left:${pos(s.a)}%;width:${(pos(s.b)-pos(s.a)).toFixed(1)}%"></i><u style="left:${pos(0)}%"></u><b style="left:${pos(s.m)}%"></b></span><span class="val"><b>${ltr(sgn(s.m))}</b> · טווח ${n1.format(s.b-s.a)} נק׳ <small>n=${nf.format(s.n)}</small></span></div>`).join('');
+    const w=[...rb].sort((x,y)=>(y.s.b-y.s.a)-(x.s.b-x.s.a)),W=w[0],N=w[w.length-1];
+    $('r-band-n').innerHTML=rb.length>1?`המחיר הכי פחות צפוי עם ${offers(W.l)}: מחצית המגרשים נפרסים על ${n1.format(W.s.b-W.s.a)} נקודות. הכי צפוי עם ${offers(N.l)}: ${n1.format(N.s.b-N.s.a)} נקודות.`:'';
+  } else { $('r-band').innerHTML='<div class="empty">אין מספיק מגרשים עם שומה בסינון הזה.</div>'; $('r-band-n').textContent=''; }
+  const disp=rows.map(r=>{const v=r.bids.filter(b=>!b.dq).map(b=>b.sum);return v.length>=3&&r.win?(r.win/median(v)-1)*100:null;}).filter(v=>v!=null);
+  hist('h-disp',[{lo:-1e9,hi:0,label:'< 0'},{lo:0,hi:10,label:'0…10'},{lo:10,hi:25,label:'10…25'},{lo:25,hi:50,label:'25…50'},{lo:50,hi:100,label:'50…100'},{lo:100,hi:200,label:'100…200'},{lo:200,hi:1e9,label:'> 200'}],disp);
+  quants('q-disp',disp,v=>ltr(sgn(v)));
+  $('h-disp-n').textContent=disp.length?'פער גדול: המציעים חלוקים מאוד על שווי המגרש, והזוכה בקצה העליון. פער קטן: רוב המציעים תמחרו דומה.':'';
+  const cr=new Map(); rows.forEach(r=>{const k=r.region||'לא צוין';(cr.get(k)||cr.set(k,[]).get(k)).push(r);});
+  const crs=[...cr].map(([k,g])=>({k,g,bid:median(vals(g,'bidders')),one:g.filter(r=>r.bidders===1).length,few:g.filter(r=>r.bidders>=1&&r.bidders<=3).length,gap:median(vals(g,'gap_pct')),s:spread(g)})).filter(x=>x.g.length>=10).sort((a,b)=>(b.bid??0)-(a.bid??0));
+  $('t-comp').innerHTML=crs.length?`<thead><tr><th>מרחב</th><th class="num">מגרשים</th><th class="num">חציון הצעות</th><th class="num">הצעה יחידה</th><th class="num">עד 3 הצעות</th><th class="num">פער מהשנייה</th><th class="num">מול שומה</th><th class="num">טווח מחצית המגרשים</th></tr></thead><tbody>${crs.map(x=>`<tr><td><b>${esc(x.k)}</b></td><td class="num">${nf.format(x.g.length)}</td><td class="num">${x.bid==null?'—':n1.format(x.bid)}</td><td class="num">${nf.format(x.one)} (${nf.format(x.one/x.g.length*100)}%)</td><td class="num">${nf.format(x.few/x.g.length*100)}%</td><td class="num">${x.gap==null?'—':n1.format(x.gap)+'%'}</td><td class="num">${x.s?ltr(sgn(x.s.m)):'—'}</td><td class="num">${x.s?`${ltr(sgn(x.s.a))} עד ${ltr(sgn(x.s.b))}`:'—'}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty">אין מרחב עם 10 מגרשים בסינון הזה.</td></tr></tbody>';
   const bLo=bands[0], bHi=bands[bands.length-1];
   const dLo=bands.length?median(vals(bands[0][1],'vs_appraisal_pct')):null, dHi=bands.length?median(vals(bands[bands.length-1][1],'vs_appraisal_pct')):null;
   const contrast=bands.length>=2&&dLo!=null&&dHi!=null&&Math.abs(dHi-dLo)>=10;
   if(!contrast){ $('cta-band').innerHTML=bands.length?`<span>כמה מתחרים צפויים על המגרש שלכם, ומה זה אומר על המחיר?</span><a href="https://ravidliraz.com/" target="_blank" rel="noopener">בדיקה למכרז שלכם ←</a>`:''; }
-  else $('cta-band').innerHTML=bands.length>=2?`<span>${ltr(bLo[0])} הצעות (${bLo[1].length} מגרשים): ${ltr(sgn(median(vals(bLo[1],'vs_appraisal_pct'))))} מול השומה. ${ltr(bHi[0])} הצעות (${bHi[1].length} מגרשים): ${ltr(sgn(median(vals(bHi[1],'vs_appraisal_pct'))))}. כמה מתחרים צפויים על המגרש שלכם?</span><a href="https://ravidliraz.com/" target="_blank" rel="noopener">בדיקה למכרז שלכם ←</a>`:'';
+  else $('cta-band').innerHTML=bands.length>=2?`<span>${offers(bLo[0])} (${bLo[1].length} מגרשים): ${ltr(sgn(median(vals(bLo[1],'vs_appraisal_pct'))))} מול השומה. ${offers(bHi[0])} (${bHi[1].length} מגרשים): ${ltr(sgn(median(vals(bHi[1],'vs_appraisal_pct'))))}. כמה מתחרים צפויים על המגרש שלכם?</span><a href="https://ravidliraz.com/" target="_blank" rel="noopener">בדיקה למכרז שלכם ←</a>`:'';
   const sg=[...single].sort((a,b)=>b.win-a.win).slice(0,8);
-  $('t-single').innerHTML=sg.length?`<thead><tr><th>יישוב</th><th>זוכה</th><th class="num">זכייה</th><th class="num">מול שומה</th></tr></thead><tbody>${sg.map(r=>`<tr class="clickable" data-n="${esc(r.id)}" tabindex="0"><td>${esc(r.place)}</td><td>${esc(r.winner)}</td><td class="num">${short(r.win)}</td><td class="num">${ltr(sgn(r.vs_appraisal_pct))}</td></tr>`).join('')}</tbody>${single.length>8?`<caption style="caption-side:bottom;text-align:right;font-size:12px;color:var(--muted);padding-top:6px">ועוד ${single.length-8} מגרשים בטבלה למטה</caption>`:''}`:'<tbody><tr><td class="empty">אין מגרשים עם הצעה אחת בסינון הזה.</td></tr></tbody>';
-  activate($('t-single'),(id,kb)=>{S.open=id;S.sort='bidders';S.dir=1;renderTable(rowsNow());const el=document.querySelector(`tr.lot[data-id="${CSS.escape(id)}"]`);if(el){el.scrollIntoView({block:'center'});el.querySelector('.expand').focus();}});
+  $('t-single').innerHTML=sg.length?`<thead><tr><th>יישוב</th><th>זוכה</th><th class="num">זכייה</th><th class="num">מול שומה</th></tr></thead><tbody>${sg.map(r=>`<tr class="clickable" data-n="${esc(r.id)}" tabindex="0"><td>${esc(r.place)}</td><td>${esc(r.winner)}</td><td class="num">${short(r.win)}</td><td class="num">${ltr(sgn(r.vs_appraisal_pct))}</td></tr>`).join('')}</tbody>${single.length>8?`<caption style="caption-side:bottom;text-align:right;font-size:12px;color:var(--muted);padding-top:6px">ועוד ${single.length-8} מגרשים בלשונית "כל המגרשים"</caption>`:''}`:'<tbody><tr><td class="empty">אין מגרשים עם הצעה אחת בסינון הזה.</td></tr></tbody>';
+  activate($('t-single'),(id,kb)=>{S.open=id;setTab('lots');S.sort='bidders';S.dir=1;renderTable(rowsNow());const el=document.querySelector(`tr.lot[data-id="${CSS.escape(id)}"]`);if(el){el.scrollIntoView({block:'center'});el.querySelector('.expand').focus();}});
 
   const pickWinner=(n,kb)=>{S.q=n;$('f-q').value=n;S.open=null;render();if(kb)$('f-q').focus();};
   const pickPlace=(n,kb)=>{S.place=n;$('f-place').value=n;S.open=null;render();if(kb)$('f-place').focus();};
@@ -499,5 +574,23 @@ function render(){
 
   renderTable(all);
 }
+$('f-toggle').onclick=()=>{const o=$('filters').classList.toggle('open');$('f-toggle').setAttribute('aria-expanded',o);};
+
+// ---------- tabs ----------
+const TABS=[...document.querySelectorAll('.tab')];
+function setTab(t,push=true){
+  if(!TABS.some(b=>b.dataset.tab===t)) t='overview';
+  S.tab=t;
+  TABS.forEach(b=>{if(b.dataset.tab===t){b.setAttribute('aria-current','page');const p=$('tabs'),a=b.getBoundingClientRect(),w=p.getBoundingClientRect();if(a.left<w.left||a.right>w.right)p.scrollLeft+=a.left-w.left-(w.width-a.width)/2;}else b.removeAttribute('aria-current');});
+  document.querySelectorAll('[data-tabs]').forEach(el=>{el.hidden=!el.dataset.tabs.split(' ').includes(t);});
+  if(window.DV&&window.DV.redraw&&(t==='devs'||t==='insights')) window.DV.redraw();
+  if(push){ try{history.replaceState(null,'','#tab-'+t);}catch(e){} window.scrollTo(0,0); }
+}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.tab);};
+$('tabs').onkeydown=e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();const n=TABS[(TABS.indexOf(document.activeElement)+d+TABS.length)%TABS.length];n.focus();};
+// from a developer in the comparison to that company's lots
+window.showLots=name=>{S.cats.clear();Object.assign(S,{kind:'הכל',period:'all',place:'',q:name,open:null,limit:150,sort:'date',dir:-1});$('f-q').value=name;render();setTab('lots');};
 render();
+setTab((location.hash.match(/^#tab-(\w+)/)||[])[1]||'overview',false);
 </script>
+__DV_SCRIPT__

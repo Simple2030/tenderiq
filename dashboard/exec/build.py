@@ -71,8 +71,8 @@ def rnd(v, n=4):
     return round(v, n) if isinstance(v, (int, float)) else v
 
 
-def main():
-    data = json.loads(DATA.read_text(encoding="utf-8"))
+def compute(data):
+    """The comparison's rows and meta; also used by build_html.py for the system's developer tabs."""
     set_periods(data["meta"]["date_to"])
     lots = [l for l in data["lots"] if l["kind"] == "חברה" and not l["duplicate_of"]]
     tot, seen = {}, {}
@@ -89,7 +89,7 @@ def main():
             if p not in chosen:
                 continue
             rows.append({
-                "developer": short(p), "joint": l["joint"], "partners": ", ".join(short(x) for x in l["partners"]),
+                "developer": short(p), "full": p, "joint": l["joint"], "partners": ", ".join(short(x) for x in l["partners"]),
                 "period": period(l["date"]), "date": l["date"], "tender": l["tender"], "tender_type": l["tender_type"],
                 "market": l["market"], "region": l["region"], "place": l["place"],
                 "win_m": rnd(l["win"] / 1e6), "dev_m": rnd((l["dev"] or 0) / 1e6), "total_m": rnd(l["total_cost"] / 1e6),
@@ -102,6 +102,11 @@ def main():
     rows.sort(key=lambda r: (r["developer"], r["date"]))
     meta = {"fetched": data["meta"]["fetched"], "date_from": data["meta"]["date_from"], "date_to": data["meta"]["date_to"],
             "tenders_in_range": data["meta"]["tenders_in_range"], "tenders_fetched": data["meta"]["tenders_fetched"]}
+    return rows, meta
+
+
+def main():
+    rows, meta = compute(json.loads(DATA.read_text(encoding="utf-8")))
     (ROOT / "developer_lots.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     page = (ROOT / "template.html").read_text(encoding="utf-8")
     for old, new in labels(meta["date_from"], meta["date_to"], meta["fetched"]):
@@ -109,7 +114,7 @@ def main():
         page = page.replace(old, new)
     payload = json.dumps({"lots": rows, "meta": meta}, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "index.html").write_text(page.replace("__DATA__", payload), encoding="utf-8")
-    print(len(rows), "rows;", ", ".join(short(p) for p in chosen))
+    print(len(rows), "rows;", ", ".join(dict.fromkeys(r["developer"] for r in rows)))
 
 
 if __name__ == "__main__":
