@@ -12,9 +12,9 @@
 
 השווה את שתי התשואות הריאליות האחרונות לעשר שנים. הדגם מכירה בחסר בעלייה של 10 נקודות בסיס לפחות.
 
-עובדה מ־2026-12-21 · 2.84 ← 2.87 (+3.00 נ״ב)
+עובדה מ־2026-12-22 · 2.87 ← 2.86 (-1.00 נ״ב)
 
-נאסף ב־2026-12-21T21:47:38.171596-05:00 · [מקור](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv)
+נאסף ב־2026-12-22T20:31:50.330115-05:00 · [מקור](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -34,7 +34,7 @@
 
 עובדה מ־2026-09-30 · MSFT · 92.28 מיליארד דולר, שינוי שנתי +18.8%
 
-נאסף ב־2026-12-21T21:47:38.261600-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MSFT?symbol=MSFT&type=quarterlyOperatingRevenue,quarterlyOperatingIncome&period1=1720147658&period2=1797907658)
+נאסף ב־2026-12-22T20:31:50.392857-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MSFT?symbol=MSFT&type=quarterlyOperatingRevenue,quarterlyOperatingIncome&period1=1720229510&period2=1797989510)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -54,7 +54,7 @@
 
 עובדה מ־2026-09-30 · AMZN · 77.26 מיליארד דולר, שינוי שנתי +120.1%
 
-נאסף ב־2026-12-21T21:47:38.384371-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720147658&period2=1797907658)
+נאסף ב־2026-12-22T20:31:51.507065-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720229510&period2=1797989510)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -72,13 +72,11 @@
 
 בדוק שינויי הרכב. הדגם קנייה ביום כניסת שלוש חברות לפחות לפי הודעה רשמית שנקלטה מראש.
 
-עובדה מ־2026-12-21 · 101 ניירות במקור המשני · 5 מצטרפות בהודעה ל־2026-12-21
+עובדה מ־2026-12-22 · 101 ניירות במקור המשני
 
-נאסף ב־2026-12-21T21:47:38.551557-05:00 · [מקור](https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies)
+נאסף ב־2026-12-22T20:32:11.738464-05:00 · [מקור](https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
-
-[הודעת המדד](https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12)
 
 1 כניסות מדומות · 2 ימים
 
@@ -94,9 +92,9 @@
 
 השווה שתי סגירות של VXN. הדגם קנייה אחרי עלייה של 20% לפחות.
 
-עובדה מ־2026-12-21 · 23.53 ← 22.7 (-3.53 %)
+עובדה מ־2026-12-22 · 22.7 ← 23.72 (+4.49 %)
 
-נאסף ב־2026-12-21T21:47:38.762141-05:00 · [מקור](https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv)
+נאסף ב־2026-12-22T20:32:11.920557-05:00 · [מקור](https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -114,9 +112,9 @@
 
 סנן כללים סופיים של BIS לפי הופעת שתי המילים semiconductor ו־export בכותרת. הדגם מכירה בחסר.
 
-עובדה מ־2026-12-21 · Export Administration Regulations: Combined Space Reform (CSR)
+עובדה מ־2026-12-22 · DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction
 
-נאסף ב־2026-12-21T21:47:38.924244-05:00 · [מקור](https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE&per_page=20)
+נאסף ב־2026-12-22T20:32:12.017070-05:00 · [מקור](https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE&per_page=20)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -136,7 +134,7 @@
 
 עובדה מ־2026-12-09 · הודעת החלטת ריבית של הפד
 
-נאסף ב־2026-12-21T21:47:39.048165-05:00 · [מקור](https://www.federalreserve.gov/feeds/press_monetary.xml)
+נאסף ב־2026-12-22T20:32:12.087722-05:00 · [מקור](https://www.federalreserve.gov/feeds/press_monetary.xml)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 

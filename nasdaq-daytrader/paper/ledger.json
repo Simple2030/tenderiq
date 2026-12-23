@@ -2674,6 +2674,33 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "2026-12-22",
+     "available_at": "2026-12-22T20:31:50.330115-05:00",
+     "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+     "date": "2026-12-22",
+     "data": {
+      "previous_date": "2026-12-21",
+      "previous": 2.87,
+      "value": 2.86,
+      "change": -1.0,
+      "unit": "נ״ב",
+      "curve": [
+       2.7,
+       2.86,
+       3.25
+      ],
+      "previous_curve": [
+       2.73,
+       2.87,
+       3.26
+      ]
+     },
+     "summary": "2.87 ← 2.86 (-1.00 נ״ב)",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -2741,6 +2768,27 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "2026-09-30",
+     "available_at": "2026-12-22T20:31:50.392857-05:00",
+     "source": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MSFT?symbol=MSFT&type=quarterlyOperatingRevenue,quarterlyOperatingIncome&period1=1720229510&period2=1797989510",
+     "date": "2026-09-30",
+     "data": {
+      "secondary_field": "quarterlyOperatingIncome",
+      "secondary": 45915000000.0,
+      "prior_secondary": 37961000000.0,
+      "ticker": "MSFT",
+      "field": "quarterlyOperatingRevenue",
+      "usd": 92279000000.0,
+      "prior_usd": 77673000000.0,
+      "prior_period": "2025-09-30",
+      "growth_pct": 18.804475171552525
+     },
+     "summary": "MSFT · 92.28 מיליארד דולר, שינוי שנתי +18.8%",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -2792,6 +2840,27 @@
      "event": "2026-09-30",
      "available_at": "2026-12-21T21:47:38.384371-05:00",
      "source": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720147658&period2=1797907658",
+     "date": "2026-09-30",
+     "data": {
+      "secondary_field": "quarterlyOperatingRevenue",
+      "secondary": 201944000000.0,
+      "prior_secondary": 180169000000.0,
+      "ticker": "AMZN",
+      "field": "quarterlyCapitalExpenditure",
+      "usd": -77259000000.0,
+      "prior_usd": -35095000000.0,
+      "prior_period": "2025-09-30",
+      "growth_pct": 120.14247043738426
+     },
+     "summary": "AMZN · 77.26 מיליארד דולר, שינוי שנתי +120.1%",
+     "meets_rule": true,
+     "signal": 0,
+     "interpretation": "watch"
+    },
+    {
+     "event": "2026-09-30",
+     "available_at": "2026-12-22T20:31:51.507065-05:00",
+     "source": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720229510&period2=1797989510",
      "date": "2026-09-30",
      "data": {
       "secondary_field": "quarterlyOperatingRevenue",
@@ -3233,6 +3302,124 @@
      "meets_rule": true,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "snapshot",
+     "available_at": "2026-12-22T20:32:11.738464-05:00",
+     "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
+     "date": "2026-12-22",
+     "data": {
+      "tickers": [
+       "AAPL",
+       "ABNB",
+       "ADBE",
+       "ADI",
+       "ADP",
+       "ADSK",
+       "AEP",
+       "ALAB",
+       "AMAT",
+       "AMD",
+       "AMGN",
+       "AMZN",
+       "ANT",
+       "APP",
+       "ARM",
+       "ASML",
+       "AVGO",
+       "AXON",
+       "BKNG",
+       "BKR",
+       "CCEP",
+       "CDNS",
+       "CEG",
+       "CMCSA",
+       "COST",
+       "CPRT",
+       "CRWD",
+       "CSCO",
+       "CSX",
+       "CTAS",
+       "DASH",
+       "DDOG",
+       "EXC",
+       "FANG",
+       "FAST",
+       "FER",
+       "FTNT",
+       "GEHC",
+       "GILD",
+       "GM",
+       "GOOG",
+       "GOOGL",
+       "HLT",
+       "HON",
+       "HONA",
+       "IDXX",
+       "INTC",
+       "INTU",
+       "ISRG",
+       "KDP",
+       "KLAC",
+       "KMB",
+       "LIN",
+       "LITE",
+       "LRCX",
+       "MAR",
+       "MDLN",
+       "MDLZ",
+       "MELI",
+       "META",
+       "MNST",
+       "MPWR",
+       "MRNA",
+       "MRVL",
+       "MSFT",
+       "MSTR",
+       "MU",
+       "NBIS",
+       "NFLX",
+       "NVDA",
+       "NXPI",
+       "ORLY",
+       "PANW",
+       "PAYX",
+       "PCAR",
+       "PDD",
+       "PEP",
+       "PLTR",
+       "PYPL",
+       "QCOM",
+       "REGN",
+       "RKLB",
+       "ROP",
+       "ROST",
+       "SBUX",
+       "SHOP",
+       "SNDK",
+       "SNPS",
+       "SPCX",
+       "STX",
+       "TER",
+       "TMUS",
+       "TRI",
+       "TSLA",
+       "TTWO",
+       "TXN",
+       "VRTX",
+       "WDAY",
+       "WDC",
+       "WMT",
+       "XEL"
+      ],
+      "notice": null,
+      "added": [],
+      "removed": []
+     },
+     "summary": "101 ניירות במקור המשני",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -3288,6 +3475,23 @@
       "unit": "%"
      },
      "summary": "23.53 ← 22.7 (-3.53 %)",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
+    },
+    {
+     "event": "2026-12-22",
+     "available_at": "2026-12-22T20:32:11.920557-05:00",
+     "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+     "date": "2026-12-22",
+     "data": {
+      "previous_date": "2026-12-21",
+      "previous": 22.7,
+      "value": 23.72,
+      "change": 4.493392,
+      "unit": "%"
+     },
+     "summary": "22.7 ← 23.72 (+4.49 %)",
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
@@ -3353,6 +3557,26 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "2026-26073",
+     "available_at": "2026-12-22T20:32:12.017070-05:00",
+     "source": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE&per_page=20",
+     "date": "2026-12-22",
+     "data": {
+      "title": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
+      "link": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
+      "latest_checked": "2026-12-22",
+      "terms": {
+       "tighten": 0,
+       "relax": 0,
+       "chips": 0
+      }
+     },
+     "summary": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -3392,6 +3616,20 @@
     {
      "event": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
      "available_at": "2026-12-21T21:47:39.048165-05:00",
+     "source": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+     "date": "2026-12-09",
+     "data": {
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "published": "2026-12-09T14:00:00-05:00"
+     },
+     "summary": "הודעת החלטת ריבית של הפד",
+     "meets_rule": true,
+     "signal": 0,
+     "interpretation": "watch"
+    },
+    {
+     "event": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "available_at": "2026-12-22T20:32:12.087722-05:00",
      "source": "https://www.federalreserve.gov/feeds/press_monetary.xml",
      "date": "2026-12-09",
      "data": {
