@@ -1,0 +1,125 @@
+{
+ "reader": {
+  "keyword": {
+   "n": 40,
+   "direction_ok": 15,
+   "chips_ok": 24,
+   "opposite_sign": 7,
+   "wrong_ids": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ]
+  },
+  "haiku": {
+   "n": 40,
+   "direction_ok": 40,
+   "chips_ok": 39,
+   "opposite_sign": 0,
+   "wrong_ids": [
+    12
+   ]
+  },
+  "sonnet": {
+   "n": 40,
+   "direction_ok": 40,
+   "chips_ok": 38,
+   "opposite_sign": 0,
+   "wrong_ids": [
+    12,
+    17
+   ]
+  }
+ },
+ "memory": {
+  "haiku": {
+   "2024-01..2025-06 big moves": {
+    "n": 20,
+    "correct": 18,
+    "p_one_sided": 0.0002,
+    "claims_recall": 13,
+    "correct_when_recall": 13
+   },
+   "2024-01..2025-06 random days": {
+    "n": 20,
+    "correct": 11,
+    "p_one_sided": 0.4119,
+    "claims_recall": 0,
+    "correct_when_recall": 0
+   },
+   "2026-08..2026-12 big moves": {
+    "n": 20,
+    "correct": 10,
+    "p_one_sided": 0.5881,
+    "claims_recall": 0,
+    "correct_when_recall": 0
+   },
+   "2026-08..2026-12 random days": {
+    "n": 20,
+    "correct": 9,
+    "p_one_sided": 0.74828,
+    "claims_recall": 0,
+    "correct_when_recall": 0
+   }
+  },
+  "sonnet": {
+   "2024-01..2025-06 big moves": {
+    "n": 20,
+    "correct": 20,
+    "p_one_sided": 0.0,
+    "claims_recall": 20,
+    "correct_when_recall": 20
+   },
+   "2024-01..2025-06 random days": {
+    "n": 20,
+    "correct": 18,
+    "p_one_sided": 0.0002,
+    "claims_recall": 3,
+    "correct_when_recall": 3
+   },
+   "2026-08..2026-12 big moves": {
+    "n": 20,
+    "correct": 9,
+    "p_one_sided": 0.74828,
+    "claims_recall": 0,
+    "correct_when_recall": 0
+   },
+   "2026-08..2026-12 random days": {
+    "n": 20,
+    "correct": 9,
+    "p_one_sided": 0.74828,
+    "claims_recall": 0,
+    "correct_when_recall": 0
+   }
+  }
+ }
+}
