@@ -8,7 +8,8 @@ Reads all output/rmi_raw*.json.gz files (a later fetch of a tender replaces an
 earlier one). Kept: tenders for regular housing, target price (מחיר מטרה),
 מחיר למשתכן, reduced price, rental housing, protected housing and hotels.
 Left out: commerce, industry, quarries, energy, Amidar assets and the
-registration lotteries, which have no price.
+registration lotteries, which have no price. Only tenders whose committee met in
+YEAR are kept.
 
 Within a tender only developer lots are kept: won by a company, or with 5 units
 or more, or in a category that is for developers by nature. Self-build lots of
@@ -30,6 +31,7 @@ import build_data as bd  # noqa: E402
 
 CATS = ["מגורים רגיל", "מחיר מטרה", "מחיר למשתכן", "מחיר מופחת", "דיור להשכרה", "דיור מוגן", "מלונאות"]
 REDUCED = 8
+YEAR = "2026"   # the committee year shown
 STATUS = (("אין הצעות", "אין הצעות"), ("לא תקינות", "ההצעות נפסלו"), ("לא בטווח", "הצעות מתחת למינימום"),
           ("זכה במתחם אחר", "המציע זכה במגרש אחר"))
 # company words build_data.is_company does not know; names without any marker are treated as private people
@@ -88,6 +90,8 @@ def load():
 def build():
     tenders, failed, d0, d1, fetched = load()
     cities, codes = bd.load_city_names(), bd.load_codes()
+    tenders = {i: t for i, t in tenders.items() if (t["basic"].get("VaadaDate") or "").startswith(YEAR)}
+    d0, d1 = max(d0, f"{YEAR}-01-01"), min(d1, f"{YEAR}-12-31")
     rows, spell = [], {}
     for tid, t in tenders.items():
         b, det = t["basic"], t["details"]

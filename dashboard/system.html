@@ -71,7 +71,7 @@ a{color:var(--accent)}
 </style>
 
 <header><div class="wrap">
-  <div class="top"><h1>ניתוח מכרזי רמ״י</h1><small id="asof"></small></div>
+  <div class="top"><h1>ניתוח מכרזי רמ״י <span id="yr"></span></h1><small id="asof"></small></div>
   <div class="tabs" id="tabs"><button type="button" class="tab" data-v="t">מכרזים<b id="n-t"></b></button><button type="button" class="tab" data-v="d">יזמים<b id="n-d"></b></button></div>
 </div></header>
 <div class="wrap"><main>
@@ -111,18 +111,19 @@ const vs=v=>{if(v==null)return'<span class="mut">—</span>';const r=Math.round(
 const ratio=(l,c)=>l.s===null&&l.a&&l.w&&c!==3?(l.w/l.a-1)*100:null;
 const who=(p)=>p<0?'יחידים':N[p],num=v=>v?nf.format(v):'—';
 const S={v:'t',cats:new Set,q:'',per:'',reg:'',res:'',open:null,lim:50,t:{k:'d',dir:-1},d:{k:'w',dir:-1}};
-$('asof').textContent=`מכרזים מ־${dmy(M.from)} עד ${dmy(M.to)} · מקור: רשות מקרקעי ישראל`;
-$('m-src').innerHTML=`<b>מקור:</b> אתר המכרזים הרשמי של רשות מקרקעי ישראל. נבדקו כל ${nf.format(M.source_tenders)} המכרזים עם תוצאות שוועדתם התכנסה בין ${dmy(M.from)} ל־${dmy(M.to)}, ומהם נבחרו ${nf.format(R.length)} מכרזים של יזמים. נשלף ב־${dmy(M.fetched)}. מכרז שעדיין אין לו תוצאות לא מופיע.${M.failed?` ${nf.format(M.failed)} מכרזים לא הוחזרו מהמקור.`:''}`;
-$('per').innerHTML='<option value="">כל התקופה</option><option value="12">12 החודשים האחרונים</option><option value="36">3 השנים האחרונות</option>'+[...new Set(R.map(r=>r.d.slice(0,4)))].map(y=>`<option value="y${y}">שנת ${y}</option>`).join('');
+$('yr').textContent=M.from.slice(0,4);
+$('asof').textContent=`ועדות מכרזים מ־${dmy(M.from)} עד ${dmy(M.to)} · מקור: רשות מקרקעי ישראל`;
+$('m-src').innerHTML=`<b>מקור:</b> אתר המכרזים הרשמי של רשות מקרקעי ישראל. נבדקו כל ${nf.format(M.source_tenders)} המכרזים עם תוצאות שוועדתם התכנסה בין ${dmy(M.from)} ל־${dmy(M.to)}, ומהם נבחרו ${nf.format(R.length)} מכרזים של יזמים. נשלף ב־${dmy(M.fetched)}. השנה נקבעת לפי מועד ועדת המכרזים, ולכן מופיעים גם מכרזים שפורסמו קודם והוכרעו השנה. מכרז שעדיין אין לו תוצאות לא מופיע.${M.failed?` ${nf.format(M.failed)} מכרזים לא הוחזרו מהמקור.`:''}`;
+$('per').innerHTML=`<option value="">כל ${M.from.slice(0,4)}</option>`+[1,2,3,4].map(k=>`<option value="${k}">רבעון ${k}</option>`).join('');
 $('reg').innerHTML='<option value="">כל המרחבים</option>'+[...new Set(R.map(r=>r.r).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'he')).map(x=>`<option>${esc(x)}</option>`).join('');
-const back=m=>{const d=new Date(M.to);d.setMonth(d.getMonth()-m);return d.toISOString().slice(0,10);};
+const quarter=d=>String(Math.ceil(+d.slice(5,7)/3));
 const norm=s=>s.replace(/["'״׳`’.,\-־]/g,'').replace(/\s+/g,' ').trim();
 const key=N.map(norm);
 R.forEach(r=>r.txt=norm(`${r.pl} ${r.h}`)+'|'+r.t);
 function base(){
-  const q=norm(S.q),raw=S.q.trim(),hit=q?new Set(key.flatMap((k,i)=>k.includes(q)?[i]:[])):null,from=S.per&&S.per[0]!=='y'?back(+S.per):'';
+  const q=norm(S.q),raw=S.q.trim(),hit=q?new Set(key.flatMap((k,i)=>k.includes(q)?[i]:[])):null;
   return R.flatMap(r=>{
-    if(S.reg&&r.r!==S.reg||from&&r.d<=from||S.per[0]==='y'&&r.d.slice(0,4)!==S.per.slice(1))return[];
+    if(S.reg&&r.r!==S.reg||S.per&&quarter(r.d)!==S.per)return[];
     const sold=r.l.some(l=>l.s===null);if(S.res==='s'&&!sold||S.res==='n'&&sold)return[];
     if(!q||r.txt.includes(q)||r.t.includes(raw))return[{r,l:r.l}];
     return r.l.some(l=>l.p.some(p=>hit.has(p)))?[{r,l:r.l,hit}]:[];

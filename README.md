@@ -110,7 +110,7 @@ node dashboard/shoot.js <dir>       # צילומי מסך לבדיקה (דסקט
 רגיל, מחיר מטרה, מחיר למשתכן, מחיר מופחת, דיור להשכרה, דיור מוגן ומלונאות.
 
 ```
-python3 dashboard/build_system.py
+python3 dashboard/build_system.py   # YEAR in the script sets the committee year shown (2026)
 ```
 
 הסקריפט מאחד את כל קובצי `output/rmi_raw*.json.gz` ומציב אותם ב־`dashboard/system.html`.
