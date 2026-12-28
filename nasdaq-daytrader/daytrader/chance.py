@@ -2,6 +2,35 @@
 from math import comb, isfinite
 from statistics import fmean
 
+# Revised 2026-12-28, before any book reached its first look. The sign test ignored the size
+# of each block's excess, so a real edge almost never passed. The decision now uses an exact
+# signed-rank test. The sign-test p stays in the result as "sign_p".
+# Error budget for the academy: 0.04 for the one team hypothesis, 0.01 shared by the models.
+TEAM = .05 / .04
+
+
+def members(n):
+    return n * .05 / .01
+
+
+def signed_rank(values):
+    """Exact one-sided p that positive blocks outrank the rest. A zero block ranks but never wins."""
+    order = sorted(range(len(values)), key=lambda i: abs(values[i]))
+    rank, i = [0] * len(values), 0
+    while i < len(order):
+        j = i
+        while j < len(order) and abs(values[order[j]]) == abs(values[order[i]]):
+            j += 1
+        for k in order[i:j]:
+            rank[k] = i + j + 1  # twice the midrank, an integer
+        i = j
+    seen = sum(r for r, x in zip(rank, values) if x > 0)
+    ways = [1] + [0] * sum(rank)
+    for r in rank:
+        for total in range(len(ways) - 1, r - 1, -1):
+            ways[total] += ways[total - r]
+    return sum(ways[seen:]) / 2 ** len(values)
+
 
 def screen(rows, controls, family, horizon, look=1):
     """A single final look, or summable alpha spending across rolling windows."""
@@ -20,13 +49,14 @@ def screen(rows, controls, family, horizon, look=1):
     blocks = [sum(diff[i:i+3]) for i in range(0,horizon,3)]
     n = len(blocks)
     wins = sum(x>0 for x in blocks)
-    p = sum(comb(n,i) for i in range(wins,n+1)) / 2**n
+    sign_p = sum(comb(n,i) for i in range(wins,n+1)) / 2**n
+    p = signed_rank(blocks)
     adjusted = min(1., p * family * look * (look+1))
     stress = fmean(r[2]-b[2] for r,b in zip(rows,controls))
     passed = (adjusted <= .05 and fmean(diff)>0 and stress>0
               and fmean(r[2] for r in rows)>0)
     return result | dict(status="review" if passed else "unconfirmed", blocks=n,
-                         wins=wins, p=p, adjusted=adjusted, excess_bp=fmean(diff)*10000,
+                         wins=wins, p=p, sign_p=sign_p, adjusted=adjusted, excess_bp=fmean(diff)*10000,
                          stress_bp=stress*10000)
 
 

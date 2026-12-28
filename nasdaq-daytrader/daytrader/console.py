@@ -161,7 +161,7 @@ def snapshot(history, ledger):
     sources.append(
         [
             "מחזורי מסחר",
-            f"{len(r['volume'])} מניות בחצי שעת הפתיחה",
+            f"{len(r['volume'])} מניות בחצי שעת הפתיחה" if r["volume"] else "אין מספיק נתונים",
             r["available_at"],
             "Yahoo Finance",
             QUESTIONS["VOLUME9"],

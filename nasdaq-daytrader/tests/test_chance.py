@@ -39,7 +39,16 @@ def test_chance_requires_complete_fixed_horizon_and_stress():
     assert score([ZERO]*63)["status"]=="unconfirmed"
     mixed=[WIN]*48+[ZERO]*15
     assert score(mixed,1)["status"]=="review"
-    assert score(mixed,65)["status"]=="unconfirmed"
+    assert score(mixed,65)["status"]=="review"
+    assert score(mixed,65)["sign_p"]>.05/65
+    small=[-.0005,-.001,-.0015]
+    uneven=[WIN]*36+[small]*27
+    assert score(uneven,1)["status"]=="review" and score(uneven,1)["sign_p"]>.3
+    assert score(uneven,65)["status"]=="unconfirmed"
+    assert score([[.9,.8,.7]]*3+[small]*60,1)["status"]=="unconfirmed"
+    assert chance.signed_rank([1,2,3])==1/8 and chance.signed_rank([1,-2,3])==3/8
+    assert chance.signed_rank([0,0])==1 and chance.signed_rank([-1,-1])==1
+    assert chance.TEAM*.04==pytest.approx(.05) and .05/chance.members(64)*64==pytest.approx(.01)
     assert chance.compare_book([[{"status":"done","r":WIN}]],1,1)["status"]=="missing_benchmark"
 
 
