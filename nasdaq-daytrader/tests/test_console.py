@@ -106,3 +106,14 @@ def test_cache_does_not_regress(tmp_path):
     with pytest.raises(ValueError):
         astra.install(json.dumps(ledger).encode(), cache)
     assert json.loads(cache.read_text())["last_date"] == "2026-12-18"
+
+
+def test_snapshot_without_opening_volume():
+    fact = {"volume": None, "available_at": "2026-12-24T10:00:00-05:00"}
+    ledger = {
+        "centres": {},
+        "shadow": {"VOLUME9": {"observations": [{"fact": fact}]}},
+        "discovery": {"trials": [], "days": []},
+        "last_date": "2026-12-24",
+    }
+    assert console.snapshot({}, ledger)["sources"][0][1] == "אין מספיק נתונים"

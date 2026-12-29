@@ -463,9 +463,7 @@ def composite(plans, results, gaps):
         if start < len(days)
         else "no_panel"
     )
-    out["chance"] = chance.matched(
-        plans, results, KEYS, len(KEYS) * len(MODELS) + 1, gaps
-    )
+    out["chance"] = chance.matched(plans, results, KEYS, chance.TEAM, gaps)
     for key in ("test", "market_test"):
         if (
             out[key] == "independent_review_required"
@@ -524,7 +522,9 @@ def report(db):
             for d in dates
         ]
         experts[k] = {
-            "chance": chance.screen(rows, control, len(KEYS) * len(MODELS) + 1, 252)
+            "chance": chance.screen(
+                rows, control, chance.members(len(KEYS) * len(MODELS)), 252
+            )
             if not gaps
             else {"status": "incomplete"},
             "training": review.get(k),
