@@ -12,9 +12,9 @@
 
 השווה את שתי התשואות הריאליות האחרונות לעשר שנים. הדגם מכירה בחסר בעלייה של 10 נקודות בסיס לפחות.
 
-עובדה מ־2026-12-28 · 2.87 ← 2.87 (+0.00 נ״ב)
+עובדה מ־2026-12-29 · 2.87 ← 2.89 (+2.00 נ״ב)
 
-נאסף ב־2026-12-28T22:49:55.143680-05:00 · [מקור](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv)
+נאסף ב־2026-12-29T21:00:27.249424-05:00 · [מקור](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -34,7 +34,7 @@
 
 עובדה מ־2026-09-30 · MSFT · 92.28 מיליארד דולר, שינוי שנתי +18.8%
 
-נאסף ב־2026-12-28T22:49:55.214476-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MSFT?symbol=MSFT&type=quarterlyOperatingRevenue,quarterlyOperatingIncome&period1=1720756195&period2=1798516195)
+נאסף ב־2026-12-29T21:00:27.315183-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MSFT?symbol=MSFT&type=quarterlyOperatingRevenue,quarterlyOperatingIncome&period1=1720836027&period2=1798596027)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -54,7 +54,7 @@
 
 עובדה מ־2026-09-30 · AMZN · 77.26 מיליארד דולר, שינוי שנתי +120.1%
 
-נאסף ב־2026-12-28T22:49:55.282079-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720756195&period2=1798516195)
+נאסף ב־2026-12-29T21:00:27.382025-05:00 · [מקור](https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720836027&period2=1798596027)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -72,9 +72,9 @@
 
 בדוק שינויי הרכב. הדגם קנייה ביום כניסת שלוש חברות לפחות לפי הודעה רשמית שנקלטה מראש.
 
-עובדה מ־2026-12-28 · 101 ניירות במקור המשני
+עובדה מ־2026-12-29 · 101 ניירות במקור המשני
 
-נאסף ב־2026-12-28T22:49:55.388838-05:00 · [מקור](https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies)
+נאסף ב־2026-12-29T21:00:27.439394-05:00 · [מקור](https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -92,9 +92,9 @@
 
 השווה שתי סגירות של VXN. הדגם קנייה אחרי עלייה של 20% לפחות.
 
-עובדה מ־2026-12-28 · 20.14 ← 21.02 (+4.37 %)
+עובדה מ־2026-12-29 · 21.02 ← 21.71 (+3.28 %)
 
-נאסף ב־2026-12-28T22:49:55.500982-05:00 · [מקור](https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv)
+נאסף ב־2026-12-29T21:00:27.531790-05:00 · [מקור](https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -114,7 +114,7 @@
 
 עובדה מ־2026-12-22 · DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction
 
-נאסף ב־2026-12-28T22:49:55.783721-05:00 · [מקור](https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE&per_page=20)
+נאסף ב־2026-12-29T21:00:27.623967-05:00 · [מקור](https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE&per_page=20)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
@@ -134,7 +134,7 @@
 
 עובדה מ־2026-12-09 · הודעת החלטת ריבית של הפד
 
-נאסף ב־2026-12-28T22:49:55.912448-05:00 · [מקור](https://www.federalreserve.gov/feeds/press_monetary.xml)
+נאסף ב־2026-12-29T21:00:27.700283-05:00 · [מקור](https://www.federalreserve.gov/feeds/press_monetary.xml)
 
 פירוש בעת הקליטה · מעקב · משקל בתיק 0
 
