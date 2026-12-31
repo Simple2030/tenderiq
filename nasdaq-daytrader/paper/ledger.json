@@ -1,8 +1,8 @@
 {
  "start": "2026-12-16",
- "last_date": "2026-12-28",
+ "last_date": "2026-12-29",
  "portfolio": {
-  "equity": 100848.58424728486,
+  "equity": 100702.23407836772,
   "history": [
    {
     "date": "2026-12-16",
@@ -105,6 +105,21 @@
      "TRENDHOLD": 0.444,
      "VOLTARGET": 0.444
     }
+   },
+   {
+    "date": "2026-12-29",
+    "ret": -0.001451,
+    "equity": 100702.23,
+    "sleeves": {
+     "OVERNIGHT": 0,
+     "TRENDHOLD": 0.0,
+     "VOLTARGET": -0.003265
+    },
+    "weights": {
+     "OVERNIGHT": 0.111,
+     "TRENDHOLD": 0.444,
+     "VOLTARGET": 0.444
+    }
    }
   ]
  },
@@ -163,12 +178,16 @@
     [
      "2026-12-28",
      0
+    ],
+    [
+     "2026-12-29",
+     0
     ]
    ],
    "trades": 0
   },
   "DRIFT": {
-   "equity": 105608.23038292071,
+   "equity": 105035.73639552835,
    "history": [
     [
      "2026-12-16",
@@ -193,9 +212,13 @@
     [
      "2026-12-28",
      0.005186
+    ],
+    [
+     "2026-12-29",
+     -0.005421
     ]
    ],
-   "trades": 60
+   "trades": 70
   },
   "OVERNIGHT": {
    "equity": 100000.0,
@@ -218,6 +241,10 @@
     ],
     [
      "2026-12-28",
+     0
+    ],
+    [
+     "2026-12-29",
      0
     ]
    ],
@@ -249,13 +276,17 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 0,
    "end_weight": 0.0
   },
   "VOLTARGET": {
-   "equity": 101846.11991332374,
+   "equity": 101513.57490865888,
    "history": [
     [
      "2026-12-16",
@@ -280,10 +311,14 @@
     [
      "2026-12-28",
      0.000129
+    ],
+    [
+     "2026-12-29",
+     -0.003265
     ]
    ],
    "trades": 4,
-   "end_weight": 0.5610042400740604
+   "end_weight": 0.5595661482014829
   },
   "FIRSTHOUR": {
    "equity": 101453.25870103999,
@@ -310,6 +345,10 @@
     ],
     [
      "2026-12-28",
+     0
+    ],
+    [
+     "2026-12-29",
      0
     ]
    ],
@@ -341,6 +380,10 @@
     [
      "2026-12-28",
      0
+    ],
+    [
+     "2026-12-29",
+     0
     ]
    ],
    "trades": 6
@@ -370,6 +413,10 @@
     ],
     [
      "2026-12-28",
+     0
+    ],
+    [
+     "2026-12-29",
      0
     ]
    ],
@@ -405,6 +452,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 2
@@ -439,6 +490,10 @@
     [
      "2026-12-28",
      -0.000311
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 7
@@ -473,6 +528,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 3
@@ -502,6 +561,10 @@
     ],
     [
      "2026-12-28",
+     0.0
+    ],
+    [
+     "2026-12-29",
      0.0
     ]
    ],
@@ -539,12 +602,17 @@
      0.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ]
    ],
    "fills": [],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -554,7 +622,7 @@
      "total_pct": 0.0
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -564,7 +632,7 @@
      "total_pct": 0.0
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -603,6 +671,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 0,
@@ -639,12 +711,17 @@
      0.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ]
    ],
    "fills": [],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -654,7 +731,7 @@
      "total_pct": 0.0
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -664,7 +741,7 @@
      "total_pct": 0.0
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -703,6 +780,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 0,
@@ -739,12 +820,17 @@
      0.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ]
    ],
    "fills": [],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -754,7 +840,7 @@
      "total_pct": 0.0
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -764,7 +850,7 @@
      "total_pct": 0.0
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -803,6 +889,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 1,
@@ -819,6 +909,11 @@
      -0.0028223748779296876,
      -0.003069936931487305,
      -0.003317498985044922
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ],
     [
      0.0,
@@ -864,33 +959,33 @@
    ],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 1,
-     "sharpe": -7.1,
-     "t": -1.1,
-     "cagr_pct": -11.19,
+     "sharpe": -6.48,
+     "t": -1.08,
+     "cagr_pct": -9.67,
      "maxdd_pct": 0.3,
-     "avg_daily_pct": -0.047,
+     "avg_daily_pct": -0.0403,
      "total_pct": -0.2822
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 1,
-     "sharpe": -7.1,
-     "t": -1.1,
-     "cagr_pct": -12.11,
+     "sharpe": -6.48,
+     "t": -1.08,
+     "cagr_pct": -10.48,
      "maxdd_pct": 0.3,
-     "avg_daily_pct": -0.0512,
+     "avg_daily_pct": -0.0439,
      "total_pct": -0.307
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 1,
-     "sharpe": -7.1,
-     "t": -1.1,
-     "cagr_pct": -13.03,
+     "sharpe": -6.48,
+     "t": -1.08,
+     "cagr_pct": -11.28,
      "maxdd_pct": 0.3,
-     "avg_daily_pct": -0.0553,
+     "avg_daily_pct": -0.0474,
      "total_pct": -0.3317
     }
    },
@@ -922,6 +1017,10 @@
     ],
     [
      "2026-12-28",
+     0.0
+    ],
+    [
+     "2026-12-29",
      0.0
     ]
    ],
@@ -959,12 +1058,17 @@
      0.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ]
    ],
    "fills": [],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -974,7 +1078,7 @@
      "total_pct": 0.0
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -984,7 +1088,7 @@
      "total_pct": 0.0
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1023,6 +1127,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 0,
@@ -1059,12 +1167,17 @@
      0.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ]
    ],
    "fills": [],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1074,7 +1187,7 @@
      "total_pct": 0.0
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1084,7 +1197,7 @@
      "total_pct": 0.0
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1123,6 +1236,10 @@
     [
      "2026-12-28",
      0.0
+    ],
+    [
+     "2026-12-29",
+     0.0
     ]
    ],
    "trades": 0,
@@ -1159,12 +1276,17 @@
      0.0,
      0.0,
      0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
     ]
    ],
    "fills": [],
    "metrics": {
     "gross": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1174,7 +1296,7 @@
      "total_pct": 0.0
     },
     "net": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1184,7 +1306,7 @@
      "total_pct": 0.0
     },
     "double": {
-     "days": 6,
+     "days": 7,
      "trades": 0,
      "sharpe": 0.0,
      "t": 0.0,
@@ -1218,6 +1340,10 @@
     ],
     [
      "2026-12-28",
+     0.0
+    ],
+    [
+     "2026-12-29",
      0.0
     ]
    ],
@@ -2994,35 +3120,71 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "fact": {
+      "date": "2026-12-29",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+      "available_at": "2026-12-29T10:00:00-05:00",
+      "volume": {
+       "NVDA": 27189733.0,
+       "TSLA": 3429439.0,
+       "AMD": 2016650.0,
+       "AAPL": 2230694.0,
+       "MSFT": 1362130.0,
+       "META": 855507.0,
+       "AMZN": 2304809.0,
+       "AVGO": 2071098.0,
+       "GOOGL": 2589436.0
+      },
+      "median": {
+       "NVDA": 55276730.0,
+       "TSLA": 6260322.0,
+       "AMD": 4689052.5,
+       "AAPL": 4593563.5,
+       "MSFT": 3313996.0,
+       "META": 2569552.0,
+       "AMZN": 5227411.5,
+       "AVGO": 3959871.0,
+       "GOOGL": 5412339.5
+      },
+      "count": 0
+     },
+     "interpretation": "cash",
+     "returns": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "metrics": {
     "gross": {
-     "days": 5,
+     "days": 6,
      "trades": 2,
-     "sharpe": 10.7,
-     "t": 1.51,
-     "cagr_pct": 230.99,
+     "sharpe": 9.42,
+     "t": 1.45,
+     "cagr_pct": 171.13,
      "maxdd_pct": 0.0,
-     "avg_daily_pct": 0.4786
+     "avg_daily_pct": 0.3988
     },
     "net": {
-     "days": 5,
+     "days": 6,
      "trades": 2,
-     "sharpe": 10.57,
-     "t": 1.49,
-     "cagr_pct": 216.55,
+     "sharpe": 9.31,
+     "t": 1.44,
+     "cagr_pct": 161.24,
      "maxdd_pct": 0.0,
-     "avg_daily_pct": 0.4607
+     "avg_daily_pct": 0.3839
     },
     "double": {
-     "days": 5,
+     "days": 6,
      "trades": 2,
-     "sharpe": 10.43,
-     "t": 1.47,
-     "cagr_pct": 202.73,
+     "sharpe": 9.19,
+     "t": 1.42,
+     "cagr_pct": 151.7,
      "maxdd_pct": 0.0,
-     "avg_daily_pct": 0.4428
+     "avg_daily_pct": 0.369
     }
    },
    "screen": "RETIRED"
@@ -3048,6 +3210,10 @@
     ],
     [
      "2026-12-28",
+     0.0
+    ],
+    [
+     "2026-12-29",
      0.0
     ]
    ],
@@ -3111,6 +3277,14 @@
       0.0,
       0.0
      ]
+    },
+    "2026-12-29": {
+     "orders": [],
+     "returns": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    },
    "trials": 1,
@@ -3118,31 +3292,31 @@
    "version": 1,
    "metrics": {
     "gross": {
-     "days": 5,
+     "days": 6,
      "trades": 2,
-     "sharpe": 1.07,
+     "sharpe": 0.98,
      "t": 0.15,
-     "cagr_pct": 5.96,
+     "cagr_pct": 4.95,
      "maxdd_pct": 0.5,
-     "avg_daily_pct": 0.0236
+     "avg_daily_pct": 0.0197
     },
     "net": {
-     "days": 5,
+     "days": 6,
      "trades": 2,
-     "sharpe": 0.08,
+     "sharpe": 0.07,
      "t": 0.01,
-     "cagr_pct": 0.27,
+     "cagr_pct": 0.23,
      "maxdd_pct": 0.6,
-     "avg_daily_pct": 0.0017
+     "avg_daily_pct": 0.0014
     },
     "double": {
-     "days": 5,
+     "days": 6,
      "trades": 2,
-     "sharpe": -0.88,
+     "sharpe": -0.81,
      "t": -0.12,
-     "cagr_pct": -5.12,
+     "cagr_pct": -4.28,
      "maxdd_pct": 0.6,
-     "avg_daily_pct": -0.0202
+     "avg_daily_pct": -0.0168
     }
    }
   }
@@ -3415,6 +3589,33 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "2026-12-30",
+     "available_at": "2026-12-30T20:48:50.862657-05:00",
+     "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+     "date": "2026-12-30",
+     "data": {
+      "previous_date": "2026-12-29",
+      "previous": 2.89,
+      "value": 2.9,
+      "change": 1.0,
+      "unit": "נ״ב",
+      "curve": [
+       2.72,
+       2.9,
+       3.31
+      ],
+      "previous_curve": [
+       2.73,
+       2.89,
+       3.29
+      ]
+     },
+     "summary": "2.89 ← 2.9 (+1.00 נ״ב)",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -3608,6 +3809,27 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "2026-09-30",
+     "available_at": "2026-12-30T20:48:50.965475-05:00",
+     "source": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MSFT?symbol=MSFT&type=quarterlyOperatingRevenue,quarterlyOperatingIncome&period1=1720921730&period2=1798681730",
+     "date": "2026-09-30",
+     "data": {
+      "secondary_field": "quarterlyOperatingIncome",
+      "secondary": 45915000000.0,
+      "prior_secondary": 37961000000.0,
+      "ticker": "MSFT",
+      "field": "quarterlyOperatingRevenue",
+      "usd": 92279000000.0,
+      "prior_usd": 77673000000.0,
+      "prior_period": "2025-09-30",
+      "growth_pct": 18.804475171552525
+     },
+     "summary": "MSFT · 92.28 מיליארד דולר, שינוי שנתי +18.8%",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -3785,6 +4007,27 @@
      "event": "2026-09-30",
      "available_at": "2026-12-29T21:00:27.382025-05:00",
      "source": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720836027&period2=1798596027",
+     "date": "2026-09-30",
+     "data": {
+      "secondary_field": "quarterlyOperatingRevenue",
+      "secondary": 201944000000.0,
+      "prior_secondary": 180169000000.0,
+      "ticker": "AMZN",
+      "field": "quarterlyCapitalExpenditure",
+      "usd": -77259000000.0,
+      "prior_usd": -35095000000.0,
+      "prior_period": "2025-09-30",
+      "growth_pct": 120.14247043738426
+     },
+     "summary": "AMZN · 77.26 מיליארד דולר, שינוי שנתי +120.1%",
+     "meets_rule": true,
+     "signal": 0,
+     "interpretation": "watch"
+    },
+    {
+     "event": "2026-09-30",
+     "available_at": "2026-12-30T20:48:51.093288-05:00",
+     "source": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AMZN?symbol=AMZN&type=quarterlyCapitalExpenditure,quarterlyOperatingRevenue&period1=1720921730&period2=1798681730",
      "date": "2026-09-30",
      "data": {
       "secondary_field": "quarterlyOperatingRevenue",
@@ -4934,6 +5177,124 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "snapshot",
+     "available_at": "2026-12-30T20:48:51.198996-05:00",
+     "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
+     "date": "2026-12-30",
+     "data": {
+      "tickers": [
+       "AAPL",
+       "ABNB",
+       "ADBE",
+       "ADI",
+       "ADP",
+       "ADSK",
+       "AEP",
+       "ALAB",
+       "AMAT",
+       "AMD",
+       "AMGN",
+       "AMZN",
+       "ANT",
+       "APP",
+       "ARM",
+       "ASML",
+       "AVGO",
+       "AXON",
+       "BKNG",
+       "BKR",
+       "CCEP",
+       "CDNS",
+       "CEG",
+       "CMCSA",
+       "COST",
+       "CPRT",
+       "CRWD",
+       "CSCO",
+       "CSX",
+       "CTAS",
+       "DASH",
+       "DDOG",
+       "EXC",
+       "FANG",
+       "FAST",
+       "FER",
+       "FTNT",
+       "GEHC",
+       "GILD",
+       "GM",
+       "GOOG",
+       "GOOGL",
+       "HLT",
+       "HON",
+       "HONA",
+       "IDXX",
+       "INTC",
+       "INTU",
+       "ISRG",
+       "KDP",
+       "KLAC",
+       "KMB",
+       "LIN",
+       "LITE",
+       "LRCX",
+       "MAR",
+       "MDLN",
+       "MDLZ",
+       "MELI",
+       "META",
+       "MNST",
+       "MPWR",
+       "MRNA",
+       "MRVL",
+       "MSFT",
+       "MSTR",
+       "MU",
+       "NBIS",
+       "NFLX",
+       "NVDA",
+       "NXPI",
+       "ORLY",
+       "PANW",
+       "PAYX",
+       "PCAR",
+       "PDD",
+       "PEP",
+       "PLTR",
+       "PYPL",
+       "QCOM",
+       "REGN",
+       "RKLB",
+       "ROP",
+       "ROST",
+       "SBUX",
+       "SHOP",
+       "SNDK",
+       "SNPS",
+       "SPCX",
+       "STX",
+       "TER",
+       "TMUS",
+       "TRI",
+       "TSLA",
+       "TTWO",
+       "TXN",
+       "VRTX",
+       "WDAY",
+       "WDC",
+       "WMT",
+       "XEL"
+      ],
+      "notice": null,
+      "added": [],
+      "removed": []
+     },
+     "summary": "101 ניירות במקור המשני",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -5091,6 +5452,23 @@
       "unit": "%"
      },
      "summary": "21.02 ← 21.71 (+3.28 %)",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
+    },
+    {
+     "event": "2026-12-30",
+     "available_at": "2026-12-30T20:48:51.393881-05:00",
+     "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+     "date": "2026-12-30",
+     "data": {
+      "previous_date": "2026-12-29",
+      "previous": 21.71,
+      "value": 23.05,
+      "change": 6.172271,
+      "unit": "%"
+     },
+     "summary": "21.71 ← 23.05 (+6.17 %)",
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
@@ -5276,6 +5654,26 @@
      "meets_rule": false,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "2026-26073",
+     "available_at": "2026-12-30T20:48:51.584352-05:00",
+     "source": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE&per_page=20",
+     "date": "2026-12-22",
+     "data": {
+      "title": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
+      "link": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
+      "latest_checked": "2026-12-22",
+      "terms": {
+       "tighten": 0,
+       "relax": 0,
+       "chips": 0
+      }
+     },
+     "summary": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
+     "meets_rule": false,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   },
@@ -5409,6 +5807,20 @@
      "meets_rule": true,
      "signal": 0,
      "interpretation": "watch"
+    },
+    {
+     "event": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "available_at": "2026-12-30T20:48:51.671429-05:00",
+     "source": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+     "date": "2026-12-09",
+     "data": {
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "published": "2026-12-09T14:00:00-05:00"
+     },
+     "summary": "הודעת החלטת ריבית של הפד",
+     "meets_rule": true,
+     "signal": 0,
+     "interpretation": "watch"
     }
    ]
   }
@@ -5418,11 +5830,11 @@
   "models": {
    "RATES/linear": {
     "coef": [
-     0.02328102212846527,
-     0.10596058182878858,
-     0.01009924100573555
+     0.023164617017822946,
+     0.0402685289122401,
+     0.013454436123152641
     ],
-    "n": 6,
+    "n": 7,
     "bins": null,
     "gain": [
      0.0,
@@ -5430,7 +5842,8 @@
      -0.003523331849146605,
      -0.021011810655982177,
      -0.00029532744063892613,
-     0.01270292426754191
+     0.01270292426754191,
+     -0.028333881129088523
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5438,14 +5851,14 @@
    },
    "RATES/context": {
     "coef": [
-     0.02389157402875585,
-     0.11575587854760976,
-     0.009385749501507876,
-     -0.009388187200237794,
-     0.028360487916277502,
-     0.014902507885516251
+     0.02377211615861207,
+     0.04916056984056234,
+     0.012789160805152374,
+     -0.009341246264236606,
+     -0.02792156476717285,
+     0.017762153744145096
     ],
-    "n": 6,
+    "n": 7,
     "bins": null,
     "gain": [
      0.0,
@@ -5453,7 +5866,8 @@
      0.013924190750623816,
      -0.0460822807621466,
      -0.03701698252249713,
-     -0.001857838709195675
+     -0.001857838709195675,
+     -0.03743224226068692
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5461,11 +5875,11 @@
    },
    "RATES/bins": {
     "coef": [],
-    "n": 6,
+    "n": 7,
     "bins": {
      "(0, 1)": [
-      3.960273753121875,
-      5.9254981287468755
+      3.9404723843562657,
+      6.895870638103141
      ]
     },
     "gain": [
@@ -5474,7 +5888,8 @@
      0.0002083767361036326,
      -0.03304381577843518,
      1.7850592127777176e-06,
-     0.02041268717588901
+     0.02041268717588901,
+     -0.04585592536723848
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5482,11 +5897,11 @@
    },
    "VXN/linear": {
     "coef": [
-     -0.010335363130987712,
-     0.08489361498597213,
-     0.03812094669798599
+     -0.024725329867398012,
+     0.0371479645683859,
+     -0.003043614038479414
     ],
-    "n": 6,
+    "n": 7,
     "bins": null,
     "gain": [
      0.0,
@@ -5494,7 +5909,8 @@
      -0.0004476979538932113,
      -0.011836870290251211,
      -0.005663135907879924,
-     0.009090711983682498
+     0.009090711983682498,
+     -0.022523064099295942
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5502,14 +5918,14 @@
    },
    "VXN/context": {
     "coef": [
-     -0.012566617292224181,
-     0.09134131321927723,
-     0.04036810654517811,
-     0.003721163523858685,
-     0.012457734878275832,
-     -0.0004123538686833725
+     -0.02702553594704782,
+     0.04330093242616725,
+     -0.0010349736378951757,
+     -0.008646694597734065,
+     -0.028069561671775746,
+     -0.035447697554503076
     ],
-    "n": 6,
+    "n": 7,
     "bins": null,
     "gain": [
      0.0,
@@ -5517,7 +5933,8 @@
      0.01687376473647348,
      -0.029801813300652902,
      -0.03927412284986409,
-     -0.004461293529901794
+     -0.004461293529901794,
+     -0.0262935930190748
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5525,15 +5942,15 @@
    },
    "VXN/bins": {
     "coef": [],
-    "n": 6,
+    "n": 7,
     "bins": {
      "(-1, 1)": [
       1.9900250000000002,
       2.9850250000000003
      ],
      "(0, 1)": [
-      1.995,
-      2.9850250000000003
+      1.985025,
+      3.9700998750000003
      ]
     },
     "gain": [
@@ -5542,7 +5959,8 @@
      0.0,
      -0.04694606093207493,
      -0.00020846361404230906,
-     -0.005008320879380801
+     -0.005008320879380801,
+     -0.027962998176084164
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5776,18 +6194,19 @@
    },
    "VOLUME9/linear": {
     "coef": [
-     -0.1540075818639064,
-     -0.08148306257888582,
-     -0.0063384807912168365
+     -0.08197389452780379,
+     -0.038870819847720534,
+     -0.009606152828421954
     ],
-    "n": 5,
+    "n": 6,
     "bins": null,
     "gain": [
      0.0,
      -0.014074893967619573,
      0.004721166514801783,
      0.012026573120385853,
-     0.030995292990963458
+     0.030995292990963458,
+     -0.057428346763947646
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5795,21 +6214,22 @@
    },
    "VOLUME9/context": {
     "coef": [
-     -0.1445686527648318,
-     -0.07681251843118402,
-     -0.006779868189347028,
-     -0.21944319500245885,
-     -0.09033483233525681,
-     -0.011106674094313594
+     -0.06667348615418922,
+     -0.030724304921725086,
+     -0.010318893074711292,
+     -0.15271887639737727,
+     -0.05101649104746146,
+     -0.014089544321408973
     ],
-    "n": 5,
+    "n": 6,
     "bins": null,
     "gain": [
      0.0,
      -0.017538681127905353,
      0.028352143908056515,
      0.025295351768153007,
-     0.08158821750311063
+     0.08158821750311063,
+     -0.1219896902910173
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -5817,15 +6237,15 @@
    },
    "VOLUME9/bins": {
     "coef": [],
-    "n": 5,
+    "n": 6,
     "bins": {
      "(1, 1)": [
       0.990025,
       2.9850250000000003
      ],
      "(-1, 0)": [
-      1.995,
-      1.995
+      1.985025,
+      2.9850250000000003
      ]
     },
     "gain": [
@@ -5833,7 +6253,8 @@
      -0.046786421692507296,
      0.0002083767361036326,
      0.0,
-     0.04338842975206608
+     0.04338842975206608,
+     -0.08715498096308882
     ],
     "resets": 0,
     "status": "SHADOW",
@@ -7370,6 +7791,231 @@
     ],
     "opening": 676.1900024414062,
     "close": 678.6699829101562
+   },
+   {
+    "day": "2026-12-29",
+    "cutoff": "2026-12-29T09:30:00-05:00",
+    "base": 0.5625,
+    "regime": 0.850396875251973,
+    "inputs": {
+     "RATES": {
+      "event": "2026-12-28",
+      "available_at": "2026-12-28T22:49:55.143680-05:00",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "x": [
+       0.0,
+       0.956667,
+       -0.05
+      ]
+     },
+     "VXN": {
+      "event": "2026-12-28",
+      "available_at": "2026-12-28T22:49:55.500982-05:00",
+      "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+      "x": [
+       0.213832,
+       0.700667,
+       0.606686
+      ]
+     },
+     "VOLUME9": {
+      "event": "2026-12-28",
+      "available_at": "2026-12-28T10:00:00-05:00",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+      "x": [
+       -1.0,
+       -0.592235,
+       0.046298
+      ]
+     }
+    },
+    "calls": {
+     "RATES/linear": {
+      "p": 0.5871457494771537,
+      "side": 0,
+      "x": [
+       0.0,
+       0.956667,
+       -0.05
+      ],
+      "trained": 6,
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "RATES/context": {
+      "p": 0.5948432501598105,
+      "side": 0,
+      "x": [
+       0.0,
+       0.956667,
+       -0.05,
+       0.0,
+       0.8135466274566794,
+       -0.04251984376259865
+      ],
+      "trained": 6,
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "RATES/bins": {
+      "p": 0.6018821939277141,
+      "side": 1,
+      "x": [
+       0.0,
+       0.956667,
+       -0.05
+      ],
+      "trained": 6,
+      "shares": 36,
+      "r": [
+       -0.00063,
+       -0.0007054551953574219,
+       -0.0007809103907148437
+      ]
+     },
+     "VXN/linear": {
+      "p": 0.5821763599625941,
+      "side": 0,
+      "x": [
+       0.213832,
+       0.700667,
+       0.606686
+      ],
+      "trained": 6,
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "VXN/context": {
+      "p": 0.5854057080513264,
+      "side": 0,
+      "x": [
+       0.213832,
+       0.700667,
+       0.606686,
+       0.1818420646288799,
+       0.5958450273921743,
+       0.5159238786591185
+      ],
+      "trained": 6,
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "VXN/bins": {
+      "p": 0.5868298289760705,
+      "side": 0,
+      "x": [
+       0.213832,
+       0.700667,
+       0.606686
+      ],
+      "trained": 6,
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "VOLUME9/linear": {
+      "p": 0.6114201474959323,
+      "side": 1,
+      "x": [
+       -1.0,
+       -0.592235,
+       0.046298
+      ],
+      "trained": 5,
+      "shares": 36,
+      "r": [
+       -0.00063,
+       -0.0007054551953574219,
+       -0.0007809103907148437
+      ]
+     },
+     "VOLUME9/context": {
+      "p": 0.6621147485829154,
+      "side": 1,
+      "x": [
+       -1.0,
+       -0.592235,
+       0.046298,
+       -0.850396875251973,
+       -0.5036347934148522,
+       0.039371674530415846
+      ],
+      "trained": 5,
+      "shares": 36,
+      "r": [
+       -0.00063,
+       -0.0007054551953574219,
+       -0.0007809103907148437
+      ]
+     },
+     "VOLUME9/bins": {
+      "p": 0.6352646936223426,
+      "side": 1,
+      "x": [
+       -1.0,
+       -0.592235,
+       0.046298
+      ],
+      "trained": 5,
+      "shares": 36,
+      "r": [
+       -0.00063,
+       -0.0007054551953574219,
+       -0.0007809103907148437
+      ]
+     }
+    },
+    "skipped": {
+     "EARNINGS": "no_event",
+     "CAPEX": "no_event",
+     "POLICY": "no_event",
+     "FOMC": "no_event",
+     "INDEX": "no_event"
+    },
+    "risk": {
+     "cap": 0.07828999813130508,
+     "vol": 0.2807310707076548,
+     "tail": 0.06386511839755298,
+     "stress": 0.006263199850504406,
+     "reason": "ok"
+    },
+    "decision": {
+     "qualified": [],
+     "groups": [],
+     "side": 0,
+     "weight": 0.0,
+     "reason": "evidence"
+    },
+    "reviewed_through": null,
+    "market": -0.0025869588833057344,
+    "up": 0,
+    "qty": 0,
+    "r": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opening": 676.469970703125,
+    "close": 674.719970703125
    }
   ],
   "reviews": {},
@@ -7399,7 +8045,7 @@
  },
  "discovery": {
   "version": "discovery-v1",
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "trials": 16,
   "registry": {
    "1": {
@@ -7407,16 +8053,17 @@
     "expr": "real_level_move",
     "parent": null,
     "after": "2026-12-17",
-    "weight": -0.1100394746362669,
-    "precision": 1.0513899013688068,
-    "n": 5,
+    "weight": -0.10948927726308556,
+    "precision": 1.0508760023551187,
+    "n": 6,
     "gain": -0.010438127920568752,
     "recent": [
      0.0,
      -0.00999852703094789,
      0.0031910763966508937,
      0.0,
-     -0.003630677286271755
+     -0.003630677286271755,
+     0.0
     ],
     "stage": "shadow",
     "results": [
@@ -7494,6 +8141,21 @@
        0.0
       ],
       "up": 1
+     },
+     {
+      "x": 0.0,
+      "p": 0.5625,
+      "base": 0.5625,
+      "side": 0,
+      "allocation": 0.07828999813130508,
+      "day": "2026-12-29",
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "up": 0
      }
     ],
     "checks": []
@@ -7507,11 +8169,12 @@
     ],
     "parent": null,
     "after": "2026-12-17",
-    "weight": 0.021315139778738872,
-    "precision": 1.0003897202366863,
-    "n": 5,
+    "weight": 0.02120856407984518,
+    "precision": 1.0003858230343194,
+    "n": 6,
     "gain": 0.0,
     "recent": [
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -7594,6 +8257,21 @@
        0.0
       ],
       "up": 1
+     },
+     {
+      "x": 0.0,
+      "p": 0.5625,
+      "base": 0.5625,
+      "side": 0,
+      "allocation": 0.07828999813130508,
+      "day": "2026-12-29",
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "up": 0
      }
     ],
     "checks": []
@@ -7603,17 +8281,18 @@
     "expr": "implied_gap",
     "parent": null,
     "after": "2026-12-17",
-    "weight": -0.23506394110918347,
-    "precision": 1.908539709027205,
-    "n": 6,
-    "gain": -0.1594640149711668,
+    "weight": -0.13161594305905616,
+    "precision": 1.9273620670765839,
+    "n": 7,
+    "gain": -0.18176498628982263,
     "recent": [
      0.0,
      -0.08272654477188351,
      0.02488902575216345,
      -0.09932320174092346,
      -0.015379107648955448,
-     0.013075813438432171
+     0.013075813438432171,
+     -0.022300971318655827
     ],
     "stage": "shadow",
     "results": [
@@ -7706,6 +8385,21 @@
        0.0
       ],
       "up": 1
+     },
+     {
+      "x": -0.3386965,
+      "p": 0.5819855851467937,
+      "base": 0.5625,
+      "side": 0,
+      "allocation": 0.07828999813130508,
+      "day": "2026-12-29",
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "up": 0
      }
     ],
     "checks": []
@@ -7719,17 +8413,18 @@
     ],
     "parent": null,
     "after": "2026-12-17",
-    "weight": -0.09114348167064645,
-    "precision": 1.2071024876502763,
-    "n": 6,
-    "gain": -0.042229660814685405,
+    "weight": -0.4164397613029249,
+    "precision": 1.3726312328952113,
+    "n": 7,
+    "gain": -0.021743533669039666,
     "recent": [
      0.0,
      0.007897733311556243,
      0.03448965902476328,
      -0.0310285151106674,
      -0.005680570301031362,
-     -0.04790796773930617
+     -0.04790796773930617,
+     0.02048612714564574
     ],
     "stage": "shadow",
     "results": [
@@ -7822,6 +8517,21 @@
        -0.00034677686929516604
       ],
       "up": 1
+     },
+     {
+      "x": 0.82196573601812,
+      "p": 0.5439854068395165,
+      "base": 0.5625,
+      "side": 0,
+      "allocation": 0.07828999813130508,
+      "day": "2026-12-29",
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "up": 0
      }
     ],
     "checks": []
@@ -8063,16 +8773,17 @@
     "expr": "signed_flow",
     "parent": null,
     "after": "2026-12-17",
-    "weight": 0.553881592381287,
-    "precision": 1.8765606968195108,
-    "n": 5,
-    "gain": 0.021076679659538355,
+    "weight": 0.6674659109081983,
+    "precision": 1.9173263368359204,
+    "n": 6,
+    "gain": 0.08628795769056558,
     "recent": [
      0.0,
      -0.025743409716338983,
      0.04198382825878702,
      -0.05838369208930139,
-     0.0632199532063917
+     0.0632199532063917,
+     0.06521127803102722
     ],
     "stage": "shadow",
     "results": [
@@ -8150,6 +8861,21 @@
        0.00012278617894848632
       ],
       "up": 1
+     },
+     {
+      "x": -0.4451136,
+      "p": 0.5011935474135444,
+      "base": 0.5625,
+      "side": 0,
+      "allocation": 0.07828999813130508,
+      "day": "2026-12-29",
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "up": 0
      }
     ],
     "checks": []
@@ -8163,16 +8889,17 @@
     ],
     "parent": null,
     "after": "2026-12-17",
-    "weight": 0.02162464744039133,
-    "precision": 1.0007860741207104,
-    "n": 5,
-    "gain": -9.640050992640314e-05,
+    "weight": 0.030188948504931087,
+    "precision": 1.0008368282835662,
+    "n": 6,
+    "gain": -4.010678496674247e-06,
     "recent": [
      0.0,
      0.00010977356958352669,
      2.1878021236432232e-05,
      -0.00028450944692481883,
-     5.645734617845677e-05
+     5.645734617845677e-05,
+     9.23898314297289e-05
     ],
     "stage": "shadow",
     "results": [
@@ -8250,6 +8977,21 @@
        0.0
       ],
       "up": 1
+     },
+     {
+      "x": -0.015432798456720001,
+      "p": 0.5624178697094984,
+      "base": 0.5625,
+      "side": 0,
+      "allocation": 0.07828999813130508,
+      "day": "2026-12-29",
+      "shares": 0,
+      "r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "up": 0
      }
     ],
     "checks": []
@@ -8265,7 +9007,7 @@
      "real_level_move": "1",
      "product(belly_move,slope_move)": "2"
     },
-    "events": 5,
+    "events": 6,
     "missing": 1
    },
    "VXN": {
@@ -8277,7 +9019,7 @@
      "implied_gap": "3",
      "product(fast_slow,weekly_slow)": "4"
     },
-    "events": 6,
+    "events": 7,
     "missing": 0
    },
    "EARNINGS": {
@@ -8290,7 +9032,7 @@
      "product(margin_change,profit_gap)": "6"
     },
     "events": 0,
-    "missing": 6
+    "missing": 7
    },
    "CAPEX": {
     "active": [
@@ -8302,7 +9044,7 @@
      "product(intensity_change,sales_gap)": "8"
     },
     "events": 0,
-    "missing": 6
+    "missing": 7
    },
    "INDEX": {
     "active": [
@@ -8314,7 +9056,7 @@
      "product(notice_days,pre_runup)": "10"
     },
     "events": 1,
-    "missing": 5
+    "missing": 6
    },
    "FOMC": {
     "active": [
@@ -8326,7 +9068,7 @@
      "product(pre_move,reversal)": "12"
     },
     "events": 0,
-    "missing": 6
+    "missing": 7
    },
    "POLICY": {
     "active": [
@@ -8338,7 +9080,7 @@
      "product(chip_intensity,title_alignment)": "14"
     },
     "events": 1,
-    "missing": 5
+    "missing": 6
    },
    "VOLUME9": {
     "active": [
@@ -8349,7 +9091,7 @@
      "signed_flow": "15",
      "product(concentration,participation)": "16"
     },
-    "events": 5,
+    "events": 6,
     "missing": 1
    }
   },
@@ -8647,6 +9389,55 @@
      "VOLUME9": "no_event"
     },
     "market": 0.0036675793191203176
+   },
+   {
+    "date": "2026-12-29",
+    "facts": {
+     "RATES": {
+      "event": "2026-12-28",
+      "available_at": "2026-12-28T22:49:55.143680-05:00",
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "market_through": "2026-12-28",
+      "values": {
+       "real_level_move": 0.0,
+       "slope_move": 0.0,
+       "belly_move": 0.0,
+       "trend": 0.8328141858785509
+      }
+     },
+     "VXN": {
+      "event": "2026-12-28",
+      "available_at": "2026-12-28T22:49:55.500982-05:00",
+      "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+      "market_through": "2026-12-28",
+      "values": {
+       "implied_gap": -0.3386965,
+       "fast_slow": -1.1363081,
+       "weekly_slow": -0.7233652,
+       "trend": 0.8328141858785509
+      }
+     },
+     "VOLUME9": {
+      "event": "2026-12-28",
+      "available_at": "2026-12-28T10:00:00-05:00",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=60d",
+      "market_through": "2026-12-28",
+      "values": {
+       "signed_flow": -0.4451136,
+       "participation": -0.3333333,
+       "concentration": 0.0462984,
+       "trend": 0.8328141858785509
+      }
+     }
+    },
+    "gaps": {
+     "EARNINGS": "no_event",
+     "CAPEX": "no_event",
+     "POLICY": "no_event",
+     "FOMC": "no_event",
+     "INDEX": "no_event"
+    },
+    "market": -0.0025869588833057344
    }
   ]
  }
