@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Brand images (Ravid Liraz brand kit) stay out of this public repository.
+feasibility/assets/*
+!feasibility/assets/README.md
+examples/**/report.html
